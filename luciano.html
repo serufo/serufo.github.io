@@ -75,6 +75,119 @@
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
     }
 
+    .meeting-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 10px;
+      color: #082f49;
+      background: #38bdf8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7dd3fc;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    dialog {
+      width: min(480px, calc(100% - 32px));
+      padding: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+      color: #f8fafc;
+      background: #111827;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog h2 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+
+    .meeting-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meeting-form label {
+      display: grid;
+      gap: 7px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .meeting-form input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      color: #f8fafc;
+      background: #0b1120;
+    }
+
+    .meeting-note,
+    .meeting-result {
+      margin: 0;
+      color: #a5b4c7;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .meeting-result:empty {
+      display: none;
+    }
+
+    .meeting-result[data-error="true"] {
+      color: #fca5a5;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .dialog-actions .secondary {
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      background: transparent;
+    }
+
+    .dialog-actions .secondary:hover {
+      background: #1e293b;
+    }
+
     iframe {
       display: block;
       width: 100%;
@@ -116,8 +229,112 @@
         height="480"
       ></iframe>
     </section>
+    <div class="meeting-actions">
+      <button id="open-meeting-dialog" type="button">Convidar Luciano para uma reunião</button>
+    </div>
   </main>
+  <dialog id="meeting-dialog" aria-labelledby="meeting-title">
+    <h2 id="meeting-title">Enviar Luciano para uma reunião</h2>
+    <form id="meeting-form" class="meeting-form">
+      <label for="meeting-url">
+        Link da reunião
+        <input
+          id="meeting-url"
+          name="meeting-url"
+          type="url"
+          placeholder="https://meet.google.com/..."
+          autocomplete="url"
+          required
+        >
+      </label>
+      <label for="anam-api-key">
+        Chave de API Anam (teste)
+        <input
+          id="anam-api-key"
+          name="anam-api-key"
+          type="password"
+          autocomplete="off"
+          required
+        >
+      </label>
+      <p class="meeting-note">A chave será enviada diretamente à Anam e não será salva. Não use uma chave com permissões além das necessárias para este teste.</p>
+      <p id="meeting-result" class="meeting-result" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button id="close-meeting-dialog" class="secondary" type="button">Cancelar</button>
+        <button id="send-meeting-invite" type="submit">Enviar convite</button>
+      </div>
+    </form>
+  </dialog>
   <script>
+    const meetingDialog = document.getElementById("meeting-dialog");
+    const meetingForm = document.getElementById("meeting-form");
+    const meetingResult = document.getElementById("meeting-result");
+    const apiKeyInput = document.getElementById("anam-api-key");
+    const sendInviteButton = document.getElementById("send-meeting-invite");
+
+    document.getElementById("open-meeting-dialog").addEventListener("click", () => {
+      meetingResult.textContent = "";
+      meetingResult.removeAttribute("data-error");
+      meetingDialog.showModal();
+      document.getElementById("meeting-url").focus();
+    });
+
+    document.getElementById("close-meeting-dialog").addEventListener("click", () => {
+      meetingDialog.close();
+    });
+
+    meetingDialog.addEventListener("close", () => {
+      apiKeyInput.value = "";
+    });
+
+    meetingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!meetingForm.reportValidity()) return;
+
+      const meetingUrl = document.getElementById("meeting-url").value.trim();
+      const apiKey = apiKeyInput.value.trim();
+      meetingResult.textContent = "Enviando convite...";
+      meetingResult.removeAttribute("data-error");
+      sendInviteButton.disabled = true;
+
+      try {
+        const response = await fetch("https://api.anam.ai/v1/meetings/invites", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            meetingUrl,
+            displayName: "Luciano",
+            personaId: "832a52e2-bacd-421c-848d-6916289dbcb7"
+          })
+        });
+        const responseText = await response.text();
+        let result = null;
+        try {
+          result = responseText ? JSON.parse(responseText) : null;
+        } catch {
+          result = null;
+        }
+
+        if (!response.ok) {
+          const reason = result?.error || result?.summary || responseText || `HTTP ${response.status}`;
+          throw new Error(reason);
+        }
+
+        meetingResult.textContent = `Convite criado (${result?.status || "pending"}). Se a reunião tiver sala de espera, admita Luciano na chamada.`;
+      } catch (error) {
+        meetingResult.dataset.error = "true";
+        meetingResult.textContent = error instanceof TypeError
+          ? "Não foi possível conectar à API. O navegador pode estar bloqueando a chamada (CORS); nesse caso será necessário um backend."
+          : `Não foi possível criar o convite: ${error.message}`;
+      } finally {
+        apiKeyInput.value = "";
+        sendInviteButton.disabled = false;
+      }
+    });
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./luciano-sw.js").catch((error) => {

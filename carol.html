@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistente Virtual - Anam AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+      background: #1e293b;
+      padding: 40px 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border: 1px solid #334155;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #94a3b8;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .agent-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 400px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Assistente Interativo</h1>
+    <p>Clique no widget abaixo ou no canto da tela para iniciar a conversa.</p>
+
+    <div class="agent-wrapper">
+      <!-- Componente do Agente Anam -->
+      <anam-agent 
+        agent-id="3dd42ef6-b01c-5f93-884c-1759031d6266" 
+        api-base-url="https://lab.anam.ai">
+      </anam-agent>
+    </div>
+  </div>
+
+  <!-- Script do Widget Anam -->
+  <script src="https://unpkg.com/@anam-ai/agent-widget" async></script>
+
+</body>
+</html>

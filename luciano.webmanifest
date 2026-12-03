@@ -1,0 +1,20 @@
+{
+  "id": "./luciano.html",
+  "name": "Vamos papiar? | Luciano",
+  "short_name": "Luciano",
+  "description": "Converse com Luciano.",
+  "lang": "pt-BR",
+  "start_url": "./luciano.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "./luciano-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Vamos papiar? Converse com o Luciano.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./luciano.webmanifest">
+  <link rel="icon" href="./luciano-icon.svg" type="image/svg+xml">
+  <title>Vamos papiar? | Luciano</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: clamp(16px, 4vw, 48px);
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.16), transparent 55%),
+        #0b1120;
+    }
+
+    main {
+      width: min(100%, 960px);
+    }
+
+    header {
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #38bdf8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    header p:last-child {
+      margin: 10px 0 0;
+      color: #a5b4c7;
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+    }
+
+    .conversation {
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      min-height: 360px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      background: #111827;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      header {
+        margin-bottom: 16px;
+      }
+
+      .conversation {
+        min-height: 0;
+        height: min(72dvh, 680px);
+        aspect-ratio: auto;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Luciano</p>
+      <h1>Vamos papiar?</h1>
+      <p>Toque no microfone e comece a conversa.</p>
+    </header>
+    <section class="conversation" aria-label="Conversa com Luciano">
+      <iframe
+        src="https://lab.anam.ai/frame/832a52e2-bacd-421c-848d-6916289dbcb7?call-to-action=Vamos%20papiar..."
+        title="Converse com Luciano"
+        allow="microphone"
+        width="720"
+        height="480"
+      ></iframe>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./luciano-sw.js").catch((error) => {
+          console.error("Não foi possível registrar o service worker:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

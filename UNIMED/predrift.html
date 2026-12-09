@@ -12,68 +12,91 @@
   --warn-bg:#fff8e6; --warn-line:#f1d48a;
 }
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
 header h1{font-size:18px;margin:0;letter-spacing:.2px} header h1 span{color:var(--accent)}
 header .sub{color:var(--muted);font-size:12.5px}
-nav{display:flex;gap:4px;margin-left:auto}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav button{border:0;background:transparent;padding:8px 12px;border-radius:8px;font:inherit;color:var(--muted);cursor:pointer}
 nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav button.help{border:1px solid var(--line)}
 .banner{background:var(--warn-bg);border-bottom:1px solid var(--warn-line);padding:8px 24px;font-size:12.5px;color:#7a5b10}
 main{padding:20px 24px;max-width:1320px;margin:0 auto}
 .view{display:none} .view.on{display:block}
 .grid{display:grid;gap:16px}
 .kpis{grid-template-columns:repeat(5,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h2{font-size:14.5px;margin:0 0 2px} .card .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.card h2{font-size:14.5px;margin:0 0 2px;display:flex;align-items:center;gap:6px} .card .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
 .kpi .v{font-size:26px;font-weight:650;letter-spacing:-.5px} .kpi .l{color:var(--muted);font-size:12.5px}
+.kpi{cursor:help}
 .two{grid-template-columns:1.6fr 1fr}
 svg text{font-family:inherit}
-.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;cursor:help}
 .b-baixo{background:var(--low-soft);color:var(--low)} .b-moderado{background:var(--mid-soft);color:var(--mid)} .b-alto{background:var(--high-soft);color:var(--high)}
 .lv-estável{color:var(--low)} .lv-atenção{color:var(--mid)} .lv-alerta{color:var(--high)}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none}
-td.num,th.num{text-align:right}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--card);user-select:none;white-space:nowrap}
+th.sort{cursor:pointer}
+td.num,th.num{text-align:right;white-space:nowrap}
 tr.pt{cursor:pointer} tr.pt:hover{background:var(--soft)} tr.pt.sel{background:var(--accent-soft)}
 .patients{grid-template-columns:430px 1fr;align-items:start}
-.listwrap{max-height:calc(100vh - 250px);overflow:auto;margin:0 -16px -16px;padding:0 16px}
+.listwrap{max-height:calc(100vh - 300px);overflow:auto;margin:0 -16px -16px;padding:0 16px}
 .filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .filters input,.filters select{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .filters input{flex:1;min-width:120px}
 .phead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .phead .id{font-size:20px;font-weight:650}
 .risk{display:flex;gap:14px;align-items:center}
-.risk .pct{font-size:34px;font-weight:700;letter-spacing:-1px}
+.risk .pct{font-size:34px;font-weight:700;letter-spacing:-1px;cursor:help}
 .meta{color:var(--muted);font-size:13px}
 .three{grid-template-columns:1fr 1fr 1fr}
 .bar{height:8px;border-radius:4px;background:var(--accent)}
 .contrib td{border:0;padding:4px 6px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;background:#fff;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--muted)}
 .seg button.on{background:var(--accent);color:#fff}
-pre{background:#0f1720;color:#d6e2f0;padding:14px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;margin:0}
+pre{background:#0f1720;color:#d6e2f0;padding:14px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;margin:0;max-height:420px}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
-.tip{position:fixed;pointer-events:none;background:#1c1f24;color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:20;max-width:320px}
+.tip{position:fixed;pointer-events:none;background:#1c1f24;color:#fff;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:20;max-width:340px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.tip b{color:#fff} .tip .t{font-weight:650;margin-bottom:3px;display:block}
 .empty{color:var(--muted);padding:40px;text-align:center}
 .note{font-size:12.5px;color:var(--muted)}
 .up{color:var(--high)} .down{color:var(--low)}
-@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.patients,.three{grid-template-columns:1fr}}
+.i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--soft);color:var(--muted);font-size:11px;font-weight:700;cursor:help;border:1px solid var(--line);flex:none;font-style:normal}
+.i:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-g].term{border-bottom:1px dotted var(--muted);cursor:help}
+.read{background:#f7f9fd;border:1px solid #dfe7f6;border-radius:10px;padding:10px 14px;margin-top:12px}
+.read h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin:0 0 4px}
+.read ul{margin:0;padding-left:18px} .read li{margin:3px 0}
+.how{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px} .how li{margin:2px 0}
+.small{font-size:11.5px;color:var(--muted)}
+/* ajuda */
+.help-grid{grid-template-columns:260px 1fr;align-items:start}
+.toc{position:sticky;top:90px}
+.toc a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:13px}
+.toc a:hover{background:var(--soft)}
+.help h2{font-size:18px;margin:6px 0 8px} .help h3{font-size:15px;margin:18px 0 6px}
+.help p,.help li{font-size:14px} .help ul{padding-left:20px}
+.gloss dt{font-weight:650;margin-top:12px} .gloss dd{margin:2px 0 0 0;color:#333}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.callout.warn{border-color:var(--mid);background:var(--mid-soft)}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.patients,.three,.help-grid{grid-template-columns:1fr}.toc{position:static}}
 </style>
 </head>
 <body>
 <header>
   <h1>PRE<span>DRIFT</span></h1>
-  <div class="sub">Predição de desfechos clínicos resiliente a drift temporal</div>
+  <div class="sub">Predição de desfechos clínicos resiliente a mudanças nos dados ao longo do tempo</div>
   <nav id="nav">
-    <button data-v="overview" class="on">Visão geral</button>
-    <button data-v="patients">Pacientes</button>
-    <button data-v="drift">Monitor de drift</button>
-    <button data-v="validation">Validação</button>
-    <button data-v="api">API</button>
+    <button data-v="overview" class="on" data-tip="Panorama da carteira: volume de atendimentos, taxa do desfecho e distribuição de risco.">Visão geral</button>
+    <button data-v="patients" data-tip="Lista de pacientes por risco e a ficha de cada um, com linha do tempo e fatores que mais pesaram.">Pacientes</button>
+    <button data-v="drift" data-tip="Acompanha se o padrão dos dados mudou (pandemia, novos códigos, novos protocolos) e quando é preciso atualizar o modelo.">Monitor de drift</button>
+    <button data-v="validation" data-tip="Quão bem o modelo acertou em anos que ele não viu durante o treino.">Validação</button>
+    <button data-v="api" data-tip="Como outros sistemas da operadora consultam o PREDRIFT. Interesse principal da equipe de TI.">API</button>
+    <button data-v="help" class="help" data-tip="Guia geral, glossário e perguntas frequentes.">? Ajuda</button>
   </nav>
 </header>
 <div class="banner" id="banner"></div>
@@ -81,34 +104,47 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
   <!-- VISÃO GERAL -->
   <section class="view on" id="v-overview">
     <div class="grid kpis" id="kpis"></div>
+    <div class="read" id="read-overview" style="margin-top:16px"></div>
     <div class="grid two" style="margin-top:16px">
-      <div class="card"><h2>Atendimentos por mês</h2><p class="hint">Eventos faturados na base sintética. A faixa marca o período de pandemia simulado.</p><div id="c-monthly"></div></div>
-      <div class="card"><h2>Taxa anual do desfecho</h2><p class="hint">Pacientes com o desfecho ÷ pacientes ativos no ano.</p><div id="c-rate"></div></div>
+      <div class="card"><h2>Atendimentos por mês <span class="i" data-g="evento">i</span></h2>
+        <p class="hint">Quantidade de eventos faturados (consultas, exames, internações…) em cada mês.</p>
+        <div id="c-monthly"></div>
+        <ul class="how"><li>A faixa amarela marca a pandemia simulada (2020–2021).</li><li>A linha tracejada marca a troca de código de um exame, em 2019.</li><li>Passe o mouse sobre a linha para ver o valor de cada mês.</li></ul>
+      </div>
+      <div class="card"><h2>Taxa anual do <span class="term" data-g="desfecho">desfecho</span></h2>
+        <p class="hint">De cada 100 beneficiários atendidos no ano, quantos tiveram o desfecho.</p>
+        <div id="c-rate"></div>
+        <ul class="how"><li>Cada barra é um ano (16 = 2016).</li><li>Barras mais altas indicam um ano com mais desfechos proporcionalmente.</li></ul>
+      </div>
     </div>
     <div class="grid two" style="margin-top:16px">
-      <div class="card"><h2>Distribuição de risco</h2><p class="hint" id="risk-hint"></p><div id="c-riskdist"></div></div>
-      <div class="card"><h2>Como funciona</h2>
-        <ol class="note" style="padding-left:18px;margin:6px 0 0;line-height:1.7;color:var(--ink)">
-          <li><b>Trajetória:</b> cada atendimento, exame, CID ou comorbidade vira um evento datado.</li>
-          <li><b>Tempo como posição:</b> o modelo lê cada evento com os dias desde o início e desde o evento anterior.</li>
-          <li><b>Data-índice:</b> a predição usa só o que aconteceu antes dela e estima o risco nos 12 meses seguintes.</li>
-          <li><b>Monitor de drift:</b> compara os dados novos com os do treino e avisa quando recalibrar.</li>
-        </ol>
+      <div class="card"><h2>Distribuição de risco <span class="i" data-g="risco">i</span></h2><p class="hint" id="risk-hint"></p><div id="c-riskdist"></div>
+        <ul class="how"><li>Verde: <span class="term" data-g="faixa">faixa</span> baixa (abaixo de 4%). Amarelo: moderada (4% a 8%). Vermelho: alta (8% ou mais).</li><li>A maioria dos pacientes fica à esquerda: risco baixo é o normal.</li></ul>
+      </div>
+      <div class="card"><h2>A faixa de risco acerta? <span class="i" data-g="faixa">i</span></h2>
+        <p class="hint">Quantos pacientes de cada faixa tiveram de fato o desfecho na base sintética.</p>
+        <div id="t-bands"></div>
+        <p class="small" style="margin-top:8px">A lista desta demonstração foi montada com mais casos de desfecho do que o normal, para haver exemplos. Por isso os percentuais estão acima da realidade; o que importa é a diferença entre as faixas.</p>
       </div>
     </div>
   </section>
 
   <!-- PACIENTES -->
   <section class="view" id="v-patients">
+    <div class="read" id="read-patients-intro" style="margin-bottom:16px"></div>
     <div class="grid patients">
       <div class="card">
-        <h2>Pacientes</h2><p class="hint" id="list-hint"></p>
+        <h2>Pacientes <span class="i" data-g="elegivel">i</span></h2><p class="hint" id="list-hint"></p>
         <div class="filters">
-          <input id="q" placeholder="Buscar paciente…">
-          <select id="fband"><option value="">Todas as faixas</option><option>alto</option><option>moderado</option><option>baixo</option></select>
+          <input id="q" placeholder="Buscar paciente…" data-tip="Digite parte do código do paciente.">
+          <select id="fband" data-tip="Mostrar só uma faixa de risco."><option value="">Todas as faixas</option><option>alto</option><option>moderado</option><option>baixo</option></select>
         </div>
         <div class="listwrap"><table><thead><tr>
-          <th data-k="id">Paciente</th><th data-k="age" class="num">Idade</th><th data-k="n_events" class="num">Eventos</th><th data-k="risk" class="num">Risco ▾</th><th data-k="band">Faixa</th>
+          <th data-k="id" class="sort" data-tip="Código do paciente (sintético). O ponto vermelho indica que ele teve o desfecho na base sintética.">Paciente</th>
+          <th data-k="age" class="num sort" data-tip="Idade na data da predição.">Idade</th>
+          <th data-k="n_events" class="num sort" data-tip="Quantos eventos (consultas, exames, internações…) o paciente tem no histórico.">Eventos</th>
+          <th data-k="risk" class="num sort" data-g="risco">Risco ▾</th>
+          <th data-k="band" class="sort" data-g="faixa">Faixa</th>
         </tr></thead><tbody id="plist"></tbody></table></div>
       </div>
       <div id="pdetail"><div class="card empty">Selecione um paciente.</div></div>
@@ -117,21 +153,25 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
 
   <!-- DRIFT -->
   <section class="view" id="v-drift">
+    <div class="read" id="read-drift" style="margin-bottom:16px"></div>
     <div class="grid two">
-      <div class="card"><h2>Mudança na distribuição de eventos, por ano</h2>
+      <div class="card"><h2>Quanto o perfil de atendimentos mudou <span class="i" data-g="jsd">i</span></h2>
         <p class="hint" id="drift-hint"></p><div id="c-jsd"></div>
-        <div class="legend"><span><i style="background:var(--mid)"></i>atenção (0,05)</span><span><i style="background:var(--high)"></i>alerta (0,10)</span><span><i style="background:var(--accent)"></i>JSD do ano</span></div>
+        <div class="legend"><span data-tip="Abaixo de 0,05: variação normal de um ano para outro."><i style="background:var(--accent)"></i>estável</span><span data-tip="Entre 0,05 e 0,10: vale acompanhar e considerar recalibrar."><i style="background:var(--mid)"></i>atenção (0,05)</span><span data-tip="Acima de 0,10: mudança forte; atualizar o modelo antes de confiar nas predições."><i style="background:var(--high)"></i>alerta (0,10)</span></div>
+        <ul class="how"><li>Cada barra compara os atendimentos do ano com os de 2019, último ano usado no treino.</li><li>Quanto mais alta a barra, mais diferente está a mistura de procedimentos, consultas e diagnósticos.</li></ul>
       </div>
-      <div class="card"><h2>Códigos fora do vocabulário de treino</h2>
-        <p class="hint">Percentual de eventos com códigos que não existiam no ano de referência. O modelo os lê pela categoria (<code>&lt;unk:EVENT&gt;</code>, <code>&lt;unk:ATEND&gt;</code>…).</p>
-        <div id="c-oov"></div></div>
+      <div class="card"><h2>Códigos que o modelo não conhecia <span class="i" data-g="oov">i</span></h2>
+        <p class="hint">Percentual dos eventos do ano com códigos que não existiam no treino.</p>
+        <div id="c-oov"></div>
+        <ul class="how"><li>Exemplos: uma nova tabela de procedimentos, a teleconsulta, um CID novo.</li><li>O modelo ainda aproveita esses eventos pela categoria (exame, consulta, diagnóstico), mas perde o detalhe do código.</li></ul>
+      </div>
     </div>
     <div class="card" style="margin-top:16px">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Eventos que mais mudaram</h2>
-        <div class="seg" id="yearseg"></div></div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">O que mudou, em detalhe</h2>
+        <div class="seg" id="yearseg" data-tip="Escolha o ano a comparar com 2019."></div></div>
       <p class="hint" id="shift-hint" style="margin-top:6px"></p>
-      <table><thead><tr><th>Evento</th><th class="num" id="th-ref"></th><th class="num" id="th-cur"></th><th class="num">Variação</th><th style="width:40%"></th></tr></thead><tbody id="shifts"></tbody></table>
-      <p class="note" style="margin-top:12px">Drifts embutidos na base sintética: em <b>2019</b> o exame <code>40301630</code> passa a ser faturado como <code>40301631</code>; em <b>2020–2021</b> caem as consultas eletivas e surgem <code>ATEND_TELECONSULTA</code> e <code>DIAGN_U071</code> (COVID-19).</p>
+      <table><thead><tr><th>Evento</th><th class="num" id="th-ref"></th><th class="num" id="th-cur"></th><th class="num" data-g="pp">Variação</th><th style="width:34%"></th></tr></thead><tbody id="shifts"></tbody></table>
+      <ul class="how"><li>Os percentuais são a fatia de cada evento no total de atendimentos do ano.</li><li>Vermelho: o evento ficou mais frequente. Verde: ficou menos frequente.</li></ul>
     </div>
   </section>
 
@@ -140,22 +180,115 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
 
   <!-- API -->
   <section class="view" id="v-api">
+    <div class="read" style="margin-bottom:16px"><h3>Para que serve</h3><ul>
+      <li>A API é a "porta de entrada" para que outros sistemas da operadora (portal do médico, gestão de casos, painéis de BI) peçam uma predição ao PREDRIFT.</li>
+      <li>O sistema envia o histórico de eventos de um paciente e recebe de volta o risco, a faixa e os fatores que mais pesaram.</li>
+      <li>Esta aba interessa principalmente à equipe de TI. Os exemplos abaixo usam valores simulados.</li></ul></div>
     <div class="grid two">
-      <div class="card"><h2>Endpoints</h2><p class="hint">Na versão completa, iniciar com <code>python -m predrift serve --model-dir runs/demo/model</code> e abrir <code>/docs</code>.</p>
+      <div class="card"><h2>O que a API oferece <span class="i" data-g="api">i</span></h2><p class="hint">Na versão completa, inicia-se com <code>python -m predrift serve --model-dir runs/demo/model</code> e a documentação interativa fica em <code>/docs</code>.</p>
         <table><tbody>
-          <tr><td><code>GET /health</code></td><td>modelo carregado?</td></tr>
-          <tr><td><code>GET /model</code></td><td>anos de treino, desfecho, horizonte, limiar</td></tr>
-          <tr><td><code>POST /predict</code></td><td>probabilidade calibrada, faixa, avisos, explicação</td></tr>
-          <tr><td><code>POST /predict/batch</code></td><td>vários pacientes de uma vez</td></tr>
-          <tr><td><code>POST /generate</code></td><td>trajetórias futuras simuladas e risco generativo</td></tr>
-          <tr><td><code>POST /drift</code></td><td>compara um lote recente com o treino e recomenda ação</td></tr>
+          <tr><td><code>GET /health</code></td><td>O serviço está no ar e o modelo carregado?</td></tr>
+          <tr><td><code>GET /model</code></td><td>Qual modelo está em uso: anos de treino, desfecho, horizonte, limiar de risco alto.</td></tr>
+          <tr><td><code>POST /predict</code></td><td>Risco de um paciente, faixa, avisos e, se pedido, os fatores que mais pesaram.</td></tr>
+          <tr><td><code>POST /predict/batch</code></td><td>O mesmo para uma lista de pacientes (ex.: toda a carteira de um programa).</td></tr>
+          <tr><td><code>POST /generate</code></td><td>Simula trajetórias possíveis para os próximos 12 meses.</td></tr>
+          <tr><td><code>POST /drift</code></td><td>Recebe um lote de dados recentes e diz se o padrão mudou o suficiente para atualizar o modelo.</td></tr>
         </tbody></table>
       </div>
-      <div class="card"><h2>Chamada de exemplo</h2><p class="hint">Mesmo paciente do topo da lista. Valores simulados.</p><pre id="curl"></pre></div>
+      <div class="card"><h2>Chamada de exemplo</h2><p class="hint">Mesmo paciente do topo da lista.</p><pre id="curl"></pre>
+        <ul class="how"><li><code>probability</code>: o risco em 12 meses (0,18 = 18%).</li><li><code>risk_band</code>: a faixa (baixo, moderado, alto).</li><li><code>explanation</code>: os fatores que mais pesaram, em fração de risco.</li><li><code>warnings</code>: avisos, por exemplo histórico muito curto ou muitos códigos desconhecidos.</li></ul></div>
     </div>
     <div class="grid two" style="margin-top:16px">
       <div class="card"><h2>Requisição <code>POST /predict</code></h2><pre id="apireq"></pre></div>
       <div class="card"><h2>Resposta</h2><pre id="apiresp"></pre></div>
+    </div>
+  </section>
+
+  <!-- AJUDA -->
+  <section class="view help" id="v-help">
+    <div class="grid help-grid">
+      <div class="card toc">
+        <b style="font-size:13px">Nesta página</b>
+        <a href="#h-oque">O que é o PREDRIFT</a>
+        <a href="#h-como">Como funciona, em 4 passos</a>
+        <a href="#h-abas">Como usar cada aba</a>
+        <a href="#h-medicos">Para médicos</a>
+        <a href="#h-gestores">Para gestores da operadora</a>
+        <a href="#h-limites">O que esta demonstração não é</a>
+        <a href="#h-faq">Perguntas frequentes</a>
+        <a href="#h-glossario">Glossário</a>
+      </div>
+      <div class="card">
+        <h2 id="h-oque">O que é o PREDRIFT</h2>
+        <p>O PREDRIFT é uma ferramenta que estima, para cada beneficiário, a <b>probabilidade de um desfecho clínico nos próximos 12 meses</b>, a partir do histórico de atendimentos registrados no faturamento da operadora.</p>
+        <ul>
+          <li><b>Que desfecho:</b> nesta demonstração, óbito. A mesma ferramenta serve para outros, como diagnóstico de doença crônica (diabetes, câncer) ou reinternação.</li>
+          <li><b>Com que dados:</b> só o que a operadora já tem, guias de faturamento e cadastro de comorbidades. Não usa prontuário.</li>
+          <li><b>O diferencial:</b> o PREDRIFT foi desenhado para continuar confiável quando o padrão dos dados muda, como numa pandemia, numa nova tabela de códigos ou num novo protocolo. Ele mede essas mudanças e indica quando o modelo precisa ser atualizado.</li>
+        </ul>
+        <div class="callout warn"><b>Importante:</b> esta página é uma <b>prova de conceito com dados sintéticos</b>. Os pacientes não existem e os riscos exibidos vêm de uma fórmula simples, não do modelo real. O objetivo é mostrar a ideia e as telas.</div>
+
+        <h3 id="h-como">Como funciona, em 4 passos</h3>
+        <ol>
+          <li><b>Trajetória:</b> cada consulta, exame, internação, CID ou comorbidade do paciente vira um evento com data. A sequência desses eventos é a trajetória clínica.</li>
+          <li><b>Tempo importa:</b> o modelo não olha só quais eventos aconteceram, mas quando e com que intervalo. Três internações em dois meses dizem algo diferente de três internações em cinco anos.</li>
+          <li><b>Predição sem olhar o futuro:</b> escolhe-se uma data, a data-índice. O modelo usa apenas o que aconteceu antes dela e estima o risco para os 12 meses seguintes.</li>
+          <li><b>Vigilância contínua:</b> a cada novo período, o PREDRIFT compara os dados recentes com os usados no treino. Se o padrão mudou muito, recomenda recalibrar ou retreinar.</li>
+        </ol>
+
+        <h3 id="h-abas">Como usar cada aba</h3>
+        <ul>
+          <li><b>Visão geral:</b> panorama da carteira. Volume de atendimentos por mês, taxa anual do desfecho, quantos pacientes em cada faixa de risco e se as faixas separam bem quem teve e quem não teve o desfecho.</li>
+          <li><b>Pacientes:</b> lista ordenada do maior para o menor risco. Clique num paciente para ver:
+            <ul>
+              <li>o risco e a faixa;</li>
+              <li>os fatores que mais pesaram;</li>
+              <li>a linha do tempo de todos os eventos;</li>
+              <li>uma simulação de como os próximos 12 meses podem ser.</li>
+            </ul></li>
+          <li><b>Monitor de drift:</b> mostra se o padrão de atendimentos de cada ano ficou diferente do período de treino, quais códigos novos surgiram e quais eventos mais mudaram de frequência.</li>
+          <li><b>Validação:</b> mostra o desempenho do modelo em anos que ele não viu no treino. É a prova de que a predição se sustenta no tempo.</li>
+          <li><b>API:</b> como outros sistemas consultam o PREDRIFT (para a TI).</li>
+        </ul>
+        <p class="note">Em qualquer tela, passe o mouse sobre os ícones <span class="i">i</span>, os termos sublinhados com pontilhado, os números e os pontos dos gráficos para ver explicações.</p>
+
+        <h3 id="h-medicos">Para médicos</h3>
+        <ul>
+          <li><b>Use o risco como sinal de alerta, não como diagnóstico.</b> Ele aponta pacientes que merecem atenção. A avaliação clínica continua sendo sua.</li>
+          <li><b>Leia o risco como frequência.</b> 18% significa que, de cada 100 pacientes com perfil parecido, cerca de 18 tiveram o desfecho em 12 meses.</li>
+          <li><b>Veja os fatores que mais pesaram.</b> Eles mostram o que no histórico elevou o risco, como internações recentes ou idade. São associações estatísticas, não causas.</li>
+          <li><b>Confira a linha do tempo.</b> Ela permite ver rapidamente a sequência e a frequência de atendimentos, sem abrir guia por guia.</li>
+          <li><b>Desconfie quando houver aviso.</b> Histórico muito curto ou muitos códigos que o modelo não conhece deixam a estimativa menos confiável.</li>
+        </ul>
+
+        <h3 id="h-gestores">Para gestores da operadora</h3>
+        <ul>
+          <li><b>Priorização:</b> ordenar a carteira por risco ajuda a decidir quem entra primeiro em programas de gestão de casos, atenção domiciliar ou linhas de cuidado.</li>
+          <li><b>Planejamento:</b> somando os riscos de um grupo, estima-se quantos desfechos esperar no ano. Isso só vale porque as probabilidades são calibradas (ver Validação).</li>
+          <li><b>Governança do modelo:</b> o monitor de drift diz quando o modelo pode estar desatualizado. Mudanças de tabela, de rede credenciada ou de protocolo aparecem ali antes de virarem erro na ponta.</li>
+          <li><b>Transparência:</b> cada predição vem com os fatores que mais pesaram e com avisos, o que facilita auditoria e explicação para a equipe assistencial.</li>
+        </ul>
+
+        <h3 id="h-limites">O que esta demonstração não é</h3>
+        <ul>
+          <li>Não usa dados reais: pacientes, datas e códigos são inventados por um gerador.</li>
+          <li>Não executa o modelo: risco, fatores e trajetórias simuladas vêm de fórmulas e sorteios simples, só para dar forma às telas.</li>
+          <li>Os números de drift são calculados de verdade sobre a base sintética.</li>
+          <li>Os números de validação vêm de uma execução real do modelo de demonstração, também sobre dados sintéticos. Não indicam o desempenho esperado com os dados da operadora.</li>
+        </ul>
+
+        <h3 id="h-faq">Perguntas frequentes</h3>
+        <dl class="gloss">
+          <dt>O PREDRIFT substitui a avaliação médica?</dt><dd>Não. Ele é um apoio para priorizar e organizar o cuidado. A decisão clínica é sempre do profissional.</dd>
+          <dt>Por que o risco de um paciente parece baixo se ele é grave?</dt><dd>O modelo só enxerga o que está no faturamento. Informações de prontuário, exames laboratoriais e a impressão clínica não entram. Por isso o risco deve ser lido junto com o conhecimento de quem acompanha o paciente.</dd>
+          <dt>De quanto em quanto tempo o modelo precisa ser atualizado?</dt><dd>Depende do drift. A proposta é recalibrar pelo menos uma vez por ano com os desfechos do ano anterior, e retreinar sempre que o monitor indicar alerta.</dd>
+          <dt>O que acontece quando surge um código novo?</dt><dd>O modelo ainda o aproveita pela categoria (exame, consulta, diagnóstico), e o monitor de drift registra o aumento de códigos desconhecidos. Se forem muitos, é hora de retreinar.</dd>
+          <dt>Os dados dos pacientes ficam expostos?</dt><dd>Esta demonstração usa só dados sintéticos. Na versão com dados reais, o uso de identificadores pseudonimizados, o controle de acesso e a conformidade com a LGPD devem ser definidos com a operadora antes da implantação.</dd>
+        </dl>
+
+        <h3 id="h-glossario">Glossário</h3>
+        <dl class="gloss" id="gloss"></dl>
+      </div>
     </div>
   </section>
 </main>
@@ -169,37 +302,93 @@ const $ = s => document.querySelector(s);
 const BASE = new Date(D.meta.base_date + "T00:00:00");
 const dayToDate = d => new Date(BASE.getTime() + d * 864e5);
 const fmtDate = d => d.toLocaleDateString("pt-BR");
-const fmtInt = n => n.toLocaleString("pt-BR");
+const fmtInt = n => Math.round(n).toLocaleString("pt-BR");
 const pct = (v, nd = 1) => (100 * v).toLocaleString("pt-BR", {minimumFractionDigits: nd, maximumFractionDigits: nd}) + "%";
 const num = (v, nd = 3) => v == null || isNaN(v) ? "—" : v.toLocaleString("pt-BR", {minimumFractionDigits: nd, maximumFractionDigits: nd});
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const NS = "http://www.w3.org/2000/svg";
+const OUT = D.meta.outcome;
 
-// ---------- tooltip ----------
+// ---------- glossário (usado nas dicas e na Ajuda) ----------
+const G = {
+  desfecho: ["Desfecho", "O evento que se quer prever. Nesta demonstração, óbito. Pode ser trocado por outro, como diagnóstico de diabetes, câncer ou reinternação."],
+  evento: ["Evento", "Cada registro do histórico do paciente: uma consulta, um exame, uma internação, um CID, uma comorbidade, sempre com data. Vem das guias de faturamento."],
+  trajetoria: ["Trajetória clínica", "A sequência de eventos de um paciente ao longo do tempo. O modelo lê essa sequência como um texto, em que cada evento é uma palavra e a distância em dias entre eles também conta."],
+  dataindice: ["Data-índice", "O \"hoje\" da predição. O modelo usa só o que aconteceu antes dessa data e estima o risco para os 12 meses seguintes. Assim, nunca enxerga o futuro."],
+  risco: ["Risco em 12 meses", "Probabilidade estimada de o paciente ter o desfecho nos 12 meses após a data-índice. 18% significa: de cada 100 pacientes com perfil parecido, cerca de 18 tiveram o desfecho."],
+  faixa: ["Faixa de risco", "Agrupamento do risco para facilitar a leitura. Nesta demonstração: baixo, abaixo de 4%; moderado, de 4% a 8%; alto, 8% ou mais. No sistema real, o corte do risco alto é definido na validação, como o ponto que melhor equilibra acertos e alarmes falsos."],
+  fatores: ["Fatores que mais pesaram", "Quanto o risco do paciente cairia se aquele fator não existisse no histórico, em pontos percentuais. Mostra associação estatística, não causa."],
+  pp: ["Pontos percentuais (p.p.)", "Diferença entre dois percentuais. De 10% para 13% são 3 pontos percentuais (e não 3%)."],
+  generativo: ["Risco generativo", "O modelo simula várias vezes como os próximos 12 meses do paciente podem ser, evento a evento. O risco generativo é a fração dessas simulações em que o desfecho aparece. Serve para explorar cenários; para decisão, use o risco principal."],
+  simulacao: ["Trajetória simulada", "Um futuro possível para o paciente, gerado pelo modelo a partir do histórico. Não é uma previsão exata; é um dos cenários prováveis."],
+  elegivel: ["Paciente elegível", "Quem entra na predição em uma data-índice: tem ao menos 3 eventos no histórico, foi atendido no último ano e ainda não teve o desfecho."],
+  drift: ["Drift (deriva dos dados)", "Mudança no padrão dos dados ao longo do tempo, como uma pandemia, uma nova tabela de procedimentos, um novo protocolo ou mudança na rede credenciada. Pode fazer um modelo treinado no passado errar mais no presente."],
+  jsd: ["Índice de mudança do perfil (JSD)", "Divergência de Jensen-Shannon. Compara a \"mistura\" de eventos de um ano com a do período de treino. Vai de 0 (idêntico) a 1 (nada em comum). Nesta ferramenta: abaixo de 0,05 estável; de 0,05 a 0,10 atenção; acima de 0,10 alerta."],
+  psi: ["Índice de estabilidade dos escores (PSI)", "Compara a distribuição dos riscos calculados em um período com a do treino. Se de repente muito mais pacientes caem em risco alto (ou baixo), o PSI sobe. Usual: abaixo de 0,10 estável; acima de 0,25 alerta."],
+  oov: ["Códigos desconhecidos", "Eventos cujo código não existia nos dados de treino. O modelo os aproveita pela categoria (por exemplo, \"algum exame\"), mas perde o detalhe. Muitos códigos desconhecidos indicam necessidade de retreino."],
+  auroc: ["Capacidade de distinguir (AUROC)", "Se pegarmos um paciente que teve o desfecho e outro que não teve, com que frequência o modelo dá risco maior ao primeiro. 0,5 equivale a sortear; 1,0 seria perfeito. Na prática clínica, valores entre 0,70 e 0,80 costumam ser considerados bons."],
+  brier: ["Erro das probabilidades (Brier)", "Média do erro entre o risco previsto e o que aconteceu. Quanto menor, melhor. Depende de quão raro é o desfecho, então serve para comparar estratégias no mesmo ano, não anos diferentes."],
+  calibracao: ["Calibração", "Se o modelo diz 10%, cerca de 10% desses pacientes devem de fato ter o desfecho. Um modelo calibrado permite somar riscos para estimar quantos casos esperar."],
+  ic: ["Intervalo de confiança (IC 95%)", "Faixa de incerteza do resultado. Com poucos casos por ano, o intervalo fica largo, e diferenças menores que ele podem ser só acaso."],
+  estatico: ["Estratégia: modelo estático", "O modelo é treinado uma vez e nunca mais atualizado. Serve de referência para medir o efeito do drift."],
+  recalibrado: ["Estratégia: recalibração anual", "O modelo é mantido, mas a régua que converte o escore em probabilidade é reajustada todo ano com os desfechos do ano anterior. É barato e corrige mudanças no nível geral de risco."],
+  rolling: ["Estratégia: atualização anual", "Todo ano, o modelo é ajustado com os dados e desfechos do ano anterior e recalibrado. Acompanha melhor as mudanças, com um pouco mais de custo computacional."],
+  baseline: ["Modelo de comparação (baseline)", "Um modelo estatístico simples, regressão logística sobre a contagem de eventos do último ano. Serve de régua: o modelo principal precisa justificar sua complexidade superando-o."],
+  treino: ["Período de treino", "Anos cujos dados foram usados para ensinar o modelo. O desempenho que importa é o dos anos seguintes, que o modelo nunca viu."],
+  api: ["API", "Interface pela qual outros sistemas (portal, prontuário, BI) pedem predições ao PREDRIFT automaticamente."],
+};
+document.getElementById("gloss").innerHTML = Object.values(G).sort((a, b) => a[0].localeCompare(b[0], "pt-BR"))
+  .map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join("");
+
+// ---------- dicas ao passar o mouse ----------
 const tip = $("#tip");
-function bindTip(el, html) {
-  el.addEventListener("mousemove", e => { tip.innerHTML = html; tip.style.opacity = 1;
-    tip.style.left = Math.min(e.clientX + 12, innerWidth - 330) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
-  el.addEventListener("mouseleave", () => tip.style.opacity = 0);
-}
-function el(tag, attrs = {}, parent) {
-  const e = document.createElementNS(NS, tag);
-  for (const k in attrs) e.setAttribute(k, attrs[k]);
-  if (parent) parent.appendChild(e);
-  return e;
-}
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, innerWidth - 360), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest("[data-g],[data-tip]");
+  if (!t) return;
+  const g = t.dataset.g && G[t.dataset.g];
+  const html = g ? `<span class="t">${g[0]}</span>${g[1]}` : t.dataset.tip;
+  if (!html) return;
+  const move = ev => showTip(ev, html);
+  move(e); t.addEventListener("mousemove", move);
+  t.addEventListener("mouseleave", () => { hideTip(); t.removeEventListener("mousemove", move); }, {once: true});
+});
+function bindTip(elm, html) { elm.addEventListener("mousemove", e => showTip(e, html)); elm.addEventListener("mouseleave", hideTip); }
+
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 function txt(parent, x, y, s, attrs = {}) { const t = el("text", {x, y, "font-size": 11, fill: css("--muted"), ...attrs}, parent); t.textContent = s; return t; }
 function svg(container, w, h) { container.innerHTML = ""; return el("svg", {viewBox: `0 0 ${w} ${h}`, width: "100%"}, container); }
-
-// ---------- gráficos simples ----------
 const widthOf = c => Math.max(c.clientWidth || 720, 320);
-function lineChart(container, {series, xs, xLabel = i => xs[i], yMax, yFmt = v => v, h = 240, bands = [], marks = [], every = 1}) {
-  const W = widthOf(container), H = h, L = 48, R = 24, T = 12, B = 28;
+
+// ---------- nomes amigáveis dos eventos ----------
+function friendly(t) {
+  const map = {ATEND_ELETIVO: "Atendimento eletivo", ATEND_TELECONSULTA: "Teleconsulta", ATEND_URGENCIA: "Atendimento de urgência",
+    ATEND_INTERNACAO: "Internação", DIAGN_U071: "CID U07.1 (COVID-19)", [OUT]: "Desfecho (óbito)"};
+  if (map[t]) return map[t];
+  const cap = s => s.toLowerCase().replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+  let m;
+  if ((m = t.match(/^EVENT_(CONSULTA|EXAME|PROCEDIMENTO)_(.+)$/))) return `${cap(m[1])} ${m[2]}`;
+  if ((m = t.match(/^ESPEC_(.+)$/))) return "Especialidade: " + cap(m[1]).toLowerCase();
+  if ((m = t.match(/^COMORB_(.+)$/))) return "Comorbidade: " + cap(m[1]).toLowerCase();
+  if ((m = t.match(/^DIAGN_(.+)$/))) return "CID " + m[1];
+  if ((m = t.match(/^DEMOGRAPHIC_AGE_(\d+)$/))) return `Idade no 1º atendimento: ${m[1]}`;
+  if ((m = t.match(/^DEMOGRAPHIC_GENDER_(.)$/))) return "Sexo: " + (m[1] === "F" ? "feminino" : "masculino");
+  if ((m = t.match(/^DEMOGRAPHIC_TIT_(.+)$/))) return cap(m[1]);
+  return t;
+}
+
+// ---------- gráficos ----------
+function lineChart(container, {series, xs, xLabel = i => xs[i], yMax, yFmt = v => v, h = 240, bands = [], marks = [], every = 1, tipX = i => xs[i]}) {
+  const W = widthOf(container), H = h, L = 52, R = 24, T = 12, B = 28;
   const s = svg(container, W, H);
   const n = xs.length, X = i => L + (W - L - R) * i / Math.max(n - 1, 1);
   const ymax = yMax ?? Math.max(...series.flatMap(sr => sr.values.filter(v => v != null))) * 1.1;
   const Y = v => T + (H - T - B) * (1 - v / ymax);
-  for (const b of bands) el("rect", {x: X(b.from) - 4, y: T, width: X(b.to) - X(b.from) + 8, height: H - T - B, fill: b.color || "#000", opacity: b.opacity ?? .05}, s), b.label && txt(s, X(b.from) + 4, T + (b.labelY || 11), b.label, {fill: b.color || css("--muted")});
+  for (const b of bands) { el("rect", {x: X(b.from) - 4, y: T, width: X(b.to) - X(b.from) + 8, height: H - T - B, fill: b.color || "#000", opacity: b.opacity ?? .05}, s);
+    if (b.label) txt(s, X(b.from) + 4, T + (b.labelY || 11), b.label, {fill: b.color || css("--muted")}); }
   for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--line")}, s); txt(s, L - 6, Y(v) + 4, yFmt(v), {"text-anchor": "end"}); }
   xs.forEach((x, i) => { if (i % every === 0) txt(s, X(i), H - 8, xLabel(i), {"text-anchor": "middle"}); });
   for (const m of marks) { el("line", {x1: X(m.at), x2: X(m.at), y1: T, y2: H - B, stroke: css("--mid"), "stroke-dasharray": "3 3"}, s); txt(s, X(m.at) + 4, T + 11, m.label, {fill: css("--mid")}); }
@@ -209,111 +398,162 @@ function lineChart(container, {series, xs, xLabel = i => xs[i], yMax, yFmt = v =
       el("path", {d: d + "Z", fill: sr.color, opacity: .1}, s); }
     let d = ""; sr.values.forEach((v, i) => { if (v != null) d += (d && sr.values[i - 1] != null ? "L" : "M") + X(i) + " " + Y(v); });
     el("path", {d, fill: "none", stroke: sr.color, "stroke-width": sr.width || 2, "stroke-dasharray": sr.dash || ""}, s);
-    if (sr.dots) sr.values.forEach((v, i) => { if (v == null) return; const c = el("circle", {cx: X(i), cy: Y(v), r: 3.5, fill: sr.color}, s); bindTip(c, `<b>${sr.name}</b><br>${xs[i]}: ${yFmt(v)}`); });
+    sr.values.forEach((v, i) => { if (v == null) return;
+      const c = el("circle", {cx: X(i), cy: Y(v), r: sr.dots ? 3.5 : 6, fill: sr.color, opacity: sr.dots ? 1 : 0}, s);
+      bindTip(c, sr.tip ? sr.tip(i, v) : `<span class="t">${sr.name}</span>${tipX(i)}: ${yFmt(v)}`); });
   }
   if (series.length > 1) { const lg = document.createElement("div"); lg.className = "legend";
-    lg.innerHTML = series.map(sr => `<span><i style="background:${sr.color}"></i>${sr.name}</span>`).join(""); container.appendChild(lg); }
+    lg.innerHTML = series.map(sr => `<span ${sr.g ? `data-g="${sr.g}"` : ""}><i style="background:${sr.color}"></i>${sr.name}</span>`).join(""); container.appendChild(lg); }
 }
 function barChart(container, {labels, values, colors, yMax, yFmt = v => v, h = 220, lines = [], tips}) {
-  const W = widthOf(container), H = h, L = 48, R = 24, T = 12, B = 28;
+  const W = widthOf(container), H = h, L = 52, R = 24, T = 12, B = 28;
   const s = svg(container, W, H);
   const n = labels.length, bw = (W - L - R) / n;
   const ymax = yMax ?? Math.max(...values, ...lines.map(l => l.v)) * 1.15;
   const Y = v => T + (H - T - B) * (1 - v / ymax);
   for (let k = 0; k <= 4; k++) { const v = ymax * k / 4; el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: css("--line")}, s); txt(s, L - 6, Y(v) + 4, yFmt(v), {"text-anchor": "end"}); }
   values.forEach((v, i) => { const r = el("rect", {x: L + i * bw + bw * .18, y: Y(v), width: bw * .64, height: Math.max(Y(0) - Y(v), 0), rx: 3, fill: colors ? colors[i] : css("--accent")}, s);
-    bindTip(r, tips ? tips[i] : `${labels[i]}: ${yFmt(v)}`); txt(s, L + i * bw + bw / 2, H - 8, labels[i], {"text-anchor": "middle"}); });
-  for (const l of lines) { el("line", {x1: L, x2: W - R, y1: Y(l.v), y2: Y(l.v), stroke: l.color, "stroke-dasharray": "4 3"}, s); }
+    const hit = el("rect", {x: L + i * bw, y: T, width: bw, height: H - T - B, fill: "transparent"}, s);
+    bindTip(hit, tips ? tips[i] : `${labels[i]}: ${yFmt(v)}`); txt(s, L + i * bw + bw / 2, H - 8, labels[i], {"text-anchor": "middle"}); });
+  for (const l of lines) el("line", {x1: L, x2: W - R, y1: Y(l.v), y2: Y(l.v), stroke: l.color, "stroke-dasharray": "4 3"}, s);
 }
+const readBox = (title, items) => `<h3>${title}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
 
 // ---------- cabeçalho ----------
-$("#banner").innerHTML = `<b>Prova de conceito.</b> Dados sintéticos (${fmtInt(D.meta.n_patients)} pacientes, 2015–2025). Os escores de risco desta tela são <b>simulados por uma fórmula fixa</b>: nenhum modelo foi executado. Gerado em ${D.meta.generated_at}.`;
+$("#banner").innerHTML = `<b>Prova de conceito com dados sintéticos.</b> ${fmtInt(D.meta.n_patients)} pacientes fictícios, 2015–2025. Os riscos desta tela vêm de uma <b>fórmula simples</b>, não do modelo real. Passe o mouse sobre os ícones <span class="i">i</span> e os termos pontilhados para ver explicações; a aba <b>Ajuda</b> traz o guia completo.`;
+
+// ---------- dados derivados ----------
+const P = D.patients;
+const meanRate = D.yearly.filter(y => y.year >= 2016).reduce((a, y) => a + y.rate, 0) / D.yearly.filter(y => y.year >= 2016).length;
+const idxDate = new Date(D.meta.index_date + "T00:00:00");
+const bandStats = ["alto", "moderado", "baixo"].map(b => { const g = P.filter(p => p.band === b);
+  return {b, n: g.length, out: g.filter(p => p.outcome_real).length, mean: g.reduce((a, p) => a + p.risk, 0) / Math.max(g.length, 1)}; });
 
 // ---------- visão geral ----------
-const P = D.patients;
-const nHigh = P.filter(p => p.band === "alto").length;
 const kpis = [
-  [fmtInt(D.meta.n_patients), "pacientes na base"],
-  [fmtInt(D.meta.n_events), "eventos (" + D.meta.n_tokens + " tipos)"],
-  [fmtInt(D.meta.n_outcomes), "pacientes com o desfecho"],
-  [fmtInt(D.meta.eligible), "elegíveis em " + fmtDate(new Date(D.meta.index_date + "T00:00:00"))],
-  [pct(nHigh / P.length, 0), "da lista em risco alto"],
+  [fmtInt(D.meta.n_patients), "pacientes na base", "Beneficiários com ao menos um atendimento entre 2015 e 2025 (sintéticos)."],
+  [fmtInt(D.meta.n_events), `eventos (${D.meta.n_tokens} tipos)`, "Total de registros de atendimento (consultas, exames, internações, CIDs, comorbidades) e quantos tipos diferentes existem."],
+  [fmtInt(D.meta.n_outcomes), "pacientes com o desfecho", "Quantos beneficiários tiveram o desfecho (óbito) em algum momento da base."],
+  [fmtInt(D.meta.eligible), "elegíveis em " + fmtDate(idxDate), G.elegivel[1]],
+  [pct(meanRate, 1), "taxa anual média do desfecho", "Em média, de cada 100 pacientes atendidos em um ano, quantos tiveram o desfecho naquele ano. É a referência para dizer se um risco individual é alto ou baixo."],
 ];
-$("#kpis").innerHTML = kpis.map(([v, l]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+$("#kpis").innerHTML = kpis.map(([v, l, t]) => `<div class="card kpi" data-tip="${t.replace(/"/g, "&quot;")}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+const months = D.monthly.map(m => m.m);
+const avg = (a, b) => { const r = D.monthly.filter(m => m.m >= a && m.m <= b); return r.reduce((s, m) => s + m.events, 0) / r.length; };
+const pre = avg("2019-04", "2020-02"), pand = avg("2020-04", "2021-12"), post = avg("2022-01", "2022-12");
+const rates = D.yearly.filter(y => y.year >= 2016);
+const peak = rates.reduce((a, b) => b.rate > a.rate ? b : a);
+const hb = bandStats[0], lb = bandStats[2];
+$("#read-overview").innerHTML = readBox("O que estes números mostram", [
+  `Com o início da pandemia simulada, o volume mensal de atendimentos caiu cerca de <b>${pct(1 - pand / pre, 0)}</b> (de ~${fmtInt(pre)} para ~${fmtInt(pand)} eventos/mês) e voltou a subir em 2022.`,
+  `A taxa do desfecho foi maior em <b>${peak.year}</b> (${pct(peak.rate, 1)}), acima da média do período (${pct(meanRate, 1)}): o tipo de mudança que um modelo treinado só com anos anteriores tende a não captar.`,
+  `Na lista de demonstração, <b>${pct(hb.out / Math.max(hb.n, 1), 0)}</b> dos pacientes em risco alto tiveram o desfecho, contra <b>${pct(lb.out / Math.max(lb.n, 1), 0)}</b> dos de risco baixo. É isso que se espera de uma boa estratificação: as faixas separam quem precisa de mais atenção.`,
+]);
+
 const DRAW = {};
 DRAW.overview = () => {
-const months = D.monthly.map(m => m.m);
-const pIdx = months.indexOf("2020-03"), pEnd = months.indexOf("2021-12"), cIdx = months.indexOf("2019-01");
-lineChart($("#c-monthly"), {xs: months, series: [{name: "eventos", color: css("--accent"), values: D.monthly.map(m => m.events)}],
-  xLabel: i => months[i].slice(0, 4), every: 12, yFmt: v => fmtInt(Math.round(v)),
-  bands: [{from: pIdx, to: pEnd, label: "pandemia", color: css("--mid"), opacity: .10, labelY: 28}],
-  marks: [{at: cIdx, label: "troca de código de exame"}]});
-const yrs = D.yearly.filter(y => y.year >= 2016);
-barChart($("#c-rate"), {labels: yrs.map(y => String(y.year).slice(2)), values: yrs.map(y => y.rate), yFmt: v => pct(v, 1),
-  tips: yrs.map(y => `<b>${y.year}</b><br>${fmtInt(y.outcomes)} desfechos / ${fmtInt(y.active)} ativos = ${pct(y.rate, 2)}`)});
-const bins = Array.from({length: 10}, (_, i) => i * 0.03);
-const counts = bins.map((b, i) => P.filter(p => p.risk >= b && (i === 9 || p.risk < b + 0.03)).length);
-barChart($("#c-riskdist"), {labels: bins.map((b, i) => i === 9 ? "27%+" : Math.round(b * 100) + "%"), values: counts,
-  colors: bins.map(b => b >= .08 ? css("--high") : b >= .04 ? css("--mid") : css("--low")), yFmt: v => Math.round(v), h: 200});
+  const pIdx = months.indexOf("2020-03"), pEnd = months.indexOf("2021-12"), cIdx = months.indexOf("2019-01");
+  lineChart($("#c-monthly"), {xs: months, series: [{name: "Eventos no mês", color: css("--accent"), values: D.monthly.map(m => m.events),
+      tip: (i, v) => `<span class="t">${months[i].slice(5)}/${months[i].slice(0, 4)}</span>${fmtInt(v)} eventos · ${fmtInt(D.monthly[i].patients)} pacientes atendidos`}],
+    xLabel: i => months[i].slice(0, 4), every: 12, yFmt: v => fmtInt(v),
+    bands: [{from: pIdx, to: pEnd, label: "pandemia", color: css("--mid"), opacity: .10, labelY: 28}],
+    marks: [{at: cIdx, label: "troca de código de exame"}]});
+  barChart($("#c-rate"), {labels: rates.map(y => String(y.year).slice(2)), values: rates.map(y => y.rate), yFmt: v => pct(v, 1),
+    colors: rates.map(y => y.year === peak.year ? css("--high") : css("--accent")),
+    tips: rates.map(y => `<span class="t">${y.year}</span>${fmtInt(y.outcomes)} desfechos entre ${fmtInt(y.active)} pacientes atendidos = <b>${pct(y.rate, 2)}</b><br>Média do período: ${pct(meanRate, 2)}`)});
+  const bins = Array.from({length: 10}, (_, i) => i * 0.03);
+  const counts = bins.map((b, i) => P.filter(p => p.risk >= b && (i === 9 || p.risk < b + 0.03)).length);
+  barChart($("#c-riskdist"), {labels: bins.map((b, i) => i === 9 ? "27%+" : Math.round(b * 100) + "%"), values: counts,
+    colors: bins.map(b => b >= .08 ? css("--high") : b >= .04 ? css("--mid") : css("--low")), yFmt: v => Math.round(v), h: 200,
+    tips: bins.map((b, i) => `<span class="t">Risco ${i === 9 ? "27% ou mais" : `de ${Math.round(b * 100)}% a ${Math.round(b * 100) + 3}%`}</span>${counts[i]} pacientes`)});
+  $("#t-bands").innerHTML = `<table><thead><tr><th data-g="faixa">Faixa</th><th class="num">Pacientes</th><th class="num" data-g="risco">Risco médio</th><th class="num">Tiveram o desfecho</th></tr></thead><tbody>${
+    bandStats.map(s => `<tr><td><span class="chip b-${s.b}" data-g="faixa">${s.b}</span></td><td class="num">${s.n}</td><td class="num">${pct(s.mean, 1)}</td>
+      <td class="num" data-tip="${s.out} de ${s.n} pacientes da faixa ${s.b} tiveram o desfecho nos 12 meses seguintes."><b>${pct(s.out / Math.max(s.n, 1), 0)}</b> (${s.out})</td></tr>`).join("")}</tbody></table>`;
 };
-$("#risk-hint").textContent = `Risco simulado em 12 meses dos ${P.length} pacientes da lista (${D.meta.n_list_outcome} deles tiveram o desfecho na base sintética).`;
+$("#risk-hint").textContent = `Quantos dos ${P.length} pacientes da lista estão em cada nível de risco para os próximos 12 meses.`;
 
 // ---------- pacientes ----------
 let sortKey = "risk", sortDir = -1, selected = null;
-$("#list-hint").textContent = `${P.length} pacientes elegíveis em ${fmtDate(new Date(D.meta.index_date + "T00:00:00"))}, ordenados por risco.`;
+$("#read-patients-intro").innerHTML = readBox("Como usar esta tela", [
+  "A lista à esquerda traz os pacientes do <b>maior para o menor risco</b>. Use a busca ou o filtro de faixa para encontrar um grupo.",
+  "Clique em um paciente para abrir a ficha: risco, faixa, o que mais pesou, a linha do tempo de atendimentos e uma simulação dos próximos 12 meses.",
+  `O ponto vermelho (<span style="color:var(--high)">●</span>) ao lado do código indica quem de fato teve o desfecho na base sintética. Na prática isso não se sabe com antecedência; aqui está só para conferência.`,
+]);
+$("#list-hint").textContent = `${P.length} pacientes elegíveis em ${fmtDate(idxDate)}. Clique no título de uma coluna para ordenar.`;
 function renderList() {
   const q = $("#q").value.trim().toUpperCase(), fb = $("#fband").value;
   const rows = P.filter(p => (!q || p.id.includes(q)) && (!fb || p.band === fb))
     .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
   $("#plist").innerHTML = rows.map(p => `<tr class="pt ${p.id === selected ? "sel" : ""}" data-id="${p.id}">
-    <td>${p.id}${p.outcome_real ? ' <span title="teve o desfecho na base sintética" style="color:var(--high)">●</span>' : ""}</td>
-    <td class="num">${p.age}</td><td class="num">${p.n_events}</td><td class="num">${pct(p.risk)}</td>
-    <td><span class="chip b-${p.band}">${p.band}</span></td></tr>`).join("");
+    <td>${p.id}${p.outcome_real ? ' <span data-tip="Teve o desfecho nos 12 meses seguintes, na base sintética." style="color:var(--high)">●</span>' : ""}</td>
+    <td class="num">${p.age}</td><td class="num">${p.n_events}</td>
+    <td class="num" data-tip="${pct(p.risk)} = de cada 100 pacientes com perfil parecido, cerca de ${Math.round(p.risk * 100)} teriam o desfecho em 12 meses. ${(p.risk / meanRate).toLocaleString("pt-BR", {maximumFractionDigits: 1})} vezes a taxa média da carteira.">${pct(p.risk)}</td>
+    <td><span class="chip b-${p.band}" data-g="faixa">${p.band}</span></td></tr>`).join("");
   document.querySelectorAll("tr.pt").forEach(tr => tr.onclick = () => showPatient(tr.dataset.id));
 }
-document.querySelectorAll("#v-patients th").forEach(th => th.onclick = () => {
+document.querySelectorAll("#v-patients th.sort").forEach(th => th.onclick = () => {
   const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "id" ? 1 : -1); sortKey = k;
-  document.querySelectorAll("#v-patients th").forEach(t => t.textContent = t.textContent.replace(/ [▾▴]$/, ""));
+  document.querySelectorAll("#v-patients th.sort").forEach(t => t.textContent = t.textContent.replace(/ [▾▴]$/, ""));
   th.textContent += sortDir < 0 ? " ▾" : " ▴"; renderList();
 });
 $("#q").oninput = renderList; $("#fband").onchange = renderList;
 
 const CATS = [
-  {key: "ATEND", name: "Atendimento", color: "#6b7a90"},
-  {key: "ESPEC", name: "Especialidade", color: "#9aa5b5"},
-  {key: "EVENT_CONSULTA", name: "Consulta", color: "#2f6fdb"},
-  {key: "EVENT_EXAME", name: "Exame", color: "#5b8def"},
-  {key: "EVENT_PROCEDIMENTO", name: "Procedimento", color: "#1e4fa8"},
-  {key: "COMORB", name: "Comorbidade", color: "#8b5cf6"},
-  {key: "DIAGN", name: "Diagnóstico (CID)", color: "#c9861a"},
-  {key: D.meta.outcome, name: "Desfecho", color: "#c2410c"},
+  {key: "ATEND", name: "Atendimento", color: "#6b7a90", tip: "Tipo de atendimento: eletivo, urgência, internação, teleconsulta."},
+  {key: "ESPEC", name: "Especialidade", color: "#9aa5b5", tip: "Especialidade do profissional que solicitou o atendimento."},
+  {key: "EVENT_CONSULTA", name: "Consulta", color: "#2f6fdb", tip: "Consultas faturadas."},
+  {key: "EVENT_EXAME", name: "Exame", color: "#5b8def", tip: "Exames laboratoriais e de imagem faturados."},
+  {key: "EVENT_PROCEDIMENTO", name: "Procedimento", color: "#1e4fa8", tip: "Procedimentos, inclusive cirúrgicos e de diálise."},
+  {key: "COMORB", name: "Comorbidade", color: "#8b5cf6", tip: "Comorbidades registradas no cadastro da operadora."},
+  {key: "DIAGN", name: "Diagnóstico (CID)", color: "#c9861a", tip: "Diagnósticos informados nas guias."},
+  {key: OUT, name: "Desfecho", color: "#c2410c", tip: "O desfecho, quando aparece em uma trajetória simulada."},
 ];
 const catOf = t => CATS.findIndex(c => t.startsWith(c.key));
 let simSel = 0;
 
 function timeline(container, p) {
-  const W = 900, L = 120, R = 14, T = 26, rowH = 26, H = T + rowH * CATS.length + 26;
+  const W = Math.max(container.clientWidth || 900, 560), L = 120, R = 14, T = 26, rowH = 26, H = T + rowH * CATS.length + 26;
   const s = svg(container, W, H);
-  const idxDay = (new Date(D.meta.index_date + "T00:00:00") - BASE) / 864e5;
+  const idxDay = (idxDate - BASE) / 864e5;
   const evs = p.events.filter(([d, t]) => catOf(D.tokens[t]) >= 0);
   const d0 = Math.min(...evs.map(e => e[0])), d1 = idxDay + D.meta.horizon_days;
   const X = d => L + (W - L - R) * (d - d0) / (d1 - d0);
   el("rect", {x: X(idxDay), y: T - 6, width: X(d1) - X(idxDay), height: rowH * CATS.length + 6, fill: css("--accent-soft")}, s);
-  txt(s, X(idxDay) + 6, T - 10, "12 meses simulados", {fill: css("--accent"), "font-weight": 600});
-  txt(s, X(idxDay) - 6, T - 10, "data-índice", {"text-anchor": "end", fill: css("--ink"), "font-weight": 600});
+  txt(s, X(idxDay) + 6, T - 10, "próximos 12 meses (simulação)", {fill: css("--accent"), "font-weight": 600});
+  const lbl = txt(s, X(idxDay) - 6, T - 10, "data-índice ▸", {"text-anchor": "end", fill: css("--ink"), "font-weight": 600});
+  lbl.setAttribute("data-g", "dataindice");
   el("line", {x1: X(idxDay), x2: X(idxDay), y1: T - 6, y2: T + rowH * CATS.length, stroke: css("--ink"), "stroke-width": 1.5}, s);
   CATS.forEach((c, i) => { const y = T + i * rowH + rowH / 2;
     el("line", {x1: L, x2: W - R, y1: y, y2: y, stroke: css("--line")}, s);
-    txt(s, L - 8, y + 4, c.name, {"text-anchor": "end", fill: css("--ink")}); });
-  const y0 = new Date(dayToDate(d0)).getFullYear(), y1 = dayToDate(d1).getFullYear();
+    const t = txt(s, L - 8, y + 4, c.name, {"text-anchor": "end", fill: css("--ink")}); t.setAttribute("data-tip", c.tip); });
+  const y0 = dayToDate(d0).getFullYear(), y1 = dayToDate(d1).getFullYear();
   for (let y = y0 + 1; y <= y1; y++) { const d = (new Date(y + "-01-01T00:00:00") - BASE) / 864e5;
     txt(s, X(d), H - 6, y, {"text-anchor": "middle"}); el("line", {x1: X(d), x2: X(d), y1: T + rowH * CATS.length, y2: T + rowH * CATS.length + 5, stroke: css("--muted")}, s); }
   const dot = (d, t, future) => { const ci = catOf(D.tokens[t]); if (ci < 0) return;
     const c = el("circle", {cx: X(d), cy: T + ci * rowH + rowH / 2 + ((d * 7 + t * 13) % 9 - 4), r: ci === CATS.length - 1 ? 6 : 3.6,
-      fill: CATS[ci].color, opacity: future ? .55 : .85, stroke: future ? CATS[ci].color : "none", "stroke-dasharray": future ? "2 1" : ""}, s);
-    bindTip(c, `<b>${D.tokens[t]}</b><br>${fmtDate(dayToDate(d))}${future ? "<br><i>simulado</i>" : ""}`); };
+      fill: CATS[ci].color, opacity: future ? .55 : .85}, s);
+    bindTip(c, `<span class="t">${friendly(D.tokens[t])}</span>${fmtDate(dayToDate(d))}${future ? "<br><i>evento simulado</i>" : ""}<br><span style="opacity:.7">código: ${D.tokens[t]}</span>`); };
   evs.forEach(([d, t]) => dot(d, t, false));
   (p.sims[simSel] || []).forEach(([d, t]) => dot(d, t, true));
+}
+
+function patientStory(p) {
+  const idxDay = (idxDate - BASE) / 864e5;
+  const last = p.events.filter(([d]) => d >= idxDay - 365);
+  const inter = last.filter(([, t]) => D.tokens[t] === "ATEND_INTERNACAO").length;
+  const comorb = [...new Set(p.events.map(([, t]) => D.tokens[t]).filter(t => t.startsWith("COMORB_")))].map(t => friendly(t).replace("Comorbidade: ", ""));
+  const ratio = p.risk / meanRate;
+  const top = p.contrib.filter(c => c.contribuicao > 0.005).slice(0, 3).map(c => c.fator.toLowerCase());
+  const items = [
+    `Risco estimado de <b>${pct(p.risk)}</b> em 12 meses: de cada 100 pacientes com perfil parecido, cerca de <b>${Math.max(Math.round(p.risk * 100), 1)}</b> teriam o desfecho. Isso é <b>${ratio.toLocaleString("pt-BR", {maximumFractionDigits: 1})} vezes</b> a taxa média da carteira (${pct(meanRate)}).`,
+    `No último ano: <b>${last.length}</b> eventos${inter ? `, incluindo <b>${inter} internaç${inter > 1 ? "ões" : "ão"}</b>` : ", sem internações"}.${comorb.length ? ` Comorbidades registradas: ${comorb.join(", ")}.` : " Sem comorbidades registradas."}`,
+    top.length ? `O que mais elevou o risco: ${top.join(", ")}.` : "Nenhum fator isolado eleva muito o risco deste paciente.",
+    p.band === "alto" ? "<b>Sugestão de uso:</b> candidato a revisão do plano de cuidado ou a programa de gestão de casos."
+      : p.band === "moderado" ? "<b>Sugestão de uso:</b> acompanhar; reavaliar se surgirem novas internações."
+      : "<b>Sugestão de uso:</b> acompanhamento de rotina.",
+  ];
+  return readBox("Resumo do paciente", items);
 }
 
 function showPatient(id) {
@@ -324,33 +564,41 @@ function showPatient(id) {
   $("#pdetail").innerHTML = `
   <div class="card">
     <div class="phead">
-      <div><div class="id">${p.id}</div><div class="meta">${p.age} anos · ${p.sex === "F" ? "Feminino" : "Masculino"} · ${p.tit} · ${p.n_events} eventos · último em ${fmtDate(new Date(p.last_date + "T00:00:00"))}</div></div>
+      <div><div class="id">${p.id}</div><div class="meta">${p.age} anos · ${p.sex === "F" ? "Feminino" : "Masculino"} · ${p.tit} · ${p.n_events} eventos no histórico · último em ${fmtDate(new Date(p.last_date + "T00:00:00"))}</div></div>
       <div class="risk" style="margin-left:auto">
-        <div><div class="meta">Risco em 12 meses</div><div class="pct" style="color:var(--${p.band === "alto" ? "high" : p.band === "moderado" ? "mid" : "low"})">${pct(p.risk)}</div></div>
-        <span class="chip b-${p.band}">${p.band}</span>
+        <div><div class="meta"><span class="term" data-g="risco">Risco em 12 meses</span></div>
+          <div class="pct" data-tip="De cada 100 pacientes com perfil parecido, cerca de ${Math.max(Math.round(p.risk * 100), 1)} teriam o desfecho nos 12 meses após ${fmtDate(idxDate)}." style="color:var(--${p.band === "alto" ? "high" : p.band === "moderado" ? "mid" : "low"})">${pct(p.risk)}</div></div>
+        <span class="chip b-${p.band}" data-g="faixa">${p.band}</span>
       </div>
     </div>
+    <div class="read">${patientStory(p)}</div>
   </div>
   <div class="grid three" style="margin-top:16px">
-    <div class="card"><h2>O que mais pesou</h2><p class="hint">Quanto o risco cairia sem cada fator.</p>
-      <table class="contrib">${p.contrib.map(c => `<tr><td>${c.fator}</td><td style="width:45%"><div class="bar" style="width:${Math.max(100 * c.contribuicao / maxC, 1)}%;opacity:${c.contribuicao > 0 ? 1 : .2}"></div></td><td class="num">${c.contribuicao > 0 ? "+" : ""}${num(100 * c.contribuicao, 1)} p.p.</td></tr>`).join("")}</table></div>
-    <div class="card"><h2>Risco generativo</h2><p class="hint">Fração das trajetórias simuladas com o desfecho.</p>
-      <div style="font-size:30px;font-weight:700">${pct(p.gen_risk, 0)}</div>
-      <p class="note">Na versão completa, vem do endpoint <code>/generate</code>, que simula o próximo ano do paciente evento a evento. Não é calibrado; serve para explorar cenários.</p></div>
-    <div class="card"><h2>Na base sintética</h2><p class="hint">Só para conferência na prova de conceito.</p>
+    <div class="card"><h2>O que mais pesou <span class="i" data-g="fatores">i</span></h2><p class="hint">Quanto o risco cairia sem cada fator.</p>
+      <table class="contrib">${p.contrib.map(c => `<tr data-tip="Sem este fator, o risco cairia ${num(100 * c.contribuicao, 1)} pontos percentuais (de ${pct(p.risk)} para ${pct(Math.max(p.risk - c.contribuicao, 0))}).">
+        <td>${c.fator}</td><td style="width:40%"><div class="bar" style="width:${Math.max(100 * c.contribuicao / maxC, 1)}%;opacity:${c.contribuicao > 0 ? 1 : .2}"></div></td>
+        <td class="num">${c.contribuicao > 0 ? "+" : ""}${num(100 * c.contribuicao, 1)} p.p.</td></tr>`).join("")}</table>
+      <p class="small">Associação estatística, não causa.</p></div>
+    <div class="card"><h2>Risco por simulação <span class="i" data-g="generativo">i</span></h2><p class="hint">Em quantos futuros simulados o desfecho aparece.</p>
+      <div style="font-size:30px;font-weight:700" data-tip="Em ${Math.round(p.gen_risk * 100)} de cada 100 simulações dos próximos 12 meses, o desfecho apareceu.">${pct(p.gen_risk, 0)}</div>
+      <ul class="how"><li>Complementa o risco principal: mostra cenários, não uma probabilidade calibrada.</li><li>Na versão completa, vem do endpoint <code>/generate</code>.</li></ul></div>
+    <div class="card"><h2>O que aconteceu de fato</h2><p class="hint">Só na demonstração, para conferência.</p>
       ${p.outcome_real ? `<div style="font-size:18px;font-weight:650;color:var(--high)">Teve o desfecho</div><div class="meta">em ${fmtDate(new Date(p.outcome_date + "T00:00:00"))}</div>`
-        : `<div style="font-size:18px;font-weight:650;color:var(--low)">Sem o desfecho</div><div class="meta">nos 12 meses seguintes</div>`}</div>
+        : `<div style="font-size:18px;font-weight:650;color:var(--low)">Sem o desfecho</div><div class="meta">nos 12 meses seguintes</div>`}
+      <p class="small" style="margin-top:8px">Um risco de ${pct(p.risk, 0)} não quer dizer que o desfecho vai ou não acontecer: mesmo pacientes de risco alto, na maioria, não o têm, e alguns de risco baixo têm.</p></div>
   </div>
   <div class="card" style="margin-top:16px">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Trajetória clínica</h2>
-      <span class="note">Cada ponto é um evento posicionado no tempo. À direita da data-índice, uma trajetória simulada:</span>
-      <div class="seg" id="simseg">${p.sims.map((_, i) => `<button data-i="${i}" class="${i === simSel ? "on" : ""}">Simulação ${i + 1}</button>`).join("")}</div></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="margin:0">Linha do tempo <span class="i" data-g="trajetoria">i</span></h2>
+      <div class="seg" id="simseg" data-tip="Cada simulação é um futuro possível diferente. Compare para ver a variabilidade.">${p.sims.map((_, i) => `<button data-i="${i}" class="${i === simSel ? "on" : ""}">Simulação ${i + 1}</button>`).join("")}</div></div>
+    <ul class="how"><li>Cada ponto é um evento, na data em que aconteceu. Cada linha é um tipo de evento.</li>
+      <li>À esquerda da linha preta está o histórico real; à direita (área azul), uma <span class="term" data-g="simulacao">simulação</span> dos próximos 12 meses.</li>
+      <li>Pontos agrupados indicam períodos de muitos atendimentos. Passe o mouse para ver o evento e a data.</li></ul>
     <div id="tl" style="margin-top:8px"></div>
-    <div class="legend">${CATS.map(c => `<span><i style="background:${c.color}"></i>${c.name}</span>`).join("")}</div>
+    <div class="legend">${CATS.map(c => `<span data-tip="${c.tip}"><i style="background:${c.color}"></i>${c.name}</span>`).join("")}</div>
   </div>
-  <div class="card" style="margin-top:16px"><h2>Eventos mais recentes</h2>
-    <table><thead><tr><th>Data</th><th>Evento</th><th class="num">Dias desde o anterior</th></tr></thead><tbody>
-    ${recent.map(([d, t], i) => { const prev = recent[i + 1]; return `<tr><td>${fmtDate(dayToDate(d))}</td><td><code>${D.tokens[t]}</code></td><td class="num">${prev ? d - prev[0] : "—"}</td></tr>`; }).join("")}
+  <div class="card" style="margin-top:16px"><h2>Atendimentos mais recentes</h2>
+    <table><thead><tr><th>Data</th><th>Evento</th><th class="num" data-tip="Intervalo até o evento anterior. Eventos do mesmo atendimento aparecem com 0.">Dias desde o anterior</th></tr></thead><tbody>
+    ${recent.map(([d, t], i) => { const prev = recent[i + 1]; return `<tr><td>${fmtDate(dayToDate(d))}</td><td>${friendly(D.tokens[t])} <span class="small">${D.tokens[t]}</span></td><td class="num">${prev ? d - prev[0] : "—"}</td></tr>`; }).join("")}
     </tbody></table></div>`;
   timeline($("#tl"), p);
   document.querySelectorAll("#simseg button").forEach(b => b.onclick = () => { simSel = +b.dataset.i;
@@ -360,26 +608,39 @@ renderList(); showPatient(P[0].id);
 
 // ---------- drift ----------
 const dr = D.drift;
-$("#drift-hint").innerHTML = `Divergência de Jensen-Shannon entre os eventos de cada ano e os de ${D.meta.ref_year} (referência = último ano de treino). Calculada de verdade sobre a base sintética.`;
-DRAW.drift = () => {
+$("#drift-hint").innerHTML = `Comparação da mistura de eventos de cada ano com ${D.meta.ref_year}, último ano de treino.`;
+const flagged = dr.filter(d => d.level !== "estável" && d.year > D.meta.ref_year);
+const worst = dr.filter(d => d.year > D.meta.ref_year).reduce((a, b) => b.jsd > a.jsd ? b : a);
+const ws = D.shifts[String(worst.year)];
+const lc = s => /^CID/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+const desc = r => `${lc(friendly(r.event))} ${r.cur_pct > r.ref_pct ? "subiu" : "caiu"} de ${num(r.ref_pct, 1)}% para ${num(r.cur_pct, 1)}% dos eventos`;
+$("#read-drift").innerHTML = readBox("O que o monitor encontrou", [
+  `Depois do treino, os anos com sinal de mudança foram <b>${flagged.map(d => d.year).join(" e ") || "nenhum"}</b>. A maior mudança foi em <b>${worst.year}</b>: ${desc(ws[0])}; ${desc(ws[1])}.`,
+  `Em ${worst.year}, <b>${num(worst.oov_pct, 0)}%</b> dos eventos tinham códigos que o modelo não conhecia, como a teleconsulta e o CID de COVID.`,
+  `A partir de ${(flagged.at(-1)?.year ?? worst.year) + 1}, o perfil volta a ficar próximo ao do treino, mas os códigos novos continuam (cerca de ${num(dr.at(-1).oov_pct, 0)}% dos eventos).`,
+  `<b>O que fazer:</b> em anos de atenção, recalibrar o modelo com os desfechos mais recentes. Com códigos novos persistentes, retreinar para que o modelo aprenda o significado deles. A aba Validação mostra que atualizar todo ano melhora o resultado.`,
+]);
 const lvColor = l => l === "alerta" ? css("--high") : l === "atenção" ? css("--mid") : css("--accent");
-barChart($("#c-jsd"), {labels: dr.map(d => d.year), values: dr.map(d => d.jsd), colors: dr.map(d => lvColor(d.level)),
-  yMax: Math.max(.12, ...dr.map(d => d.jsd) ) * 1.1, yFmt: v => num(v, 2),
-  lines: [{v: .05, color: css("--mid")}, {v: .10, color: css("--high")}],
-  tips: dr.map(d => `<b>${d.year}</b><br>JSD ${num(d.jsd, 3)} · <span class="lv-${d.level}">${d.level}</span>`)});
-barChart($("#c-oov"), {labels: dr.map(d => d.year), values: dr.map(d => d.oov_pct / 100), yFmt: v => pct(v, 0), colors: dr.map(() => css("--accent"))});
+DRAW.drift = () => {
+  barChart($("#c-jsd"), {labels: dr.map(d => d.year), values: dr.map(d => d.jsd), colors: dr.map(d => d.year === D.meta.ref_year ? css("--line") : lvColor(d.level)),
+    yMax: Math.max(.12, ...dr.map(d => d.jsd)) * 1.1, yFmt: v => num(v, 2),
+    lines: [{v: .05, color: css("--mid")}, {v: .10, color: css("--high")}],
+    tips: dr.map(d => d.year === D.meta.ref_year ? `<span class="t">${d.year}</span>Ano de referência (último do treino).`
+      : `<span class="t">${d.year}: ${d.level}</span>Índice de mudança ${num(d.jsd, 3)}.<br>${d.level === "estável" ? "Variação dentro do normal." : d.level === "atenção" ? "Mudança relevante: considerar recalibrar." : "Mudança forte: atualizar o modelo."}`)});
+  barChart($("#c-oov"), {labels: dr.map(d => d.year), values: dr.map(d => d.oov_pct / 100), yFmt: v => pct(v, 0), colors: dr.map(() => css("--accent")),
+    tips: dr.map(d => `<span class="t">${d.year}</span>${num(d.oov_pct, 1)}% dos eventos com códigos que não existiam até ${D.meta.ref_year}.`)});
 };
 const yearsShift = Object.keys(D.shifts).filter(y => +y !== D.meta.ref_year);
-let ySel = "2021";
+let ySel = String(worst.year);
 function renderShifts() {
   $("#yearseg").innerHTML = yearsShift.map(y => `<button class="${y === ySel ? "on" : ""}" data-y="${y}">${y}</button>`).join("");
   document.querySelectorAll("#yearseg button").forEach(b => b.onclick = () => { ySel = b.dataset.y; renderShifts(); });
   const d = dr.find(x => String(x.year) === ySel);
-  $("#shift-hint").innerHTML = `${ySel} comparado a ${D.meta.ref_year}: JSD ${num(d.jsd, 3)} (<b class="lv-${d.level}">${d.level}</b>), ${num(d.oov_pct, 1)}% de eventos com códigos novos.`;
-  $("#th-ref").textContent = D.meta.ref_year + " (%)"; $("#th-cur").textContent = ySel + " (%)";
+  $("#shift-hint").innerHTML = `${ySel} comparado a ${D.meta.ref_year}: índice de mudança ${num(d.jsd, 3)} (<b class="lv-${d.level}">${d.level}</b>); ${num(d.oov_pct, 1)}% dos eventos com códigos novos.`;
+  $("#th-ref").textContent = D.meta.ref_year + " (% dos eventos)"; $("#th-cur").textContent = ySel + " (% dos eventos)";
   const rows = D.shifts[ySel]; const mx = Math.max(...rows.map(r => Math.abs(r.cur_pct - r.ref_pct)), .01);
   $("#shifts").innerHTML = rows.map(r => { const dlt = r.cur_pct - r.ref_pct;
-    return `<tr><td><code>${r.event}</code></td><td class="num">${num(r.ref_pct, 2)}</td><td class="num">${num(r.cur_pct, 2)}</td>
+    return `<tr data-tip="${desc(r).charAt(0).toUpperCase() + desc(r).slice(1)}."><td>${friendly(r.event)} <span class="small">${r.event}</span></td><td class="num">${num(r.ref_pct, 2)}</td><td class="num">${num(r.cur_pct, 2)}</td>
     <td class="num ${dlt > 0 ? "up" : "down"}">${dlt > 0 ? "+" : ""}${num(dlt, 2)} p.p.</td>
     <td><div class="bar" style="width:${100 * Math.abs(dlt) / mx}%;background:${dlt > 0 ? css("--high") : css("--low")};opacity:.7"></div></td></tr>`; }).join("");
 }
@@ -391,36 +652,62 @@ DRAW.validation = function () {
   if (!V) { $("#val").innerHTML = `<div class="card empty">Sem resultados de validação. Rode <code>python -m predrift validate --config configs/demo_cpu.yaml</code> e gere os dados da POC de novo.</div>`; return; }
   const years = [...new Set(V.map(r => r.year))].sort();
   const trainYears = [...new Set(V.filter(r => r.period === "treino").map(r => r.year))];
-  const S = [["static", "Estático", css("--muted")], ["recalibrated", "Recalibrado", css("--mid")], ["rolling", "Atualização anual", css("--accent")], ["baseline", "Baseline (contagens)", "#b9bcc2"]];
+  const S = [["static", "Modelo estático", css("--muted"), "estatico"], ["recalibrated", "Recalibração anual", css("--mid"), "recalibrado"],
+             ["rolling", "Atualização anual", css("--accent"), "rolling"], ["baseline", "Modelo simples de comparação", "#b9bcc2", "baseline"]];
   const get = (s, k) => years.map(y => { const r = V.find(x => x.year === y && x.strategy === s); return r ? r[k] : null; });
-  $("#val").innerHTML = `<div class="card"><h2>AUROC por ano de data-índice</h2>
-    <p class="hint">Resultados de uma execução real do modelo de demonstração (CPU, base sintética), lidos de <code>runs/demo/metrics_by_year.csv</code>. Faixa cinza: anos de treino; faixas coloridas: IC 95%.</p><div id="c-auc"></div></div>
-    <div class="card" style="margin-top:16px"><h2>Médias no período de avaliação</h2><div id="t-val"></div>
-    <p class="note" style="margin-top:10px">O relatório técnico completo (<code>runs/demo/relatorio_validacao.html</code>) traz também Brier, calibração e drift.</p></div>`;
-  lineChart($("#c-auc"), {xs: years.map(String), yMax: 1, yFmt: v => num(v, 2), h: 280,
-    bands: [{from: years.indexOf(trainYears[0]), to: years.indexOf(trainYears[trainYears.length - 1]), label: "treino", opacity: .05}],
-    series: S.map(([k, n, c]) => ({name: n, color: c, values: get(k, "auroc"), dots: true, dash: k === "baseline" ? "5 4" : "",
-      width: k === "rolling" ? 2.6 : 1.8, ...(k === "rolling" || k === "static" ? {lo: get(k, "auroc_lo"), hi: get(k, "auroc_hi")} : {})}))});
   const ev = V.filter(r => r.period !== "treino");
   const mean = (s, k) => { const v = ev.filter(r => r.strategy === s && r[k] != null).map(r => r[k]); return v.reduce((a, b) => a + b, 0) / v.length; };
-  $("#t-val").innerHTML = `<table><thead><tr><th>Estratégia</th><th class="num">AUROC</th><th class="num">Brier</th></tr></thead><tbody>${
-    S.map(([k, n]) => `<tr><td>${n}</td><td class="num">${num(mean(k, "auroc"))}</td><td class="num">${num(mean(k, "brier"), 4)}</td></tr>`).join("")}</tbody></table>`;
+  const ms = mean("static", "auroc"), mr = mean("rolling", "auroc"), mb = mean("baseline", "auroc");
+  const trS = V.filter(r => r.period === "treino" && r.strategy === "static"); const mt = trS.reduce((a, r) => a + r.auroc, 0) / trS.length;
+  const avgPos = ev.filter(r => r.strategy === "static").reduce((a, r) => a + r.positives, 0) / ev.filter(r => r.strategy === "static").length;
+  $("#val").innerHTML = `
+    <div class="read" style="margin-bottom:16px">${readBox("Como ler e o que concluir", [
+      `O modelo foi treinado com ${trainYears[0]}–${trainYears.at(-1)} e testado, ano a ano, em ${years.filter(y => !trainYears.includes(y))[0]}–${years.at(-1)}, sempre em pacientes que ele nunca viu.`,
+      `A medida principal é a <span class="term" data-g="auroc">capacidade de distinguir (AUROC)</span>. Com <b>${num(mr, 2)}</b>, em 100 pares de pacientes (um que teve o desfecho e outro que não teve), o modelo atualizado todo ano dá risco maior ao paciente certo em cerca de <b>${Math.round(mr * 100)}</b>. Sortear daria 50.`,
+      `<b>Atualizar o modelo todo ano funcionou melhor</b> que deixá-lo congelado (${num(mr, 2)} contra ${num(ms, 2)}). É o comportamento que o PREDRIFT busca diante do drift.`,
+      `A recalibração anual tem a mesma capacidade de distinguir do modelo estático porque não muda a ordem dos pacientes: ela corrige o <i>nível</i> das probabilidades (se o risco geral subiu ou caiu no ano), o que aparece no <span class="term" data-g="calibracao">erro das probabilidades</span>.`,
+      `O modelo simples de comparação ficou em ${num(mb, 2)}. Nesta base sintética, o sinal é propositalmente fraco e o treino foi curto, em computador comum. Com os dados reais e treino em GPU, o modelo principal precisa superar essa régua.`,
+      `<b>Cautela:</b> há em média só ~${Math.round(avgPos)} desfechos por ano no grupo de teste, então as faixas de incerteza são largas. Diferenças menores que a faixa podem ser acaso. <b>Estes números são de dados sintéticos e não indicam o desempenho com dados da operadora.</b>`,
+    ])}</div>
+    <div class="card"><h2>Capacidade de distinguir, por ano <span class="i" data-g="auroc">i</span></h2>
+      <p class="hint">Resultados de uma execução real do modelo de demonstração (CPU, base sintética), lidos de <code>runs/demo/metrics_by_year.csv</code>.</p>
+      <ul class="how"><li>Faixa cinza à esquerda: <span class="term" data-g="treino">anos de treino</span>. À direita, anos que o modelo não viu.</li>
+        <li>Faixas coloridas em volta das linhas: <span class="term" data-g="ic">intervalo de confiança de 95%</span>.</li>
+        <li>Passe o mouse sobre os pontos para ver o valor e quantos desfechos havia no ano. Passe sobre a legenda para entender cada estratégia.</li></ul>
+      <div id="c-auc"></div></div>
+    <div class="card" style="margin-top:16px"><h2>Resumo nos anos de teste</h2><div id="t-val"></div>
+      <p class="note" style="margin-top:10px">O relatório técnico completo (<code>runs/demo/relatorio_validacao.html</code>) traz também calibração, drift e todos os números por ano.</p></div>`;
+  lineChart($("#c-auc"), {xs: years.map(String), yMax: 1, yFmt: v => num(v, 2), h: 280,
+    bands: [{from: years.indexOf(trainYears[0]), to: years.indexOf(trainYears.at(-1)), label: "treino", opacity: .05}],
+    series: S.map(([k, n, c, g]) => ({name: n, color: c, g, values: get(k, "auroc"), dots: true, dash: k === "baseline" ? "5 4" : "",
+      width: k === "rolling" ? 2.6 : 1.8, ...(k === "rolling" || k === "static" ? {lo: get(k, "auroc_lo"), hi: get(k, "auroc_hi")} : {}),
+      tip: (i, v) => { const r = V.find(x => x.year === years[i] && x.strategy === k);
+        return `<span class="t">${n} · ${years[i]}</span>Capacidade de distinguir: <b>${num(v, 2)}</b>${r.auroc_lo != null ? ` (IC 95%: ${num(r.auroc_lo, 2)} a ${num(r.auroc_hi, 2)})` : ""}<br>${fmtInt(r.n)} pacientes testados, ${r.positives} com o desfecho`; }}))});
+  $("#t-val").innerHTML = `<table><thead><tr><th>Estratégia</th><th class="num" data-g="auroc">Capacidade de distinguir</th><th class="num" data-g="brier">Erro das probabilidades</th><th>Leitura</th></tr></thead><tbody>${
+    S.map(([k, n, , g]) => { const a = mean(k, "auroc");
+      const lr = a >= .7 ? "boa discriminação" : a >= .6 ? "discriminação modesta" : "próxima do acaso";
+      return `<tr><td><span class="term" data-g="${g}">${n}</span></td><td class="num">${num(a, 2)}</td><td class="num">${num(mean(k, "brier"), 4)}</td><td class="note">${lr}</td></tr>`; }).join("")}</tbody></table>`;
 };
-let current = "overview";
-function show(v) {
-  current = v;
-  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x.dataset.v === v));
-  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
-  if (DRAW[v]) DRAW[v]();
-}
-document.querySelectorAll("#nav button").forEach(b => b.onclick = () => { show(b.dataset.v); window.scrollTo(0, 0); });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => show(current), 150); });
-show("overview");
 
 // ---------- API ----------
 $("#apireq").textContent = JSON.stringify(D.api.request, null, 2);
 $("#apiresp").textContent = JSON.stringify(D.api.response, null, 2);
 $("#curl").textContent = `curl -X POST localhost:8000/predict \\\n  -H 'Content-Type: application/json' \\\n  -d @examples/paciente_exemplo.json`;
+
+// ---------- navegação ----------
+let current = "overview";
+function show(v) {
+  current = v;
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("on", x.dataset.v === v));
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
+  hideTip();
+  if (DRAW[v]) DRAW[v]();
+  if (v === "patients" && selected) timeline($("#tl"), P.find(x => x.id === selected));
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => { show(b.dataset.v); window.scrollTo(0, 0); });
+document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({behavior: "smooth", block: "start"}); });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => show(current), 150); });
+show("overview");
 </script>
 </body>
 </html>

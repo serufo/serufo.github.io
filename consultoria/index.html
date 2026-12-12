@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Consultoria em IA para saúde com Serufo: IA responsável e útil para clínicas, hospitais, healthtechs e operadoras — diagnóstico, roadmap, acompanhamento e validação.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serufo.github.io/consultoria/">
+<meta property="og:title" content="Consultoria em IA para saúde | Serufo">
+<meta property="og:description" content="IA responsável e útil para serviços de saúde: diagnóstico, plano de implantação e acompanhamento com quem fala a língua do médico e a do engenheiro.">
+<title>Consultoria em IA para saúde | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../consultoria/" class="active">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">Consultoria em IA para saúde</div>
+    <h1>IA responsável e útil para serviços de saúde</h1>
+    <p>Ajudo clínicas, hospitais, healthtechs e operadoras a usar inteligência artificial com segurança clínica, governança de dados e resultado operacional — sem modismo e sem promessas vazias. Quem fala a língua do médico e a do engenheiro, na mesma conversa.</p>
+    <div class="botoes">
+      <a class="btn" href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde">Agendar conversa inicial gratuita</a>
+      <a class="btn sec" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">Conectar no LinkedIn</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Para quem é</h2>
+    <div class="grade">
+      <article class="cartao">
+        <i class="fas fa-hospital icone" aria-hidden="true"></i>
+        <h3>Clínicas e hospitais</h3>
+        <p>Serviços de saúde que querem IA no atendimento, no prontuário, na triagem e na gestão de leitos e filas — com critério clínico e retorno mensurável.</p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-laptop-medical icone" aria-hidden="true"></i>
+        <h3>Healthtechs e software de saúde</h3>
+        <p>Empresas que precisam de validação clínica, governança de dados e credibilidade técnica para vender e implantar produtos de IA em saúde.</p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-network-wired icone" aria-hidden="true"></i>
+        <h3>Operadoras e redes de saúde</h3>
+        <p>Organizações com programas de inovação que precisam priorizar casos de uso, avaliar fornecedores e governar a IA em escala.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>As dores que resolvemos juntos</h2>
+    <p class="intro">A frase que mais ouço de gestores de saúde é: “queremos usar IA, mas temos medo de errar”. É exatamente aí que a consultoria entra.</p>
+    <div class="dores">
+      <article class="cartao"><h3>Viés e segurança do paciente</h3><p>Modelos aprendem com os dados que recebem — inclusive os erros. Avaliamos onde a IA pode discriminar, alucinar ou falhar em silêncio, antes que isso chegue ao paciente.</p></article>
+      <article class="cartao"><h3>LGPD e governança de dados</h3><p>Dados de saúde são sensíveis por definição. Mapeamos fluxos, acessos e responsabilidades para a IA operar dentro da lei e da ética.</p></article>
+      <article class="cartao"><h3>Integração com o que já existe</h3><p>Prontuário, sistemas legados e processos reais não desaparecem porque chegou uma IA nova. O plano respeita a sua infraestrutura e a sua equipe.</p></article>
+      <article class="cartao"><h3>Retorno sobre o investimento</h3><p>Casos de uso priorizados por impacto e viabilidade, com indicadores claros — para você saber se a IA está pagando o próprio custo.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como posso ajudar</h2>
+    <p class="intro">Formatos com escopo fechado, desenhados para você saber exatamente o que recebe. Valores são definidos na conversa, conforme o porte e o momento da sua instituição — solicite uma proposta.</p>
+    <div class="grade">
+      <article class="cartao">
+        <div class="selo">Porta de entrada · 2 a 3 semanas</div>
+        <h3>Diagnóstico de IA Responsável</h3>
+        <p>O ponto de partida para decidir com segurança.</p>
+        <ul>
+          <li>Entrevistas com lideranças e equipes</li>
+          <li>Mapa de dados, processos e sistemas</li>
+          <li>Riscos: viés, LGPD e segurança do paciente</li>
+          <li>Oportunidades priorizadas</li>
+          <li>Relatório e apresentação executiva</li>
+        </ul>
+        <p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Diagn%C3%B3stico">Solicite uma proposta →</a></p>
+      </article>
+      <article class="cartao">
+        <div class="selo">4 a 6 semanas</div>
+        <h3>Roadmap de implantação de IA</h3>
+        <p>Do diagnóstico ao plano executável.</p>
+        <ul>
+          <li>Casos de uso por impacto e viabilidade</li>
+          <li>Arquitetura e integração com sistemas atuais</li>
+          <li>Avaliação de fornecedores</li>
+          <li>Indicadores e governança</li>
+        </ul>
+        <p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Roadmap">Solicite uma proposta →</a></p>
+      </article>
+      <article class="cartao">
+        <div class="selo">Contínuo</div>
+        <h3>Acompanhamento mensal</h3>
+        <p>Um olhar sênior e independente ao lado da diretoria.</p>
+        <ul>
+          <li>Reuniões quinzenais de acompanhamento</li>
+          <li>Revisão de projetos e fornecedores</li>
+          <li>Apoio em decisões de IA e dados</li>
+        </ul>
+        <p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Acompanhamento">Solicite uma proposta →</a></p>
+      </article>
+      <article class="cartao">
+        <div class="selo">1 a 3 horas</div>
+        <h3>Palestra e workshop executivo</h3>
+        <p>Para lideranças e equipes que precisam entender a IA antes de decidir sobre ela: o que ela faz, onde falha e como governar.</p>
+        <p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Palestra">Solicite uma proposta →</a></p>
+      </article>
+      <article class="cartao">
+        <div class="selo">Para healthtechs</div>
+        <h3>Validação de produto de IA em saúde</h3>
+        <p>Parecer técnico-clínico independente e plano de validação para o seu produto ganhar credibilidade junto a clientes e reguladores.</p>
+        <p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Valida%C3%A7%C3%A3o">Solicite uma proposta →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <div class="passos">
+      <div class="passo"><span class="num">1</span><h3>Conversa inicial gratuita</h3><p>30 minutos para entender o seu momento, as suas dores e se faz sentido trabalharmos juntos. Sem compromisso.</p></div>
+      <div class="passo"><span class="num">2</span><h3>Diagnóstico</h3><p>Mergulho estruturado nos seus dados, processos e riscos, com relatório e apresentação para a diretoria.</p></div>
+      <div class="passo"><span class="num">3</span><h3>Plano</h3><p>Roadmap priorizado: o que fazer, em que ordem, com quais fornecedores e quais indicadores de sucesso.</p></div>
+      <div class="passo"><span class="num">4</span><h3>Acompanhamento</h3><p>Presença contínua para a implantação não descarrilar — e para a governança acompanhar o crescimento.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quem é Serufo</h2>
+    <p class="intro">Professor, pesquisador e desenvolvedor na intersecção entre Ciência da Computação, gestão de produtos de dados e inovação em saúde.</p>
+    <ul class="credenciais">
+      <li><i class="fas fa-graduation-cap" aria-hidden="true"></i>Doutor e mestre em Infectologia e Medicina Tropical pela UFMG</li>
+      <li><i class="fas fa-stethoscope" aria-hidden="true"></i>Especialização em Informática em Saúde pela UNIFESP</li>
+      <li><i class="fas fa-code" aria-hidden="true"></i>Graduação em Ciência da Computação pela UFMG</li>
+      <li><i class="fas fa-briefcase" aria-hidden="true"></i>Experiência executiva como Diretor de Tecnologia (CTO)</li>
+      <li><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Professor e pesquisador em IA e saúde</li>
+      <li><i class="fas fa-award" aria-hidden="true"></i>Prêmios IESS e Acredita Minas</li>
+    </ul>
+    <p style="margin-top:16px"><a href="../">Trajetória completa</a> · <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Currículo Lattes</a> · <a href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+
+  <section class="sobre">
+    <h2>Conhecimento público, todos os dias</h2>
+    <p>Antes de contratar, veja como penso. Publico séries diárias e gratuitas sobre IA aplicada — o mesmo rigor que levo para a consultoria:</p>
+    <ul style="margin:12px 0 0 18px;color:var(--muted)">
+      <li><a href="../series/engenharia-de-contexto.html">Engenharia de Contexto</a> — como configurar a IA para a prática clínica e científica</li>
+      <li><a href="../series/o-que-a-ia-aprende-com-os-dados.html">O que a IA aprende com os dados</a> — viés, dados imperfeitos e IA responsável na clínica</li>
+      <li><a href="../series/ia-com-responsabilidade.html">IA com Responsabilidade</a> — governança e ética aplicadas</li>
+      <li><a href="../series/">Todas as séries</a> e a série de vídeos <a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+    </ul>
+  </section>
+
+  <section class="captura">
+    <h2>Vamos conversar sobre a IA na sua instituição?</h2>
+    <p>Comece pela conversa inicial gratuita de 30 minutos: você conta o seu desafio e eu digo, com franqueza, se e como posso ajudar. Atendimento presencial em Belo Horizonte e remoto para todo o Brasil.</p>
+    <div class="botoes">
+      <a class="btn" href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde">serufo@ufmg.br — agendar conversa</a>
+      <a class="btn sec" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">Falar pelo LinkedIn</a>
+    </div>
+  </section>
+</main>
+<footer>
+  Serufo · Consultoria em IA para saúde · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

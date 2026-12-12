@@ -103,7 +103,27 @@
   .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
   .breve li{margin:6px 0 6px 18px;color:var(--muted)}
   .breve strong{color:var(--ink)}
-  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:var(--primary);font-weight:700;border-radius:999px;padding:10px 20px}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
 </style>
 </head>
 <body>
@@ -147,6 +167,7 @@
     <h1>Do modelo ao agente</h1>
     <p>Os 12 conceitos que levam do modelo de linguagem ao agente de IA, um por episódio. Deslize cada carrossel para ver os slides.</p>
   </div>
+  <div class="nota" style="--cor:#f5c518">Esta série chega ao <strong>Instagram</strong> de <strong>26/01 a 06/02/2027</strong>, um episódio por dia às 8h. Enquanto isso, os 12 episódios já estão aqui para ler e também no Facebook, no Threads e no LinkedIn.</div>
     <article class="episodio" style="--cor:#f5c518" id="ep1">
       <div class="num">EPISÓDIO 1</div>
       <h3>LLM: o cérebro que prevê</h3>

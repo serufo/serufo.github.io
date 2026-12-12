@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard de telemetria | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<main>
+  <div class="hero">
+    <div class="kicker">Telemetria do site</div>
+    <h1>Dashboard de acessos</h1>
+    <p>Atalhos para os painéis de estatísticas do serufo.github.io. Os dados são coletados pelo Google Analytics 4 e pelo Microsoft Clarity instalados em todas as páginas.</p>
+  </div>
+  <section>
+    <div class="grade">
+      <article class="cartao">
+        <div class="icone"><i class="fas fa-chart-line"></i></div>
+        <div class="selo">Google Analytics 4</div>
+        <h3>Visitas, origem e cliques</h3>
+        <p>Quantas pessoas acessam, de onde vêm (Instagram, LinkedIn, Google, direto), quais páginas veem, cidade, aparelho e tempo de leitura.</p>
+        <ul>
+          <li>Relatórios → Aquisição: origem do tráfego</li>
+          <li>Relatórios → Engajamento → Páginas e telas</li>
+          <li>Eventos de clique: clique_email, clique_consultoria, clique_rede_social, clique_secao</li>
+        </ul>
+        <div class="acao"><a class="btn" href="https://analytics.google.com/analytics/web/#/a420175796p569383086/reports/intelligenthome" target="_blank" rel="noopener">Abrir o Google Analytics →</a></div>
+      </article>
+      <article class="cartao">
+        <div class="icone"><i class="fas fa-fire"></i></div>
+        <div class="selo">Microsoft Clarity</div>
+        <h3>Mapa de calor e gravações</h3>
+        <p>Onde as pessoas clicam e até onde rolam em cada página, com gravações anônimas de navegação para entender o comportamento real.</p>
+        <ul>
+          <li>Heatmaps: cliques e rolagem por página</li>
+          <li>Recordings: sessões anonimizadas</li>
+          <li>Insights: cliques de raiva, rolagem excessiva</li>
+        </ul>
+        <div class="acao"><a class="btn" href="https://clarity.microsoft.com/projects/view/zrwcjoa1un/dashboard" target="_blank" rel="noopener">Abrir o Microsoft Clarity →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sobre">
+      <h2>O que observar</h2>
+      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Quando houver dados acumulados (algumas semanas), um relatório visual incorporado (Looker Studio) entra nesta página com os números principais sem precisar abrir os painéis.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Serufo · Dashboard de telemetria · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

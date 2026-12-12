@@ -103,7 +103,27 @@
   .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
   .breve li{margin:6px 0 6px 18px;color:var(--muted)}
   .breve strong{color:var(--ink)}
-  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:var(--primary);font-weight:700;border-radius:999px;padding:10px 20px}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
 </style>
 </head>
 <body>
@@ -184,15 +204,46 @@
     </div>
   </section>
   <section>
-    <h2>Em breve</h2>
-    <p class="serie-desc">Novas séries e episódios são adicionados aqui conforme publicam, um por dia:</p>
-    <div class="breve"><ul>
-      <li><strong>Engenharia de Contexto (continua)</strong> — episódios 3 a 7, até 16/12/2026</li>
-      <li><strong>O que a IA aprende com os dados</strong> — 17 a 26/12/2026</li>
-      <li><strong>Revisão Completa em IA</strong> — 27/12/2026 a 05/01/2027</li>
-      <li><strong>Engenharia de Agentes</strong> — 06 a 25/01/2027</li>
-      <li><strong>Playbook de IA</strong> — 07 a 16/02/2027</li>
-    </ul></div>
+    <h2>Em breve — próximas séries</h2>
+    <p class="serie-desc">O arquivo não para: novas séries já têm data marcada, um episódio por dia às 8h. Clique para ver a proposta e todos os episódios que vêm aí. E a série <a href="engenharia-de-contexto.html">Engenharia de Contexto</a> continua com episódios novos até 16/12/2026.</p>
+    <div class="grade">
+      <article class="serie-card" style="--cor:#f97316">
+        <div class="info">
+          <span class="selo" style="--cor:#f97316">Em breve</span>
+          <h3><a href="o-que-a-ia-aprende-com-os-dados.html">O que a IA aprende com os dados</a></h3>
+          <p>Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos e os erros silenciosos que chegam à clínica. São 10 episódios para quem quer usar IA na saúde sem cair nas armadilhas dos próprios dados.</p>
+          <div class="estreia">Estreia em 17/12/2026</div>
+          <div class="meta">10 episódios · 17/12/2026 a 26/12/2026 · <a href="o-que-a-ia-aprende-com-os-dados.html">ver o que vem aí →</a></div>
+        </div>
+      </article>
+      <article class="serie-card" style="--cor:#8b5cf6">
+        <div class="info">
+          <span class="selo" style="--cor:#8b5cf6">Em breve</span>
+          <h3><a href="revisao-completa-em-ia.html">Revisão Completa em IA</a></h3>
+          <p>Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade e ética. Cada episódio segue o mesmo roteiro — Conceito, Como Usar e Validação — para você revisar a área inteira em 10 dias.</p>
+          <div class="estreia">Estreia em 27/12/2026</div>
+          <div class="meta">10 episódios · 27/12/2026 a 05/01/2027 · <a href="revisao-completa-em-ia.html">ver o que vem aí →</a></div>
+        </div>
+      </article>
+      <article class="serie-card" style="--cor:#10b981">
+        <div class="info">
+          <span class="selo" style="--cor:#10b981">Em breve</span>
+          <h3><a href="engenharia-de-agentes.html">Engenharia de Agentes</a></h3>
+          <p>Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar sem pressa. É a série mais longa do arquivo: 20 episódios, um por dia, do loop de execução aos evals que provam que o agente merece confiança.</p>
+          <div class="estreia">Estreia em 06/01/2027</div>
+          <div class="meta">20 episódios · 06/01/2027 a 25/01/2027 · <a href="engenharia-de-agentes.html">ver o que vem aí →</a></div>
+        </div>
+      </article>
+      <article class="serie-card" style="--cor:#38bdf8">
+        <div class="info">
+          <span class="selo" style="--cor:#38bdf8">Em breve</span>
+          <h3><a href="playbook-de-ia.html">Playbook de IA</a></h3>
+          <p>Um episódio por princípio do AI Playbook do governo do Reino Unido, o guia oficial para usar inteligência artificial no setor público com segurança e responsabilidade. Traduzido e comentado para a realidade brasileira: o que gestores, equipes técnicas e cidadãos precisam saber antes de colocar IA para trabalhar pelo público.</p>
+          <div class="estreia">Estreia em 07/02/2027</div>
+          <div class="meta">10 episódios · 07/02/2027 a 16/02/2027 · <a href="playbook-de-ia.html">ver o que vem aí →</a></div>
+        </div>
+      </article>
+    </div>
   </section>
 </main>
 <footer>

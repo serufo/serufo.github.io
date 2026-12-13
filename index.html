@@ -1679,7 +1679,7 @@
                 </div>
 
                 <div class="contact-form">
-                    <form id="contactForm">
+                    <form id="contactForm" action="mailto:serufo@ufmg.br?subject=Contato%20pelo%20site" method="post" enctype="text/plain">
                         <div class="form-group">
                             <label for="name" data-i18n="form_name">Seu Nome</label>
                             <input type="text" id="name" name="name" class="form-control" required placeholder="Nome completo">
@@ -1734,7 +1734,7 @@
 .captura-consent input{margin-top:3px}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="home" data-endpoint="" method="post">
+<form class="captura-form" data-captura data-origem="home" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
@@ -1751,7 +1751,7 @@
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; return; }
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
       e.preventDefault();
       var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
       location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);

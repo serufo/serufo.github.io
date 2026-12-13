@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Em breve: Engenharia de Agentes. Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar sem pressa. É a série mais longa do arquivo: 20 episódios, um por dia, do loop de execução aos evals que provam que o agente merece confiança. Estreia em 06/01/2027, um episódio por dia às 8h.">
+<meta name="description" content="Em breve: Engenharia de Agentes. Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar sem pressa. É a série mais longa do arquivo: 20 episódios, um por dia, do loop de execução aos evals que provam que o agente merece confiança. Estreia em 06/01/2027 às 8h, um episódio por dia.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://serufo.github.io/series/engenharia-de-agentes.html">
@@ -160,6 +160,14 @@
   .acompanhe .btn{display:inline-block;background:#fff;color:var(--primary);font-weight:700;border-radius:999px;padding:10px 20px}
   .acompanhe .btn:hover{text-decoration:none;opacity:.92}
   .acompanhe a{color:#fff;text-decoration:underline}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
 </style>
 </head>
@@ -201,12 +209,12 @@
     </header>
 <main>
   <div class="hero">
-    <span class="selo" style="--cor:#10b981">Em breve · estreia 06/01</span>
+    <span class="selo" style="--cor:#10b981">Estreia 06/01/2027 · 8h</span>
     <div class="kicker" style="color:#10b981">Nova série de carrosséis</div>
     <h1>Engenharia de Agentes</h1>
     <p>Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar sem pressa. É a série mais longa do arquivo: 20 episódios, um por dia, do loop de execução aos evals que provam que o agente merece confiança.</p>
     <div class="info-serie">
-      <div class="item"><span class="rotulo">Estreia</span><span class="valor">06/01/2027</span></div>
+      <div class="item"><span class="rotulo">Estreia</span><span class="valor">06/01/2027 às 8h</span></div>
       <div class="item"><span class="rotulo">Período</span><span class="valor">06/01/2027 a 25/01/2027</span></div>
       <div class="item"><span class="rotulo">Episódios</span><span class="valor">20, um por dia às 8h</span></div>
     </div>
@@ -239,7 +247,7 @@
   </section>
   <section class="acompanhe">
     <h2>Acompanhe a estreia</h2>
-    <p>Um episódio novo por dia, às 8h, no Instagram, no Facebook, no Threads e no LinkedIn — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
+    <p>Um episódio novo por dia, às 8h, no Instagram, no Facebook, no Threads, no LinkedIn e — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
     <div class="botoes">
       <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
       <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>

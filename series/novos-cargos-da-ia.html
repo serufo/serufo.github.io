@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Em breve: Novos cargos da IA. A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, o que fazem e por que as empresas estão contratando. Série diária às 14h, a partir de reportagem da Exame, com crédito à fonte. Estreia em 14/12/2026 às 14h, um episódio por dia.">
+<link rel="canonical" href="https://serufo.github.io/series/novos-cargos-da-ia.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://serufo.github.io/series/novos-cargos-da-ia.html">
@@ -37,7 +38,7 @@
     var href = a.getAttribute('href') || '';
     if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
-    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
@@ -260,16 +261,66 @@
       <li class="ep-item"><span class="n">EP 20</span><span class="t">Cargo ou competência transversal?</span><span class="d">02/01/2027</span></li>
     </ol>
   </section>
-  <section class="acompanhe">
-    <h2>Acompanhe a estreia</h2>
-    <p>Um episódio novo por dia, às 14h, no Instagram, no Facebook, no Threads, no LinkedIn e — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca o próximo episódio</h2>
+    <p>Um episódio novo por dia, às 14h, no Instagram, no Facebook, no Threads, no LinkedIn e no X — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
     <div class="botoes">
       <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
       <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
       <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
       <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
     </div>
-    <p style="margin-top:16px">Quer levar a série para a sua equipe ou instituição? Escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92}
+.captura-consent input{margin-top:3px}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
   </section>
   <a class="voltar" href="./">← Voltar para Séries</a>
 <!-- Compartilhar -->

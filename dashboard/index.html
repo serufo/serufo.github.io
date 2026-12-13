@@ -116,7 +116,12 @@
   .barra-trilho{grid-column:1/-1;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}
   .barra-preenchida{height:100%;border-radius:999px;background:linear-gradient(120deg,var(--blue),var(--violet))}
   .coleta{color:var(--text-muted);font-size:.92rem;font-weight:500;margin-top:14px}
-  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+  .looker-moldura{background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:12px;box-shadow:var(--shadow);overflow:hidden}
+  .looker-moldura iframe{display:block;width:100%;height:clamp(540px,76vh,780px);
+    border:0;border-radius:10px;background:#fff}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}
+    .looker-moldura{padding:6px}.looker-moldura iframe{height:clamp(560px,82vh,720px)}}
 </style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
@@ -215,6 +220,15 @@
     </div>
     <p class="coleta" id="coleta"></p>
   </section>
+
+  <section id="tempo-real-looker">
+    <h2>Tempo real — Looker Studio</h2>
+    <p class="intro">Relatório do Google Analytics 4 incorporado direto nesta página, atualizado pelo próprio Looker Studio. Role dentro do quadro para ver todas as páginas e métricas do relatório.</p>
+    <div class="looker-moldura">
+      <iframe width="600" height="450" src="https://datastudio.google.com/embed/reporting/b218a064-d4ab-4999-bb84-59d10f31c826/page/qEUFG" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Relatório de acessos do site no Looker Studio" loading="lazy"></iframe>
+    </div>
+  </section>
+
   <section>
     <h2>Painéis completos</h2>
     <div class="grade">
@@ -247,7 +261,7 @@
   <section>
     <div class="sobre">
       <h2>O que observar</h2>
-      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Os números acima são atualizados automaticamente a partir de um arquivo de dados publicado junto com o site, sem expor nenhuma chave de acesso. Para tempo real de verdade (últimos 30 minutos), o caminho é o relatório Tempo real do GA4 ou um relatório do Looker Studio incorporado aqui — o GA4 não permite leitura direta por página pública sem autenticação.</p>
+      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Os cartões de “Últimos números” são atualizados automaticamente a partir de um arquivo de dados publicado junto com o site, sem expor nenhuma chave de acesso; o relatório do Looker Studio acima se atualiza direto da fonte do GA4.</p>
     </div>
   </section>
 </main>

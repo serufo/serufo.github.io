@@ -100,6 +100,18 @@
   .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
   .captura .btn{background:#fff;color:#14161f;margin-top:18px}
   .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+
+  .metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin:18px 0}
+  .metrica{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .metrica .valor{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;line-height:1.1;background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .metrica .rotulo{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .barras{display:grid;gap:10px;margin-top:14px}
+  .barra-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:.95rem}
+  .barra-linha .nome{overflow-wrap:break-word}
+  .barra-linha .num{font-weight:700}
+  .barra-trilho{grid-column:1/-1;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}
+  .barra-preenchida{height:100%;border-radius:999px;background:linear-gradient(120deg,var(--blue),var(--violet))}
+  .coleta{color:var(--muted);font-size:.9rem;margin-top:12px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
 </style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
@@ -168,9 +180,39 @@
   <div class="hero">
     <div class="kicker">Telemetria do site</div>
     <h1>Dashboard de acessos</h1>
-    <p>Atalhos para os painéis de estatísticas do serufo.github.io. Os dados são coletados pelo Google Analytics 4 e pelo Microsoft Clarity instalados em todas as páginas.</p>
+    <p>Os números mais recentes do serufo.github.io, coletados pelo Google Analytics 4 e pelo Microsoft Clarity e atualizados automaticamente nesta página — com atalhos para os painéis completos logo abaixo.</p>
   </div>
+
+  <section id="ultimos-numeros">
+    <h2>Últimos números</h2>
+    <p class="intro" id="periodo-dados">Carregando os dados mais recentes…</p>
+    <div class="metricas" id="metricas"></div>
+    <div class="grade">
+      <article class="cartao">
+        <div class="selo">Google Analytics 4</div>
+        <h3>Páginas mais vistas</h3>
+        <div class="barras" id="paginas"></div>
+      </article>
+      <article class="cartao">
+        <div class="selo">Google Analytics 4</div>
+        <h3>Cliques que importam</h3>
+        <div class="barras" id="cliques"></div>
+      </article>
+      <article class="cartao">
+        <div class="selo">Origem do tráfego</div>
+        <h3>De onde vêm as visitas</h3>
+        <div class="barras" id="origens"></div>
+      </article>
+      <article class="cartao">
+        <div class="selo">Microsoft Clarity</div>
+        <h3>Comportamento na página</h3>
+        <div class="barras" id="clarity"></div>
+      </article>
+    </div>
+    <p class="coleta" id="coleta"></p>
+  </section>
   <section>
+    <h2>Painéis completos</h2>
     <div class="grade">
       <article class="cartao">
         <div class="icone"><i class="fas fa-chart-line"></i></div>
@@ -201,7 +243,7 @@
   <section>
     <div class="sobre">
       <h2>O que observar</h2>
-      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Quando houver dados acumulados (algumas semanas), um relatório visual incorporado (Looker Studio) entra nesta página com os números principais sem precisar abrir os painéis.</p>
+      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Os números acima são atualizados automaticamente a partir de um arquivo de dados publicado junto com o site, sem expor nenhuma chave de acesso. Para tempo real de verdade (últimos 30 minutos), o caminho é o relatório Tempo real do GA4 ou um relatório do Looker Studio incorporado aqui — o GA4 não permite leitura direta por página pública sem autenticação.</p>
     </div>
   </section>
 </main>
@@ -254,6 +296,53 @@
         window.addEventListener('scroll', () => {
             document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
         });
+</script>
+
+<script>
+(function(){
+  function fmt(n){ return Number(n).toLocaleString('pt-BR'); }
+  function barras(el, itens, nome, valor, sufixo){
+    if(!el || !itens || !itens.length){ if(el) el.innerHTML = '<p>Sem dados ainda.</p>'; return; }
+    var max = Math.max.apply(null, itens.map(function(i){ return i[valor]; }));
+    el.innerHTML = itens.map(function(i){
+      var pct = max > 0 ? Math.max(4, Math.round(i[valor] / max * 100)) : 0;
+      return '<div class="barra-linha"><span class="nome">' + i[nome] + '</span>' +
+        '<span class="num">' + fmt(i[valor]) + (sufixo || '') + '</span>' +
+        '<div class="barra-trilho"><div class="barra-preenchida" style="width:' + pct + '%"></div></div></div>';
+    }).join('');
+  }
+  fetch('dados.json?v=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      var g = d.ga4 || {}, c = d.clarity || {};
+      document.getElementById('periodo-dados').textContent = 'Período: ' + (d.periodo || '—');
+      var metricas = [
+        [g.usuarios, 'usuários (GA4)'],
+        [g.sessoes, 'sessões (GA4)'],
+        [g.visualizacoes, 'visualizações de página'],
+        [c.sessoes, 'sessões (Clarity)'],
+        [(c.rolagem_media_pct != null ? Math.round(c.rolagem_media_pct) + '%' : null), 'rolagem média'],
+        [(c.desempenho != null ? c.desempenho + '/100' : null), 'desempenho']
+      ].filter(function(m){ return m[0] != null; });
+      document.getElementById('metricas').innerHTML = metricas.map(function(m){
+        var v = typeof m[0] === 'number' ? fmt(m[0]) : m[0];
+        return '<div class="metrica"><div class="valor">' + v + '</div><div class="rotulo">' + m[1] + '</div></div>';
+      }).join('');
+      barras(document.getElementById('paginas'), g.paginas, 'rotulo', 'visualizacoes');
+      barras(document.getElementById('cliques'), g.cliques, 'rotulo', 'total');
+      barras(document.getElementById('origens'), g.origens, 'origem', 'sessoes');
+      var clar = [];
+      if(c.paginas_por_sessao != null) clar.push({rotulo:'Páginas por sessão', valor:c.paginas_por_sessao});
+      if(c.tempo_ativo_medio_seg != null) clar.push({rotulo:'Tempo ativo médio (s)', valor:c.tempo_ativo_medio_seg});
+      if(c.cliques_mortos_pct != null) clar.push({rotulo:'Cliques mortos (%)', valor:c.cliques_mortos_pct});
+      barras(document.getElementById('clarity'), clar, 'rotulo', 'valor');
+      var quando = d.coletado_em ? new Date(d.coletado_em).toLocaleString('pt-BR') : '—';
+      document.getElementById('coleta').textContent = 'Última coleta: ' + quando + ' · Fonte: ' + (d.fonte || 'GA4 + Clarity');
+    })
+    .catch(function(){
+      document.getElementById('periodo-dados').textContent = 'Não foi possível carregar os números agora — use os painéis completos abaixo.';
+    });
+})();
 </script>
 </body>
 </html>

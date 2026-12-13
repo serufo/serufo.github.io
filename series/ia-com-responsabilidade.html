@@ -366,7 +366,7 @@
 .captura-consent input{margin-top:3px}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post">
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
@@ -383,7 +383,7 @@
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; return; }
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
       e.preventDefault();
       var corpo='Olá, Serufo!
 

@@ -12,13 +12,13 @@
 
 <style>
   :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
-    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --text:#0f172a;--text-muted:#475569;--selo:#1d4ed8;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
     --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
     --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
     --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
     --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
     --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
-  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#b6c2d2;--selo:#93c5fd;--bg:#0f172a;
     --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
     --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
     --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
@@ -53,7 +53,7 @@
     cursor:pointer;transition:var(--transition);font-size:.9rem}
   .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
   .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
-  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  main{max-width:1240px;margin:0 auto;padding:0 24px 64px;width:100%}
   footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
   @media(max-width:1320px){
     nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
@@ -77,11 +77,13 @@
   h2{font-size:1.6rem;margin-bottom:14px}
   .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
   .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
-  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  @media(max-width:860px){.grade{grid-template-columns:minmax(0,1fr)}}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0;height:100%;display:flex;flex-direction:column}
+  .cartao .periodo{color:var(--text-muted);font-size:.85rem;font-weight:600;margin-top:2px}
   .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao .selo{color:var(--selo);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
   .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
   .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
   .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
@@ -101,17 +103,19 @@
   .captura .btn{background:#fff;color:#14161f;margin-top:18px}
   .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
 
-  .metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin:18px 0}
-  .metrica{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .metricas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0;align-items:stretch}
+  @media(max-width:640px){.metricas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .metrica{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0;height:100%;display:flex;flex-direction:column}
   .metrica .valor{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;line-height:1.1;background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-  .metrica .rotulo{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .metrica .rotulo{color:var(--text-muted);font-size:.92rem;font-weight:600;margin-top:6px;line-height:1.35;min-height:2.7em}
+  .metrica .fonte{margin-top:auto;padding-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--selo)}
   .barras{display:grid;gap:10px;margin-top:14px}
   .barra-linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:.95rem}
-  .barra-linha .nome{overflow-wrap:break-word}
+  .barra-linha .nome{overflow-wrap:break-word;color:var(--text);font-weight:500}
   .barra-linha .num{font-weight:700}
   .barra-trilho{grid-column:1/-1;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}
   .barra-preenchida{height:100%;border-radius:999px;background:linear-gradient(120deg,var(--blue),var(--violet))}
-  .coleta{color:var(--muted);font-size:.9rem;margin-top:12px}
+  .coleta{color:var(--text-muted);font-size:.92rem;font-weight:500;margin-top:14px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
 </style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
@@ -189,22 +193,22 @@
     <div class="metricas" id="metricas"></div>
     <div class="grade">
       <article class="cartao">
-        <div class="selo">Google Analytics 4</div>
+        <div class="selo">Google Analytics 4</div><div class="periodo" data-periodo="ga4"></div>
         <h3>Páginas mais vistas</h3>
         <div class="barras" id="paginas"></div>
       </article>
       <article class="cartao">
-        <div class="selo">Google Analytics 4</div>
+        <div class="selo">Google Analytics 4</div><div class="periodo" data-periodo="ga4"></div>
         <h3>Cliques que importam</h3>
         <div class="barras" id="cliques"></div>
       </article>
       <article class="cartao">
-        <div class="selo">Origem do tráfego</div>
+        <div class="selo">Google Analytics 4 · Origem do tráfego</div><div class="periodo" data-periodo="ga4"></div>
         <h3>De onde vêm as visitas</h3>
         <div class="barras" id="origens"></div>
       </article>
       <article class="cartao">
-        <div class="selo">Microsoft Clarity</div>
+        <div class="selo">Microsoft Clarity</div><div class="periodo" data-periodo="clarity"></div>
         <h3>Comportamento na página</h3>
         <div class="barras" id="clarity"></div>
       </article>
@@ -315,18 +319,23 @@
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(d){
       var g = d.ga4 || {}, c = d.clarity || {};
-      document.getElementById('periodo-dados').textContent = 'Período: ' + (d.periodo || '—');
+      var partes = String(d.periodo || '').split(';').map(function(x){ return x.trim(); });
+      var perGa = partes[0] || '', perCl = partes[1] || '';
+      document.getElementById('periodo-dados').textContent = 'Cada fonte tem seu período — ele aparece em cada cartão abaixo.';
+      document.querySelectorAll('[data-periodo]').forEach(function(el){
+        el.textContent = el.getAttribute('data-periodo') === 'ga4' ? perGa : perCl;
+      });
       var metricas = [
-        [g.usuarios, 'usuários (GA4)'],
-        [g.sessoes, 'sessões (GA4)'],
-        [g.visualizacoes, 'visualizações de página'],
-        [c.sessoes, 'sessões (Clarity)'],
-        [(c.rolagem_media_pct != null ? Math.round(c.rolagem_media_pct) + '%' : null), 'rolagem média'],
-        [(c.desempenho != null ? c.desempenho + '/100' : null), 'desempenho']
+        [g.usuarios, 'usuários', 'GA4 · ' + perGa.replace(/^GA4:\s*/, '')],
+        [g.sessoes, 'sessões', 'GA4 · ' + perGa.replace(/^GA4:\s*/, '')],
+        [g.visualizacoes, 'visualizações de página', 'GA4 · ' + perGa.replace(/^GA4:\s*/, '')],
+        [c.sessoes, 'sessões', 'Clarity · ' + perCl.replace(/^Clarity:\s*/, '')],
+        [(c.rolagem_media_pct != null ? Math.round(c.rolagem_media_pct) + '%' : null), 'rolagem média', 'Clarity · ' + perCl.replace(/^Clarity:\s*/, '')],
+        [(c.desempenho != null ? c.desempenho + '/100' : null), 'desempenho', 'Clarity · ' + perCl.replace(/^Clarity:\s*/, '')]
       ].filter(function(m){ return m[0] != null; });
       document.getElementById('metricas').innerHTML = metricas.map(function(m){
         var v = typeof m[0] === 'number' ? fmt(m[0]) : m[0];
-        return '<div class="metrica"><div class="valor">' + v + '</div><div class="rotulo">' + m[1] + '</div></div>';
+        return '<div class="metrica"><div class="valor">' + v + '</div><div class="rotulo">' + m[1] + '</div><div class="fonte">' + m[2] + '</div></div>';
       }).join('');
       barras(document.getElementById('paginas'), g.paginas, 'rotulo', 'visualizacoes');
       barras(document.getElementById('cliques'), g.cliques, 'rotulo', 'total');

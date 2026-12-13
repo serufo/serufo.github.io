@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://serufo.github.io/ia-sem-complicacao/">
 <meta name="description" content="IA sem complicação — dicas práticas de inteligência artificial para o seu trabalho, um episódio por dia, com o professor e pesquisador Serufo.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -205,18 +206,55 @@
     </div>
   </section>
 
-  <section class="captura">
-    <h2>Receba as dicas no seu e-mail</h2>
-    <p>Quer ir além dos vídeos? Envie um e-mail com o assunto “IA sem complicação” e receba os materiais de apoio da série e os avisos de novos conteúdos.</p>
-    <a class="btn" href="mailto:serufo@ufmg.br?subject=IA%20sem%20complica%C3%A7%C3%A3o">Quero receber — serufo@ufmg.br</a>
+  <section class="captura" id="captura">
+    <h2>Receba o resumo semanal no seu e-mail</h2>
+    <p>Quer ir além dos vídeos? Toda semana você recebe o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92}
+.captura-consent input{margin-top:3px}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="ia-sem-complicacao" data-endpoint="" method="post">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
   </section>
 
   <section>
     <h2>Aprenda, contrate, patrocine</h2>
     <div class="caminhos">
-      <div class="caminho"><h3>Aprenda</h3><p>Aulas, palestras e treinamentos de IA aplicada para equipes e profissionais.</p></div>
-      <div class="caminho"><h3>Contrate</h3><p>Consultoria em IA, dados e informática em saúde para a sua instituição.</p></div>
-      <div class="caminho"><h3>Patrocine</h3><p>Sua marca junto a uma audiência profissional que aprende IA todos os dias.</p></div>
+      <a class="caminho" href="#captura" style="display:block;text-decoration:none;color:inherit"><h3>Aprenda</h3><p>Aulas, palestras e treinamentos de IA aplicada para equipes e profissionais. Entre para a lista e receba o resumo semanal e o aviso das turmas.</p><p><strong>Quero aprender →</strong></p></a>
+      <a class="caminho" href="../consultoria/" style="display:block;text-decoration:none;color:inherit"><h3>Contrate</h3><p>Consultoria em IA, dados e informática em saúde para a sua instituição.</p><p><strong>Conhecer a consultoria →</strong></p></a>
+      <a class="caminho" href="mailto:serufo@ufmg.br?subject=Patroc%C3%ADnio%20%E2%80%94%20IA%20sem%20complica%C3%A7%C3%A3o&body=Ol%C3%A1%2C%20Serufo%21%0A%0ATenho%20interesse%20em%20patrocinar%20a%20s%C3%A9rie%20IA%20sem%20complica%C3%A7%C3%A3o.%0A%0AEmpresa/marca%3A%20%0AMeu%20papel%3A%20%0AO%20que%20buscamos%3A%20%0A" style="display:block;text-decoration:none;color:inherit"><h3>Patrocine</h3><p>Sua marca junto a uma audiência profissional que aprende IA todos os dias.</p><p><strong>Falar sobre patrocínio →</strong></p></a>
     </div>
     <p style="margin-top:18px">Contato direto: <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a></p>
   </section>

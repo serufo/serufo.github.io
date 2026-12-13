@@ -1210,7 +1210,7 @@
                     <span data-i18n="hero_badge">Disponível para consultoria e pesquisa</span>
                 </div>
                 <h1 data-i18n="hero_title">José Carlos<br><span>Serufo Filho</span></h1>
-                <p class="subtitle" data-i18n="hero_subtitle">Professor · Pesquisador · Desenvolvedor com foco em Inteligência Artificial e Informática em Saúde</p>
+                <p class="subtitle" data-i18n="hero_subtitle">IA na saúde, sem complicação: séries diárias gratuitas, consultoria e aulas de quem é professor, pesquisador e desenvolvedor em Inteligência Artificial e Informática em Saúde.</p>
                 <div class="hero-btns">
                     <a href="./consultoria/" class="btn btn-primary">
                         <i class="fas fa-stethoscope" aria-hidden="true"></i>
@@ -1223,7 +1223,7 @@
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <h3>30+</h3>
+                        <h3>20+</h3>
                         <p data-i18n="stat_years">Anos em tecnologia</p>
                     </div>
                     <div class="stat-item">
@@ -1235,6 +1235,23 @@
                         <p data-i18n="stat_focus">Foco principal</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOJE NA GRADE ========== -->
+    <section id="grade" style="padding:56px 0">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge" data-i18n="grade_badge">Todos os dias</span>
+                <h2 data-i18n="grade_title">Hoje na grade</h2>
+                <p data-i18n="grade_desc">Conteúdo gratuito sobre IA, em quatro horários — escolha o seu e volte amanhã.</p>
+            </div>
+            <div class="about-highlights">
+                <a class="highlight-card" href="./series/" style="text-decoration:none;color:inherit"><i class="fas fa-layer-group" aria-hidden="true"></i><h4>8h · Série principal</h4><p data-i18n="grade_8h">Carrossel diário de IA na saúde e tecnologia</p></a>
+                <a class="highlight-card" href="./series/engenharia-em-profundidade.html" style="text-decoration:none;color:inherit"><i class="fas fa-gears" aria-hidden="true"></i><h4>11h · Engenharia em profundidade</h4><p data-i18n="grade_11h">A série técnica, para quem constrói</p></a>
+                <a class="highlight-card" href="./series/novos-cargos-da-ia.html" style="text-decoration:none;color:inherit"><i class="fas fa-briefcase" aria-hidden="true"></i><h4>14h · Novos cargos da IA</h4><p data-i18n="grade_14h">As profissões que a IA está criando</p></a>
+                <a class="highlight-card" href="./ia-sem-complicacao/" style="text-decoration:none;color:inherit"><i class="fas fa-play-circle" aria-hidden="true"></i><h4>19h · IA sem complicação</h4><p data-i18n="grade_19h">Vídeo curto para usar IA no trabalho</p></a>
             </div>
         </div>
     </section>
@@ -1353,6 +1370,15 @@
                 <p data-i18n="exp_desc">Trajetória construída na interseção entre tecnologia, saúde e gestão.</p>
             </div>
             <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date" data-i18n="exp0_date">2020 – hoje</span>
+                        <h3 data-i18n="exp0_title">Atuação atual: tecnologia, dados e IA em saúde</h3>
+                        <div class="org" data-i18n="exp0_org">Liderança executiva de tecnologia (CTO) · produtos de dados · consultoria e docência</div>
+                        <p data-i18n="exp0_desc">Desde 2020, atuo na intersecção entre Ciência da Computação, gestão de produtos de dados e inovação em saúde: liderança executiva de tecnologia, arquiteturas analíticas e de BI, modelagem preditiva e produtos de dados escaláveis para eficiência operacional e gestão de indicadores complexos — com governança, segurança e alta disponibilidade. É dessa prática, somada à pesquisa, que nascem as séries diárias e a consultoria em IA para saúde.</p>
+                    </div>
+                </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
@@ -1687,6 +1713,56 @@
         </div>
     </section>
 
+    <section id="captura" style="padding:56px 0">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Resumo semanal</span>
+                <h2>Receba as séries no seu e-mail</h2>
+                <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+            </div>
+            <div style="max-width:640px;margin:0 auto">
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92}
+.captura-consent input{margin-top:3px}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="home" data-endpoint="" method="post">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+            </div>
+        </div>
+    </section>
+
     <div class="container">
 <!-- Compartilhar -->
 <style>
@@ -1794,9 +1870,10 @@
                 nav_contact: "Contato",
                 hero_badge: "Disponível para consultoria e pesquisa",
                 hero_title: "José Carlos<br><span>Serufo Filho</span>",
-                hero_subtitle: "Professor · Pesquisador · Desenvolvedor com foco em Inteligência Artificial e Informática em Saúde",
+                hero_subtitle: "IA na saúde, sem complicação: séries diárias gratuitas, consultoria e aulas de quem é professor, pesquisador e desenvolvedor em Inteligência Artificial e Informática em Saúde.",
                 hero_btn_consultoria: "Consultoria em IA para saúde",
                 hero_btn_ia: "IA sem complicação",
+                grade_badge: "Todos os dias", grade_title: "Hoje na grade", grade_desc: "Conteúdo gratuito sobre IA, em quatro horários — escolha o seu e volte amanhã.", grade_8h: "Carrossel diário de IA na saúde e tecnologia", grade_11h: "A série técnica, para quem constrói", grade_14h: "As profissões que a IA está criando", grade_19h: "Vídeo curto para usar IA no trabalho",
                 stat_years: "Anos em tecnologia",
                 stat_phd: "Doutorado UFMG",
                 stat_focus: "Foco principal",
@@ -1825,6 +1902,7 @@
                 skill_nn: "Redes Neurais",
                 skill_da: "Análise de Dados",
                 exp_badge: "Experiência",
+                exp0_date: "2020 – hoje", exp0_title: "Atuação atual: tecnologia, dados e IA em saúde", exp0_org: "Liderança executiva de tecnologia (CTO) · produtos de dados · consultoria e docência", exp0_desc: "Desde 2020, atuo na intersecção entre Ciência da Computação, gestão de produtos de dados e inovação em saúde: liderança executiva de tecnologia, arquiteturas analíticas e de BI, modelagem preditiva e produtos de dados escaláveis para eficiência operacional e gestão de indicadores complexos — com governança, segurança e alta disponibilidade. É dessa prática, somada à pesquisa, que nascem as séries diárias e a consultoria em IA para saúde.",
                 exp_title: "Experiência Profissional",
                 exp_desc: "Trajetória construída na interseção entre tecnologia, saúde e gestão.",
                 exp1_title: "Professor",
@@ -1901,9 +1979,10 @@
                 nav_contact: "Contact",
                 hero_badge: "Available for consulting and research",
                 hero_title: "José Carlos<br><span>Serufo Filho</span>",
-                hero_subtitle: "Professor · Researcher · Developer focused on Artificial Intelligence and Health Informatics",
+                hero_subtitle: "AI in health, without the complications: free daily series, consulting and classes from a professor, researcher and developer in Artificial Intelligence and Health Informatics.",
                 hero_btn_consultoria: "AI consulting for health",
                 hero_btn_ia: "AI without the complications",
+                grade_badge: "Every day", grade_title: "Today's lineup", grade_desc: "Free AI content at four times a day — pick yours and come back tomorrow.", grade_8h: "Daily carousel on AI in health and technology", grade_11h: "The technical series, for builders", grade_14h: "The jobs AI is creating", grade_19h: "Short video to use AI at work",
                 stat_years: "Years in technology",
                 stat_phd: "PhD UFMG",
                 stat_focus: "Main focus",
@@ -1932,6 +2011,7 @@
                 skill_nn: "Neural Networks",
                 skill_da: "Data Analysis",
                 exp_badge: "Experience",
+                exp0_date: "2020 – present", exp0_title: "Current work: technology, data and AI in health", exp0_org: "Executive technology leadership (CTO) · data products · consulting and teaching", exp0_desc: "Since 2020 I have worked at the intersection of Computer Science, data product management and health innovation: executive technology leadership, analytics and BI architectures, predictive modeling and scalable data products for operational efficiency and complex indicator management — with governance, security and high availability. The daily series and the AI consulting for health grow out of this practice, combined with research.",
                 exp_title: "Professional Experience",
                 exp_desc: "A career built at the intersection of technology, health and management.",
                 exp1_title: "Professor",

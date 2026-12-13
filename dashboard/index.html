@@ -116,6 +116,21 @@
   .barra-trilho{grid-column:1/-1;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}
   .barra-preenchida{height:100%;border-radius:999px;background:linear-gradient(120deg,var(--blue),var(--violet))}
   .coleta{color:var(--text-muted);font-size:.92rem;font-weight:500;margin-top:14px}
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;border-bottom:2px solid var(--border);padding-bottom:0}
+  .aba{appearance:none;background:transparent;border:1px solid transparent;border-bottom:none;
+    color:var(--text-muted);font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;
+    padding:12px 22px;border-radius:12px 12px 0 0;cursor:pointer;min-height:48px;transition:var(--transition)}
+  .aba:hover{color:var(--text)}
+  .aba[aria-selected="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;
+    border-color:var(--border);box-shadow:var(--shadow)}
+  .aba:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+  .painel-aba[hidden]{display:none}
+  .painel-aba section:first-child{margin-top:36px}
+  #painel-looker .looker-moldura{padding:8px}
+  #painel-looker .looker-moldura iframe{height:clamp(620px,84vh,980px)}
+  @media(max-width:640px){.abas{gap:6px}.aba{flex:1 1 0;padding:12px 8px;font-size:1rem;text-align:center}
+    #painel-looker .looker-moldura{padding:4px}
+    #painel-looker .looker-moldura iframe{height:clamp(600px,86vh,900px)}}
   .looker-moldura{background:var(--card);border:1px solid var(--border);border-radius:16px;
     padding:12px;box-shadow:var(--shadow);overflow:hidden}
   .looker-moldura iframe{display:block;width:100%;height:clamp(540px,76vh,780px);
@@ -192,6 +207,12 @@
     <p>Os números mais recentes do serufo.github.io, coletados pelo Google Analytics 4 e pelo Microsoft Clarity e atualizados automaticamente nesta página — com atalhos para os painéis completos logo abaixo.</p>
   </div>
 
+  <div class="abas" role="tablist" aria-label="Visões do dashboard">
+    <button type="button" class="aba" role="tab" id="aba-resumo" aria-selected="true" aria-controls="painel-resumo">Resumo</button>
+    <button type="button" class="aba" role="tab" id="aba-looker" aria-selected="false" aria-controls="painel-looker" tabindex="-1">Looker Studio</button>
+  </div>
+
+  <div class="painel-aba" id="painel-resumo" role="tabpanel" aria-labelledby="aba-resumo">
   <section id="ultimos-numeros">
     <h2>Últimos números</h2>
     <p class="intro" id="periodo-dados">Carregando os dados mais recentes…</p>
@@ -221,13 +242,6 @@
     <p class="coleta" id="coleta"></p>
   </section>
 
-  <section id="tempo-real-looker">
-    <h2>Tempo real — Looker Studio</h2>
-    <p class="intro">Relatório do Google Analytics 4 incorporado direto nesta página, atualizado pelo próprio Looker Studio. Role dentro do quadro para ver todas as páginas e métricas do relatório.</p>
-    <div class="looker-moldura">
-      <iframe width="600" height="450" src="https://datastudio.google.com/embed/reporting/b218a064-d4ab-4999-bb84-59d10f31c826/page/qEUFG" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Relatório de acessos do site no Looker Studio" loading="lazy"></iframe>
-    </div>
-  </section>
 
   <section>
     <h2>Painéis completos</h2>
@@ -261,9 +275,21 @@
   <section>
     <div class="sobre">
       <h2>O que observar</h2>
-      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Os cartões de “Últimos números” são atualizados automaticamente a partir de um arquivo de dados publicado junto com o site, sem expor nenhuma chave de acesso; o relatório do Looker Studio acima se atualiza direto da fonte do GA4.</p>
+      <p class="intro" style="margin-bottom:0">O funil que importa: visita → página de consultoria → clique em e-mail ou LinkedIn. Os eventos <strong>clique_consultoria</strong> e <strong>clique_email</strong> no GA4 medem exatamente isso. Os cartões de “Últimos números” são atualizados automaticamente a partir de um arquivo de dados publicado junto com o site, sem expor nenhuma chave de acesso; o relatório na aba Looker Studio se atualiza direto da fonte do GA4.</p>
     </div>
   </section>
+
+  </div>
+
+  <div class="painel-aba" id="painel-looker" role="tabpanel" aria-labelledby="aba-looker" hidden>
+  <section id="tempo-real-looker">
+    <h2>Tempo real — Looker Studio</h2>
+    <p class="intro">Relatório do Google Analytics 4 incorporado direto nesta página, atualizado pelo próprio Looker Studio. Role dentro do quadro para ver todas as páginas e métricas do relatório.</p>
+    <div class="looker-moldura">
+      <iframe width="600" height="450" src="https://datastudio.google.com/embed/reporting/b218a064-d4ab-4999-bb84-59d10f31c826/page/qEUFG" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Relatório de acessos do site no Looker Studio" loading="lazy"></iframe>
+    </div>
+  </section>
+  </div>
 </main>
 <footer>
   Serufo · Dashboard de telemetria · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
@@ -365,6 +391,37 @@
     .catch(function(){
       document.getElementById('periodo-dados').textContent = 'Não foi possível carregar os números agora — use os painéis completos abaixo.';
     });
+})();
+</script>
+<script>
+(function(){
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.aba[role="tab"]'));
+  function ativar(aba, atualizarHash){
+    abas.forEach(function(a){
+      var ativa = a === aba;
+      a.setAttribute('aria-selected', String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    if(atualizarHash){
+      var hash = aba.id === 'aba-looker' ? '#looker' : '#resumo';
+      if(location.hash !== hash) history.replaceState(null, '', hash);
+    }
+  }
+  function pelaHash(){
+    ativar(document.getElementById(location.hash === '#looker' ? 'aba-looker' : 'aba-resumo'), false);
+  }
+  abas.forEach(function(aba, i){
+    aba.addEventListener('click', function(){ ativar(aba, true); });
+    aba.addEventListener('keydown', function(e){
+      var destino = null;
+      if(e.key === 'ArrowRight') destino = abas[(i + 1) % abas.length];
+      if(e.key === 'ArrowLeft') destino = abas[(i - 1 + abas.length) % abas.length];
+      if(destino){ e.preventDefault(); ativar(destino, true); destino.focus(); }
+    });
+  });
+  window.addEventListener('hashchange', pelaHash);
+  pelaHash();
 })();
 </script>
 </body>

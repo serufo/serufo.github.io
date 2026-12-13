@@ -160,6 +160,29 @@
   .acompanhe .btn{display:inline-block;background:#fff;color:var(--primary);font-weight:700;border-radius:999px;padding:10px 20px}
   .acompanhe .btn:hover{text-decoration:none;opacity:.92}
   .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
 </style>
 </head>
@@ -647,6 +670,53 @@ document.querySelectorAll('.carrossel').forEach(function(c) {
   });
   atualizar();
 });
+</script>
+
+<script>
+(function(){
+  var lb=document.createElement('div'); lb.className='lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); lb.setAttribute('aria-label','Slides em tela cheia');
+  lb.innerHTML='<div class="lightbox-topo"><span class="lightbox-titulo"></span><span class="lightbox-contador"></span><button type="button" class="lightbox-fechar" aria-label="Fechar">&times;</button></div><div class="lightbox-trilho"></div><button type="button" class="lightbox-seta ant" aria-label="Slide anterior">&lsaquo;</button><button type="button" class="lightbox-seta prox" aria-label="Próximo slide">&rsaquo;</button>';
+  document.body.appendChild(lb);
+  var trilho=lb.querySelector('.lightbox-trilho'), titulo=lb.querySelector('.lightbox-titulo'),
+      contador=lb.querySelector('.lightbox-contador'), fechar=lb.querySelector('.lightbox-fechar'),
+      ant=lb.querySelector('.ant'), prox=lb.querySelector('.prox'), imgs=[];
+  function passo(){ return imgs.length? imgs[0].offsetWidth+16 : 1; }
+  function atual(){ return Math.round(trilho.scrollLeft/passo()); }
+  function ir(i){ i=Math.max(0,Math.min(imgs.length-1,i)); trilho.scrollTo({left:i*passo(),behavior:'smooth'}); }
+  function atualizar(){ var i=atual(); contador.textContent=(i+1)+'/'+imgs.length; ant.disabled=i===0; prox.disabled=i===imgs.length-1; }
+  trilho.addEventListener('scroll',function(){requestAnimationFrame(atualizar);},{passive:true});
+  ant.addEventListener('click',function(){ir(atual()-1);});
+  prox.addEventListener('click',function(){ir(atual()+1);});
+  function fecharLb(){ lb.classList.remove('aberto'); document.body.style.overflow=''; if(document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
+  fechar.addEventListener('click',fecharLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===trilho) fecharLb(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('aberto')) return;
+    if(e.key==='Escape') fecharLb();
+    else if(e.key==='ArrowRight') ir(atual()+1);
+    else if(e.key==='ArrowLeft') ir(atual()-1);
+  });
+  var arr=false,x0=0,s0=0;
+  trilho.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse')return; arr=true;x0=e.clientX;s0=trilho.scrollLeft; });
+  window.addEventListener('pointermove',function(e){ if(arr) trilho.scrollLeft=s0-(e.clientX-x0); });
+  window.addEventListener('pointerup',function(){ if(arr){arr=false;ir(atual());} });
+  document.querySelectorAll('.carrossel').forEach(function(c){
+    var slides=c.querySelectorAll('.trilho img');
+    var ep=c.closest('.episodio'); var h=ep?ep.querySelector('h3'):null;
+    slides.forEach(function(img,idx){
+      img.addEventListener('click',function(){
+        titulo.textContent=h?h.textContent:'';
+        trilho.innerHTML='';
+        imgs=Array.prototype.map.call(slides,function(s2){
+          var im=document.createElement('img'); im.src=s2.src; im.alt=s2.alt; trilho.appendChild(im); return im;
+        });
+        lb.classList.add('aberto'); document.body.style.overflow='hidden';
+        requestAnimationFrame(function(){ trilho.scrollLeft=idx*passo(); atualizar(); });
+        if(lb.requestFullscreen) lb.requestFullscreen().catch(function(){});
+      });
+    });
+  });
+})();
 </script>
 <footer>
   Serufo · Séries de carrosséis · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>

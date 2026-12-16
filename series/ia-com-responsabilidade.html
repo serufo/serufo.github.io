@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA resume o artigo em segundos. Quem assina o trabalho continua sendo você.</p>
+        <p>Este guia para pesquisadores separa o que a ferramenta faz bem — resumir, organizar ideias, revisar textos, sugerir hipóteses, estruturar projetos — do que ela não faz: ela pode errar com confiança, inventar referências e não decide a verdade por você.</p>
+        <p>Três regras sustentam o uso responsável: perguntar bem, com objetivo, contexto e formato; verificar sempre na fonte, porque sem fonte não se usa; e proteger os dados, nunca colando na IA informações de pacientes, inéditas ou identificáveis. IA é parceira, não autora.</p>
+        <p>Qual dessas três regras é a mais difícil de cumprir na sua rotina de pesquisa?</p>
+        <p>IA com Responsabilidade • Episódio 1<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #IAresponsavel #PesquisaCientifica #IntegridadeCientifica #PosGraduacao #EscritaAcademica #EticaNaPesquisa</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00b8a9" id="ep2">
       <div class="num">EPISÓDIO 2</div>
@@ -284,6 +305,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA explica o termo difícil em segundos. Diagnosticar você, ela não faz.</p>
+        <p>Na saúde, a ferramenta ajuda a resumir artigos, organizar estudos, explicar termos e apoiar a educação em saúde. Mas ela não examina ninguém: não diagnostica, não prescreve e não decide tratamento — sintomas, exames e dúvidas de saúde pedem um profissional.</p>
+        <p>As regras do episódio são diretas: nunca usar a IA para se diagnosticar, proteger os dados (prontuários e exames são dados sensíveis, protegidos pela LGPD) e verificar com quem entende, em fontes confiáveis e orientações oficiais. IA é apoio para aprender, não para decidir sozinho.</p>
+        <p>Você já usou IA para entender um exame ou um termo médico? Conferiu depois com um profissional?</p>
+        <p>IA com Responsabilidade • Episódio 2<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #IAnasaude #IAresponsavel #SaudeDigital #LGPD #EducacaoEmSaude #SegurancaDoPaciente</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00b8a9" id="ep3">
       <div class="num">EPISÓDIO 3</div>
@@ -312,6 +344,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Resposta confiante não é resposta verdadeira — a IA pode inventar sem hesitar.</p>
+        <p>Esse fenômeno tem nome: alucinação. Os sinais de alerta costumam ser justamente os detalhes que parecem mais convincentes — números exatos, citações perfeitas e referências que, ao conferir, simplesmente não existem.</p>
+        <p>O episódio propõe um ritual simples de checagem: buscar a fonte original e conferir a data, cruzar a informação em mais de uma fonte confiável e verificar dados e referências um por um — autores, datas, links e citações. Verificar não é etapa extra; é parte do uso.</p>
+        <p>Você já encontrou uma referência inventada numa resposta de IA? Como descobriu?</p>
+        <p>IA com Responsabilidade • Episódio 3<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #IAresponsavel #ChecagemDeFatos #Alucinacao #FactChecking #PesquisaCientifica #EducacaoDigital</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00b8a9" id="ep4">
       <div class="num">EPISÓDIO 4</div>
@@ -340,6 +383,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA ajuda a escrever. Quem responde pelo texto é quem assina.</p>
+        <p>Fechando a série, o episódio trata de ética e autoria: apresentar texto da IA como se fosse só seu é plágio, e a saída não é esconder o uso — é declarar para quê a ferramenta foi usada, seja revisão, resumo ou organização.</p>
+        <p>Completam o guia revisar tudo antes de publicar (se não concorda, não publique) e respeitar autores e dados, sem usar a IA para copiar obras, fotos ou vozes de outras pessoas. Em pesquisa, saúde, fatos e autoria, a IA é parceira — a decisão é sua.</p>
+        <p>Na sua área, declarar o uso de IA já é prática comum ou ainda gera constrangimento?</p>
+        <p>IA com Responsabilidade • Episódio 4<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #IAresponsavel #Etica #Autoria #Plagio #IntegridadeCientifica #EscritaAcademica</p>
+        </div>
+      </details>
     </article>
   <section class="acompanhe" id="captura">
     <h2>Não perca o próximo episódio</h2>

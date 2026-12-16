@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Se IA na saúde, para você, é só abrir um chatbot, este episódio muda o mapa.</p>
+        <p>O ponto de partida da série é desfazer esse equívoco: um modelo de linguagem não tem cognição clínica, ele trabalha com estatística e previsão de padrões. Tratar a conversa como se fosse o todo esconde onde a transformação realmente acontece.</p>
+        <p>Ela está em três frentes que o carrossel detalha com exemplos: modelos que antecipam eventos, visão computacional que enxerga o que o olho demora a ver e automação que vai do centro cirúrgico à gestão do hospital. O chatbot, nessa leitura, é só a porta de entrada — o que importa é a arquitetura de contexto por trás dele.</p>
+        <p>Na sua área, qual dessas três frentes já aparece no dia a dia — e qual ainda é só promessa?</p>
+        <p>Engenharia de Contexto • Episódio 1<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #IAnasaude #EngenhariaDeContexto #SaudeDigital #ModelosPreditivos #VisaoComputacional #InovacaoEmSaude</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00c8b4" id="ep2">
       <div class="num">EPISÓDIO 2</div>
@@ -284,6 +305,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA não entende o infarto. Ela calcula distâncias.</p>
+        <p>Antes de responder qualquer coisa, o modelo destrói o seu texto: quebra as palavras em tokens e transforma cada pedaço em coordenadas num espaço de milhares de dimensões. É nesse espaço que proximidade vira significado — e é por isso que termos clínicos próximos entre si tendem a aparecer juntos na resposta.</p>
+        <p>O alerta prático do episódio é o prontuário longo jogado de uma vez na ferramenta: sem estrutura, a atenção se dilui e uma comorbidade registrada no começo pode simplesmente sumir quando o modelo sugere uma conduta no fim. Quem arquiteta o contexto delimita o espaço onde a resposta pode nascer.</p>
+        <p>Você já viu a IA “esquecer” uma informação importante de um documento longo que você enviou?</p>
+        <p>Engenharia de Contexto • Episódio 2<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #EngenhariaDeContexto #Tokenizacao #Embeddings #LLM #IAnasaude #PromptEngineering</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00c8b4" id="ep3">
       <div class="num">EPISÓDIO 3</div>
@@ -312,6 +344,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>“Por favor, IA” não melhora a resposta. Configuração, sim.</p>
+        <p>Tratar o prompt como um pedido a um colega consciente é um viés antropomórfico: abre um espaço enorme de rotas possíveis e convida respostas genéricas e alucinações. Arquitetar o prompt é o movimento contrário — construir um ambiente com restrições precisas para que a sequência certa de tokens seja a conclusão viável.</p>
+        <p>O episódio mostra ainda a armadilha do “não”: proibir algo injeta justamente esse algo no espaço vetorial. Em vez de proibir, delimite pelo positivo — escopo, papel, diretrizes de saída, template e dados do caso. Com estrutura, o dado ausente vira “não avaliado”, em vez de achado inventado.</p>
+        <p>Nos seus prompts, você costuma pedir ou configurar? O que muda quando você define escopo e formato antes?</p>
+        <p>Engenharia de Contexto • Episódio 3<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #EngenhariaDeContexto #PromptEngineering #LLM #IAnasaude #EngenhariaDePrompt #SaudeDigital</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00c8b4" id="ep4">
       <div class="num">EPISÓDIO 4</div>
@@ -340,6 +383,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA não lê da esquerda para a direita. Ela olha tudo de uma vez.</p>
+        <p>É a auto-atenção, mecanismo central do Transformer desde “Attention Is All You Need” (2017): cada palavra do prompt é pesada em relação a todas as outras, mapeando dependências e desfazendo ambiguidades sem gargalo sequencial.</p>
+        <p>A analogia clínica do episódio ajuda a fixar: assim como o médico foca no conjunto “dor torácica + irradiação + sudorese”, o modelo correlaciona os sinais do texto. Na prática, isso significa que jargões precisos ancoram a resposta no lugar certo — quem arquiteta o contexto escolhe o que a máquina escuta.</p>
+        <p>Você já percebeu como uma única palavra bem escolhida muda completamente a resposta da IA?</p>
+        <p>Engenharia de Contexto • Episódio 4<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #EngenhariaDeContexto #Transformer #SelfAttention #LLM #IAnasaude #DeepLearning</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00c8b4" id="ep5">
       <div class="num">EPISÓDIO 5</div>
@@ -368,6 +422,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Caso vago, resposta vaga: sem escopo, qualquer saída é estatisticamente viável.</p>
+        <p>Ancorar o escopo é uma poda probabilística — como fechar um diagnóstico diferencial que, aberto demais, vai de ansiedade a feocromocitoma. Quanto menos rotas possíveis, menos espaço para o erro nascer.</p>
+        <p>O episódio aprofunda dois cuidados: dizer o que fazer, em vez de proibir (o “não” atrai justamente o que você quer evitar), e tratar a temperatura como conduta — baixa para seguir o protocolo à risca, alta apenas sabendo que a liberdade extra vem com risco de inventar.</p>
+        <p>Quando você usa IA, costuma delimitar a fonte e o formato da resposta — ou deixa o modelo escolher o caminho?</p>
+        <p>Engenharia de Contexto • Episódio 5<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #EngenhariaDeContexto #PromptEngineering #LLM #IAnasaude #SegurancaEmIA #SaudeDigital</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#00c8b4" id="ep6">
       <div class="num">EPISÓDIO 6</div>
@@ -396,6 +461,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A IA é otimista por construção. O ceticismo precisa ser seu.</p>
+        <p>Dois gargalos de confiabilidade estão no centro deste episódio: o otimismo tóxico, em que o modelo subestima riscos e assume cenários favoráveis demais, e o raciocínio linear, em que ele não volta atrás para reavaliar os passos que já deu — o que dificulta a autocorreção.</p>
+        <p>A defesa proposta é clínica na forma: assim como o médico evolui o paciente em vez de saltar dos sintomas para a alta, force a IA a externalizar o raciocínio antes da resposta final. E valide fora do modelo, com fontes e protocolos, porque segurança não se delega.</p>
+        <p>Você já pegou a IA minimizando um risco importante numa análise? Como percebeu?</p>
+        <p>Engenharia de Contexto • Episódio 6<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #EngenhariaDeContexto #LLM #IAnasaude #SegurancaEmIA #Validacao #SaudeDigital</p>
+        </div>
+      </details>
     </article>
   <section>
     <h2>Próximos episódios</h2>

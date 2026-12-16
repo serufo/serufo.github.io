@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>A pergunta não é só quais profissões somem — é quais cargos nascem.</p>
+        <p>Enquanto o debate foca nas profissões que podem desaparecer, dentro das empresas o movimento mais concreto é outro: cargos novos dedicados a implementar, gerir, avaliar e governar a IA. Como a tecnologia assume parte da execução, sobra para as pessoas definir o trabalho, organizar o conhecimento da empresa, supervisionar resultados e decidir com critério.</p>
+        <p>Implementar IA deixa de ser só da área de tecnologia: as áreas de negócio passam a definir aplicações e avaliar resultados, e quem teve tarefas automatizadas pode migrar para essas funções. Um gestor comercial, por exemplo, pode liderar vendedores e agentes que prospectam clientes — a capacidade da equipe passa a ser medida em pessoas e computação, com cargos novos do operacional ao executivo.</p>
+        <p>Nem todo cargo fica: algumas funções somem, são absorvidas ou viram competência de todo mundo. Apostar só no título da moda é arriscado; a habilidade fica.</p>
+        <p>Na sua área, qual cargo novo a IA já está criando?</p>
+        <p>Novos cargos da IA • Episódio 1<br>Fonte: reportagem da Exame.<br>serufo@ufmg.br • serufo.github.io<br>#IA #InteligenciaArtificial #Carreira #FuturoDoTrabalho #Gestao #NovosCargos #Trabalho</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f59e0b" id="ep2">
       <div class="num">EPISÓDIO 2</div>
@@ -284,6 +305,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>De 26% para 76% em um ano: o Chief AI Officer virou maioria nas grandes empresas.</p>
+        <p>O CAIO comanda a estratégia de IA da empresa, é o elo entre o negócio e a tecnologia e responde direto ao CEO ou ao conselho. Pesquisa da IBM com 2 mil CEOs em 33 países, em maio de 2026, mostra 76% já com um CAIO — em 2025, eram só 26%. A pauta de IA subiu para o topo da hierarquia.</p>
+        <p>Heineken, Nike, WPP e CVS estão entre as empresas citadas, em indústria, varejo, mídia e saúde: não é moda de um setor só, é movimento amplo. Na prática, o CAIO escolhe onde a IA entra primeiro, alinha tecnologia às metas do negócio e presta contas do retorno.</p>
+        <p>Mas título não é estratégia: criar o cargo sem orçamento vira enfeite no organograma, sem autoridade sobre dados e processos ele não entrega, e sem medir resultado ninguém sabe se funcionou.</p>
+        <p>Sua empresa já tem alguém respondendo pela IA?</p>
+        <p>Novos cargos da IA • Episódio 2<br>Fonte: reportagem da Exame.<br>serufo@ufmg.br • serufo.github.io<br>#IA #InteligenciaArtificial #CAIO #ChiefAIOfficer #Lideranca #Gestao #Estrategia</p>
+        </div>
+      </details>
     </article>
   <section>
     <h2>Próximos episódios</h2>

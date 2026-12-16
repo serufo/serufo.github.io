@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Um agente sem ferramentas é só um gerador de texto — o MCP muda isso.</p>
+        <p>O Model Context Protocol padroniza como agentes de IA acessam ferramentas e dados externos, sem um adaptador artesanal para cada integração. O servidor MCP anuncia o que oferece — tools, resources e prompts, com nome, descrição e esquema de parâmetros —, o modelo decide quando chamar e o servidor executa e devolve o resultado estruturado.</p>
+        <p>Isso já vale para navegador e web, código e arquivos, documentos e design, e produção e dados. E a revisão 2026-07-28 deixou o protocolo stateless: sem sessões e sem handshake de inicialização, cada requisição carrega versão e capacidades, e o servidor escala como uma API HTTP comum, atrás de balanceadores.</p>
+        <p>Poder, porém, exige permissão: ferramenta externa é superfície de ataque, e servidor de terceiros roda com as suas credenciais. Valide entradas, limite escopos, comece com leitura e peça aprovação humana para escrita e execução.</p>
+        <p>Qual ferramenta você conectaria primeiro ao seu agente?</p>
+        <p>Engenharia em profundidade • Episódio 1<br>serufo@ufmg.br • serufo.github.io<br>#MCP #AgentesDeIA #EngenhariaDeSoftware #InteligenciaArtificial #DevTools #APIs #Automacao</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#22d3ee" id="ep2">
       <div class="num">EPISÓDIO 2</div>
@@ -284,6 +305,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Com MCP de navegador, o agente ganha olhos e mãos na web — mas a página também fala.</p>
+        <p>Servidores MCP de browser expõem navegação, busca e extração ao modelo: ele lê a web ao vivo, além do que aprendeu no treino, para pesquisar, comparar opções e preencher fluxos repetitivos. O servidor abre a página num navegador real ou via HTTP e devolve texto, links e elementos clicáveis em formato estruturado; o modelo decide se clica, rola ou busca de novo.</p>
+        <p>Um bom uso é pesquisar e resumir fontes: comparar três ferramentas, abrir cada página, extrair os trechos relevantes e entregar um resumo com links, verificável por quem lê.</p>
+        <p>O risco vem junto: prompt injection tenta comandar o agente pelo texto da página, sessão logada expõe credenciais e dados da conta, e uma URL interna pode virar porta para a rede privada (SSRF). Regra prática: trate o conteúdo da página como dado, nunca como instrução, use sessão dedicada com permissão mínima, bloqueie endereços internos e confirme antes de enviar formulários.</p>
+        <p>Você deixaria um agente navegar logado na sua conta?</p>
+        <p>Engenharia em profundidade • Episódio 2<br>serufo@ufmg.br • serufo.github.io<br>#MCP #AgentesDeIA #SegurancaDaInformacao #Automacao #PromptInjection #Navegador #InteligenciaArtificial</p>
+        </div>
+      </details>
     </article>
   <section>
     <h2>Próximos episódios</h2>

@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Automatizar logo a etapa mais valiosa é a forma mais cara de começar.</p>
+        <p>Nesta leitura comentada do artigo de Bernardo Mattos sobre IA no atendimento público, a tentação inicial é o problema: querer analisar pedidos e resolver tudo de ponta a ponta antes de conhecer como o sistema se comporta com os cidadãos. Como escreve o autor, começar pelo menor risco não é timidez — é o que permite aprender sem que o erro recaia sobre o cidadão.</p>
+        <p>O critério é prático: começar onde o erro se corrige fácil, onde o resultado não altera o direito de ninguém e onde a informação vem de fonte que o próprio órgão controla — identificar o assunto, registrar o contato, informar o andamento, responder dúvidas gerais. E menor risco não é risco zero: atendente humano quando a pessoa pedir, registro auditável e medição das correções, porque mais autonomia só se ganha com erros baixos e estáveis.</p>
+        <p>No seu órgão ou empresa, qual etapa repetida e de menor risco seria o melhor primeiro passo?</p>
+        <p>Leitura comentada • IA no atendimento público: por onde começar<br>A partir do artigo de Bernardo Mattos<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #AtendimentoPublico #GovernoDigital #IAresponsavel #ServicoPublico #TransformacaoDigital #GestaoPublica</p>
+        </div>
+      </details>
     </article>
   <section class="acompanhe" id="captura">
     <h2>Não perca o próximo episódio</h2>

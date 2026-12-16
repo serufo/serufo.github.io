@@ -11,13 +11,14 @@ A aba de cada série vem de TEMAS (slug -> tema); série nova: adicione o slug
 em TEMAS. Quando uma série de FUTURAS estrear, mova-a para SERIES com os
 episódios publicados e deixe os restantes em PROXIMOS — a aba continua a mesma.
 """
-import base64, html, io, os
+import base64, html, io, json, os
 from urllib.parse import quote
 from datetime import date, timedelta
 from PIL import Image
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
+HORARIOS = {"engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -26,7 +27,9 @@ SERIES = [
      [(1, "IA na saúde vai além do chatbot", "serie-engenharia-contexto/carrossel-1", "dez/2026"),
       (2, "A máquina não lê palavras, lê vetores", "serie-engenharia-contexto/carrossel-2", "dez/2026"),
       (3, "Prompt não é pedido, é configuração", "serie-engenharia-contexto/carrossel-3", "dez/2026"),
-      (4, "Auto-atenção: o coração da IA", "serie-engenharia-contexto/carrossel-4", "dez/2026")]),
+      (4, "Auto-atenção: o coração da IA", "serie-engenharia-contexto/carrossel-4", "dez/2026"),
+      (5, "Ancoragem de escopo — e a armadilha do \"não\"", "serie-engenharia-contexto/carrossel-5", "dez/2026"),
+      (6, "Otimismo tóxico e raciocínio linear", "serie-engenharia-contexto/carrossel-6", "dez/2026")]),
     ("ia-com-responsabilidade", "IA com Responsabilidade", "#00b8a9",
      "Guias práticos para usar IA sem atalhos perigosos: pesquisa, saúde, checagem e autoria.",
      [(1, "IA na pesquisa: use com responsabilidade", "serie-ia-responsavel/carrossel-1", "dez/2026"),
@@ -47,6 +50,27 @@ SERIES = [
       (10, "Evals", "serie-agentes-conceitos/carrossel-10", "dez/2026"),
       (11, "Guardrails", "serie-agentes-conceitos/carrossel-11", "dez/2026"),
       (12, "Prompt caching", "serie-agentes-conceitos/carrossel-12", "dez/2026")]),
+    ("engenharia-em-profundidade", "Engenharia em profundidade", "#22d3ee",
+     "A série técnica, para quem busca novidade: MCP e as ferramentas dos agentes, "
+     "estratégias de implantação (blue-green, canary, rolling), os padrões de sistemas "
+     "distribuídos e, no fechamento, como avaliar um agente de IA por dentro. Um episódio "
+     "por dia às 11h, carrossel e vídeo, destrinchando cada tema com exemplo e armadilhas.",
+     [(1, "MCP: ferramentas para agentes", "serie-engenharia-profundidade/episodio-01", "dez/2026"),
+      (2, "MCP: navegador e web", "serie-engenharia-profundidade/episodio-02", "dez/2026")]),
+    ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
+     "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
+     "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
+     "o que fazem e por que as empresas estão contratando. Série diária às 14h, a partir de "
+     "reportagem da Exame, com crédito à fonte.",
+     [(1, "Cargos nascem, não só somem", "serie-novos-cargos-ia/episodio-01", "dez/2026"),
+      (2, "Chief AI Officer: 76% já têm", "serie-novos-cargos-ia/episodio-02", "dez/2026")]),
+    ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
+     "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
+     "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
+     "clínico, material educativo e apoio à decisão antes de assinar. Base no material do "
+     "curso “Introdução à Inteligência Artificial aplicada à saúde” da Fiocruz, com crédito "
+     "à fonte. Um episódio por dia às 17h, carrossel e vídeo.",
+     [(1, "Passo zero eliminatório: o que nunca colar no chat", "serie-antes-de-assinar/episodio-01", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026")]),
@@ -55,9 +79,53 @@ SERIES = [
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
+    "antes-de-assinar": [
+        (2, "Identificação indireta: idade, zona e condição rara", "16/12/2026"),
+        (3, "Foto de laudo: tarja não basta", "17/12/2026"),
+        (4, "Por onde começar a conferência: o maior dano primeiro", "18/12/2026"),
+        (5, "Transcrição de exames: item a item contra o laudo", "19/12/2026"),
+        (6, "Documento clínico: o que faltou importa mais", "20/12/2026"),
+        (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "21/12/2026"),
+        (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "22/12/2026"),
+    ],
+    "novos-cargos-da-ia": [
+        (3, "CAIO, CIO, CTO ou Head of AI?", "16/12/2026"),
+        (4, "O modelo operacional vai mudar", "17/12/2026"),
+        (5, "Descentralizar a IA", "18/12/2026"),
+        (6, "Engenheiro de Prompt", "19/12/2026"),
+        (7, "Guardrails: limites da IA", "20/12/2026"),
+        (8, "Engenharia de Contexto", "21/12/2026"),
+        (9, "Tokens: a conta da IA", "22/12/2026"),
+        (10, "Engenheiro de AI Evals", "23/12/2026"),
+        (11, "Forward Deployed Engineer", "24/12/2026"),
+        (12, "Agentes de IA no organograma", "25/12/2026"),
+        (13, "AI Workforce Manager", "26/12/2026"),
+        (14, "Agent Operations e AI Agent Specialist", "27/12/2026"),
+        (15, "Permissões, indicadores e custo dos agentes", "28/12/2026"),
+        (16, "Incidentes de IA: os 36%", "29/12/2026"),
+        (17, "Agentes não autorizados: o risco invisível", "30/12/2026"),
+        (18, "Governança: quem vigia a IA", "31/12/2026"),
+        (19, "Comitês de ética: quem decide?", "01/01/2027"),
+        (20, "Cargo ou competência transversal?", "02/01/2027"),
+    ],
+    "engenharia-em-profundidade": [
+        (3, "MCP: código e arquivos", "16/12/2026"),
+        (4, "MCP: documentos e design", "17/12/2026"),
+        (5, "MCP: produção e dados", "18/12/2026"),
+        (6, "Blue-Green: deploy sem downtime", "19/12/2026"),
+        (7, "Canary: testar em produção, com rede", "20/12/2026"),
+        (8, "Rolling: trocar o avião em voo", "21/12/2026"),
+        (9, "Blue-green, canary ou rolling?", "22/12/2026"),
+        (10, "Replicação e sharding", "23/12/2026"),
+        (11, "Hash consistente", "24/12/2026"),
+        (12, "PubSub: publicar e assinar", "25/12/2026"),
+        (13, "Circuit breaker e retry", "26/12/2026"),
+        (14, "Eleição de líder e quórum", "27/12/2026"),
+        (15, "Saga: transações sem 2PC", "28/12/2026"),
+        (16, "Git revert e o conflito", "29/12/2026"),
+        (17, "Avaliar um agente: o eval harness", "30/12/2026"),
+    ],
     "engenharia-de-contexto": [
-        (5, "Ancoragem de escopo e a armadilha do 'não'", "14/12/2026"),
-        (6, "Otimismo tóxico e raciocínio linear", "15/12/2026"),
         (7, "O prompt arquitetônico na prática clínica", "16/12/2026"),
     ],
 }
@@ -74,6 +142,8 @@ NOTAS = {
 TEMAS = [
     ("saude-dados", "IA na saúde e dados",
      "IA aplicada à saúde, aos dados e ao contexto clínico — com responsabilidade."),
+    ("empresarial", "IA empresarial",
+     "Inovação e empreendedorismo para gestores e empresários: IA que gera resultado, do problema ao retorno."),
     ("engenharia", "Engenharia de IA",
      "A parte técnica: agentes, ferramentas, implantação e sistemas distribuídos."),
     ("carreira", "Carreira e governança",
@@ -86,11 +156,16 @@ TEMA_DA_SERIE = {
     "engenharia-de-contexto": "saude-dados",
     "ia-com-responsabilidade": "saude-dados",
     "o-que-a-ia-aprende-com-os-dados": "saude-dados",
+    "antes-de-assinar": "saude-dados",
+    "ia-que-da-resultado": "empresarial",
+    "ia-responsavel-pesquisa-clinica": "saude-dados",
     "avulsos": "saude-dados",
     "engenharia-em-profundidade": "engenharia",
     "engenharia-de-agentes": "engenharia",
     "do-modelo-ao-agente": "engenharia",
+    "tfm-gradient-boosting": "engenharia",
     "novos-cargos-da-ia": "carreira",
+    "ia-agentica-na-empresa": "carreira",
     "playbook-de-ia": "carreira",
     "revisao-completa-em-ia": "fundamentos",
 }
@@ -98,6 +173,10 @@ TEMA_DA_SERIE = {
 CAPA_FUTURA = {
     "engenharia-em-profundidade": "serie-engenharia-profundidade/episodio-01",
     "novos-cargos-da-ia": "serie-novos-cargos-ia/episodio-01",
+    "antes-de-assinar": "serie-antes-de-assinar/episodio-01",
+    "ia-agentica-na-empresa": "serie-ia-agentica-empresa/episodio-01",
+    "tfm-gradient-boosting": "serie-tfm-gradient-boosting/episodio-01",
+    "ia-responsavel-pesquisa-clinica": "serie-ia-responsavel-pesquisa-clinica/episodio-01",
 }
 
 # Séries futuras (vitrine de expectativa): página própria com proposta, período e
@@ -105,36 +184,76 @@ CAPA_FUTURA = {
 # episódios publicados e deixe os restantes em PROXIMOS.
 # (slug, nome, cor, proposta, estreia, [títulos dos episódios em ordem], horário)
 FUTURAS = [
-    ("engenharia-em-profundidade", "Engenharia em profundidade", "#22d3ee",
-     "A série técnica, para quem busca novidade: MCP e as ferramentas dos agentes, "
-     "estratégias de implantação (blue-green, canary, rolling), os padrões de sistemas "
-     "distribuídos e, no fechamento, como avaliar um agente de IA por dentro. Um episódio "
-     "por dia às 11h, carrossel e vídeo, destrinchando cada tema com exemplo e armadilhas.",
-     date(2026, 12, 14),
-     ["MCP: ferramentas para agentes", "MCP: navegador e web", "MCP: código e arquivos",
-      "MCP: documentos e design", "MCP: produção e dados", "Blue-Green: deploy sem downtime",
-      "Canary: testar em produção, com rede", "Rolling: trocar o avião em voo",
-      "Blue-green, canary ou rolling?", "Replicação e sharding", "Hash consistente",
-      "PubSub: publicar e assinar", "Circuit breaker e retry", "Eleição de líder e quórum",
-      "Saga: transações sem 2PC", "Git revert e o conflito",
-      "Avaliar um agente: o eval harness"],
+    ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
+     "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
+     "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
+     "A estreia é dupla: o episódio 1 explica o processo para gerar resultado (dor, oportunidade, "
+     "modelo de negócio, recursos e roadmap) e o episódio 2 mostra o mesmo processo funcionando "
+     "num caso prático, estilo tutorial. Depois vêm compliance e segredo industrial, treinamento "
+     "de equipe, o mito da IA e os temas que decidem se o projeto se paga. Um episódio por dia "
+     "às 12h30, carrossel e vídeo.",
+     date(2026, 12, 16),
+     ["Processo para gerar resultado: dor, oportunidade, modelo de negócio, recursos e roadmap",
+      "Tutorial: o processo aplicado num caso prático, passo a passo",
+      "Compliance: sua empresa se preocupa com o segredo industrial?",
+      "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora",
+      "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)",
+      "O mito da IA: um canhão para matar passarinho em muitos casos",
+      "Piloto em 30 dias: como escolher o primeiro caso de uso",
+      "Quanto custa não fazer nada? O custo invisível do processo manual",
+      "Dados da empresa: o ativo que você já tem e não usa",
+      "Comprar ou construir? IA pronta × sob medida",
+      "Métrica antes do modelo: como saber se deu certo",
+      "O erro do projeto de IA sem dono: quem responde pelo resultado?",
+      "IA no atendimento: onde automatizar sem perder o cliente"],
+     "12h30"),
+    ("ia-agentica-na-empresa", "IA Agêntica na Empresa", "#d4a437",
+     "Inteligência artificial agêntica aplicada à transformação empresarial, para executivos "
+     "e gestores: fundamentos da IA generativa e agêntica, arquiteturas e casos de uso, "
+     "resultados em fluxos de trabalho e engajamento de clientes, integração com nuvem, APIs "
+     "e plataformas, avaliação de fornecedores, agentes em etapas, governança e um roteiro "
+     "estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.",
+     date(2026, 12, 23),
+     ["IA generativa × agêntica: o que muda", "Arquiteturas de agentes e casos de uso",
+      "IA nos fluxos de trabalho: onde o resultado aparece", "Engajamento de clientes com agentes",
+      "Integração: nuvem, APIs e plataformas empresariais",
+      "Dados e sistemas legados no ecossistema digital", "Avaliar plataformas: ajuste estratégico",
+      "Capacidades e risco: como comparar fornecedores", "Agentes em etapas: desenhar o fluxo",
+      "Automação com supervisão humana", "Governança e conformidade",
+      "Implantação ética na prática", "Roteiro estratégico de IA",
+      "Plano acionável: apresentação executiva"],
+     "17h"),
+    ("tfm-gradient-boosting", "TFM × Gradient Boosting", "#a8e63c",
+     "Tabular Foundation Models (TabPFN, TabICL) já substituem o gradient boosting "
+     "(XGBoost, CatBoost)? A série técnica compara os dois regimes: dados pequenos e "
+     "escassos, como estudos clínicos, onde o TFM entrega baseline forte sem tuning; e "
+     "dados grandes, latência de tempo real e CPU, onde o GBM ainda reina. Licença, "
+     "hardware e restrições monotônicas entram na conta, com checklist final de escolha. "
+     "Um episódio por dia às 11h, carrossel e vídeo.",
+     date(2026, 12, 31),
+     ["TFMs já substituem o gradient boosting?", "O que é um Tabular Foundation Model",
+      "Como o GBM aprende", "Dados pequenos: onde o TFM brilha",
+      "Dados grandes e latência: onde o GBM reina", "Tuning × baseline imediato",
+      "Licença, CPU/GPU e restrições", "Guia de escolha: checklist final"],
      "11h"),
-    ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
-     "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
-     "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
-     "o que fazem e por que as empresas estão contratando. Série diária às 14h, a partir de "
-     "reportagem da Exame, com crédito à fonte.",
-     date(2026, 12, 14),
-     ["Cargos nascem, não só somem", "Chief AI Officer: 76% já têm",
-      "CAIO, CIO, CTO ou Head of AI?", "O modelo operacional vai mudar", "Descentralizar a IA",
-      "Engenheiro de Prompt", "Guardrails: limites da IA", "Engenharia de Contexto",
-      "Tokens: a conta da IA", "Engenheiro de AI Evals", "Forward Deployed Engineer",
-      "Agentes de IA no organograma", "AI Workforce Manager",
-      "Agent Operations e AI Agent Specialist", "Permissões, indicadores e custo dos agentes",
-      "Incidentes de IA: os 36%", "Agentes não autorizados: o risco invisível",
-      "Governança: quem vigia a IA", "Comitês de ética: quem decide?",
-      "Cargo ou competência transversal?"],
-     "14h"),
+    ("ia-responsavel-pesquisa-clinica", "IA Responsável na Pesquisa Clínica", "#085a6e",
+     "Inteligência artificial responsável e segura na pesquisa clínica, para pesquisadores "
+     "e profissionais de saúde: privacidade e LGPD, viés em amostras, validação no seu "
+     "hospital, reprodutibilidade, explicabilidade para o comitê de ética, consentimento, "
+     "monitoramento e relato transparente com TRIPOD+AI e CONSORT-AI/SPIRIT-AI. Um episódio "
+     "por dia às 17h, carrossel e vídeo.",
+     date(2027, 1, 6),
+     ["IA na pesquisa clínica: promessa e limite",
+      "Dados de pacientes: privacidade e LGPD na prática",
+      "Viés em amostras: quando o modelo aprende o recorte errado",
+      "Validação: desempenho no seu hospital, não no artigo",
+      "Reprodutibilidade: código, versão e semente",
+      "Explicabilidade para o comitê de ética",
+      "Consentimento informado com IA no protocolo",
+      "Monitoramento pós-implantação e deriva",
+      "Relato transparente: o que declarar no manuscrito",
+      "Checklist do pesquisador responsável"],
+     "17h"),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -259,6 +378,16 @@ CSS = """
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -482,8 +611,8 @@ OG_SERIES = {
          "Dos fundamentos à fronteira em 10 episódios: busca, aprendizado, redes neurais, IA generativa e ética. Estreia 27/12, um por dia às 8h."),
     "engenharia-de-agentes.html": ("Engenharia de Agentes — estreia 06/01 | Serufo",
          "Como construir agentes de IA que funcionam de verdade: loop, ferramentas, memória, guardrails e evals. 20 episódios a partir de 06/01."),
-    "engenharia-em-profundidade.html": ("Engenharia em profundidade — estreia 14/12 às 11h | Serufo",
-         "A série técnica: MCP, implantação, sistemas distribuídos e avaliação de agentes. Estreia 14/12 às 11h, um episódio por dia."),
+    "engenharia-em-profundidade.html": ("Engenharia em profundidade — série técnica diária às 11h | Serufo",
+         "A série técnica: MCP, implantação, sistemas distribuídos e avaliação de agentes. Um episódio por dia às 11h, carrossel e vídeo."),
     "novos-cargos-da-ia.html": ("Novos cargos da IA — estreia 14/12 às 14h | Serufo",
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
     "playbook-de-ia.html": ("Playbook de IA — estreia 07/02 | Serufo",
@@ -599,6 +728,35 @@ RODAPE = """<footer>
 </html>
 """
 
+def descricoes_episodios():
+    """pasta dos slides -> descrição explicativa (formato de legenda aprovado)."""
+    caminho = os.path.join(os.path.dirname(OUT), "descricoes-episodios.json")
+    if os.path.exists(caminho):
+        with open(caminho, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+DESCRICOES = descricoes_episodios()
+
+def bloco_sobre_episodio(pasta):
+    texto = DESCRICOES.get(pasta)
+    if not texto:
+        return ""
+    paragrafos = []
+    for p in texto.strip().split("\n\n"):
+        p = p.strip()
+        if not p:
+            continue
+        classe = ' class="tags"' if p.startswith("#") else ""
+        paragrafos.append(f"        <p{classe}>{html.escape(p).replace(chr(10), '<br>')}</p>")
+    return f"""
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+{chr(10).join(paragrafos)}
+        </div>
+      </details>"""
+
 def bloco_episodio(cor, num, titulo, pasta, data, primeiro=False):
     slides = slides_da_pasta(pasta)
     imgs = []
@@ -622,7 +780,7 @@ def bloco_episodio(cor, num, titulo, pasta, data, primeiro=False):
 {pontos}
           <span class="contador">1/{len(slides)}</span>
         </div>
-      </div>
+      </div>{bloco_sobre_episodio(pasta)}
     </article>"""
 
 CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
@@ -702,7 +860,7 @@ def pagina_serie(slug, serie, cor, desc, eps):
         proximos = f"""
   <section>
     <h2>Próximos episódios</h2>
-    <p class="serie-desc">A série continua: um episódio novo por dia, às 8h. Anote as datas:</p>
+    <p class="serie-desc">A série continua: um episódio novo por dia, às {HORARIOS.get(slug, "8h")}. Anote as datas:</p>
 {lista_episodios_futuros(cor, PROXIMOS[slug])}
   </section>"""
     return cabecalho(f"{serie} — Séries de carrosséis",
@@ -714,15 +872,19 @@ def pagina_serie(slug, serie, cor, desc, eps):
     <p>{html.escape(desc)} Deslize cada carrossel para ver os slides.</p>
   </div>{nota}
 {chr(10).join(blocos)}{proximos}
-{bloco_acompanhe()}
+{bloco_acompanhe(HORARIOS.get(slug, "8h"))}
   <a class="voltar" href="./">← Voltar para Séries</a>
 {barra_compartilhar(OG_SERIES.get(slug + ".html", (serie + " | Serufo",))[0], "https://serufo.github.io/series/" + slug + ".html")}
 </main>
 {JS}{JS_LIGHTBOX}""" + RODAPE
 
 def pagina_futura(slug, serie, cor, proposta, estreia, titulos, horario="8h"):
-    itens = [(i + 1, t, fmt_data(estreia + timedelta(days=i)))
-             for i, t in enumerate(titulos)]
+    if slug == "ia-que-da-resultado":  # estreia dupla: eps. 1 e 2 no mesmo dia
+        itens = [(i + 1, t, fmt_data(estreia + timedelta(days=max(0, i - 1))))
+                 for i, t in enumerate(titulos)]
+    else:
+        itens = [(i + 1, t, fmt_data(estreia + timedelta(days=i)))
+                 for i, t in enumerate(titulos)]
     n = len(titulos)
     return cabecalho(f"{serie} — em breve",
                      f"Em breve: {serie}. {proposta} Estreia em {fmt_data(estreia)} às {horario}, um episódio por dia.",
@@ -808,20 +970,39 @@ def pagina_indice():
         f'    <button type="button" class="aba-btn" data-aba="{tid}" role="tab" aria-selected="false">{html.escape(nome)}</button>'
         for tid, nome, _ in TEMAS)
     paineis = []
+    cab_emp = """    <style>\n  .cab-empresarial{display:flex;gap:24px;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid #84cc16;border-radius:var(--radius);padding:22px;margin:14px 0 22px;box-shadow:var(--shadow)}
+  .cab-empresarial img{width:190px;max-width:42vw;aspect-ratio:4/5;object-fit:cover;border-radius:12px;flex:0 0 auto}
+  .cab-empresarial .foto-escura{display:none}
+  [data-theme="dark"] .cab-empresarial .foto-clara{display:none}
+  [data-theme="dark"] .cab-empresarial .foto-escura{display:block}
+  .cab-empresarial h2{margin:0 0 8px;font-size:1.35rem}
+  .cab-empresarial p{color:var(--muted);margin:0;line-height:1.55}
+  @media(max-width:640px){.cab-empresarial{flex-direction:column;align-items:flex-start;gap:16px;padding:18px}.cab-empresarial img{width:160px}}\n    </style>\n    <div class="cab-empresarial">
+      <img class="foto-clara" src="__FOTO_CLARA__" alt="Serufo de terno moderno, metade do rosto robô cromado, em ambiente claro" loading="lazy">
+      <img class="foto-escura" src="__FOTO_ESCURA__" alt="Serufo de terno moderno, metade do rosto robô cromado, em ambiente escuro" loading="lazy">
+      <div>
+        <h2>IA que dá resultado, com quem já fez</h2>
+        <p>Serufo é professor e pesquisador em inteligência artificial (doutor pela UFMG) e desenvolve projetos que geram resultado muito além da saúde: construção civil, telecomunicações, área jurídica — fiscal, tributária e previdenciária —, jogos eletrônicos e desenvolvimento de software. Nesta aba, inovação e empreendedorismo sem complicação, com método: do problema ao retorno, um episódio por dia às 12h30.</p>
+      </div>
+    </div>
+"""
+    cab_emp = cab_emp.replace("__FOTO_CLARA__", data_uri(os.path.join(os.path.dirname(OUT), "assets", "serufo-empresarial-claro.jpg"), 560, 80))
+    cab_emp = cab_emp.replace("__FOTO_ESCURA__", data_uri(os.path.join(os.path.dirname(OUT), "assets", "serufo-empresarial-escuro.jpg"), 560, 80))
     for tid, nome, desc in TEMAS:
         paineis.append(f"""  <section class="aba-painel" id="aba-{tid}" role="tabpanel">
     <p class="aba-desc">{html.escape(desc)}</p>
+{cab_emp if tid == "empresarial" else ""}
     <div class="grade">
 {chr(10).join(por_tema.get(tid, []))}
     </div>
   </section>""")
     return cabecalho("Séries de carrosséis",
-                     "Arquivo das séries de carrosséis do Serufo sobre IA, por tema: saúde e dados, engenharia de IA, carreira e governança e fundamentos.",
+                     "Arquivo das séries de carrosséis do Serufo sobre IA, por tema: saúde e dados, IA empresarial, engenharia de IA, carreira e governança e fundamentos.",
                      "") + f"""<main>
   <div class="hero">
     <div class="kicker">Arquivo de carrosséis</div>
     <h1>Séries</h1>
-    <p>Todas as séries sobre inteligência artificial, separadas por tema. Escolha uma aba, abra uma série e deslize os slides de cada episódio, sem sair da página. Grade diária: 8h série principal, 11h técnica, 14h carreira e 19h vídeo IA sem complicação.</p>
+    <p>Todas as séries sobre inteligência artificial, separadas por tema. Escolha uma aba, abra uma série e deslize os slides de cada episódio, sem sair da página. Grade diária: 8h série principal, 11h técnica, 12h30 empresarial, 14h carreira, 17h saúde e gestão e 19h vídeo IA sem complicação.</p>
   </div>
   <div class="abas" role="tablist" aria-label="Séries por tema">
 {botoes}

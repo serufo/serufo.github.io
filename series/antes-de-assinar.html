@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -256,6 +266,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Antes do prompt, um passo zero eliminatório: nada que identifique o paciente entra no chat.</p>
+        <p>O primeiro passo não é escrever a pergunta, é limpar o caso. Nome, CPF e cartão SUS ficam fora, assim como prontuário, endereço e telefone — sem exceção, nem “só um pedacinho”. Vale para texto, foto, print e PDF: se algo identifica o paciente, a tarefa nem começa.</p>
+        <p>Descreva o caso, não a pessoa: troque o nome por “paciente” e a idade, mantenha só o dado clínico que a pergunta exige e releia o texto colado antes de enviar. Cuidado com o que escapa no automático — cabeçalho de laudo costuma trazer nome e registro, e assinatura e nome do arquivo também denunciam. Copiar e colar sem olhar é o erro mais comum.</p>
+        <p>E se a tarefa exige identificar, pare: ela não vai ao chat geral, e sim ao sistema oficial do serviço. Na dúvida, não cole: reformule a pergunta.</p>
+        <p>Você confere o que colou antes de apertar enviar?</p>
+        <p>Antes de assinar: IA na clínica com checklist • Episódio 1<br>Base: material do curso Fiocruz de IA aplicada à saúde.<br>serufo@ufmg.br • serufo.github.io<br>#IAnaSaude #InteligenciaArtificial #SaudeDigital #EticaEmSaude #SegurancaDoPaciente #Privacidade #Fiocruz</p>
+        </div>
+      </details>
     </article>
   <section>
     <h2>Próximos episódios</h2>

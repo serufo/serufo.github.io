@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -321,7 +331,7 @@
           <h3><a href="ia-que-da-resultado.html">IA que dá resultado</a></h3>
           <p>Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. A estreia é dupla: o episódio 1 explica o processo para gerar resultado (dor, oportunidade, modelo de negócio, recursos e roadmap) e o episódio 2 mostra o mesmo processo funcionando num caso prático, estilo tutorial. Depois vêm compliance e segredo industrial, treinamento de equipe, o mito da IA e os temas que decidem se o projeto se paga. Um episódio por dia às 12h30, carrossel e vídeo.</p>
           <div class="estreia">Estreia em 16/12/2026 às 12h30</div>
-          <div class="meta">12 episódios · 16/12/2026 a 27/12/2026 · <a href="ia-que-da-resultado.html">ver o que vem aí →</a></div>
+          <div class="meta">15 episódios · 16/12/2026 a 30/12/2026 · <a href="ia-que-da-resultado.html">ver o que vem aí →</a></div>
         </div>
       </article>
     </div>

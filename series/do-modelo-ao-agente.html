@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}
@@ -257,6 +267,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Texto fluente não é o mesmo que resposta verdadeira — e é aí que muita gente tropeça com IA.</p>
+        <p>Este episódio abre a série pelo ponto de partida: o LLM como motor de previsão, não como fonte de fatos. Entender essa diferença muda a forma de usar a ferramenta — ela vira parceira de redação, síntese e raciocínio, mas precisa de contexto e de conferência quando a decisão importa.</p>
+        <p>É também o primeiro degrau da jornada até o agente: antes de falar em ferramentas e automação, vale saber o que o modelo faz bem sozinho e onde ele começa a precisar de ajuda.</p>
+        <p>Você usa o modelo mais para conversar ou já tenta fazer ele executar tarefas verificáveis?</p>
+        <p>Do modelo ao agente • Episódio 1<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #LLM #AgentesDeIA #IAnaSaude #DoModeloAoAgente #Tecnologia</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep2">
       <div class="num">EPISÓDIO 2</div>
@@ -285,6 +306,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Você não paga por palavra: paga por token — na pergunta e na resposta.</p>
+        <p>Token é a unidade que o modelo realmente lê, e é ela que aparece na conta. Por isso, o tamanho do que você envia não é detalhe técnico: é decisão de custo, repetida a cada chamada do sistema.</p>
+        <p>O hábito que este episódio propõe é simples: antes de despejar o documento inteiro, perguntar qual trecho realmente ajuda a responder. Menos ruído, menos gasto — e, de quebra, respostas mais focadas.</p>
+        <p>Você já tinha parado para contar quanto do que envia para a IA é realmente necessário?</p>
+        <p>Do modelo ao agente • Episódio 2<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #Tokens #LLM #AgentesDeIA #DoModeloAoAgente #CustosDeIA</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep3">
       <div class="num">EPISÓDIO 3</div>
@@ -313,6 +345,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Janela maior não significa memória melhor: o detalhe do meio é o primeiro a sumir.</p>
+        <p>A janela de contexto funciona como uma mesa de trabalho: tudo o que está sobre ela pode ser usado, o que ficou fora simplesmente não existe para o modelo. Encher a mesa não organiza o trabalho — só aumenta a chance de o item importante se perder no meio.</p>
+        <p>Este episódio mostra por que selecionar bem o que entra no contexto vale mais do que ampliar o limite: entregar o trecho certo, na hora certa, costuma vencer o despejo de documentos.</p>
+        <p>Quando você usa IA, costuma enviar tudo de uma vez ou selecionar só o trecho que importa?</p>
+        <p>Do modelo ao agente • Episódio 3<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #JanelaDeContexto #LLM #AgentesDeIA #DoModeloAoAgente #PromptEngineering</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep4">
       <div class="num">EPISÓDIO 4</div>
@@ -341,6 +384,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Buscar “dor no peito” e encontrar “desconforto torácico”: é isso que embeddings permitem.</p>
+        <p>Ao transformar texto em números que capturam significado, os embeddings trocam a busca por palavra exata pela busca por sentido. É a peça que permite encontrar o documento certo mesmo quando quem pergunta usa termos diferentes de quem escreveu.</p>
+        <p>Mas proximidade não é igualdade: o que a busca devolve continua precisando de revisão, porque contextos parecidos podem esconder diferenças importantes.</p>
+        <p>Na sua área, quanta informação se perde porque cada pessoa usa um termo diferente para a mesma coisa?</p>
+        <p>Do modelo ao agente • Episódio 4<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #Embeddings #BuscaSemantica #AgentesDeIA #DoModeloAoAgente #Dados</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep5">
       <div class="num">EPISÓDIO 5</div>
@@ -369,6 +423,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Embedding sem lugar para morar não serve para nada: entra o banco vetorial.</p>
+        <p>Depois de transformar documentos em embeddings, é preciso guardá-los de um jeito que permita buscar por similaridade de significado — e não só por correspondência exata, como faz um banco tradicional.</p>
+        <p>Este episódio também alerta para o básico bem feito: filtros, como o de data, e documentos de qualidade. O banco encontra o que foi guardado; se a base está desatualizada ou mal organizada, a resposta herda o problema.</p>
+        <p>Os documentos da sua organização estão prontos para serem encontrados por significado — ou só por quem já sabe onde estão?</p>
+        <p>Do modelo ao agente • Episódio 5<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #BancoVetorial #Embeddings #AgentesDeIA #DoModeloAoAgente #GestaoDeDados</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep6">
       <div class="num">EPISÓDIO 6</div>
@@ -397,6 +462,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Com RAG, o modelo não precisa decorar: ele consulta antes de responder.</p>
+        <p>O RAG junta as peças dos episódios anteriores — embeddings e banco vetorial — para que a resposta nasça dos seus documentos, com fonte citada, e não da memória genérica do modelo. É a diferença entre um chute confiante e uma resposta rastreável.</p>
+        <p>O ponto central do episódio: quando o RAG falha, quase sempre o problema está na recuperação ou na base desatualizada, não no tamanho do modelo. Trocar o modelo sem arrumar a base é tratar o sintoma.</p>
+        <p>Você confiaria numa resposta de IA sem saber de qual documento ela veio?</p>
+        <p>Do modelo ao agente • Episódio 6<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #RAG #AgentesDeIA #IAnaSaude #DoModeloAoAgente #BancoVetorial</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep7">
       <div class="num">EPISÓDIO 7</div>
@@ -425,6 +501,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Até aqui o modelo só conversava. Com function calling, ele começa a agir.</p>
+        <p>Ao chamar ferramentas — consultar um sistema, buscar na web, verificar um status — o modelo deixa de apenas dizer e passa a fazer, com resultado vindo do mundo real. É a fronteira entre chatbot e agente.</p>
+        <p>Mas ferramenta é poder, e poder pede limite: descrições claras, poucas opções bem separadas e nada de acesso perigoso sem controle. O desenho das ferramentas decide boa parte da qualidade do agente.</p>
+        <p>Que tarefa do seu dia a dia você gostaria que a IA executasse, e não apenas descrevesse?</p>
+        <p>Do modelo ao agente • Episódio 7<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #FunctionCalling #AgentesDeIA #Automacao #DoModeloAoAgente #FerramentasDeIA</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep8">
       <div class="num">EPISÓDIO 8</div>
@@ -453,6 +540,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Agente sem critério de parada não é autônomo: é um loop torrando orçamento.</p>
+        <p>O ciclo agêntico — planejar, coletar, agir, verificar e repetir — é o que transforma chamadas isoladas de ferramentas em trabalho até a conclusão. A verificação externa é a peça que separa “terminou” de “acha que terminou”.</p>
+        <p>Este episódio insiste no freio: saber quando parar, e mudar de estratégia quando algo falha, em vez de repetir a mesma tentativa. Sem isso, autonomia vira custo sem entrega.</p>
+        <p>Como você saberia que um agente realmente terminou a tarefa — e não só disse que terminou?</p>
+        <p>Do modelo ao agente • Episódio 8<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #AgentesDeIA #CicloAgentico #Automacao #DoModeloAoAgente #EngenhariaDeIA</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep9">
       <div class="num">EPISÓDIO 9</div>
@@ -481,6 +579,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>Uma conexão padrão para agenda, banco de dados, Drive e e-mail: esse é o MCP.</p>
+        <p>O Model Context Protocol padroniza como o modelo se conecta a ferramentas e fontes de dados, trocando integrações sob medida por um conector comum — a analogia do episódio é a porta USB da IA.</p>
+        <p>Padronizar organiza o acesso, mas não resolve a segurança: cada servidor conectado amplia o que o modelo pode alcançar, e permissão continua sendo decisão de quem projeta o sistema.</p>
+        <p>Quantas integrações personalizadas você trocaria por uma conexão padrão — e com quais permissões?</p>
+        <p>Do modelo ao agente • Episódio 9<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #MCP #AgentesDeIA #Integracao #DoModeloAoAgente #FerramentasDeIA</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep10">
       <div class="num">EPISÓDIO 10</div>
@@ -509,6 +618,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>“Parece melhor” não é critério: sem evals, você está ajustando IA no escuro.</p>
+        <p>Evals transformam impressão em número: casos de teste com critério de sucesso definido, rodados a cada versão, para decidir pela medição e não pela intuição. No exemplo do episódio, 88% contra 76% encerra a discussão.</p>
+        <p>O cuidado é montar um conjunto que realmente desafie o sistema e avaliar o resultado no mundo, não só o texto final — senão o 100% de acerto não informa nada.</p>
+        <p>Qual número você usaria hoje para provar que o seu sistema de IA está bom — ou que piorou?</p>
+        <p>Do modelo ao agente • Episódio 10<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #Evals #AgentesDeIA #QualidadeDeIA #DoModeloAoAgente #Testes</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep11">
       <div class="num">EPISÓDIO 11</div>
@@ -537,6 +657,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>“Não faça isso” no prompt não é barreira: guardrail de verdade verifica antes e depois.</p>
+        <p>Guardrails são os freios do sistema: checagens na entrada, na saída e no uso de ferramentas, para barrar o que não deveria acontecer antes de chegar a alguém. Na saúde, o exemplo é direto — nunca expor dados de um paciente a outro.</p>
+        <p>O equilíbrio importa: bloquear de menos expõe o usuário; bloquear demais torna o sistema inútil e convida ao contorno. Projetar guardrails é projetar o pior caso, não o caso ideal.</p>
+        <p>Se o modelo fosse enganado hoje, qual é a pior coisa que ele conseguiria fazer no seu sistema?</p>
+        <p>Do modelo ao agente • Episódio 11<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #Guardrails #AgentesDeIA #SegurancaDeIA #IAnaSaude #DoModeloAoAgente</p>
+        </div>
+      </details>
     </article>
     <article class="episodio" style="--cor:#f5c518" id="ep12">
       <div class="num">EPISÓDIO 12</div>
@@ -565,6 +696,17 @@
           <span class="contador">1/7</span>
         </div>
       </div>
+      <details class="sobre-ep">
+        <summary>Sobre este episódio</summary>
+        <div class="texto">
+        <p>5.000 tokens repetidos a cada chamada — ou uma vez só: essa é a conta do prompt caching.</p>
+        <p>O episódio que fecha a série trata do custo: a parte fixa do prompt, como contexto e instruções, pode ser processada uma vez e reaproveitada, deixando para cada chamada só o que mudou. Em prompts longos e repetidos, o gasto pode cair pela metade.</p>
+        <p>Cache não conserta prompt mal feito nem substitui medição: sem evals, nem a economia dá para comprovar. E assim a série se fecha — do modelo que prevê ao agente que age, mede, se protege e paga menos.</p>
+        <p>O que no seu prompt se repete em toda chamada — e por que você continua pagando por isso de novo?</p>
+        <p>Do modelo ao agente • Episódio 12<br>serufo@ufmg.br • serufo.github.io</p>
+        <p class="tags">#InteligenciaArtificial #PromptCaching #AgentesDeIA #CustosDeIA #DoModeloAoAgente #LLM</p>
+        </div>
+      </details>
     </article>
   <section class="acompanhe" id="captura">
     <h2>Não perca o próximo episódio</h2>

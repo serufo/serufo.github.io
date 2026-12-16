@@ -115,6 +115,21 @@
   .barra-linha .num{font-weight:700}
   .barra-trilho{grid-column:1/-1;height:10px;border-radius:999px;background:var(--code-bg);overflow:hidden}
   .barra-preenchida{height:100%;border-radius:999px;background:linear-gradient(120deg,var(--blue),var(--violet))}
+  .analise-larga{grid-column:1/-1}
+  .analise-colunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:6px}
+  @media(max-width:760px){.analise-colunas{grid-template-columns:minmax(0,1fr)}}
+  .analise-colunas h4{font-size:1rem;margin:12px 0 2px}
+  .totais-analise{display:flex;flex-wrap:wrap;gap:10px 26px;margin:10px 0 4px}
+  .totais-analise .t-valor{font-family:'Space Grotesk',sans-serif;font-size:1.55rem;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .totais-analise .t-rotulo{color:var(--text-muted);font-size:.88rem;font-weight:600;margin-left:6px}
+  .funil{display:grid;gap:14px;margin-top:14px}
+  .funil-etapa .f-topo{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:.98rem}
+  .funil-etapa .f-rotulo{font-weight:600;overflow-wrap:break-word}
+  .funil-etapa .f-num{font-weight:800;white-space:nowrap}
+  .funil-etapa .f-detalhe{color:var(--text-muted);font-size:.88rem}
+  .funil-trilho{height:22px;border-radius:8px;background:var(--code-bg);overflow:hidden;margin-top:6px}
+  .funil-preenchida{height:100%;min-width:34px;border-radius:8px;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+  .nota-analise{color:var(--text-muted);font-size:.88rem;margin-top:10px}
   .coleta{color:var(--text-muted);font-size:.92rem;font-weight:500;margin-top:14px}
   .abas{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px;border-bottom:2px solid var(--border);padding-bottom:0}
   .aba{appearance:none;background:transparent;border:1px solid transparent;border-bottom:none;
@@ -242,6 +257,38 @@
     <p class="coleta" id="coleta"></p>
   </section>
 
+
+  <section id="analises-detalhadas">
+    <h2>Análises detalhadas (GA4)</h2>
+    <p class="intro" id="analises-periodo">Explorações criadas no Google Analytics 4: páginas e origem, funil de conversão e sobreposição de públicos.</p>
+    <div class="grade">
+      <article class="cartao analise-larga">
+        <div class="selo">GA4 · Formato livre</div><div class="periodo" data-analise-periodo></div>
+        <h3>Páginas mais vistas e origem do tráfego</h3>
+        <div class="totais-analise" id="analise-totais"></div>
+        <div class="analise-colunas">
+          <div><h4>Páginas</h4><div class="barras" id="analise-paginas"></div><p class="nota-analise" id="analise-paginas-nota"></p></div>
+          <div><h4>Origem (visualizações)</h4><div class="barras" id="analise-origens"></div>
+          <h4>Eventos de clique</h4><div class="barras" id="analise-eventos"></div></div>
+        </div>
+      </article>
+      <article class="cartao">
+        <div class="selo">GA4 · Exploração de funil</div><div class="periodo" data-analise-periodo></div>
+        <h3 id="analise-funil-titulo">Funil de conversão</h3>
+        <div class="funil" id="analise-funil"></div>
+        <p class="nota-analise">De cada 100 pessoas que entram pelo início ou pelas séries, cerca de 9 clicam em algo e 3 chegam à consultoria ou ao e-mail.</p>
+      </article>
+      <article class="cartao">
+        <div class="selo">GA4 · Sobreposição de segmentos</div><div class="periodo" data-analise-periodo></div>
+        <h3>Quem faz mais de uma coisa</h3>
+        <h4 style="font-size:1rem;margin-top:8px">Grupos</h4>
+        <div class="barras" id="analise-grupos"></div>
+        <h4 style="font-size:1rem;margin-top:18px">Interseções</h4>
+        <div class="barras" id="analise-intersecoes"></div>
+      </article>
+    </div>
+    <p class="coleta" id="analises-fonte"></p>
+  </section>
 
   <section>
     <h2>Painéis completos</h2>
@@ -385,6 +432,36 @@
       if(c.tempo_ativo_medio_seg != null) clar.push({rotulo:'Tempo ativo médio (s)', valor:c.tempo_ativo_medio_seg});
       if(c.cliques_mortos_pct != null) clar.push({rotulo:'Cliques mortos (%)', valor:c.cliques_mortos_pct});
       barras(document.getElementById('clarity'), clar, 'rotulo', 'valor');
+      var a = d.analises_detalhadas || {};
+      if(a.formato_livre){
+        document.querySelectorAll('[data-analise-periodo]').forEach(function(el){ el.textContent = a.periodo || ''; });
+        var t = a.formato_livre.totais || {};
+        document.getElementById('analise-totais').innerHTML =
+          [[t.visualizacoes,'visualizações'],[t.sessoes,'sessões'],[t.usuarios,'usuários']]
+          .filter(function(x){ return x[0] != null; })
+          .map(function(x){ return '<span><span class="t-valor">' + fmt(x[0]) + '</span><span class="t-rotulo">' + x[1] + '</span></span>'; }).join('');
+        barras(document.getElementById('analise-paginas'), a.formato_livre.paginas, 'caminho', 'visualizacoes');
+        document.getElementById('analise-paginas-nota').textContent = a.formato_livre.paginas_nota || '';
+        barras(document.getElementById('analise-origens'), (a.formato_livre.origens || []).map(function(o){
+          return {origem: o.origem + (o.sessoes != null ? ' (' + fmt(o.sessoes) + ' sessões)' : ''), visualizacoes: o.visualizacoes};
+        }), 'origem', 'visualizacoes');
+        barras(document.getElementById('analise-eventos'), a.formato_livre.eventos, 'evento', 'total');
+        if(a.funil){
+          if(a.funil.titulo) document.getElementById('analise-funil-titulo').textContent = 'Funil: ' + a.funil.titulo;
+          document.getElementById('analise-funil').innerHTML = (a.funil.etapas || []).map(function(e){
+            var pctTxt = String(e.pct).replace('.', ',') + '%';
+            return '<div class="funil-etapa"><div class="f-topo"><span class="f-rotulo">' + e.rotulo + '</span>' +
+              '<span class="f-num">' + fmt(e.usuarios) + ' usuários</span></div>' +
+              (e.detalhe ? '<div class="f-detalhe">' + e.detalhe + '</div>' : '') +
+              '<div class="funil-trilho"><div class="funil-preenchida" style="width:' + Math.max(9, e.pct) + '%">' + pctTxt + '</div></div></div>';
+          }).join('');
+        }
+        if(a.sobreposicao){
+          barras(document.getElementById('analise-grupos'), a.sobreposicao.conjuntos, 'rotulo', 'usuarios');
+          barras(document.getElementById('analise-intersecoes'), a.sobreposicao.intersecoes, 'rotulo', 'usuarios');
+        }
+        document.getElementById('analises-fonte').textContent = 'Fonte: ' + (a.fonte || 'GA4') + ' · Período: ' + (a.periodo || '—');
+      }
       var quando = d.coletado_em ? new Date(d.coletado_em).toLocaleString('pt-BR') : '—';
       document.getElementById('coleta').textContent = 'Última coleta: ' + quando + ' · Fonte: ' + (d.fonte || 'GA4 + Clarity');
     })

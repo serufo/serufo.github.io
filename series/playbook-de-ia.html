@@ -10,15 +10,15 @@
 <meta property="og:url" content="https://serufo.github.io/series/playbook-de-ia.html">
 <meta property="og:title" content="Playbook de IA — estreia 07/02 | Serufo">
 <meta property="og:description" content="Os princípios do AI Playbook britânico comentados para o Brasil: IA segura e responsável no setor público. Estreia 07/02, um episódio por dia.">
-<meta property="og:image" content="https://serufo.github.io/assets/og/series.jpg">
+<meta property="og:image" content="https://serufo.github.io/assets/og/playbook-de-ia.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Séries de carrosséis de IA do Serufo — um episódio por dia, às 8h">
+<meta property="og:image:alt" content="Playbook de IA — em breve — série de IA do Serufo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Playbook de IA — estreia 07/02 | Serufo">
 <meta name="twitter:description" content="Os princípios do AI Playbook britânico comentados para o Brasil: IA segura e responsável no setor público. Estreia 07/02, um episódio por dia.">
-<meta name="twitter:image" content="https://serufo.github.io/assets/og/series.jpg">
-<meta name="twitter:image:alt" content="Séries de carrosséis de IA do Serufo — um episódio por dia, às 8h">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/playbook-de-ia.jpg">
+<meta name="twitter:image:alt" content="Playbook de IA — em breve — série de IA do Serufo">
 <title>Playbook de IA — em breve | Serufo</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -125,6 +125,16 @@
   .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
   .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
   .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
   .carrossel{position:relative;max-width:100%}
   .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
   .trilho::-webkit-scrollbar{display:none}

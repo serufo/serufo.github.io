@@ -29,7 +29,8 @@ SERIES = [
       (3, "Prompt não é pedido, é configuração", "serie-engenharia-contexto/carrossel-3", "dez/2026"),
       (4, "Auto-atenção: o coração da IA", "serie-engenharia-contexto/carrossel-4", "dez/2026"),
       (5, "Ancoragem de escopo — e a armadilha do \"não\"", "serie-engenharia-contexto/carrossel-5", "dez/2026"),
-      (6, "Otimismo tóxico e raciocínio linear", "serie-engenharia-contexto/carrossel-6", "dez/2026")]),
+      (6, "Otimismo tóxico e raciocínio linear", "serie-engenharia-contexto/carrossel-6", "dez/2026"),
+      (7, "O prompt arquitetônico na prática clínica", "serie-engenharia-contexto/carrossel-7", "dez/2026")]),
     ("ia-com-responsabilidade", "IA com Responsabilidade", "#00b8a9",
      "Guias práticos para usar IA sem atalhos perigosos: pesquisa, saúde, checagem e autoria.",
      [(1, "IA na pesquisa: use com responsabilidade", "serie-ia-responsavel/carrossel-1", "dez/2026"),
@@ -56,31 +57,60 @@ SERIES = [
      "distribuídos e, no fechamento, como avaliar um agente de IA por dentro. Um episódio "
      "por dia às 11h, carrossel e vídeo, destrinchando cada tema com exemplo e armadilhas.",
      [(1, "MCP: ferramentas para agentes", "serie-engenharia-profundidade/episodio-01", "dez/2026"),
-      (2, "MCP: navegador e web", "serie-engenharia-profundidade/episodio-02", "dez/2026")]),
+      (2, "MCP: navegador e web", "serie-engenharia-profundidade/episodio-02", "dez/2026"),
+      (3, "MCP: código e arquivos", "serie-engenharia-profundidade/episodio-03", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
      "o que fazem e por que as empresas estão contratando. Série diária às 14h, a partir de "
      "reportagem da Exame, com crédito à fonte.",
      [(1, "Cargos nascem, não só somem", "serie-novos-cargos-ia/episodio-01", "dez/2026"),
-      (2, "Chief AI Officer: 76% já têm", "serie-novos-cargos-ia/episodio-02", "dez/2026")]),
+      (2, "Chief AI Officer: 76% já têm", "serie-novos-cargos-ia/episodio-02", "dez/2026"),
+      (3, "CAIO, CIO, CTO ou Head of AI?", "serie-novos-cargos-ia/episodio-03", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
      "clínico, material educativo e apoio à decisão antes de assinar. Base no material do "
      "curso “Introdução à Inteligência Artificial aplicada à saúde” da Fiocruz, com crédito "
      "à fonte. Um episódio por dia às 17h, carrossel e vídeo.",
-     [(1, "Passo zero eliminatório: o que nunca colar no chat", "serie-antes-de-assinar/episodio-01", "dez/2026")]),
+     [(1, "Passo zero eliminatório: o que nunca colar no chat", "serie-antes-de-assinar/episodio-01", "dez/2026"),
+      (2, "Identificação indireta: idade, zona e condição rara", "serie-antes-de-assinar/episodio-02", "dez/2026")]),
+    ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
+     "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
+     "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
+     "Um episódio por dia às 12h30, carrossel e vídeo.",
+     [(1, "Processo para gerar resultado", "serie-ia-que-da-resultado/episodio-01", "dez/2026"),
+      (2, "Tutorial: o processo numa clínica real", "serie-ia-que-da-resultado/episodio-02", "dez/2026")]),
+    ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
+     "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
+     "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
+     "e os erros silenciosos que chegam à clínica. São 10 episódios para quem quer usar IA "
+     "na saúde sem cair nas armadilhas dos próprios dados. Um episódio por dia às 8h.",
+     [(1, "A IA não enxerga o paciente", "serie-ia-dados/carrossel-1", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
-     [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026")]),
+     [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
+      (2, "IA na pós-graduação agora tem regra (Portaria CAPES 494/2026)", "episodio-capes-portaria-494", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
+    "ia-que-da-resultado": [
+        (3, "IA de escala empresarial: 6 características", "17/12/2026"),
+        (4, "Tutorial: 14 casos de uso de IA nos negócios", "18/12/2026"),
+        (5, "Tutorial: 7 benefícios da IA empresarial", "19/12/2026"),
+        (6, "O que é IA empresarial (IBM Think)", "20/12/2026"),
+        (7, "Por que a IA empresarial importa agora (IBM Think)", "21/12/2026"),
+        (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "22/12/2026"),
+        (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "23/12/2026"),
+        (10, "Desafios da IA empresarial (IBM Think)", "24/12/2026"),
+        (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "25/12/2026"),
+        (12, "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora", "26/12/2026"),
+        (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "27/12/2026"),
+        (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "28/12/2026"),
+    ],
     "antes-de-assinar": [
-        (2, "Identificação indireta: idade, zona e condição rara", "16/12/2026"),
         (3, "Foto de laudo: tarja não basta", "17/12/2026"),
         (4, "Por onde começar a conferência: o maior dano primeiro", "18/12/2026"),
         (5, "Transcrição de exames: item a item contra o laudo", "19/12/2026"),
@@ -89,7 +119,6 @@ PROXIMOS = {
         (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "22/12/2026"),
     ],
     "novos-cargos-da-ia": [
-        (3, "CAIO, CIO, CTO ou Head of AI?", "16/12/2026"),
         (4, "O modelo operacional vai mudar", "17/12/2026"),
         (5, "Descentralizar a IA", "18/12/2026"),
         (6, "Engenheiro de Prompt", "19/12/2026"),
@@ -108,8 +137,18 @@ PROXIMOS = {
         (19, "Comitês de ética: quem decide?", "01/01/2027"),
         (20, "Cargo ou competência transversal?", "02/01/2027"),
     ],
+    "o-que-a-ia-aprende-com-os-dados": [
+        (2, "Padrão não é causa", "18/12/2026"),
+        (3, "O mesmo sintoma, outro país", "19/12/2026"),
+        (4, "Dado limpo também falha", "20/12/2026"),
+        (5, "Dataset shift", "21/12/2026"),
+        (6, "Testar só \u201cem casa\u201d", "22/12/2026"),
+        (7, "O silêncio dos dados faltantes", "23/12/2026"),
+        (8, "Imputar sem pensar", "24/12/2026"),
+        (9, "Relógios vs. nuvens", "25/12/2026"),
+        (10, "Governar a incerteza", "26/12/2026"),
+    ],
     "engenharia-em-profundidade": [
-        (3, "MCP: código e arquivos", "16/12/2026"),
         (4, "MCP: documentos e design", "17/12/2026"),
         (5, "MCP: produção e dados", "18/12/2026"),
         (6, "Blue-Green: deploy sem downtime", "19/12/2026"),
@@ -124,9 +163,6 @@ PROXIMOS = {
         (15, "Saga: transações sem 2PC", "28/12/2026"),
         (16, "Git revert e o conflito", "29/12/2026"),
         (17, "Avaliar um agente: o eval harness", "30/12/2026"),
-    ],
-    "engenharia-de-contexto": [
-        (7, "O prompt arquitetônico na prática clínica", "16/12/2026"),
     ],
 }
 
@@ -184,29 +220,6 @@ CAPA_FUTURA = {
 # episódios publicados e deixe os restantes em PROXIMOS.
 # (slug, nome, cor, proposta, estreia, [títulos dos episódios em ordem], horário)
 FUTURAS = [
-    ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
-     "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
-     "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
-     "A estreia é dupla: o episódio 1 explica o processo para gerar resultado (dor, oportunidade, "
-     "modelo de negócio, recursos e roadmap) e o episódio 2 mostra o mesmo processo funcionando "
-     "num caso prático, estilo tutorial. Depois vêm compliance e segredo industrial, treinamento "
-     "de equipe, o mito da IA e os temas que decidem se o projeto se paga. Um episódio por dia "
-     "às 12h30, carrossel e vídeo.",
-     date(2026, 12, 16),
-     ["Processo para gerar resultado: dor, oportunidade, modelo de negócio, recursos e roadmap",
-      "Tutorial: o processo aplicado num caso prático, passo a passo",
-      "Compliance: sua empresa se preocupa com o segredo industrial?",
-      "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora",
-      "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)",
-      "O mito da IA: um canhão para matar passarinho em muitos casos",
-      "Piloto em 30 dias: como escolher o primeiro caso de uso",
-      "Quanto custa não fazer nada? O custo invisível do processo manual",
-      "Dados da empresa: o ativo que você já tem e não usa",
-      "Comprar ou construir? IA pronta × sob medida",
-      "Métrica antes do modelo: como saber se deu certo",
-      "O erro do projeto de IA sem dono: quem responde pelo resultado?",
-      "IA no atendimento: onde automatizar sem perder o cliente"],
-     "12h30"),
     ("ia-agentica-na-empresa", "IA Agêntica na Empresa", "#d4a437",
      "Inteligência artificial agêntica aplicada à transformação empresarial, para executivos "
      "e gestores: fundamentos da IA generativa e agêntica, arquiteturas e casos de uso, "
@@ -254,16 +267,6 @@ FUTURAS = [
       "Relato transparente: o que declarar no manuscrito",
       "Checklist do pesquisador responsável"],
      "17h"),
-    ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
-     "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
-     "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
-     "e os erros silenciosos que chegam à clínica. São 10 episódios para quem quer usar IA "
-     "na saúde sem cair nas armadilhas dos próprios dados.",
-     date(2026, 12, 17),
-     ["A IA não enxerga o paciente", "Padrão não é causa", "O mesmo sintoma, outro país",
-      "Dado limpo também falha", "Dataset shift", "Testar só “em casa”",
-      "O silêncio dos dados faltantes", "Imputar sem pensar", "Relógios vs. nuvens",
-      "Governar a incerteza"]),
     ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
      "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
      "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
@@ -620,6 +623,13 @@ OG_SERIES = {
 }
 OG_IMG_SERIES = "https://serufo.github.io/assets/og/series.jpg"
 OG_ALT_SERIES = "Séries de carrosséis de IA do Serufo — um episódio por dia, às 8h"
+# OG específica por página: assets/og/<slug>.jpg (gerar com gerar_og.py)
+def og_da_pagina(url, titulo):
+    if url.endswith(".html"):
+        slug = url[:-5]
+        return (f"https://serufo.github.io/assets/og/{slug}.jpg",
+                f"{titulo} — série de IA do Serufo")
+    return OG_IMG_SERIES, OG_ALT_SERIES
 
 # Barra de compartilhamento direto (WhatsApp/LinkedIn/X/Facebook/copiar/nativo)
 COMPARTILHAR_CSS = """<style>
@@ -693,6 +703,7 @@ def barra_compartilhar(titulo, url):
 
 def cabecalho(titulo, descricao, url):
     og_titulo, og_descricao = OG_SERIES.get(url, (f"{titulo} | Serufo", descricao))
+    og_img, og_alt = og_da_pagina(url, titulo)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -705,15 +716,15 @@ def cabecalho(titulo, descricao, url):
 <meta property="og:url" content="https://serufo.github.io/series/{url}">
 <meta property="og:title" content="{html.escape(og_titulo)}">
 <meta property="og:description" content="{html.escape(og_descricao)}">
-<meta property="og:image" content="{OG_IMG_SERIES}">
+<meta property="og:image" content="{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{OG_ALT_SERIES}">
+<meta property="og:image:alt" content="{html.escape(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{html.escape(og_titulo)}">
 <meta name="twitter:description" content="{html.escape(og_descricao)}">
-<meta name="twitter:image" content="{OG_IMG_SERIES}">
-<meta name="twitter:image:alt" content="{OG_ALT_SERIES}">
+<meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{html.escape(og_alt)}">
 <title>{html.escape(titulo)} | Serufo</title>
 {HEAD_LINKS}{TELEMETRIA}<style>{CSS}</style>
 </head>

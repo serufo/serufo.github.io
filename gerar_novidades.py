@@ -16,6 +16,7 @@ assets/og/novidades.jpg. Depois, inclua a URL da edição no sitemap.xml.
 import html, os
 from PIL import Image, ImageDraw, ImageFont
 import gerar_series as gs
+from ilustracoes_novidades import ILUSTRACOES
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "novidades")
@@ -24,8 +25,9 @@ URL_BASE = "https://serufo.github.io/novidades/"
 
 # Cada edição: dict com slug, titulo, periodo, publicada (dd/mm/aaaa), resumo
 # (uma linha, vai no card do índice), intro, blocos [(tema, [itens])],
-# destaques [(título, texto)] e limites [texto].
-# Item: (título, data, o que aconteceu, por que importa, [(nome da fonte, url)])
+# destaques [(título, texto)] e, opcional, avatar (caminho da imagem em assets/).
+# Item: (título, data, o que aconteceu, por que importa, [(nome da fonte, url)],
+#        chave da ilustração em ilustracoes_novidades.py)
 EDICOES = [
     {
         "slug": "2026-12-ia-em-saude",
@@ -46,7 +48,8 @@ EDICOES = [
                  "O ganho de diagnóstico é real, mas o médico passa a errar com mais certeza. O estudo não "
                  "mediu desfecho de paciente.",
                  [("Artigo na Nature Medicine", "https://www.nature.com/articles/s41591-026-04765-0"),
-                  ("Resumo do estudo (ScienceBlog)", "https://scienceblog.com/in-a-randomized-trial-in-nature-medicine-physicians-using-a-new-reasoning-language-model-for-rare-disease-diagnosis-were-markedly-more-accurate-than-physicians-using-internet-search-alone/")]),
+                  ("Resumo do estudo (ScienceBlog)", "https://scienceblog.com/in-a-randomized-trial-in-nature-medicine-physicians-using-a-new-reasoning-language-model-for-rare-disease-diagnosis-were-markedly-more-accurate-than-physicians-using-internet-search-alone/")],
+                 "doencas-raras"),
                 ("Chatbot para gestantes e puérperas não melhorou ansiedade nem depressão",
                  "JAMA Network Open, repercutido em 3/12",
                  "Ensaio randomizado com 400 participantes nos EUA e 12 meses de seguimento comparou o chatbot "
@@ -54,7 +57,8 @@ EDICOES = [
                  "idas à emergência nem nas consultas pós-parto.",
                  "Resultado negativo bem desenhado, raro na área, e um bom contraponto à promessa dos chatbots "
                  "de saúde mental.",
-                 [("AJMC", "https://www.ajmc.com/view/generative-ai-chatbot-shows-no-postpartum-mental-health-benefit")]),
+                 [("AJMC", "https://www.ajmc.com/view/generative-ai-chatbot-shows-no-postpartum-mental-health-benefit")],
+                 "chatbot-gestantes"),
                 ("Um em cada quatro jovens adultos nos EUA usou chatbot para saúde mental no último mês",
                  "JAMA Network Open, 30/11",
                  "Pesquisa transversal com 1.500 pessoas de 18 a 24 anos: 27% usaram no último mês e 34% "
@@ -62,7 +66,8 @@ EDICOES = [
                  "Por ser um estudo transversal, ele não mostra causa.",
                  "Vale perguntar ao paciente jovem se ele conversa com IA sobre saúde mental. Saiu no último "
                  "dia de novembro e repercutiu em dezembro.",
-                 [("JAMA Network Open", "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/10.1001/jamanetworkopen.2026.47599")]),
+                 [("JAMA Network Open", "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/10.1001/jamanetworkopen.2026.47599")],
+                 "jovens-chatbot"),
             ]),
             ("Produtos e modelos", [
                 ("Google lança o MedGemma 2, modelo aberto que consulta prontuário e calcula escores",
@@ -72,7 +77,8 @@ EDICOES = [
                  "das diretrizes que receber.",
                  "Permite rodar IA clínica dentro do hospital, sem mandar dados para fora. O próprio Google "
                  "avisa que o modelo não deve orientar diagnóstico ou conduta sem validação.",
-                 [("Google Research", "https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/")]),
+                 [("Google Research", "https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/")],
+                 "medgemma"),
                 ("ChatGPT passa a ler exames do Labcorp e a marcar testes",
                  "10/12",
                  "Nos EUA, o usuário pode conectar os resultados do MyLabcorp à área de saúde do ChatGPT e "
@@ -80,14 +86,16 @@ EDICOES = [
                  "O paciente vai chegar ao consultório com a leitura do ChatGPT sobre o próprio exame. E, ao "
                  "desconectar, os dados já importados não são necessariamente apagados.",
                  [("MobiHealthNews", "https://mobihealthnews.com/news/labcorp-connects-lab-results-and-testing-services-chatgpt"),
-                  ("Healthcare Brew", "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling")]),
+                  ("Healthcare Brew", "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling")],
+                 "exames-chatbot"),
                 ("Hospitais começam a anunciar dentro do ChatGPT",
                  "11/12",
                  "A WebMD Ignite, em parceria com a OpenAI, passou a vender campanhas de anúncio no ChatGPT "
                  "para sistemas de saúde. A primeira é de cardiologia, de um centro acadêmico. Segundo a "
                  "empresa, conversas sensíveis de saúde ficam de fora.",
                  "Abre a discussão sobre publicidade aparecendo ao lado de dúvidas clínicas.",
-                 [("Healthcare IT News", "https://www.healthcareitnews.com/news/webmd-ignite-brings-chatgpt-ads-health-systems")]),
+                 [("Healthcare IT News", "https://www.healthcareitnews.com/news/webmd-ignite-brings-chatgpt-ads-health-systems")],
+                 "anuncios"),
                 ("Escribas de IA passam a responder perguntas clínicas durante a consulta",
                  "dezembro",
                  "Dragon Copilot 6.1 (Microsoft), Suki, Heidi e Scribeberry passaram a responder perguntas, "
@@ -95,7 +103,8 @@ EDICOES = [
                  "saúde dos EUA.",
                  "O escriba deixa de só documentar e começa a sugerir conduta no meio da consulta, o que "
                  "pede outro tipo de conferência. A fonte compila notas das próprias empresas.",
-                 [("AI Health Index, boletim de 16/12", "https://aihealthindex.io/brief/december-16-2026")]),
+                 [("AI Health Index, boletim de 16/12", "https://aihealthindex.io/brief/december-16-2026")],
+                 "escribas"),
             ]),
             ("Regulação e governança", [
                 ("FDA rebatiza sua lista de dispositivos com IA e chega a 1.709 autorizações",
@@ -104,14 +113,16 @@ EDICOES = [
                  "Executiva 14434. No terceiro trimestre de 2026 foram 95 autorizações, 68% delas em radiologia.",
                  "A troca de nome não muda a regra, mas confunde quem procura “AI” nas bases do FDA.",
                  [("Página do FDA", "https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices"),
-                  ("The Imaging Wire", "https://theimagingwire.com/2026/12/09/the-fda-updated-its-list-of-regulatory-authorizations/")]),
+                  ("The Imaging Wire", "https://theimagingwire.com/2026/12/09/the-fda-updated-its-list-of-regulatory-authorizations/")],
+                 "fda-lista"),
                 ("FDA aprova o Galleri, primeiro exame de sangue para rastrear vários cânceres",
                  "15/12",
                  "Aprovado para adultos de 50 anos ou mais. No estudo PATHFINDER 2, detectou 35% dos cânceres "
                  "em 12 meses, com 0,15% de falsos positivos e cerca de 77% dos positivos confirmados. O FDA "
                  "descreve a análise de padrões de metilação, sem chamar o teste de IA.",
                  "O FDA avisa que um resultado negativo não exclui câncer e que o rastreamento de rotina continua.",
-                 [("Comunicado do FDA", "https://content.govdelivery.com/accounts/USFDA/bulletins/436739f")]),
+                 [("Comunicado do FDA", "https://content.govdelivery.com/accounts/USFDA/bulletins/436739f")],
+                 "exame-sangue"),
                 ("Marco legal da IA (PL 2338/2023) pode ser votado na Câmara em 21/12",
                  "situação em 18/12",
                  "A votação prevista para 17/12 foi adiada. No dia 14, mais de 30 entidades da saúde, entre "
@@ -120,14 +131,16 @@ EDICOES = [
                  "Se aprovado nessa forma, a IA de diagnóstico no Brasil passa a exigir avaliação de impacto, "
                  "governança e supervisão humana.",
                  [("Agência Câmara", "https://www.camara.leg.br/noticias/1331185-camara-pode-votar-na-segunda-feira-projeto-que-regulamenta-a-inteligencia-artificial"),
-                  ("Futuro da Saúde", "https://futurodasaude.com.br/inteligencia-artificial-entidades-da-saude-pedem-mais-prazo-para-analise-do-marco-legal/")]),
+                  ("Futuro da Saúde", "https://futurodasaude.com.br/inteligencia-artificial-entidades-da-saude-pedem-mais-prazo-para-analise-do-marco-legal/")],
+                 "marco-legal"),
                 ("Stanford, Columbia e UC San Diego defendem comitês com poder de suspender ferramentas de IA",
                  "11/12",
                  "Nigam Shah, Shalmali Joshi e Karandeep Singh propõem um responsável nomeado para cada "
                  "ferramenta, gatilhos de investigação (queda de acurácia, diferença entre grupos de pacientes) "
                  "e suspensão quando o erro passar de um limite combinado antes. É uma entrevista, não um estudo.",
                  "É quase um checklist pronto de governança de IA no hospital.",
-                 [("Healthcare IT News", "https://www.healthcareitnews.com/news/amc-leaders-make-case-tougher-hospital-ai-oversight")]),
+                 [("Healthcare IT News", "https://www.healthcareitnews.com/news/amc-leaders-make-case-tougher-hospital-ai-oversight")],
+                 "comite"),
             ]),
         ],
         "destaques": [
@@ -137,14 +150,6 @@ EDICOES = [
              "a interpretação que o paciente traz e o que checar de privacidade antes de conectar."),
             ("Alto risco no Brasil", "O marco legal pode transformar a IA de diagnóstico em sistema de alto risco, "
              "com avaliação de impacto e supervisão humana obrigatórias."),
-        ],
-        "limites": [
-            "A página da Nature Medicine não abriu durante a apuração. Os números do primeiro item vêm do "
-            "resumo do estudo e conferem com o título e a revista.",
-            "O item sobre escribas de IA vem de um boletim que compila notas das próprias empresas, não de "
-            "avaliações independentes.",
-            "Não houve decisão nova da Anvisa, do CFM ou da EMA sobre IA no período. A resolução do CFM "
-            "(2.454/2026) é de fevereiro e vale desde agosto.",
         ],
     },
 ]
@@ -166,6 +171,8 @@ CSS_EXTRA = """
   .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
   .lista-simples li{margin-top:8px}
   .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
 """
 
 
@@ -241,18 +248,19 @@ def pagina_indice():
   </section>
   <div class="nota"><strong>Quer o passo a passo para usar IA com segurança?</strong> As <a href="../series/">Séries</a>
   explicam, um episódio por dia, como validar a IA antes de assinar, como ela aprende com os dados e muito mais.</div>
-{gs.bloco_acompanhe()}
+{bloco_acompanhe()}
 {gs.barra_compartilhar("Novidades de IA, com fonte e o que muda na prática | Serufo", URL_BASE)}
 </main>
 """ + RODAPE
 
 
 def bloco_item(n, item):
-    titulo, data, fato, importa, fontes = item
+    titulo, data, fato, importa, fontes, chave = item
     links = " · ".join(f'<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(nome)}</a>'
                        for nome, u in fontes)
     rotulo = "Fonte" if len(fontes) == 1 else "Fontes"
     return f"""    <article class="episodio nov">
+      {ILUSTRACOES[chave]()}
       <div class="num">NOVIDADE {n}</div>
       <h3>{html.escape(titulo)}</h3>
       <div class="data">{html.escape(data)}</div>
@@ -260,6 +268,31 @@ def bloco_item(n, item):
       <p class="importa"><strong>Por que importa:</strong> {html.escape(importa[:1].lower() + importa[1:])}</p>
       <div class="fontes">{rotulo}: {links}</div>
     </article>"""
+
+
+def avatar_html(ed):
+    if not ed.get("avatar"):
+        return ""
+    return (f'  <img class="avatar-edicao" src="../{html.escape(ed["avatar"])}" '
+            f'alt="{html.escape(ed.get("avatar_alt", "Serufo"))}" loading="lazy">')
+
+
+def bloco_acompanhe():
+    return f"""  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+{gs.CAPTURA_FORM.replace('data-origem="series"', 'data-origem="novidades"')}
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>"""
 
 
 def pagina_edicao(ed):
@@ -276,7 +309,6 @@ def pagina_edicao(ed):
   </section>""")
     destaques = "\n".join(f"      <li><strong>{html.escape(t)}:</strong> {html.escape(x)}</li>"
                           for t, x in ed["destaques"])
-    limites = "\n".join(f"      <li>{html.escape(x)}</li>" for x in ed["limites"])
     pagina = f"{ed['slug']}.html"
     og_titulo = f"{ed['titulo']} | Serufo"
     return cabecalho(ed["titulo"], ed["resumo"], pagina, og_titulo, ed["resumo"]) + f"""<main style="--cor:{COR}">
@@ -285,6 +317,7 @@ def pagina_edicao(ed):
     <h1>{html.escape(ed['titulo'])}</h1>
     <p>{html.escape(ed['intro'])}</p>
   </div>
+{avatar_html(ed)}
   <div class="info-serie">
     <div class="item"><span class="rotulo">Período</span><span class="valor">{html.escape(ed['periodo'])}</span></div>
     <div class="item"><span class="rotulo">Publicada em</span><span class="valor">{ed['publicada']}</span></div>
@@ -297,13 +330,8 @@ def pagina_edicao(ed):
 {destaques}
     </ul>
   </section>
-  <div class="nota"><strong>Limites desta edição.</strong>
-    <ul class="lista-simples">
-{limites}
-    </ul>
-  </div>
   <a class="voltar" href="./">← Todas as edições</a>
-{gs.bloco_acompanhe()}
+{bloco_acompanhe()}
 {gs.barra_compartilhar(og_titulo, URL_BASE + pagina)}
 </main>
 """ + RODAPE

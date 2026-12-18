@@ -40,6 +40,7 @@
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -218,6 +219,7 @@
                     <li><a href="../#aulas">Aulas</a></li>
                     <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
                     <li><a href="../series/" class="active">Séries</a></li>
+                    <li><a href="../novidades/">Novidades</a></li>
                     <li><a href="../consultoria/">Consultoria</a></li>
                     <li><a href="../#contact">Contato</a></li>
                 </ul>

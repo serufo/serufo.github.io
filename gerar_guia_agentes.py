@@ -18,7 +18,7 @@ import gerar_novidades as gn
 import gerar_series as gs
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-GUIA = gn.GUIAS[0]
+GUIA = next(g for g in gn.GUIAS if g["slug"] == "15-agentes-de-ia-para-engenheiros")
 PAGINA = GUIA["slug"] + ".html"
 URL = gn.URL_BASE + PAGINA
 OG_IMG = "https://serufo.github.io/assets/og/guia-15-agentes.jpg"

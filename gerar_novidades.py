@@ -158,6 +158,13 @@ EDICOES = [
 # (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
 GUIAS = [
     {
+        "slug": "10-termos-novos-de-ia",
+        "titulo": "10 termos novos de IA para entender o que mudou em 2026",
+        "publicada": "20/12/2026",
+        "resumo": "Harness, engenharia de contexto, MCP, skills, evals, injeção de prompt, modelos de mundo e mais: "
+                  "o que cada termo quer dizer, as novidades de dezembro e exemplos de saúde e de empresa.",
+    },
+    {
         "slug": "construir-projetos-de-ia-do-zero",
         "titulo": "Como construir projetos de IA do zero: um fluxo em 10 passos",
         "publicada": "20/12/2026",

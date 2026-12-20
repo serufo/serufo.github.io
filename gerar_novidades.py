@@ -158,6 +158,13 @@ EDICOES = [
 # (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
 GUIAS = [
     {
+        "slug": "construir-projetos-de-ia-do-zero",
+        "titulo": "Como construir projetos de IA do zero: um fluxo em 10 passos",
+        "publicada": "20/12/2026",
+        "resumo": "Da ideia ao sistema publicado, com MVP como experimento, avaliação em duas camadas e "
+                  "monitoramento. Diagramas e exemplos de saúde e de empresa.",
+    },
+    {
         "slug": "okf-open-knowledge-format",
         "titulo": "OKF: para que serve o Open Knowledge Format e como ele pode ajudar",
         "publicada": "20/12/2026",

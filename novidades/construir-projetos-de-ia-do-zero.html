@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Da ideia ao sistema publicado, com MVP como experimento, avaliação em duas camadas e monitoramento. Diagramas e exemplos de saúde e de empresa.">
+<link rel="canonical" href="https://serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html">
+<meta property="og:title" content="Como construir projetos de IA do zero: um fluxo em 10 passos | Serufo">
+<meta property="og:description" content="Da ideia ao sistema publicado, com MVP como experimento, avaliação em duas camadas e monitoramento. Diagramas e exemplos de saúde e de empresa.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-projetos-ia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Como construir projetos de IA do zero: um fluxo em 10 passos, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Como construir projetos de IA do zero: um fluxo em 10 passos | Serufo">
+<meta name="twitter:description" content="Da ideia ao sistema publicado, com MVP como experimento, avaliação em duas camadas e monitoramento. Diagramas e exemplos de saúde e de empresa.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-projetos-ia.jpg">
+<meta name="twitter:image:alt" content="Como construir projetos de IA do zero: um fluxo em 10 passos, guia do Serufo">
+<title>Como construir projetos de IA do zero: um fluxo em 10 passos | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+
+  .harness .num{font:700 13px 'Space Grotesk',sans-serif;fill:#fff}
+  .harness .peq{font-size:11px;fill:var(--muted)}
+  .harness .sim{font-size:12px;font-weight:700;fill:#10b981}
+  .harness .nao{font-size:12px;font-weight:700;fill:#f43f5e}
+  .harness .branco{font:700 14px 'Space Grotesk',sans-serif;fill:#fff}
+  .harness .branco-d{font-size:11.5px;fill:#e0e7ff}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#8b5cf6">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-route" aria-hidden="true"></i> Guia · Novidades</span>
+    <h1>Como construir <span class="grad">projetos de IA do zero</span>: um fluxo em 10 passos</h1>
+    <p class="sub">Da ideia vaga ao sistema publicado: escolher o problema, delimitar, decidir sem terceirizar para a IA,
+    fazer do MVP um experimento, avaliar e monitorar. Com exemplos de saúde e de empresa.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-shoe-prints" aria-hidden="true"></i> 10 passos</span>
+      <span class="chip"><i class="fas fa-diagram-project" aria-hidden="true"></i> 8 diagramas</span>
+      <span class="chip"><i class="fas fa-notes-medical" aria-hidden="true"></i> Exemplos de saúde e empresa</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 22 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 20/12/2026</span>
+    </div>
+    <p class="credito">Inspirado em <a href="https://www.marinawyss.com/blog/how-i-build-ai-projects-from-scratch" target="_blank" rel="noopener">How I Build AI Projects
+    From Scratch</a>, de Marina Wyss (22/09/2026).</p>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> Texto próprio em português, não uma tradução. Segue as etapas do post de
+    Marina Wyss, com crédito a ela onde a ideia ou o número é dela, e acrescenta comentários, diagramas e exemplos
+    meus. Os exemplos de saúde e de empresa são inventados e usam só dados sintéticos. Fontes conferidas em 20/12/2026.</p>
+  </div>
+
+  <section id="sumario">
+    <div class="sec-titulo"><span class="tag">Sumário</span></div>
+    <h2>O caminho do guia</h2>
+    <div class="sumario">
+    <a href="#parte-1"><i class="fas fa-compass" aria-hidden="true"></i>
+      <span><span>Parte 1</span><strong>De onde vem este guia</strong></span></a>
+    <a href="#parte-2"><i class="fas fa-bullseye" aria-hidden="true"></i>
+      <span><span>Parte 2</span><strong>Saiba por que você está construindo</strong></span></a>
+    <a href="#parte-3"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <span><span>Parte 3</span><strong>Comece por um problema, não por uma tecnologia</strong></span></a>
+    <a href="#parte-4"><i class="fas fa-ruler-combined" aria-hidden="true"></i>
+      <span><span>Parte 4</span><strong>Delimite antes de construir</strong></span></a>
+    <a href="#parte-5"><i class="fas fa-file-signature" aria-hidden="true"></i>
+      <span><span>Parte 5</span><strong>Trabalhe com a IA sem terceirizar as decisões</strong></span></a>
+    <a href="#parte-6"><i class="fas fa-database" aria-hidden="true"></i>
+      <span><span>Parte 6</span><strong>Prepare a base: dados, chaves e ambientes</strong></span></a>
+    <a href="#parte-7"><i class="fas fa-flask" aria-hidden="true"></i>
+      <span><span>Parte 7</span><strong>O MVP é um experimento</strong></span></a>
+    <a href="#parte-8"><i class="fas fa-scissors" aria-hidden="true"></i>
+      <span><span>Parte 8</span><strong>Volte ao escopo com o que aprendeu</strong></span></a>
+    <a href="#parte-9"><i class="fas fa-layer-group" aria-hidden="true"></i>
+      <span><span>Parte 9</span><strong>Construa em fases, o mais arriscado primeiro</strong></span></a>
+    <a href="#parte-10"><i class="fas fa-vial-circle-check" aria-hidden="true"></i>
+      <span><span>Parte 10</span><strong>Avalie em duas camadas</strong></span></a>
+    <a href="#parte-11"><i class="fas fa-chart-line" aria-hidden="true"></i>
+      <span><span>Parte 11</span><strong>Monitore e transforme falhas em testes</strong></span></a>
+    <a href="#parte-12"><i class="fas fa-rocket" aria-hidden="true"></i>
+      <span><span>Parte 12</span><strong>Publique, apresente e busque usuários reais</strong></span></a>
+    <a href="#parte-13"><i class="fas fa-list-check" aria-hidden="true"></i>
+      <span><span>Parte 13</span><strong>Resumo e fontes</strong></span></a>
+    </div>
+  </section>
+
+  <section class="parte" id="parte-1">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="rot">Parte 1</div>
+    <h2>De onde vem este guia</h2>
+<p>Tutoriais ensinam a seguir decisões que outra pessoa já tomou. O difícil começa quando a pasta está vazia e ninguém diz qual problema atacar, qual modelo testar, o que guardar e quando parar. Este guia é sobre esse começo.</p>
+<p>Ele parte do texto <a href="https://www.marinawyss.com/blog/how-i-build-ai-projects-from-scratch" target="_blank" rel="noopener">How I Build AI Projects From Scratch</a>, publicado por Marina Wyss em 22 de setembro de 2026. Marina trabalhou com sistemas de IA e aprendizado de máquina em produção, inclusive na Amazon, e no post refaz do zero um aplicativo dela, o ShelfScanner: a pessoa fotografa uma estante de livraria e recebe sugestões, entre os livros da foto, que combinam com o seu gosto. Ela usa essa reconstrução para mostrar o processo inteiro, da ideia à publicação.</p>
+<p>O que você lê aqui não é uma tradução. É um texto próprio, em português, que segue as mesmas etapas do post, acrescenta diagramas e troca a estante de livros por dois exemplos que acompanham o guia do começo ao fim: um da saúde e um de empresa. Onde a ideia é da Marina, eu digo. Onde é comentário meu, também. Vale ler o original, que tem detalhes e números da experiência dela.</p>
+<svg class="harness" viewBox="0 0 760 334" role="img" aria-labelledby="fluxoTit">
+      <title id="fluxoTit">Os 10 passos do fluxo: por quê, problema, escopo, decisões, base, MVP, fases, avaliação, monitoramento e publicação, agrupados em preparar, organizar, experimentar e operar</title>
+      <defs><marker id="fluxo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="fluxoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">O fluxo em 10 passos</text>
+      <rect class="caixa-h" x="22" y="62" width="132" height="78" rx="10"/><rect x="22" y="62" width="5" height="78" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="84">Por quê</text><text class="desc" x="36" y="102">aprender, mostrar</text><text class="desc" x="36" y="117">ou ter usuários</text><circle cx="138" cy="80" r="11" fill="#3b82f6"/><text class="num" x="138" y="84.5" text-anchor="middle">1</text><path class="seta" d="M154 101H167" marker-end="url(#fluxo)"/><rect class="caixa-h" x="168" y="62" width="132" height="78" rx="10"/><rect x="168" y="62" width="5" height="78" rx="2.5" fill="#3b82f6"/><text class="nome" x="182" y="84">Problema</text><text class="desc" x="182" y="102">algo que você</text><text class="desc" x="182" y="117">conhece de perto</text><circle cx="284" cy="80" r="11" fill="#3b82f6"/><text class="num" x="284" y="84.5" text-anchor="middle">2</text><path class="seta" d="M300 101H313" marker-end="url(#fluxo)"/><rect class="caixa-h" x="314" y="62" width="132" height="78" rx="10"/><rect x="314" y="62" width="5" height="78" rx="2.5" fill="#3b82f6"/><text class="nome" x="328" y="84">Escopo</text><text class="desc" x="328" y="102">e: precisa</text><text class="desc" x="328" y="117">mesmo de IA?</text><circle cx="430" cy="80" r="11" fill="#3b82f6"/><text class="num" x="430" y="84.5" text-anchor="middle">3</text><path class="seta" d="M446 101H459" marker-end="url(#fluxo)"/><rect class="caixa-h" x="460" y="62" width="132" height="78" rx="10"/><rect x="460" y="62" width="5" height="78" rx="2.5" fill="#8b5cf6"/><text class="nome" x="474" y="84">Decisões</text><text class="desc" x="474" y="102">suas, guardadas</text><text class="desc" x="474" y="117">em arquivos</text><circle cx="576" cy="80" r="11" fill="#8b5cf6"/><text class="num" x="576" y="84.5" text-anchor="middle">4</text><path class="seta" d="M592 101H605" marker-end="url(#fluxo)"/><rect class="caixa-h" x="606" y="62" width="132" height="78" rx="10"/><rect x="606" y="62" width="5" height="78" rx="2.5" fill="#8b5cf6"/><text class="nome" x="620" y="84">Base</text><text class="desc" x="620" y="102">dados, chaves</text><text class="desc" x="620" y="117">e ambientes</text><circle cx="722" cy="80" r="11" fill="#8b5cf6"/><text class="num" x="722" y="84.5" text-anchor="middle">5</text><rect class="caixa-h" x="22" y="192" width="132" height="78" rx="10"/><rect x="22" y="192" width="5" height="78" rx="2.5" fill="#ec4899"/><text class="nome" x="36" y="214">MVP</text><text class="desc" x="36" y="232">teste que pode</text><text class="desc" x="36" y="247">matar a ideia</text><circle cx="138" cy="210" r="11" fill="#ec4899"/><text class="num" x="138" y="214.5" text-anchor="middle">6</text><path class="seta" d="M154 231H167" marker-end="url(#fluxo)"/><rect class="caixa-h" x="168" y="192" width="132" height="78" rx="10"/><rect x="168" y="192" width="5" height="78" rx="2.5" fill="#ec4899"/><text class="nome" x="182" y="214">Fases</text><text class="desc" x="182" y="232">o mais arriscado</text><text class="desc" x="182" y="247">primeiro</text><circle cx="284" cy="210" r="11" fill="#ec4899"/><text class="num" x="284" y="214.5" text-anchor="middle">7</text><path class="seta" d="M300 231H313" marker-end="url(#fluxo)"/><rect class="caixa-h" x="314" y="192" width="132" height="78" rx="10"/><rect x="314" y="192" width="5" height="78" rx="2.5" fill="#10b981"/><text class="nome" x="328" y="214">Avaliação</text><text class="desc" x="328" y="232">testes e conjunto</text><text class="desc" x="328" y="247">de avaliação</text><circle cx="430" cy="210" r="11" fill="#10b981"/><text class="num" x="430" y="214.5" text-anchor="middle">8</text><path class="seta" d="M446 231H459" marker-end="url(#fluxo)"/><rect class="caixa-h" x="460" y="192" width="132" height="78" rx="10"/><rect x="460" y="192" width="5" height="78" rx="2.5" fill="#10b981"/><text class="nome" x="474" y="214">Monitorar</text><text class="desc" x="474" y="232">cada falha vira</text><text class="desc" x="474" y="247">caso de teste</text><circle cx="576" cy="210" r="11" fill="#10b981"/><text class="num" x="576" y="214.5" text-anchor="middle">9</text><path class="seta" d="M592 231H605" marker-end="url(#fluxo)"/><rect class="caixa-h" x="606" y="192" width="132" height="78" rx="10"/><rect x="606" y="192" width="5" height="78" rx="2.5" fill="#10b981"/><text class="nome" x="620" y="214">Publicar</text><text class="desc" x="620" y="232">explicar e buscar</text><text class="desc" x="620" y="247">usuários reais</text><circle cx="722" cy="210" r="11" fill="#10b981"/><text class="num" x="722" y="214.5" text-anchor="middle">10</text><path class="seta" d="M672 140V166H88V188" marker-end="url(#fluxo)"/><rect x="24" y="302" width="14" height="14" rx="4" fill="#3b82f6"/><text class="rotulo-h" x="46" y="314">Preparar</text><rect x="154" y="302" width="14" height="14" rx="4" fill="#8b5cf6"/><text class="rotulo-h" x="176" y="314">Organizar</text><rect x="284" y="302" width="14" height="14" rx="4" fill="#ec4899"/><text class="rotulo-h" x="306" y="314">Experimentar</text><rect x="414" y="302" width="14" height="14" rx="4" fill="#10b981"/><text class="rotulo-h" x="436" y="314">Operar</text><path class="seta" d="M560 309H600" style="stroke-dasharray:4 4"/><text class="rotulo-h" x="610" y="314">volta ao escopo</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, a partir das etapas do post de Marina Wyss. Na prática o caminho tem voltas: o MVP e o monitoramento mandam você de volta ao escopo.</p>
+<p>Os dois exemplos que vão aparecer em todas as partes:</p>
+<ul>
+<li><strong>Saúde: "Minha lista de remédios".</strong> A pessoa fotografa as caixas de remédio que tem em casa e recebe uma lista organizada (nome, concentração, como toma) para levar à próxima consulta. É um problema real: muita gente chega ao consultório sem saber dizer o que usa. O exemplo é inventado e só usa dados sintéticos.</li>
+<li><strong>Empresa: "Lançador de despesas".</strong> Uma pequena empresa recebe recibos, cupons e notas de fornecedores pelo WhatsApp e alguém digita tudo numa planilha no fim do mês. A ideia é ler esses documentos e preparar o lançamento para uma pessoa conferir.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-2">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="rot">Parte 2</div>
+    <h2>Saiba por que você está construindo</h2>
+<p>Antes de qualquer linha de código, Marina pergunta: para que serve este projeto? Ela separa três motivos, e cada um pede um nível de cuidado diferente.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Motivo</th>
+<th>O que basta</th>
+<th>Onde está a armadilha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aprender uma técnica</td>
+<td>Um projeto pequeno, que pode até ficar feio</td>
+<td>Achar que terminou porque o código rodou</td>
+</tr>
+<tr>
+<td>Mostrar o que sabe (portfólio)</td>
+<td>Decisões que você consegue explicar e defender</td>
+<td>Entregar algo gerado pela IA que você não entende</td>
+</tr>
+<tr>
+<td>Ter usuários de verdade</td>
+<td>Algo que funciona todo dia, com dados reais</td>
+<td>Subestimar suporte, privacidade e custo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na saúde, essa pergunta muda tudo. Um projeto para aprender visão computacional pode usar fotos de caixas de remédio compradas para o teste. Um projeto que vai para pacientes de verdade precisa responder a perguntas de privacidade, segurança e, às vezes, de regulação (falo disso na Parte 10).</p>
+<p>Na empresa, o mesmo vale. Um protótipo para mostrar ao sócio pode ler dez recibos. Um sistema que alimenta a contabilidade precisa de trilha de conferência, porque um valor errado vira imposto errado.</p>
+<p>Marina conta que gestores de contratação com quem conversou valorizam duas coisas num projeto de portfólio: entusiasmo pelo problema e boas decisões. Nenhum dos dois aparece se a IA tomou as decisões por você.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-3">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="rot">Parte 3</div>
+    <h2>Comece por um problema, não por uma tecnologia</h2>
+<p>O erro mais comum é começar pela técnica: "quero fazer algo com agentes" ou "quero usar RAG". Marina inverte a ordem. Primeiro um problema que você conhece de perto, na sua vida, no seu trabalho ou numa comunidade de que participa. Depois, de trás para frente, a tecnologia que resolve.</p>
+<p>O problema dela era simples: na livraria, ela só sabia o que comprar quando reconhecia o título. Ela tinha esse problema, então sabia julgar se a solução funcionava.</p>
+<p>Dois motivos para escolher assim:</p>
+<ul>
+<li><strong>Você sabe avaliar o resultado.</strong> Quem já atendeu paciente sabe que a lista de remédios trazida de casa costuma estar incompleta. Quem já fechou o caixa de uma loja sabe quanto tempo se perde digitando recibos.</li>
+<li><strong>Você não desiste no meio.</strong> Projeto de que você gosta sobrevive à semana chata em que nada funciona.</li>
+</ul>
+<p>Uma dica do post que vale repetir: copie o processo, não o projeto. Ninguém precisa de mais um leitor de estantes. Precisa de alguém que saiba ir de um problema vago a um sistema que funciona.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-4">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="rot">Parte 4</div>
+    <h2>Delimite antes de construir</h2>
+<p>A ideia vaga ("ler caixas de remédio") ainda não deixa tomar decisão nenhuma. Delimitar é transformá-la num problema concreto. Marina usa um modelo de escopo que montou ao longo da carreira, com campos para requisitos, dados, modelos, avaliação, infraestrutura, segurança, publicação e monitoramento. No começo quase tudo fica em branco, e tudo bem: você preenche só o que o problema já permite decidir.</p>
+<p>Perguntas que ajudam, com as respostas dos dois exemplos:</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Minha lista de remédios</th>
+<th>Lançador de despesas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quem usa?</td>
+<td>Paciente ou cuidador, no celular</td>
+<td>Assistente administrativo, no computador</td>
+</tr>
+<tr>
+<td>Como chegam os dados?</td>
+<td>Fotos de caixas, às vezes cartelas soltas</td>
+<td>Fotos de cupons, PDFs, prints de WhatsApp</td>
+</tr>
+<tr>
+<td>O que é sucesso?</td>
+<td>Lista que o médico consegue usar, sem remédio inventado</td>
+<td>Lançamento correto que a pessoa só confere</td>
+</tr>
+<tr>
+<td>Quanto tempo de espera aceita?</td>
+<td>Alguns segundos</td>
+<td>Pode processar em lote à noite</td>
+</tr>
+<tr>
+<td>Quanto pode custar?</td>
+<td>Centavos por uso</td>
+<td>Menos do que a hora de quem digita</td>
+</tr>
+<tr>
+<td>O que nunca pode acontecer?</td>
+<td>Inventar um remédio ou trocar a dose</td>
+<td>Lançar valor errado sem ninguém ver</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Precisa mesmo de IA?</h3>
+<p>Esta é a pergunta que Marina coloca no centro do escopo, e a que mais gente pula. Se um programa comum resolve, o modelo só acrescenta custo e imprevisibilidade.</p>
+<p>O exemplo da empresa mostra isso bem. No Brasil, a nota fiscal eletrônica de um fornecedor já vem com um arquivo XML estruturado, com emitente, itens, valores e impostos. Para essas notas, ler o XML é mais barato, mais rápido e mais confiável do que pedir a um modelo de visão que leia o PDF. A IA só entra para o que não tem estrutura: o cupom amassado, o recibo escrito à mão, o print de conversa.</p>
+<p>No exemplo da saúde, parte do problema também é software comum. Depois que o modelo lê "losartana 50 mg" na caixa, conferir se esse remédio existe pode ser uma consulta a uma lista oficial de medicamentos, e não outra chamada de IA.</p>
+<svg class="harness" viewBox="0 0 760 424" role="img" aria-labelledby="decisaoTit">
+      <title id="decisaoTit">Árvore de decisão: se há regra clara e dados estruturados, use software comum; se o problema não envolve texto, imagem ou fala, reveja o escopo; se um fluxo fixo resolve, use um fluxo com IA; só depois considere busca, agente ou ajuste fino</title>
+      <defs><marker id="decisao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="decisaoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Precisa mesmo de IA?</text>
+      <rect x="24" y="56" width="390" height="62" rx="12" fill="url(#decisaoG)"/><text class="branco" x="42" y="82">Há regra clara e dados estruturados?</text><text class="branco-d" x="42" y="102">ex.: nota fiscal eletrônica com XML</text><rect x="24" y="156" width="390" height="62" rx="12" fill="url(#decisaoG)"/><text class="branco" x="42" y="182">O problema envolve texto, imagem ou fala?</text><text class="branco-d" x="42" y="202">algo que só um modelo interpreta</text><rect x="24" y="256" width="390" height="62" rx="12" fill="url(#decisaoG)"/><text class="branco" x="42" y="282">Um fluxo fixo de passos resolve?</text><text class="branco-d" x="42" y="302">ler, conferir, organizar</text><rect class="caixa-h" x="474" y="56" width="262" height="62" rx="10"/><rect x="474" y="56" width="5" height="62" rx="2.5" fill="#64748b"/><text class="nome" x="488" y="78">Software comum</text><text class="desc" x="488" y="96">ler o XML é mais barato</text><text class="desc" x="488" y="111">e mais confiável</text><path class="seta" d="M414 87H470" marker-end="url(#decisao)"/><text class="sim" x="424" y="81">Sim</text><rect class="caixa-h" x="474" y="156" width="262" height="62" rx="10"/><rect x="474" y="156" width="5" height="62" rx="2.5" fill="#f59e0b"/><text class="nome" x="488" y="178">Reveja o escopo</text><text class="desc" x="488" y="196">talvez o problema seja</text><text class="desc" x="488" y="211">outro</text><path class="seta" d="M414 187H470" marker-end="url(#decisao)"/><text class="nao" x="424" y="181">Não</text><rect class="caixa-h" x="474" y="256" width="262" height="62" rx="10"/><rect x="474" y="256" width="5" height="62" rx="2.5" fill="#10b981"/><text class="nome" x="488" y="278">Fluxo fixo com IA</text><text class="desc" x="488" y="296">os dois exemplos</text><text class="desc" x="488" y="311">deste guia param aqui</text><path class="seta" d="M414 287H470" marker-end="url(#decisao)"/><text class="sim" x="424" y="281">Sim</text><path class="seta" d="M219 118V152" marker-end="url(#decisao)"/><text class="nao" x="230" y="140">Não</text><path class="seta" d="M219 218V252" marker-end="url(#decisao)"/><text class="sim" x="230" y="240">Sim</text><path class="seta" d="M219 318V352" marker-end="url(#decisao)"/><text class="nao" x="230" y="340">Não</text><rect class="caixa-h" x="24" y="356" width="712" height="50" rx="10"/><rect x="24" y="356" width="5" height="50" rx="2.5" fill="#ec4899"/><text class="nome" x="38" y="378">Só então teste busca (RAG), agente ou ajuste fino</text><text class="desc" x="38" y="396">e mantenha só o que melhorar o conjunto de avaliação</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. A pergunta central é do post original; os exemplos são deste guia.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-5">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="rot">Parte 5</div>
+    <h2>Trabalhe com a IA sem terceirizar as decisões</h2>
+<p>Assistentes de programação escrevem muito código rápido. O risco é deixar que eles decidam a arquitetura, os dados e os modelos, e depois não saber explicar nada. Marina resolve isso com o que se chama de desenvolvimento guiado por especificação (spec-driven development). O GitHub tem um kit aberto com essa ideia, o <a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">Spec Kit</a>.</p>
+<p>Como ela organiza o repositório:</p>
+<ol>
+<li><strong>O escopo vira arquivo.</strong> O documento de escopo entra no repositório em Markdown, numa pasta de documentação, junto com as decisões.</li>
+<li><strong>Regras para o assistente.</strong> Arquivos de orientação dizem como você quer o código: padrões, testes obrigatórios, o que nunca fazer.</li>
+<li><strong>Habilidades para tarefas repetidas.</strong> Ela instala instruções prontas para tarefas que se repetem, como configurar o banco de dados.</li>
+</ol>
+<p>Depois, cada funcionalidade passa por um ciclo curto:</p>
+<svg class="harness" viewBox="0 0 760 318" role="img" aria-labelledby="specTit">
+      <title id="specTit">Ciclo de desenvolvimento guiado por especificação: você escreve a especificação, o assistente propõe, você revisa, o assistente implementa e o commit fica ligado à tarefa; se você discorda, volta para a proposta; as decisões ficam num arquivo</title>
+      <defs><marker id="spec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="specG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Cada funcionalidade passa por este ciclo</text>
+      <rect x="22" y="62" width="132" height="22" rx="11" fill="#3b82f6"/><text x="88" y="77" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#fff">Você</text><rect class="caixa-h" x="22" y="94" width="132" height="78" rx="10"/><text class="nome" x="36" y="116">Especificação</text><text class="desc" x="36" y="134">o que fazer</text><text class="desc" x="36" y="149">e por quê</text><path class="seta" d="M154 133H167" marker-end="url(#spec)"/><rect x="168" y="62" width="132" height="22" rx="11" fill="#8b5cf6"/><text x="234" y="77" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#fff">Assistente</text><rect class="caixa-h" x="168" y="94" width="132" height="78" rx="10"/><text class="nome" x="182" y="116">Proposta</text><text class="desc" x="182" y="134">mudanças e</text><text class="desc" x="182" y="149">suposições</text><path class="seta" d="M300 133H313" marker-end="url(#spec)"/><rect x="314" y="62" width="132" height="22" rx="11" fill="#3b82f6"/><text x="380" y="77" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#fff">Você</text><rect class="caixa-h" x="314" y="94" width="132" height="78" rx="10"/><text class="nome" x="328" y="116">Revisão</text><text class="desc" x="328" y="134">pergunta o que</text><text class="desc" x="328" y="149">não entendeu</text><path class="seta" d="M446 133H459" marker-end="url(#spec)"/><rect x="460" y="62" width="132" height="22" rx="11" fill="#8b5cf6"/><text x="526" y="77" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#fff">Assistente</text><rect class="caixa-h" x="460" y="94" width="132" height="78" rx="10"/><text class="nome" x="474" y="116">Código</text><text class="desc" x="474" y="134">implementação</text><text class="desc" x="474" y="149">e testes</text><path class="seta" d="M592 133H605" marker-end="url(#spec)"/><rect x="606" y="62" width="132" height="22" rx="11" fill="#10b981"/><text x="672" y="77" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#fff">Repositório</text><rect class="caixa-h" x="606" y="94" width="132" height="78" rx="10"/><text class="nome" x="620" y="116">Registro</text><text class="desc" x="620" y="134">commit ligado</text><text class="desc" x="620" y="149">à tarefa</text><path class="seta" d="M380 172V206H234V176" marker-end="url(#spec)"/><text class="rotulo-h" x="248" y="224">discordou ou não entendeu: volta para a proposta</text><rect class="caixa-h" x="22" y="244" width="716" height="56" rx="10"/><rect x="22" y="244" width="5" height="56" rx="2.5" fill="#10b981"/><text class="nome" x="36" y="266">decisoes.md</text><text class="desc" x="36" y="284">&quot;Lemos o XML da NF-e e só usamos visão para cupons: mais barato e mais confiável.&quot;</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio do fluxo descrito no post. As decisões ficam em arquivo, não no histórico do chat.</p>
+<p>O ponto central é a revisão. O assistente propõe o que vai mudar, que suposições está fazendo e como vai funcionar. Você lê com olho crítico, pergunta o que não entendeu e só então libera. Se a proposta do Lançador de despesas diz "vou guardar a foto original do recibo para sempre", é nessa hora que você pergunta se precisa mesmo guardar.</p>
+<p>Outra regra do post: as decisões ficam em arquivos, não no histórico do chat. Conversa some. Um arquivo <code>decisoes.md</code> dizendo "lemos o XML da NF-e e só usamos visão para cupons, porque é mais barato e mais confiável" continua lá daqui a seis meses, para você, para a equipe e para o próximo assistente.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-6">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="rot">Parte 6</div>
+    <h2>Prepare a base: dados, chaves e ambientes</h2>
+<p>Quase todo projeto de IA mexe com dados, então vale decidir cedo onde eles ficam. Marina usa um serviço de banco Postgres com armazenamento de arquivos e um plano gratuito generoso, e gerencia o ambiente Python com o <code>uv</code>. As ferramentas mudam de projeto para projeto. O que não muda:</p>
+<ul>
+<li><strong>Chaves fora do código.</strong> Chaves de API vão num arquivo <code>.env</code> listado no <code>.gitignore</code>. Uma chave publicada no GitHub é usada por estranhos em minutos.</li>
+<li><strong>Ambientes separados.</strong> O que você testa não deve mexer nos dados de quem usa.</li>
+<li><strong>Dados mínimos.</strong> Guarde só o que o sistema precisa.</li>
+</ul>
+<p>Esse último item pesa mais na saúde. Pela LGPD, dado referente à saúde é dado pessoal sensível (art. 5º, II), e o tratamento deve se limitar ao mínimo necessário para a finalidade (art. 6º, III). Uma foto da caixa de remédio pode mostrar a etiqueta da farmácia com nome do paciente e do médico. Para desenvolver, use fotos de caixas compradas para o teste ou dados sintéticos, nunca fotos de pacientes.</p>
+<p>Marina encontrou um problema que pega muita gente: fotos de celular guardam metadados, inclusive a localização por GPS. No ShelfScanner ela não queria guardar isso. No Minha lista de remédios, a localização da foto é a casa do paciente. Remover metadados no envio é uma linha de código e deve estar na base desde o começo.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-7">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="rot">Parte 7</div>
+    <h2>O MVP é um experimento</h2>
+<p>Para Marina, o produto mínimo viável (MVP) não é uma versão tosca do aplicativo completo. É a menor coisa que responde às perguntas que podem matar o projeto. No caso dela eram duas: um modelo barato consegue ler títulos numa foto comum de estante (lombadas de lado, letra pequena, luz ruim)? E um modelo barato consegue transformar os livros encontrados em boas sugestões? O MVP dela foi um script de linha de comando, sem tela nenhuma.</p>
+<p>As perguntas que podem matar os nossos exemplos:</p>
+<ul>
+<li><strong>Minha lista de remédios:</strong> um modelo de visão acessível lê nome e concentração em caixas reais, com reflexo, embalagem amassada e letras miúdas, sem inventar remédio?</li>
+<li><strong>Lançador de despesas:</strong> o modelo acha valor, data e fornecedor em cupons de vários formatos, e acerta a categoria de despesa com frequência suficiente para economizar tempo?</li>
+</ul>
+<svg class="harness" viewBox="0 0 760 322" role="img" aria-labelledby="mvpTit">
+      <title id="mvpTit">O MVP do exemplo da saúde: foto, leitura com modelo de visão, conferência em lista oficial sem IA, organização com modelo de linguagem e lista para o médico revisar; as etapas de IA ficam separadas e cada chamada é registrada</title>
+      <defs><marker id="mvp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="mvpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">O MVP: duas etapas de IA separadas, tudo registrado</text>
+      <rect class="caixa-h" x="22" y="62" width="132" height="78" rx="10"/><rect x="22" y="62" width="5" height="78" rx="2.5" fill="#64748b"/><text class="nome" x="36" y="84">Foto</text><text class="desc" x="36" y="102">da caixa do</text><text class="desc" x="36" y="117">remédio</text><path class="seta" d="M154 101H167" marker-end="url(#mvp)"/><rect class="caixa-h" x="168" y="62" width="132" height="78" rx="10"/><rect x="168" y="62" width="5" height="78" rx="2.5" fill="#ec4899"/><text class="nome" x="182" y="84">1. Ler</text><text class="desc" x="182" y="102">modelo de visão</text><text class="desc" x="182" y="117">nome e dose</text><text class="peq" x="234" y="160" text-anchor="middle">avaliada e trocada sozinha</text><path class="seta" d="M300 101H313" marker-end="url(#mvp)"/><rect class="caixa-h" x="314" y="62" width="132" height="78" rx="10"/><rect x="314" y="62" width="5" height="78" rx="2.5" fill="#64748b"/><text class="nome" x="328" y="84">Conferir</text><text class="desc" x="328" y="102">na lista oficial</text><text class="desc" x="328" y="117">de medicamentos</text><text class="peq" x="380" y="160" text-anchor="middle">sem IA</text><path class="seta" d="M446 101H459" marker-end="url(#mvp)"/><rect class="caixa-h" x="460" y="62" width="132" height="78" rx="10"/><rect x="460" y="62" width="5" height="78" rx="2.5" fill="#ec4899"/><text class="nome" x="474" y="84">2. Organizar</text><text class="desc" x="474" y="102">modelo de</text><text class="desc" x="474" y="117">linguagem</text><text class="peq" x="526" y="160" text-anchor="middle">avaliada e trocada sozinha</text><path class="seta" d="M592 101H605" marker-end="url(#mvp)"/><rect class="caixa-h" x="606" y="62" width="132" height="78" rx="10"/><rect x="606" y="62" width="5" height="78" rx="2.5" fill="#10b981"/><text class="nome" x="620" y="84">Lista</text><text class="desc" x="620" y="102">rascunho para</text><text class="desc" x="620" y="117">o médico revisar</text><path class="seta" d="M234 166V196" style="stroke-dasharray:4 4"/><path class="seta" d="M526 166V196" style="stroke-dasharray:4 4"/><rect class="faixa" x="22" y="198" width="716" height="62" rx="10"/><text class="nome" x="40" y="222">Registro de cada chamada ao modelo</text><text class="desc" x="40" y="242">modelo · prompt e versão · resposta · tempo · custo aproximado · falha</text><text class="rotulo-h" x="24" y="288">No Lançador de despesas, o mesmo desenho: foto do cupom → ler valor, data e</text><text class="rotulo-h" x="24" y="306">fornecedor → conferir o CNPJ → sugerir a categoria → lançamento para alguém conferir</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. Exemplo inventado; no post, as etapas eram ler a estante e sugerir livros.</p>
+<h3>Trate como experimento de verdade</h3>
+<p>Três hábitos do post fazem a diferença:</p>
+<ol>
+<li><strong>Registre cada chamada ao modelo.</strong> Qual modelo, qual prompt, o que respondeu, quanto demorou, quanto custou mais ou menos, e se falhou.</li>
+<li><strong>Separe as etapas.</strong> Ler a caixa é uma etapa, montar a lista é outra. Separadas, cada uma pode ser avaliada e trocada sem mexer na outra.</li>
+<li><strong>Comece com um conjunto pequeno e rotulado.</strong> Marina começou com cinco fotos das estantes dela. Cinco fotos não provam que funciona. Servem para decidir se vale continuar. O que importa é rotular com uma regra fixa: por exemplo, "conta como acerto se nome e concentração estão certos; nome certo e concentração errada é erro".</li>
+</ol>
+<p>Para comparar modelos de vários fornecedores com uma interface só, ela usou um roteador de modelos (o OpenRouter).</p>
+<h3>O que o experimento ensina</h3>
+<p>Os resultados da Marina são bons exemplos do que um MVP revela. Os modelos maiores acharam praticamente todos os livros legíveis sem inventar nenhum, e os menores perderam títulos e inventaram livros. O custo dos melhores cabia no orçamento. O tempo de resposta virou problema: algumas leituras levaram de 10 a 12 segundos, com uma meta de uns 15 segundos para a experiência toda. E na etapa de sugestões, um modelo mais barato acertou melhor o gosto dela do que modelos caros, enquanto o modelo que escrevia as explicações mais bonitas foi pior na métrica que ela tinha escolhido antes de testar.</p>
+<p>Essa última lição vale ouro: <strong>escolha a métrica antes de olhar os resultados.</strong> Senão você escolhe o modelo cujo texto soa melhor, não o que acerta mais.</p>
+<p>Um quadro de como ficaria a comparação no exemplo da saúde (números inventados, só para mostrar o formato):</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Modelo testado</th>
+<th>Remédios lidos certos</th>
+<th>Remédios inventados</th>
+<th>Tempo médio</th>
+<th>Custo por foto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo grande A</td>
+<td>46 de 48</td>
+<td>0</td>
+<td>9 s</td>
+<td>R$ 0,04</td>
+</tr>
+<tr>
+<td>Modelo pequeno B</td>
+<td>37 de 48</td>
+<td>3</td>
+<td>3 s</td>
+<td>R$ 0,005</td>
+</tr>
+<tr>
+<td>Modelo médio C</td>
+<td>44 de 48</td>
+<td>0</td>
+<td>5 s</td>
+<td>R$ 0,02</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com uma regra fixa de "nenhum remédio inventado", o modelo B sai da disputa, por mais barato e rápido que seja.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-8">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="rot">Parte 8</div>
+    <h2>Volte ao escopo com o que aprendeu</h2>
+<p>Com evidência na mão, Marina reescreveu o escopo e cortou técnicas que pareciam obrigatórias:</p>
+<ul>
+<li><strong>Sem RAG</strong>, porque não havia problema de busca. Informação extra sobre um livro vem de uma consulta comum a um catálogo.</li>
+<li><strong>Sem agentes</strong>, porque o fluxo é fixo: ler a estante, conferir os livros, sugerir cinco. Um agente só traria imprevisibilidade. A própria Anthropic faz essa distinção no texto <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>: fluxos com caminho definido no código são mais previsíveis, e agentes, que decidem o próprio caminho, servem quando não dá para prever os passos.</li>
+<li><strong>Sem ajuste fino (fine-tuning)</strong>, porque os modelos prontos já eram bons o bastante.</li>
+</ul>
+<p>Ela também tirou funcionalidades da primeira versão: login, contas e links de compra. E deixa um aviso que vale para qualquer portfólio: ninguém ganha ponto extra por RAG, vários agentes ou ajuste fino que o problema não pedia.</p>
+<svg class="harness" viewBox="0 0 760 368" role="img" aria-labelledby="escadaTit">
+      <title id="escadaTit">Escada de complexidade: software comum, uma chamada ao modelo, fluxo fixo, busca (RAG), agente e ajuste fino; cada degrau traz mais custo e imprevisibilidade</title>
+      <defs><marker id="escada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="escadaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Suba um degrau só quando o de baixo não resolver</text>
+      <rect x="24" y="266" width="112" height="86" rx="10" fill="#64748b" opacity=".92"/><text class="branco" x="34" y="288" style="font-size:13px">Software</text><text class="branco" x="34" y="305" style="font-size:13px">comum</text><text class="branco-d" x="34" y="326" style="font-size:11px">regra clara</text><rect x="144" y="232" width="112" height="120" rx="10" fill="#3b82f6" opacity=".92"/><text class="branco" x="154" y="254" style="font-size:13px">Uma</text><text class="branco" x="154" y="271" style="font-size:13px">chamada</text><text class="branco-d" x="154" y="292" style="font-size:11px">um modelo,</text><text class="branco-d" x="154" y="307" style="font-size:11px">um prompt</text><rect x="264" y="198" width="112" height="154" rx="10" fill="#3b82f6" opacity=".92"/><text class="branco" x="274" y="220" style="font-size:13px">Fluxo</text><text class="branco" x="274" y="237" style="font-size:13px">fixo</text><text class="branco-d" x="274" y="258" style="font-size:11px">várias chamadas</text><text class="branco-d" x="274" y="273" style="font-size:11px">em ordem</text><rect x="384" y="164" width="112" height="188" rx="10" fill="#8b5cf6" opacity=".92"/><text class="branco" x="394" y="186" style="font-size:13px">Busca</text><text class="branco" x="394" y="203" style="font-size:13px">(RAG)</text><text class="branco-d" x="394" y="224" style="font-size:11px">falta</text><text class="branco-d" x="394" y="239" style="font-size:11px">conhecimento</text><rect x="504" y="130" width="112" height="222" rx="10" fill="#ec4899" opacity=".92"/><text class="branco" x="514" y="152" style="font-size:13px">Agente</text><text class="branco-d" x="514" y="173" style="font-size:11px">passos</text><text class="branco-d" x="514" y="188" style="font-size:11px">imprevisíveis</text><rect x="624" y="96" width="112" height="256" rx="10" fill="#ec4899" opacity=".92"/><text class="branco" x="634" y="118" style="font-size:13px">Ajuste</text><text class="branco" x="634" y="135" style="font-size:13px">fino</text><text class="branco-d" x="634" y="156" style="font-size:11px">nada mais</text><text class="branco-d" x="634" y="171" style="font-size:11px">resolveu</text><path class="seta" d="M24 64H730" marker-end="url(#escada)"/><text class="rotulo-h" x="24" y="56">mais custo, mais tempo de resposta, mais imprevisibilidade</text><text class="rotulo-h" x="24" y="110">Os dois exemplos param no fluxo fixo.</text><text class="rotulo-h" x="24" y="127">Suba só com evidência do conjunto</text><text class="rotulo-h" x="24" y="144">de avaliação.</text><path class="seta" d="M120 152V164H320V188" style="stroke-dasharray:4 4" marker-end="url(#escada)"/>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, que resume o aviso do post: técnica que o problema não pede não ganha ponto.</p>
+<p>Nos nossos exemplos:</p>
+<ul>
+<li><strong>Minha lista de remédios</strong> não precisa de agente. O fluxo é sempre o mesmo: ler, conferir na lista oficial, montar a lista. Talvez precise de busca (um RAG simples) no futuro, se quiser mostrar a bula ao lado de cada remédio.</li>
+<li><strong>Lançador de despesas</strong> também é um fluxo fixo. Um agente só faria sentido se, um dia, o sistema tivesse de decidir sozinho entre consultar o fornecedor, pedir outra foto ao funcionário ou abrir um chamado, e mesmo assim com limites claros.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-9">
+    <span class="marca" aria-hidden="true">09</span>
+    <div class="rot">Parte 9</div>
+    <h2>Construa em fases, o mais arriscado primeiro</h2>
+<p>Marina divide o trabalho em fases. Cada fase termina com um sistema que funciona de ponta a ponta, com uma peça a mais. As peças possíveis aparecem só quando são necessárias: prompts com versão e um jeito de medir se uma mudança ajudou, comparação contínua de modelos, busca, agentes, a parte de produto (tela, login, envio de arquivos, banco), confiabilidade (registros, erros, custo, tempo) e técnicas avançadas.</p>
+<p>A regra de ordem é atacar primeiro o que pode mudar o desenho do sistema. Não adianta caprichar na tela de sugestões antes de provar que as sugestões são boas, nem montar monitoramento para um fluxo que talvez você jogue fora.</p>
+<svg class="harness" viewBox="0 0 760 252" role="img" aria-labelledby="fasesTit">
+      <title id="fasesTit">Fases do exemplo Minha lista de remédios, do mais arriscado ao acabamento: MVP em script, troca de modelos, menor app útil, conferência e produto</title>
+      <defs><marker id="fases" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="fasesG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Fases do Minha lista de remédios</text>
+      <defs><linearGradient id="risco" x1="0" x2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect x="22" y="54" width="716" height="12" rx="6" fill="url(#risco)"/><text class="rotulo-h" x="24" y="88">risco alto: pode mudar o desenho</text><text class="rotulo-h" x="736" y="88" text-anchor="end">risco baixo: acabamento</text><text class="peq" x="22" y="116" style="font-weight:700">Fase 0</text><rect class="caixa-h" x="22" y="124" width="132" height="78" rx="10"/><text class="nome" x="36" y="146">MVP em script</text><text class="desc" x="36" y="164">lê caixas de</text><text class="desc" x="36" y="179">teste?</text><path class="seta" d="M154 163H167" marker-end="url(#fases)"/><text class="peq" x="168" y="116" style="font-weight:700">Fase 1</text><rect class="caixa-h" x="168" y="124" width="132" height="78" rx="10"/><text class="nome" x="182" y="146">Trocar modelos</text><text class="desc" x="182" y="164">roteador e</text><text class="desc" x="182" y="179">avaliação</text><path class="seta" d="M300 163H313" marker-end="url(#fases)"/><text class="peq" x="314" y="116" style="font-weight:700">Fase 2</text><rect class="caixa-h" x="314" y="124" width="132" height="78" rx="10"/><text class="nome" x="328" y="146">Menor app útil</text><text class="desc" x="328" y="164">envia a foto,</text><text class="desc" x="328" y="179">vê a lista</text><path class="seta" d="M446 163H459" marker-end="url(#fases)"/><text class="peq" x="460" y="116" style="font-weight:700">Fase 3</text><rect class="caixa-h" x="460" y="124" width="132" height="78" rx="10"/><text class="nome" x="474" y="146">Conferência</text><text class="desc" x="474" y="164">lista oficial e</text><text class="desc" x="474" y="179">correções</text><path class="seta" d="M592 163H605" marker-end="url(#fases)"/><text class="peq" x="606" y="116" style="font-weight:700">Fase 4</text><rect class="caixa-h" x="606" y="124" width="132" height="78" rx="10"/><text class="nome" x="620" y="146">Produto</text><text class="desc" x="620" y="164">login, painel,</text><text class="desc" x="620" y="179">monitoramento</text><text class="rotulo-h" x="24" y="236">Cada fase termina com um sistema que funciona de ponta a ponta e tem um prazo aproximado.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. No ShelfScanner, as três primeiras fases foram roteador de modelos com checagem automática, o menor app útil e as preferências de leitura.</p>
+<p>Ela também põe um prazo aproximado em cada fase, para o projeto não crescer sem fim. A reconstrução do ShelfScanner passou de cem commits. Para a turma que ela orienta, a estimativa é de 10 a 15 horas por semana durante 8 semanas, com umas 6 semanas de construção, e menos da metade do tempo escrevendo código. O resto é estudo: entender embeddings e divisão de texto antes de pedir a um agente que monte um RAG, por exemplo.</p>
+<p>Cada mudança fica ligada a uma especificação e a uma lista de tarefas, e cada commit corresponde a uma tarefa. Fica fácil ver o progresso e desfazer o que deu errado.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-10">
+    <span class="marca" aria-hidden="true">10</span>
+    <div class="rot">Parte 10</div>
+    <h2>Avalie em duas camadas</h2>
+<p>Um sistema de IA tem dois tipos de "certo", e cada um se testa de um jeito.</p>
+<svg class="harness" viewBox="0 0 760 340" role="img" aria-labelledby="avalTit">
+      <title id="avalTit">Duas camadas de avaliação: testes de software para o que tem resposta certa conhecida e conjunto de avaliação da IA para o comportamento do modelo; uma mudança só está pronta quando você sabe para que serve, os testes passam, a avaliação não piorou e a documentação está em dia</title>
+      <defs><marker id="aval" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="avalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Dois tipos de certo, dois jeitos de testar</text>
+      <rect class="caixa-h" x="22" y="50" width="346" height="186" rx="14"/><rect x="22" y="50" width="346" height="40" rx="14" fill="#3b82f6"/><rect x="22" y="76" width="346" height="14" fill="#3b82f6"/><text class="branco" x="40" y="76">Testes de software</text><text class="nome" x="40" y="116" style="font-weight:700">Resposta certa conhecida</text><text class="desc" x="40" y="138" style="font-weight:400">A foto perde o GPS no envio?</text><text class="desc" x="40" y="160" style="font-weight:400">A lista de um paciente nunca aparece</text><text class="desc" x="40" y="182" style="font-weight:400">para outro?</text><text class="desc" x="40" y="204" style="font-weight:400">Rodam a cada envio de código</text><text class="rotulo-h" x="40" y="226" style="font-weight:700;fill:#3b82f6">Resultado: passa ou falha</text><rect class="caixa-h" x="392" y="50" width="346" height="186" rx="14"/><rect x="392" y="50" width="346" height="40" rx="14" fill="#ec4899"/><rect x="392" y="76" width="346" height="14" fill="#ec4899"/><text class="branco" x="410" y="76">Conjunto de avaliação da IA</text><text class="nome" x="410" y="116" style="font-weight:700">Exemplos rotulados e fotos pioradas</text><text class="desc" x="410" y="138" style="font-weight:400">Uma mudança no prompt perdeu</text><text class="desc" x="410" y="160" style="font-weight:400">remédios? Inventou algum?</text><text class="desc" x="410" y="182" style="font-weight:400"></text><text class="desc" x="410" y="204" style="font-weight:400">Roda a cada mudança de modelo ou prompt</text><text class="rotulo-h" x="410" y="226" style="font-weight:700;fill:#ec4899">Resultado: comparado à versão confiável</text><text class="nome" x="24" y="272">Uma mudança só está pronta quando:</text><rect x="22" y="286" width="174" height="34" rx="17" fill="#10b981"/><text x="109" y="307" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">✓ sei para que serve</text><rect x="202" y="286" width="174" height="34" rx="17" fill="#10b981"/><text x="289" y="307" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">✓ testes passam</text><rect x="382" y="286" width="174" height="34" rx="17" fill="#10b981"/><text x="469" y="307" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">✓ avaliação não piorou</text><rect x="562" y="286" width="174" height="34" rx="17" fill="#10b981"/><text x="649" y="307" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#fff">✓ documentação em dia</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. A definição de pronto em quatro condições é do post original.</p>
+<h3>Testes comuns de software</h3>
+<p>O que tem resposta certa conhecida recebe teste comum. No Minha lista de remédios: a foto perde os metadados de GPS no envio? Um arquivo que não é imagem é recusado? A lista de um paciente nunca aparece para outro? No Lançador de despesas: o XML da nota é lido certo? Um lançamento sem conferência humana nunca vai para a contabilidade?</p>
+<p>Marina lembra de testar o fluxo inteiro no navegador, porque peças que funcionam sozinhas não garantem um produto que funciona, e de rodar os testes automaticamente a cada envio de código (ela usa GitHub Actions).</p>
+<h3>O conjunto de avaliação da IA</h3>
+<p>Teste unitário não pega quando uma mudança no prompt faz o modelo perder remédios. Para isso existe o conjunto de avaliação: exemplos rotulados que você roda de novo a cada mudança de modelo, prompt ou pré-processamento, comparando com a última versão confiável.</p>
+<p>Marina aumentou o conjunto dela criando versões pioradas das fotos originais (borradas, com reflexo, giradas, em baixa resolução) e juntando fotos de estantes bem diferentes. Uma mudança de configuração que parecia inofensiva foi pega como piora justamente assim. No exemplo da saúde, as versões pioradas seriam a caixa contra a luz da janela, a cartela sem caixa, a foto tremida tirada por alguém com a mão pouco firme.</p>
+<p>Para ela, uma mudança só está pronta quando quatro coisas são verdade: você sabe para que ela serve, os testes comuns passam, a avaliação da IA não piorou (quando a mudança afeta a IA) e a documentação descreve o sistema como ele está.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-11">
+    <span class="marca" aria-hidden="true">11</span>
+    <div class="rot">Parte 11</div>
+    <h2>Monitore e transforme falhas em testes</h2>
+<p>Depois de publicado, aparecem problemas que nenhum teste previu: fotos estranhas, fornecedor de modelo lento ou fora do ar, falhas que não têm nada a ver com a última mudança. Monitorar não exige estrutura de grande empresa. Exige informação suficiente para saber o que mudou e se isso importa.</p>
+<p>O bom é que os registros criados no MVP para comparar modelos já servem de monitoramento: modelo usado, tempo, custo, versão do prompt e falhas. Marina montou um painel simples, e alertas automáticos são um passo seguinte opcional.</p>
+<svg class="harness" viewBox="0 0 760 350" role="img" aria-labelledby="cicloTit">
+      <title id="cicloTit">Ciclo de melhoria: produção, registros e sinais, falha encontrada, novo caso no conjunto de avaliação, correção testada, e de volta à produção</title>
+      <defs><marker id="ciclo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker><linearGradient id="cicloG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <text class="titulo-h" x="24" y="30">Cada falha vira caso de teste</text>
+      <path class="seta" d="M466 83A250 120 0 0 1 577 122" marker-end="url(#ciclo)"/><path class="seta" d="M630 201A250 120 0 0 1 588 263" marker-end="url(#ciclo)"/><path class="seta" d="M448 311A250 120 0 0 1 312 311" marker-end="url(#ciclo)"/><path class="seta" d="M172 263A250 120 0 0 1 130 201" marker-end="url(#ciclo)"/><path class="seta" d="M183 122A250 120 0 0 1 294 83" marker-end="url(#ciclo)"/><rect x="298" y="50" width="164" height="52" rx="12" fill="#3b82f6"/><text class="branco" x="380" y="72" text-anchor="middle">Produção</text><text class="branco-d" x="380" y="90" text-anchor="middle">usuários reais</text><rect x="536" y="133" width="164" height="52" rx="12" fill="#8b5cf6"/><text class="branco" x="618" y="155" text-anchor="middle">Registros</text><text class="branco-d" x="618" y="173" text-anchor="middle">e sinais do produto</text><rect x="445" y="267" width="164" height="52" rx="12" fill="#ec4899"/><text class="branco" x="527" y="289" text-anchor="middle">Falha achada</text><text class="branco-d" x="527" y="307" text-anchor="middle">ex.: caixas de colírio</text><rect x="151" y="267" width="164" height="52" rx="12" fill="#f59e0b"/><text class="branco" x="233" y="289" text-anchor="middle">Novo caso</text><text class="branco-d" x="233" y="307" text-anchor="middle">no conjunto de avaliação</text><rect x="60" y="133" width="164" height="52" rx="12" fill="#10b981"/><text class="branco" x="142" y="155" text-anchor="middle">Correção</text><text class="branco-d" x="142" y="173" text-anchor="middle">testada e publicada</text><text class="rotulo-h" x="380" y="200" text-anchor="middle">o conjunto de avaliação</text><text class="rotulo-h" x="380" y="216" text-anchor="middle">cresce com cada erro real</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio do ciclo descrito no post.</p>
+<p>O ciclo que fecha o guia: <strong>cada falha vira caso de teste.</strong> Se as caixas de colírio, com letra minúscula, falham sempre, você junta exemplos delas ao conjunto de avaliação, reproduz o erro, corrige e passa a vigiar. No Lançador de despesas, se os cupons de posto de combustível saem sempre com a categoria errada, o mesmo.</p>
+<p>Sinais do próprio produto também contam. No ShelfScanner eram as sugestões salvas e os "não é para mim". No Minha lista de remédios poderia ser quantas vezes a pessoa corrige um item. No Lançador de despesas, quantos lançamentos o conferente altera.</p>
+<p>E toda otimização precisa de um motivo medido. Marina colocou cache nas consultas ao catálogo porque o tempo de resposta estava alto, não porque "aplicativo de verdade tem cache". Ela quer conseguir explicar cada escolha, e essa é a mesma régua que vale para qualquer projeto.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-12">
+    <span class="marca" aria-hidden="true">12</span>
+    <div class="rot">Parte 12</div>
+    <h2>Publique, apresente e busque usuários reais</h2>
+<p>Marina publicou o aplicativo ligando o repositório do GitHub a um serviço de hospedagem que publica sozinho quando os testes passam, e moveu o domínio antigo para a versão nova. Ela é honesta sobre os limites: é um aplicativo web, não nativo de celular, e ela usou mais IA do que usaria num projeto só para aprender.</p>
+<p>Três ideias do final do post:</p>
+<ul>
+<li><strong>Um aplicativo funcionando esconde o raciocínio.</strong> O README que a IA gerou não servia. Ela escreveu outro com as escolhas, as trocas que fez e diagramas da arquitetura. É ali que quem avalia o projeto vê como você pensa.</li>
+<li><strong>Usuários reais ensinam mais do que qualquer teste.</strong> Algumas dezenas já rendem histórias para entrevista. Centenas ou milhares chegam perto de experiência profissional.</li>
+<li><strong>Produto com usuários pagantes conta como experiência.</strong> Pode entrar no currículo na parte de experiência, o que ajuda a sair do círculo de "precisa de experiência para ter experiência".</li>
+</ul>
+<h3>Antes de colocar um projeto de saúde no mundo</h3>
+<p>Esta parte é minha, não do post. Um projeto de saúde com usuários reais tem perguntas a mais:</p>
+<ul>
+<li><strong>É dispositivo médico?</strong> No Brasil, software com finalidade médica (prevenir, diagnosticar, tratar, reabilitar) é regulado pela Anvisa como software como dispositivo médico, pela RDC 657/2022, em vigor desde 1º de julho de 2022. Software só administrativo ou de bem-estar fica de fora. Um organizador de lista de remédios para levar à consulta fica perto da fronteira; se ele começar a sugerir troca de dose ou alertar interações, a conversa muda. Na dúvida, consulte quem entende de regulação antes de publicar.</li>
+<li><strong>Quem confere?</strong> A lista deve ser apresentada como rascunho para o profissional revisar, nunca como verdade.</li>
+<li><strong>Que dados ficam?</strong> Volte à Parte 6: mínimo necessário, sem metadados, com consentimento claro.</li>
+</ul>
+<p>No Lançador de despesas, a pergunta equivalente é quem responde por um lançamento errado. A resposta saudável é: a pessoa que confere, com o sistema mostrando de onde tirou cada número.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-13">
+    <span class="marca" aria-hidden="true">13</span>
+    <div class="rot">Parte 13</div>
+    <h2>Resumo e fontes</h2>
+<p>O fluxo inteiro cabe em oito frases:</p>
+<ol>
+<li>Comece por um problema que você conhece, não por uma tecnologia.</li>
+<li>Delimite antes de construir, e pergunte se a IA é mesmo necessária.</li>
+<li>Decida você, e guarde as decisões em arquivos.</li>
+<li>Faça do MVP um experimento que responde primeiro às perguntas mais arriscadas.</li>
+<li>Separe as etapas para avaliar e trocar cada uma.</li>
+<li>Teste o software e avalie a IA, cada um do seu jeito.</li>
+<li>Registre tudo e transforme cada falha em caso de teste.</li>
+<li>Publique, explique o seu raciocínio e busque usuários reais.</li>
+</ol>
+<p>E a regra que atravessa o guia: só use RAG, agentes ou ajuste fino quando o problema pedir.</p>
+<h3>Fontes</h3>
+<ul>
+<li>Marina Wyss, <a href="https://www.marinawyss.com/blog/how-i-build-ai-projects-from-scratch" target="_blank" rel="noopener">How I Build AI Projects From Scratch (Steal My Workflow)</a>, 22/09/2026. Base deste guia; os números do ShelfScanner são dela.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, sobre fluxos com caminho fixo e agentes.</li>
+<li>GitHub, <a href="https://github.github.com/spec-kit/" target="_blank" rel="noopener">Spec Kit</a>, kit aberto de desenvolvimento guiado por especificação.</li>
+<li><a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener">Lei nº 13.709/2018 (LGPD)</a>, arts. 5º, II, 6º, III e 11.</li>
+<li>Anvisa, <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2022/software-como-dispositivo-medico-perguntas-e-respostas/perguntas-respostas-rdc-657-de-2022-v1-01-09-2022.pdf/@@download/file" target="_blank" rel="noopener">perguntas e respostas sobre a RDC 657/2022</a>, software como dispositivo médico.</li>
+</ul>
+<p>Os exemplos Minha lista de remédios e Lançador de despesas são inventados para este guia, e os números da tabela da Parte 7 também.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+
+  <a class="voltar" href="./">← Voltar para Novidades</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Como%20construir%20projetos%20de%20IA%20do%20zero%3A%20um%20fluxo%20em%2010%20passos%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fconstruir-projetos-de-ia-do-zero.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Como%20construir%20projetos%20de%20IA%20do%20zero%3A%20um%20fluxo%20em%2010%20passos%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fconstruir-projetos-de-ia-do-zero.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fconstruir-projetos-de-ia-do-zero.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

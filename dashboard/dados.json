@@ -1,36 +1,36 @@
 {
   "clarity": {
-    "cliques_mortos_pct": 13.79,
-    "desempenho": 91,
-    "paginas_por_sessao": 2.38,
-    "rolagem_media_pct": 47.54,
-    "sessoes": 29,
-    "tempo_ativo_medio_seg": 96,
-    "usuarios_unicos": 17
+    "cliques_mortos_pct": 12.12,
+    "desempenho": 90,
+    "paginas_por_sessao": 2.52,
+    "rolagem_media_pct": 51.77,
+    "sessoes": 33,
+    "tempo_ativo_medio_seg": 90,
+    "usuarios_unicos": 18
   },
-  "coletado_em": "2026-12-20T10:58:45-03:00",
-  "fonte": "Google Analytics 4 (mantido de 16/12/2026 — painel bloqueado: permissões ausentes) + Microsoft Clarity (últimos 3 dias), coleta automática do Muse",
+  "coletado_em": "2026-12-20T17:06:05-03:00",
+  "fonte": "Google Analytics 4 + Microsoft Clarity (últimos 3 dias), coleta automática do Muse",
   "ga4": {
     "cliques": [
       {
         "evento": "clique_secao",
         "rotulo": "Seções do menu",
-        "total": 27
+        "total": 56
       },
       {
         "evento": "clique_rede_social",
         "rotulo": "Redes sociais",
-        "total": 12
+        "total": 14
       },
       {
         "evento": "clique_compartilhar",
         "rotulo": "Compartilhar",
-        "total": 5
+        "total": 6
       },
       {
         "evento": "clique_consultoria",
         "rotulo": "Consultoria",
-        "total": 6
+        "total": 11
       },
       {
         "evento": "clique_email",
@@ -41,22 +41,22 @@
     "origens": [
       {
         "origem": "Direto",
-        "sessoes": 94
+        "sessoes": 139
       },
       {
         "origem": "Facebook (m.facebook.com)",
-        "sessoes": 11
+        "sessoes": 12
       },
       {
         "origem": "Instagram (ig/social)",
-        "sessoes": 6
-      },
-      {
-        "origem": "Facebook (facebook.com)",
-        "sessoes": 4
+        "sessoes": 7
       },
       {
         "origem": "Instagram (l.instagram.com)",
+        "sessoes": 5
+      },
+      {
+        "origem": "Facebook (facebook.com)",
         "sessoes": 4
       },
       {
@@ -72,156 +72,156 @@
       {
         "caminho": "/",
         "rotulo": "Página inicial",
-        "visualizacoes": 85
+        "visualizacoes": 128
       },
       {
         "caminho": "/series/",
         "rotulo": "Séries",
-        "visualizacoes": 37
+        "visualizacoes": 58
       },
       {
         "caminho": "/ia-sem-complicacao/",
         "rotulo": "IA sem complicação",
-        "visualizacoes": 34
+        "visualizacoes": 46
       },
       {
         "caminho": "/dashboard/",
         "rotulo": "Dashboard",
-        "visualizacoes": 32
-      },
-      {
-        "caminho": "/series/engenharia-de-contexto.html",
-        "rotulo": "Engenharia de Contexto",
-        "visualizacoes": 10
+        "visualizacoes": 35
       },
       {
         "caminho": "/consultoria/",
         "rotulo": "Consultoria",
-        "visualizacoes": 9
+        "visualizacoes": 14
       },
       {
         "caminho": "/series/antes-de-assinar.html",
         "rotulo": "Antes de assinar",
+        "visualizacoes": 12
+      },
+      {
+        "caminho": "/series/engenharia-de-contexto.html",
+        "rotulo": "Engenharia de Contexto",
+        "visualizacoes": 12
+      },
+      {
+        "caminho": "/novidades/",
+        "rotulo": "Novidades",
+        "visualizacoes": 11
+      },
+      {
+        "caminho": "/novidades/2026-12-ia-em-saude.html",
+        "rotulo": "Novidades — IA em saúde (dez/2026)",
         "visualizacoes": 6
       },
       {
         "caminho": "/series/engenharia-em-profundidade.html",
         "rotulo": "Engenharia em profundidade",
         "visualizacoes": 6
-      },
-      {
-        "caminho": "/series/ia-responsavel-pesquisa-clinica.html",
-        "rotulo": "IA Responsável na Pesquisa Clínica",
-        "visualizacoes": 4
-      },
-      {
-        "caminho": "/series/ia-com-responsabilidade.html",
-        "rotulo": "IA com responsabilidade",
-        "visualizacoes": 3
       }
     ],
-    "sessoes": 122,
-    "usuarios": 80,
-    "visualizacoes": 229
+    "sessoes": 170,
+    "usuarios": 105,
+    "visualizacoes": 348
   },
-  "periodo": "GA4: acumulado 12–16/12/2026 (coleta de 20/12 bloqueada); Clarity: últimos 3 dias",
+  "periodo": "GA4: acumulado 12–20/12/2026; Clarity: últimos 3 dias",
   "analises_detalhadas": {
-    "periodo": "12–16/12/2026",
-    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 16/12/2026 ~17:28",
+    "periodo": "12–20/12/2026",
+    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 20/12/2026 ~17:00",
     "formato_livre": {
       "totais": {
-        "visualizacoes": 229,
-        "sessoes": 122,
-        "usuarios": 80
+        "visualizacoes": 348,
+        "sessoes": 170,
+        "usuarios": 105
       },
       "paginas": [
         {
           "caminho": "/",
-          "visualizacoes": 85
+          "visualizacoes": 128
         },
         {
           "caminho": "/series/",
-          "visualizacoes": 37
+          "visualizacoes": 58
         },
         {
           "caminho": "/ia-sem-complicacao/",
-          "visualizacoes": 34
+          "visualizacoes": 46
         },
         {
           "caminho": "/dashboard/",
-          "visualizacoes": 32
-        },
-        {
-          "caminho": "/series/engenharia-de-contexto.html",
-          "visualizacoes": 10
+          "visualizacoes": 35
         },
         {
           "caminho": "/consultoria/",
-          "visualizacoes": 9
+          "visualizacoes": 14
         },
         {
           "caminho": "/series/antes-de-assinar.html",
-          "visualizacoes": 6
+          "visualizacoes": 12
         },
         {
-          "caminho": "/series/engenharia-em-profundidade.html",
-          "visualizacoes": 6
+          "caminho": "/series/engenharia-de-contexto.html",
+          "visualizacoes": 12
+        },
+        {
+          "caminho": "/novidades/",
+          "visualizacoes": 11
         }
       ],
-      "paginas_nota": "Demais páginas: até 4 visualizações cada.",
+      "paginas_nota": "Demais páginas: até 6 visualizações cada.",
       "origens": [
         {
           "origem": "Direto (direct)",
-          "visualizacoes": 192,
-          "sessoes": 94
+          "visualizacoes": 294,
+          "sessoes": 139
         },
         {
           "origem": "m.facebook.com",
-          "visualizacoes": 11,
-          "sessoes": 11
-        },
-        {
-          "origem": "facebook.com",
-          "visualizacoes": 9,
-          "sessoes": 4
+          "visualizacoes": 19,
+          "sessoes": 12
         },
         {
           "origem": "ig / social",
-          "visualizacoes": 8,
-          "sessoes": 6
+          "visualizacoes": 15,
+          "sessoes": 7
         },
         {
-          "origem": "l.instagram.com",
-          "visualizacoes": 4,
+          "origem": "facebook.com",
+          "visualizacoes": 7,
           "sessoes": 4
         },
         {
+          "origem": "l.instagram.com",
+          "visualizacoes": 7,
+          "sessoes": 5
+        },
+        {
           "origem": "l.threads.com",
-          "visualizacoes": 3,
+          "visualizacoes": 5,
           "sessoes": 3
         },
         {
           "origem": "(not set)",
-          "visualizacoes": 2,
+          "visualizacoes": 1,
           "sessoes": 1
         }
       ],
       "eventos": [
         {
           "evento": "clique_secao",
-          "total": 27
+          "total": 56
         },
         {
           "evento": "clique_rede_social",
-          "total": 12
+          "total": 14
         },
         {
           "evento": "clique_consultoria",
-          "total": 6
+          "total": 11
         },
         {
           "evento": "clique_compartilhar",
-          "total": 5
+          "total": 6
         },
         {
           "evento": "clique_email",
@@ -230,23 +230,23 @@
       ]
     },
     "funil": {
-      "titulo": "Início/séries → clique → consultoria/e-mail",
+      "titulo": "Consultoria → clique em consultoria → e-mail",
       "etapas": [
         {
-          "rotulo": "Visitou início ou séries",
-          "usuarios": 68,
+          "rotulo": "Visitou a página de consultoria",
+          "usuarios": 10,
           "pct": 100,
-          "detalhe": "celular 47 · computador 21"
+          "detalhe": "celular 7 · computador 3"
         },
         {
-          "rotulo": "Clicou (seção, rede ou compartilhar)",
+          "rotulo": "Clicou em consultoria",
           "usuarios": 6,
-          "pct": 8.82
+          "pct": 60
         },
         {
-          "rotulo": "Chegou a consultoria/e-mail",
+          "rotulo": "Clicou em e-mail",
           "usuarios": 2,
-          "pct": 2.94
+          "pct": 20
         }
       ]
     },
@@ -254,21 +254,21 @@
       "conjuntos": [
         {
           "rotulo": "Seção/compartilhar",
-          "usuarios": 7
+          "usuarios": 11
         },
         {
           "rotulo": "Consultoria/e-mail",
-          "usuarios": 5
+          "usuarios": 8
         },
         {
           "rotulo": "Rede social",
-          "usuarios": 3
+          "usuarios": 4
         }
       ],
       "intersecoes": [
         {
           "rotulo": "Seção ∩ consultoria",
-          "usuarios": 2
+          "usuarios": 3
         },
         {
           "rotulo": "Rede ∩ consultoria",

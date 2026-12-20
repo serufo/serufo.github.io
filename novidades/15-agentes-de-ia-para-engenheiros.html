@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Um guia prático, do pesquisador com citações ao avaliador de agentes: o que cada um faz, como construir e onde estão os riscos.">
+<link rel="canonical" href="https://serufo.github.io/novidades/15-agentes-de-ia-para-engenheiros.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/15-agentes-de-ia-para-engenheiros.html">
+<meta property="og:title" content="15 agentes de IA para engenheiros de software construírem em 2027 | Serufo">
+<meta property="og:description" content="Um guia prático, do pesquisador com citações ao avaliador de agentes: o que cada um faz, como construir e onde estão os riscos.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-15-agentes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="15 agentes de IA para engenheiros de software construírem em 2027, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="15 agentes de IA para engenheiros de software construírem em 2027 | Serufo">
+<meta name="twitter:description" content="Um guia prático, do pesquisador com citações ao avaliador de agentes: o que cada um faz, como construir e onde estão os riscos.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-15-agentes.jpg">
+<meta name="twitter:image:alt" content="15 agentes de IA para engenheiros de software construírem em 2027, guia do Serufo">
+<title>15 agentes de IA para engenheiros de software construírem em 2027 | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#8b5cf6">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-robot" aria-hidden="true"></i> Guia · Novidades</span>
+    <h1>15 agentes de IA para <span class="grad">engenheiros de software</span> construírem em 2027</h1>
+    <p class="sub">Do pesquisador com citações ao avaliador de agentes: o que cada um faz, por que vale construir,
+    como montar e onde estão os riscos.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 15 projetos</span>
+      <span class="chip"><i class="fas fa-signal" aria-hidden="true"></i> Do iniciante ao avançado</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 20 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 20/12/2026</span>
+    </div>
+    <p class="credito">Inspirado no artigo <a href="https://levelup.gitconnected.com/15-ai-agents-every-software-engineer-should-build-in-2027-ef8a9aa33c5d" target="_blank" rel="noopener">“15 AI Agents Every Software
+    Engineer Should Build in 2027”</a>, de Mayank Jain, na Level Up Coding.</p>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> O artigo original é restrito a assinantes do Medium, e a parte aberta traz só a
+    introdução. A ideia central vem dele; a seleção dos 15 agentes, as arquiteturas e os passos são uma curadoria própria,
+    apoiada nas fontes abertas listadas em Referências. Este texto não é uma tradução do artigo.</p>
+  </div>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Ponto de partida</span></div>
+    <h2>De chatbot a agente</h2>
+    <p class="tese">A tese do artigo é que chatbots, chamadas de API e tutoriais de RAG são o ponto de partida, não o de chegada.
+    Uma aplicação comum de LLM recebe uma entrada, chama o modelo e devolve uma resposta. Um agente precisa
+    <q>understand a goal, decide what to do, interact with external tools</q>, e depois observar o resultado para escolher o passo seguinte.</p>
+    <div class="ciclo-wrap">
+      <svg class="ciclo" viewBox="0 0 380 400" role="img" aria-labelledby="cicloTit">
+    <title id="cicloTit">Ciclo de um agente: objetivo, planejar, ferramenta, observar e repetir até concluir</title>
+    <defs>
+      <linearGradient id="gradAnel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+      <linearGradient id="gradNo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    </defs>
+    <circle class="anel" cx="190" cy="190" r="130"/>
+    <text class="centro" x="190" y="190" text-anchor="middle">Agente</text>
+    <text class="centro-sub" x="190" y="210" text-anchor="middle">até cumprir o objetivo</text>
+    <g class="no"><circle cx="190.0" cy="60.0" r="22" fill="url(#gradNo)" stroke="none"/>
+      <text class="num-no" x="190.0" y="65.0" text-anchor="middle">1</text>
+      <text x="190.0" y="30.0" text-anchor="middle">Objetivo</text></g>
+    <g class="no"><circle cx="313.6" cy="149.8" r="22" fill="url(#gradNo)" stroke="none"/>
+      <text class="num-no" x="313.6" y="154.8" text-anchor="middle">2</text>
+      <text x="313.6" y="119.8" text-anchor="middle">Planejar</text></g>
+    <g class="no"><circle cx="266.4" cy="295.2" r="22" fill="url(#gradNo)" stroke="none"/>
+      <text class="num-no" x="266.4" y="300.2" text-anchor="middle">3</text>
+      <text x="266.4" y="339.2" text-anchor="middle">Ferramenta</text></g>
+    <g class="no"><circle cx="113.6" cy="295.2" r="22" fill="url(#gradNo)" stroke="none"/>
+      <text class="num-no" x="113.6" y="300.2" text-anchor="middle">4</text>
+      <text x="113.6" y="339.2" text-anchor="middle">Observar</text></g>
+    <g class="no"><circle cx="66.4" cy="149.8" r="22" fill="url(#gradNo)" stroke="none"/>
+      <text class="num-no" x="66.4" y="154.8" text-anchor="middle">5</text>
+      <text x="66.4" y="119.8" text-anchor="middle">Repetir</text></g>
+  </svg>
+      <div>
+        <ol class="passos-ciclo">
+          <li>Receber um objetivo, não só uma pergunta.</li>
+          <li>Planejar o próximo passo.</li>
+          <li>Escolher e chamar uma ferramenta (busca, código, banco de dados, API).</li>
+          <li>Observar o resultado da ferramenta.</li>
+          <li>Repetir até cumprir o objetivo ou atingir um limite.</li>
+        </ol>
+        <p class="nota-mini">Esse ciclo de raciocinar e agir em alternância foi formalizado no método
+        <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a> (Yao e colegas, 2022).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Antes de começar</span></div>
+    <h2>Agente ou fluxo fixo?</h2>
+    <p class="serie-desc">A Anthropic, em <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building
+    effective agents</a>, separa dois tipos de sistema. Num fluxo de trabalho, o código define o caminho e o modelo executa etapas.
+    Num agente, o próprio modelo decide o caminho e as ferramentas. O conselho é começar pela solução mais simples e só
+    acrescentar autonomia quando ela melhorar o resultado de forma mensurável.</p>
+    <h3 style="margin-top:22px">Peças comuns a todos os projetos</h3>
+    <div class="pecas">
+    <div class="peca"><i class="fas fa-microchip" aria-hidden="true"></i><h3>Modelo</h3><p>Um LLM com bom uso de ferramentas (Claude, GPT, Gemini ou um modelo aberto).</p></div>
+    <div class="peca"><i class="fas fa-toolbox" aria-hidden="true"></i><h3>Ferramentas</h3><p>Funções com nome, descrição e esquema de entrada claros. O <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP</a> é hoje o padrão aberto mais usado para expô-las.</p></div>
+    <div class="peca"><i class="fas fa-diagram-project" aria-hidden="true"></i><h3>Orquestração</h3><p>Um laço simples escrito à mão, ou um framework como LangGraph, OpenAI Agents SDK ou Claude Agent SDK.</p></div>
+    <div class="peca"><i class="fas fa-brain" aria-hidden="true"></i><h3>Memória e contexto</h3><p>Histórico da tarefa, recuperação de documentos (RAG) e notas persistentes.</p></div>
+    <div class="peca"><i class="fas fa-vial-circle-check" aria-hidden="true"></i><h3>Avaliação</h3><p>Casos de teste para medir se o agente acerta, quanto custa e quanto demora.</p></div>
+    <div class="peca"><i class="fas fa-user-shield" aria-hidden="true"></i><h3>Proteções</h3><p>Permissões mínimas, confirmação humana antes de ações irreversíveis e registro de tudo.</p></div>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <div class="sec-titulo"><span class="tag">Visão geral</span></div>
+    <h2>O mapa dos 15 agentes</h2>
+    <p class="serie-desc">A ordem vai do mais simples ao mais complexo: os primeiros cabem num fim de semana, os últimos
+    reaproveitam as peças dos anteriores. Toque num agente para ir direto a ele.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por nível">
+      <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos · 15</button>
+      <button type="button" class="filtro" data-filtro="ini" aria-pressed="false">Iniciante · 3</button>
+      <button type="button" class="filtro" data-filtro="int" aria-pressed="false">Intermediário · 6</button>
+      <button type="button" class="filtro" data-filtro="ava" aria-pressed="false">Avançado · 6</button>
+    </div>
+    <div class="mapa">
+    <a href="#agente-1" data-nivel="ini">
+      <span class="topo"><span class="n">01</span><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+      <strong>Pesquisador com citações</strong>
+      <span class="padrao">Laço ReAct com busca</span>
+      <span class="nivel ini">Iniciante</span>
+    </a>
+    <a href="#agente-2" data-nivel="ini">
+      <span class="topo"><span class="n">02</span><i class="fas fa-code" aria-hidden="true"></i></span>
+      <strong>Assistente da base de código</strong>
+      <span class="padrao">RAG agêntico</span>
+      <span class="nivel ini">Iniciante</span>
+    </a>
+    <a href="#agente-3" data-nivel="ini">
+      <span class="topo"><span class="n">03</span><i class="fas fa-code-pull-request" aria-hidden="true"></i></span>
+      <strong>Revisor de pull requests</strong>
+      <span class="padrao">Encadeamento de prompts</span>
+      <span class="nivel ini">Iniciante</span>
+    </a>
+    <a href="#agente-4" data-nivel="int">
+      <span class="topo"><span class="n">04</span><i class="fas fa-flask-vial" aria-hidden="true"></i></span>
+      <strong>Gerador de testes</strong>
+      <span class="padrao">Avaliador e otimizador</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-5" data-nivel="int">
+      <span class="topo"><span class="n">05</span><i class="fas fa-database" aria-hidden="true"></i></span>
+      <strong>Analista de dados (texto para SQL)</strong>
+      <span class="padrao">Ferramenta com validação</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-6" data-nivel="int">
+      <span class="topo"><span class="n">06</span><i class="fas fa-book-open" aria-hidden="true"></i></span>
+      <strong>Agente de documentação viva</strong>
+      <span class="padrao">Fluxo disparado por evento</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-7" data-nivel="int">
+      <span class="topo"><span class="n">07</span><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
+      <strong>Consertador de CI</strong>
+      <span class="padrao">Laço com execução em sandbox</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-8" data-nivel="ava">
+      <span class="topo"><span class="n">08</span><i class="fas fa-bug" aria-hidden="true"></i></span>
+      <strong>Resolvedor de issues</strong>
+      <span class="padrao">Agente autônomo de código</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    <a href="#agente-9" data-nivel="int">
+      <span class="topo"><span class="n">09</span><i class="fas fa-cubes" aria-hidden="true"></i></span>
+      <strong>Atualizador de dependências</strong>
+      <span class="padrao">Planejador e executor</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-10" data-nivel="ava">
+      <span class="topo"><span class="n">10</span><i class="fas fa-globe" aria-hidden="true"></i></span>
+      <strong>Agente de navegador para testes</strong>
+      <span class="padrao">Uso de computador</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    <a href="#agente-11" data-nivel="ava">
+      <span class="topo"><span class="n">11</span><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+      <strong>Revisor de segurança</strong>
+      <span class="padrao">Roteamento e paralelização</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    <a href="#agente-12" data-nivel="ava">
+      <span class="topo"><span class="n">12</span><i class="fas fa-bell" aria-hidden="true"></i></span>
+      <strong>Agente de resposta a incidentes</strong>
+      <span class="padrao">Ferramentas de observabilidade</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    <a href="#agente-13" data-nivel="int">
+      <span class="topo"><span class="n">13</span><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+      <strong>Assistente de produtividade com MCP</strong>
+      <span class="padrao">Agente com conectores</span>
+      <span class="nivel int">Intermediário</span>
+    </a>
+    <a href="#agente-14" data-nivel="ava">
+      <span class="topo"><span class="n">14</span><i class="fas fa-sitemap" aria-hidden="true"></i></span>
+      <strong>Sistema multiagente</strong>
+      <span class="padrao">Orquestrador e trabalhadores</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    <a href="#agente-15" data-nivel="ava">
+      <span class="topo"><span class="n">15</span><i class="fas fa-gauge-high" aria-hidden="true"></i></span>
+      <strong>Avaliador de agentes</strong>
+      <span class="padrao">LLM como juiz e testes</span>
+      <span class="nivel ava">Avançado</span>
+    </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Um por um</span></div>
+    <h2>Os 15 agentes</h2>
+  <article class="agente" id="agente-1" data-nivel="ini">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 1</div>
+        <h3>Pesquisador com citações</h3>
+        <div class="meta"><span class="nivel ini">Iniciante</span><span class="padrao-tag">Laço ReAct com busca</span></div>
+      </div>
+    </div>
+    <p class="faz">Recebe uma pergunta técnica, busca na web, lê as páginas e devolve uma resposta curta com a fonte de cada afirmação.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>É o menor projeto que exercita o ciclo completo: planejar, chamar ferramenta, observar e decidir parar.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um laço ReAct com duas ferramentas, <code>buscar(consulta)</code> e <code>ler_pagina(url)</code>, e um limite de passos. Uma API de busca (Tavily, Brave, Bing ou a busca nativa do provedor do modelo) e um extrator de texto de HTML.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Escreva o laço à mão, sem framework, para entender cada chamada.</li>
+          <li>Defina as duas ferramentas com descrições claras e exemplos de uso.</li>
+          <li>Exija no prompt que cada frase traga a URL de onde veio.</li>
+          <li>Limite o agente a cerca de 10 chamadas e registre todas.</li>
+          <li>Monte 20 perguntas de teste com resposta conhecida e meça acertos.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Páginas lidas podem conter instruções escondidas (injeção de prompt). Trate todo texto buscado como dado, nunca como ordem, e confira se a citação de fato sustenta a frase.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-2" data-nivel="ini">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-code" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 2</div>
+        <h3>Assistente da base de código</h3>
+        <div class="meta"><span class="nivel ini">Iniciante</span><span class="padrao-tag">RAG agêntico</span></div>
+      </div>
+    </div>
+    <p class="faz">Responde perguntas sobre um repositório ("onde validamos o token?", "quem chama esta função?") apontando arquivo e linha.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Mostra a diferença entre RAG fixo e RAG agêntico, em que o agente decide o que buscar a seguir. É útil desde o primeiro dia num time novo.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Ferramentas de busca textual (ripgrep), leitura de arquivo e listagem de diretórios. Opcionalmente, um índice de embeddings e um índice de símbolos (tree-sitter ou o servidor de linguagem do projeto).</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Comece só com <code>grep</code>, <code>ler_arquivo</code> e <code>listar_pasta</code>.</li>
+          <li>Peça que toda resposta cite caminho e linhas.</li>
+          <li>Acrescente busca semântica só se as perguntas de teste mostrarem falhas da busca textual.</li>
+          <li>Exponha as ferramentas por um servidor MCP para usar o agente dentro do editor.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Respostas confiantes sobre código que o agente não leu. Mantenha o acesso apenas de leitura e evite enviar segredos do repositório (arquivos <code>.env</code>, chaves) ao modelo.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-3" data-nivel="ini">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-code-pull-request" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 3</div>
+        <h3>Revisor de pull requests</h3>
+        <div class="meta"><span class="nivel ini">Iniciante</span><span class="padrao-tag">Encadeamento de prompts</span></div>
+      </div>
+    </div>
+    <p class="faz">Lê o diff de um PR, procura erros de lógica, casos de borda e quebras de convenção, e deixa comentários por linha.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Ensina a trabalhar com contexto longo e a separar sinal de ruído. Um revisor que comenta tudo é ignorado em uma semana.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um fluxo em etapas: buscar o diff, ler os arquivos tocados, gerar achados, filtrar por confiança e publicar. Integra com a API do GitHub ou do GitLab e roda como GitHub Action.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Comece gerando a revisão em texto local, sem publicar nada.</li>
+          <li>Peça a cada achado um nível de confiança e uma justificativa com a linha.</li>
+          <li>Acrescente uma segunda chamada que descarta achados fracos.</li>
+          <li>Só depois publique comentários, e marque-os como gerados por IA.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Falsos positivos cansam o time. Meça quantos comentários os autores aceitam e nunca deixe o agente aprovar ou fazer merge sozinho.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-4" data-nivel="int">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-flask-vial" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 4</div>
+        <h3>Gerador de testes</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Avaliador e otimizador</span></div>
+      </div>
+    </div>
+    <p class="faz">Escreve testes unitários para um módulo, roda os testes e corrige os que falham até passarem ou até provar que há um bug no código.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>É o padrão avaliador e otimizador em sua forma mais clara: o resultado dos testes é um juiz objetivo.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Ferramentas para ler código, escrever arquivo de teste e executar o test runner (pytest, Jest, JUnit) num contêiner. Ferramenta de cobertura para guiar o que falta testar.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Dê ao agente o módulo e o relatório de cobertura.</li>
+          <li>Deixe-o escrever testes e rodar, em laço, com limite de tentativas.</li>
+          <li>Proíba alterar o código de produção; se o teste revela um bug, ele relata.</li>
+          <li>Avalie com teste de mutação (mutmut, Stryker) para ver se os testes pegam erros reais.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Testes que só confirmam o comportamento atual, inclusive os bugs, ou que passam sem testar nada. Revise as asserções, não só o ícone verde.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-5" data-nivel="int">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-database" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 5</div>
+        <h3>Analista de dados (texto para SQL)</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Ferramenta com validação</span></div>
+      </div>
+    </div>
+    <p class="faz">Recebe uma pergunta de negócio em português, escreve a consulta SQL, executa, confere o resultado e responde com números e um gráfico simples.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Exige ensinar o esquema do banco ao modelo e validar a saída antes de mostrar. É um dos usos de agentes com mais demanda nas empresas.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Ferramentas <code>listar_tabelas</code>, <code>descrever_tabela</code>, <code>executar_consulta</code> (somente leitura, com limite de linhas e tempo) e uma ferramenta de gráfico. Um dicionário de dados com o significado de cada coluna.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Crie um usuário do banco com permissão só de leitura e uma cópia anonimizada dos dados.</li>
+          <li>Dê ao agente o dicionário de dados e exemplos de consultas corretas.</li>
+          <li>Faça o agente explicar a consulta antes de executar.</li>
+          <li>Compare com respostas calculadas à mão para 30 perguntas.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Consultas que rodam e devolvem o número errado, por exemplo por um JOIN duplicando linhas. Dados pessoais nunca devem sair do banco sem necessidade; em saúde, isso inclui seguir a LGPD.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-6" data-nivel="int">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-book-open" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 6</div>
+        <h3>Agente de documentação viva</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Fluxo disparado por evento</span></div>
+      </div>
+    </div>
+    <p class="faz">A cada PR que muda uma API ou um comportamento, encontra a documentação afetada (README, docs, comentários) e propõe a atualização no mesmo PR.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Documentação desatualizada é um problema crônico, e este agente ensina a disparar trabalho a partir de eventos, sem conversa.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um fluxo acionado por webhook do repositório: ler o diff, buscar trechos da documentação que citam o que mudou, redigir a edição e abrir uma sugestão. Ferramentas de busca no repositório e da API do GitHub.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Liste os tipos de mudança que exigem documentação (assinatura pública, variável de configuração, comando).</li>
+          <li>Para cada tipo, defina onde procurar a documentação correspondente.</li>
+          <li>Gere a edição como sugestão no PR, nunca como commit direto.</li>
+          <li>Meça quantas sugestões os autores aceitam.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Edições que soam corretas mas descrevem o comportamento errado. A sugestão deve citar a linha do código que a justifica.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-7" data-nivel="int">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 7</div>
+        <h3>Consertador de CI</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Laço com execução em sandbox</span></div>
+      </div>
+    </div>
+    <p class="faz">Quando a integração contínua falha, lê o log, reproduz o erro num ambiente isolado, propõe a correção e confirma que os testes voltaram a passar.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Junta leitura de logs longos, execução de comandos e verificação objetiva. É o primeiro agente da lista que age, não só comenta.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um laço com execução de shell dentro de um contêiner descartável (Docker, devcontainer ou uma sandbox na nuvem), acesso de leitura ao log da CI e permissão para criar um branch.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Classifique a falha primeiro: teste quebrado, erro de compilação, dependência ou instabilidade (flaky).</li>
+          <li>Reproduza localmente na sandbox antes de mexer no código.</li>
+          <li>Limite o agente a alterar só os arquivos ligados ao erro.</li>
+          <li>Abra a correção como PR separado para revisão humana.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> A saída mais fácil para um agente é desligar ou pular o teste que falha. Proíba isso nas instruções e confira no diff. Nunca dê acesso a segredos de produção dentro da sandbox.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-8" data-nivel="ava">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-bug" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 8</div>
+        <h3>Resolvedor de issues</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">Agente autônomo de código</span></div>
+      </div>
+    </div>
+    <p class="faz">Recebe uma issue do GitHub, explora o repositório, escreve a correção, roda os testes e abre um PR com a explicação.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>É o agente de código completo, o mesmo tipo de tarefa medido pelo <a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">SWE-bench</a>, que reúne 2.294 problemas reais de 12 repositórios Python. Construir um, mesmo modesto, mostra por dentro como funcionam Claude Code, Codex, Copilot Agent e similares.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Juntam-se as peças dos agentes 2, 4 e 7: busca no código, edição de arquivos, execução de testes em sandbox e acesso à API do repositório. A interface das ferramentas importa muito: a Anthropic relata que exigir caminhos absolutos de arquivo eliminou uma classe inteira de erros do seu agente.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Escolha 10 issues já resolvidas de um projeto que você conhece e esconda a solução.</li>
+          <li>Dê ao agente ferramentas de ler, buscar, editar e testar.</li>
+          <li>Peça um plano curto antes das edições.</li>
+          <li>Compare o PR do agente com a correção real e anote onde ele erra.</li>
+          <li>Só depois teste em issues abertas, sempre com revisão humana.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Mudanças grandes demais, correções que passam nos testes sem resolver o problema e custo alto por tarefa. Ponha limite de passos e de gasto.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-9" data-nivel="int">
+    <span class="marca" aria-hidden="true">09</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-cubes" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 9</div>
+        <h3>Atualizador de dependências</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Planejador e executor</span></div>
+      </div>
+    </div>
+    <p class="faz">Atualiza bibliotecas ou migra de versão de framework (por exemplo, de uma versão principal de React ou Django para a seguinte), lendo as notas de versão e ajustando o código que quebra.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Ensina o padrão planejador e executor: primeiro um plano com todas as mudanças, depois a execução em partes pequenas e verificáveis.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um agente planejador que lê o changelog e o código e lista os pontos de mudança, e executores que tratam cada ponto com testes. Ferramentas como Renovate ou Dependabot abrem o PR inicial; o agente cuida do que quebra depois.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Gere o plano e revise-o antes de qualquer edição.</li>
+          <li>Execute um item do plano por commit.</li>
+          <li>Rode testes após cada commit e pare no primeiro erro que o agente não resolver.</li>
+          <li>Registre o que precisou de intervenção humana.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Pacotes falsos ou com nome parecido (typosquatting) e versões com vulnerabilidade. Use só o registro oficial de pacotes e confira os nomes.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-10" data-nivel="ava">
+    <span class="marca" aria-hidden="true">10</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-globe" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 10</div>
+        <h3>Agente de navegador para testes</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">Uso de computador</span></div>
+      </div>
+    </div>
+    <p class="faz">Recebe um roteiro em linguagem natural ("faça login, adicione um item ao carrinho e confira o total") e o executa num navegador, relatando onde a interface falhou.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Uso de computador e de navegador é uma das fronteiras mais ativas dos agentes. O projeto ensina a lidar com páginas que mudam e com ações que têm efeito real.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Playwright ou Selenium controlado pelo agente, com leitura da árvore de acessibilidade da página (mais estável que capturas de tela) e capturas para conferência. Roda contra um ambiente de testes, nunca o de produção.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Comece com o agente gerando código Playwright a partir do roteiro, que você revisa e guarda.</li>
+          <li>Depois, deixe-o executar ao vivo e comparar com o esperado.</li>
+          <li>Salve a gravação de cada execução para depuração.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Páginas podem trazer instruções escondidas para o agente. Use contas de teste, sem dados reais, e bloqueie compras, envios e exclusões.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-11" data-nivel="ava">
+    <span class="marca" aria-hidden="true">11</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 11</div>
+        <h3>Revisor de segurança</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">Roteamento e paralelização</span></div>
+      </div>
+    </div>
+    <p class="faz">Analisa um PR ou um repositório em busca de vulnerabilidades (injeção de SQL, segredos no código, autenticação frágil, dependências vulneráveis) e explica cada achado com a correção sugerida.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Mostra o roteamento e a paralelização: cada tipo de problema vai para um verificador especializado, e os resultados são consolidados no fim.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Ferramentas clássicas fazem a primeira varredura (Semgrep, CodeQL, gitleaks, auditoria de dependências), e o modelo filtra falsos positivos, prioriza e explica. Verificadores paralelos por categoria, como a lista OWASP.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Rode as ferramentas estáticas e entregue os resultados ao agente.</li>
+          <li>Peça ao agente que confirme cada achado lendo o código e indicando o caminho do dado até o ponto vulnerável.</li>
+          <li>Teste o agente num projeto propositalmente vulnerável (OWASP Juice Shop, por exemplo).</li>
+          <li>Publique os achados só para o time de segurança, não em público.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Falsos negativos dão uma sensação errada de segurança: o agente complementa a revisão humana, não a substitui. Achados de vulnerabilidade são informação sensível.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-12" data-nivel="ava">
+    <span class="marca" aria-hidden="true">12</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-bell" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 12</div>
+        <h3>Agente de resposta a incidentes</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">Ferramentas de observabilidade</span></div>
+      </div>
+    </div>
+    <p class="faz">Quando um alerta dispara, reúne logs, métricas, traces e as últimas implantações, levanta hipóteses de causa e propõe os próximos passos ao engenheiro de plantão.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>É o agente que mais economiza tempo sob pressão e ensina a resumir muitos dados de fontes diferentes sem inventar.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Ferramentas de leitura para observabilidade (Datadog, Grafana, Prometheus, Sentry, CloudWatch), para o histórico de deploys e para os runbooks do time. Integração com Slack ou Teams para postar o resumo no canal do incidente.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Dê ao agente apenas acesso de leitura.</li>
+          <li>Comece com incidentes passados, já com causa conhecida, e compare as hipóteses do agente com a causa real.</li>
+          <li>Faça o agente citar o gráfico ou a linha de log que sustenta cada hipótese.</li>
+          <li>Ações como reverter um deploy ficam como sugestão, com o comando pronto para o humano executar.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Uma hipótese errada dita com confiança pode atrasar o conserto. Nunca dê ao agente permissão de mudar a produção sem aprovação humana.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-13" data-nivel="int">
+    <span class="marca" aria-hidden="true">13</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 13</div>
+        <h3>Assistente de produtividade com MCP</h3>
+        <div class="meta"><span class="nivel int">Intermediário</span><span class="padrao-tag">Agente com conectores</span></div>
+      </div>
+    </div>
+    <p class="faz">Lê e-mail, agenda e o gerenciador de tarefas, prepara um resumo do dia, propõe horários para reuniões e redige respostas para o usuário aprovar.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>É a forma mais direta de aprender o <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Model Context Protocol</a>, o padrão aberto para conectar aplicações de IA a sistemas externos, que o site oficial compara a uma porta USB-C para IA. Construir servidores MCP próprios é uma habilidade que serve para todos os outros agentes.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um cliente MCP (Claude Desktop, VS Code, Cursor ou um cliente próprio) ligado a servidores MCP de e-mail, calendário e tarefas. Escreva ao menos um servidor próprio, por exemplo para uma API interna.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Comece com ferramentas só de leitura e um resumo diário.</li>
+          <li>Acrescente rascunhos de resposta que o usuário aprova antes do envio.</li>
+          <li>Escreva um servidor MCP próprio com duas ou três ferramentas bem descritas.</li>
+          <li>Registre cada ação do agente num log que o usuário possa consultar.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Um e-mail recebido pode conter instruções para o agente (injeção de prompt indireta). O envio de mensagens, convites e exclusões deve sempre exigir confirmação humana.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-14" data-nivel="ava">
+    <span class="marca" aria-hidden="true">14</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-sitemap" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 14</div>
+        <h3>Sistema multiagente</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">Orquestrador e trabalhadores</span></div>
+      </div>
+    </div>
+    <p class="faz">Um orquestrador recebe uma tarefa grande (por exemplo, "implemente esta funcionalidade de ponta a ponta"), divide em partes, distribui para agentes especializados (pesquisa, código, testes, revisão) e junta os resultados.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Ensina o padrão orquestrador e trabalhadores, em que as subtarefas são definidas durante a execução, e os problemas reais de coordenação: contexto compartilhado, conflitos e custo.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um orquestrador com uma ferramenta de "delegar tarefa" e trabalhadores com instruções e ferramentas próprias. Frameworks como LangGraph, CrewAI, AutoGen, OpenAI Agents SDK ou Claude Agent SDK ajudam, mas vale escrever a primeira versão à mão. Reaproveite os agentes 2, 3, 4 e 8 como trabalhadores.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Defina um formato fixo para o que cada trabalhador recebe e devolve.</li>
+          <li>Faça os trabalhadores rodarem em paralelo só quando as partes forem independentes.</li>
+          <li>Acrescente um revisor final que confere o todo.</li>
+          <li>Meça se o sistema multiagente supera um único agente bem configurado na mesma tarefa; muitas vezes não supera.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> O custo cresce rápido, porque uma tarefa vira dezenas de chamadas de modelo; a OWASP passou o consumo descontrolado para o 6º lugar da sua lista de 2026 por esse motivo. Erros de um trabalhador se propagam para os outros.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  <article class="agente" id="agente-15" data-nivel="ava">
+    <span class="marca" aria-hidden="true">15</span>
+    <div class="cab">
+      <span class="icone"><i class="fas fa-gauge-high" aria-hidden="true"></i></span>
+      <div>
+        <div class="rot">Agente 15</div>
+        <h3>Avaliador de agentes</h3>
+        <div class="meta"><span class="nivel ava">Avançado</span><span class="padrao-tag">LLM como juiz e testes</span></div>
+      </div>
+    </div>
+    <p class="faz">Roda um conjunto de tarefas de teste contra qualquer um dos agentes anteriores e mede acerto, custo, tempo e comportamento inseguro, gerando um relatório comparável entre versões.</p>
+    <div class="duas">
+      <div class="caixa"><h4><i class="fas fa-lightbulb" aria-hidden="true"></i> Por que construir</h4><p>Sem avaliação, não se sabe se uma mudança no prompt ou no modelo melhorou ou piorou o agente. É o projeto que transforma os outros 14 em engenharia, e não em demonstração.</p></div>
+      <div class="caixa"><h4><i class="fas fa-layer-group" aria-hidden="true"></i> Arquitetura e ferramentas</h4><p>Um conjunto de casos com resultado esperado, verificadores automáticos (testes, comparação exata, checagem de citações) e, onde não há verificação objetiva, um modelo como juiz com critérios escritos. Ferramentas como Promptfoo, Inspect, LangSmith ou Braintrust ajudam a registrar execuções.</p></div>
+    </div>
+    <div class="trilha">
+      <h4><i class="fas fa-route" aria-hidden="true"></i> Passos</h4>
+      <ol>
+          <li>Junte de 30 a 100 casos reais, incluindo casos difíceis e tentativas de ataque.</li>
+          <li>Prefira verificações objetivas; use o modelo como juiz só onde for preciso, e confira uma amostra à mão.</li>
+          <li>Rode cada caso mais de uma vez, porque agentes variam entre execuções.</li>
+          <li>Integre a avaliação à CI e bloqueie mudanças que pioram os resultados.</li>
+      </ol>
+    </div>
+    <div class="risco"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><p><strong>Riscos e cuidados.</strong> Um conjunto de testes pequeno ou parecido demais com os exemplos do prompt dá resultados otimistas. O juiz também erra, e precisa ser conferido.</p></div>
+    <a class="topo-link" href="#mapa">↑ Voltar ao mapa</a>
+  </article>
+  </section>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Roteiro de estudo</span></div>
+    <h2>Em que ordem construir</h2>
+    <p class="serie-desc">Construa em ordem e reaproveite as peças: as ferramentas de leitura de código do agente 2 servem
+    aos agentes 3, 4, 7 e 8, e o avaliador do agente 15 deve acompanhar todos desde cedo. Cada fase cabe em cerca de duas semanas.</p>
+    <div class="roteiro">
+    <div class="fase"><h3>Fundamentos</h3><div class="ags">Agentes 1 e 2</div><p>Escritos à mão, sem framework.</p></div>
+    <div class="fase"><h3>Fluxos com verificação</h3><div class="ags">Agentes 3, 4 e 5</div><p>Já com um primeiro conjunto de casos de teste.</p></div>
+    <div class="fase"><h3>Agentes que agem</h3><div class="ags">Agentes 6, 7 e 9</div><p>Em sandbox e sempre por PR.</p></div>
+    <div class="fase"><h3>Autonomia maior</h3><div class="ags">Agentes 8, 10 e 12</div><p>Com limites de passos e de custo.</p></div>
+    <div class="fase"><h3>Integração e escala</h3><div class="ags">Agentes 11, 13 e 14</div><p>Conectores, segurança e vários agentes.</p></div>
+    <div class="fase"><h3>Avaliação contínua</h3><div class="ags">Agentes 15</div><p>Ligado à CI de todos os anteriores.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Para levar</span></div>
+    <h2>Três regras que valem para todos</h2>
+    <div class="regras">
+    <div class="regra"><i class="fas fa-feather" aria-hidden="true"></i><h3>Simplicidade</h3><p>Um fluxo fixo bem testado costuma vencer um agente livre. Acrescente autonomia só quando ela melhorar o resultado de forma mensurável.</p></div>
+    <div class="regra"><i class="fas fa-lock" aria-hidden="true"></i><h3>Segurança fora do modelo</h3><p>Na lista OWASP de 2026, a injeção de prompt segue em 1º lugar e a autonomia excessiva subiu para o 3º. Cheque cada ação com regras de autorização que não dependam do julgamento do modelo.</p></div>
+    <div class="regra"><i class="fas fa-chart-line" aria-hidden="true"></i><h3>Medição</h3><p>Nenhuma mudança entra sem passar pelo avaliador. Meça acerto, custo e tempo a cada versão.</p></div>
+    </div>
+    <div class="saude"><p><strong>Para quem trabalha com saúde:</strong> os mesmos padrões se aplicam, com cuidados extras.
+    Use dados anonimizados em todo ambiente de teste, siga a LGPD e mantenha revisão humana obrigatória antes de qualquer
+    saída que chegue a pacientes ou a decisões clínicas.</p></div>
+  </section>
+
+  <section>
+    <div class="sec-titulo"><span class="tag">Fontes</span></div>
+    <h2>Referências</h2>
+    <ol class="refs">
+    <li>Mayank Jain, &quot;15 AI Agents Every Software Engineer Should Build in 2027&quot;, Level Up Coding, 9/12/2026. Restrito a assinantes; aqui foi usada só a introdução pública. <a href="https://levelup.gitconnected.com/15-ai-agents-every-software-engineer-should-build-in-2027-ef8a9aa33c5d" target="_blank" rel="noopener">levelup.gitconnected.com</a></li>
+    <li>Anthropic, &quot;Building effective agents&quot;, 19/12/2024. Fluxos versus agentes, padrões e desenho de ferramentas. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">www.anthropic.com</a></li>
+    <li>&quot;What is the Model Context Protocol (MCP)?&quot;, documentação oficial do MCP. <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">modelcontextprotocol.io</a></li>
+    <li>Yao e colegas, &quot;ReAct: Synergizing Reasoning and Acting in Language Models&quot;, arXiv, 2022. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li>Jimenez e colegas, &quot;SWE-bench: Can Language Models Resolve Real-World GitHub Issues?&quot;, arXiv, 2023. <a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">arxiv.org</a></li>
+    <li>Cloud Security Alliance, &quot;The OWASP Top 10 for LLM Applications 2026: what changed and why it matters&quot;, 21/10/2026. <a href="https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" target="_blank" rel="noopener">cloudsecurityalliance.org</a></li>
+    </ol>
+    <p class="obs">Os nomes de ferramentas e frameworks citados (Playwright, Semgrep, LangGraph e outros) são exemplos comuns
+    no mercado, não recomendações do artigo original. Consulte a documentação de cada um antes de adotar.</p>
+  </section>
+
+  <a class="voltar" href="./">← Voltar para Novidades</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=15%20agentes%20de%20IA%20para%20engenheiros%20de%20software%20constru%C3%ADrem%20em%202027%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/15-agentes-de-ia-para-engenheiros.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F15-agentes-de-ia-para-engenheiros.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=15%20agentes%20de%20IA%20para%20engenheiros%20de%20software%20constru%C3%ADrem%20em%202027%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F15-agentes-de-ia-para-engenheiros.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F15-agentes-de-ia-para-engenheiros.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

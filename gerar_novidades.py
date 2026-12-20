@@ -158,6 +158,13 @@ EDICOES = [
 # (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
 GUIAS = [
     {
+        "slug": "guia-completo-agentes-de-ia",
+        "titulo": "Guia completo: como construir agentes de IA, do zero à produção",
+        "publicada": "20/12/2026",
+        "resumo": "Do que é um agente até orquestração multiagente e compactação de contexto, com casos reais "
+                  "e os frameworks disponíveis hoje. Para quem nunca construiu um agente.",
+    },
+    {
         "slug": "15-agentes-de-ia-para-engenheiros",
         "titulo": "15 agentes de IA para engenheiros de software construírem em 2027",
         "publicada": "20/12/2026",

@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Do que é um agente até orquestração multiagente e compactação de contexto, com casos reais e os frameworks disponíveis hoje. Para quem nunca construiu um agente.">
+<link rel="canonical" href="https://serufo.github.io/novidades/guia-completo-agentes-de-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/guia-completo-agentes-de-ia.html">
+<meta property="og:title" content="Guia completo: como construir agentes de IA, do zero à produção | Serufo">
+<meta property="og:description" content="Do que é um agente até orquestração multiagente e compactação de contexto, com casos reais e os frameworks disponíveis hoje. Para quem nunca construiu um agente.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-completo-agentes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guia completo: como construir agentes de IA, do zero à produção, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guia completo: como construir agentes de IA, do zero à produção | Serufo">
+<meta name="twitter:description" content="Do que é um agente até orquestração multiagente e compactação de contexto, com casos reais e os frameworks disponíveis hoje. Para quem nunca construiu um agente.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-completo-agentes.jpg">
+<meta name="twitter:image:alt" content="Guia completo: como construir agentes de IA, do zero à produção, guia do Serufo">
+<title>Guia completo: como construir agentes de IA, do zero à produção | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#8b5cf6">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-robot" aria-hidden="true"></i> Guia · Novidades</span>
+    <h1>Guia completo: como construir <span class="grad">agentes de IA</span>, do zero à produção</h1>
+    <p class="sub">Do que é um agente, afinal, até orquestração multiagente e compactação de contexto, com casos
+    reais e os frameworks disponíveis hoje. Não é preciso ter construído um agente antes.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 10 partes</span>
+      <span class="chip"><i class="fas fa-building" aria-hidden="true"></i> 6 casos reais</span>
+      <span class="chip"><i class="fas fa-toolbox" aria-hidden="true"></i> 12 frameworks comparados</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 30 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 20/12/2026</span>
+    </div>
+    <p class="credito">Acompanha a série Além do prompt, de 08/01 a 22/01/2027.</p>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> Texto próprio, escrito a partir de fontes públicas citadas ao longo do guia e
+    reunidas no fim. Versões e datas dos frameworks foram conferidas nos registros oficiais (PyPI e npm) em 20/12/2026.
+    Números marcados como da própria empresa não têm verificação externa.</p>
+  </div>
+
+  <section id="sumario">
+    <div class="sec-titulo"><span class="tag">Sumário</span></div>
+    <h2>O caminho do guia</h2>
+    <div class="sumario">
+    <a href="#como-usar-este-guia"><i class="fas fa-compass" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Como usar este guia</strong></span></a>
+    <a href="#parte-1"><i class="fas fa-circle-question" aria-hidden="true"></i>
+      <span><span>Parte 1</span><strong>O que é um agente, afinal?</strong></span></a>
+    <a href="#parte-2"><i class="fas fa-diagram-project" aria-hidden="true"></i>
+      <span><span>Parte 2</span><strong>Anatomia de um agente</strong></span></a>
+    <a href="#parte-3"><i class="fas fa-code" aria-hidden="true"></i>
+      <span><span>Parte 3</span><strong>O primeiro agente, passo a passo</strong></span></a>
+    <a href="#parte-4"><i class="fas fa-shuffle" aria-hidden="true"></i>
+      <span><span>Parte 4</span><strong>Cinco padrões que resolvem a maioria dos casos</strong></span></a>
+    <a href="#parte-5"><i class="fas fa-brain" aria-hidden="true"></i>
+      <span><span>Parte 5</span><strong>Engenharia de contexto e compactação</strong></span></a>
+    <a href="#parte-6"><i class="fas fa-sitemap" aria-hidden="true"></i>
+      <span><span>Parte 6</span><strong>Orquestração multiagente</strong></span></a>
+    <a href="#parte-7"><i class="fas fa-shield-halved" aria-hidden="true"></i>
+      <span><span>Parte 7</span><strong>Levando para produção</strong></span></a>
+    <a href="#parte-8"><i class="fas fa-building" aria-hidden="true"></i>
+      <span><span>Parte 8</span><strong>Estudos de caso reais</strong></span></a>
+    <a href="#parte-9"><i class="fas fa-toolbox" aria-hidden="true"></i>
+      <span><span>Parte 9</span><strong>Frameworks disponíveis em dezembro de 2026</strong></span></a>
+    <a href="#parte-10"><i class="fas fa-route" aria-hidden="true"></i>
+      <span><span>Parte 10</span><strong>Roteiro de estudo</strong></span></a>
+    <a href="#glossario"><i class="fas fa-book" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Glossário</strong></span></a>
+    <a href="#fontes"><i class="fas fa-link" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Fontes</strong></span></a>
+    </div>
+  </section>
+
+  <section class="parte" id="como-usar-este-guia">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Como usar este guia</h2>
+<p>Um agente de IA é um modelo de linguagem que, num laço, escolhe ferramentas, age e observa o resultado até terminar uma tarefa. Este guia parte dessa definição e chega aos padrões que equipes usam em produção. Não é preciso ter construído um agente antes: basta já ter conversado com um assistente como Claude, ChatGPT ou Gemini.</p>
+<p>O guia acompanha a série <em>Além do prompt</em>, cuja ideia é sair do “dar comandos” para “construir o sistema em volta do modelo”. Cada parte responde a uma pergunta.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Pergunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. O que é um agente</td>
+<td>Qual a diferença entre um chatbot, um fluxo de trabalho e um agente?</td>
+</tr>
+<tr>
+<td>2. Anatomia</td>
+<td>Quais peças todo agente tem?</td>
+</tr>
+<tr>
+<td>3. Primeiro agente</td>
+<td>Como fica o código mínimo, linha a linha?</td>
+</tr>
+<tr>
+<td>4. Padrões de fluxo</td>
+<td>Quais receitas resolvem a maioria dos casos sem autonomia total?</td>
+</tr>
+<tr>
+<td>5. Contexto</td>
+<td>Como evitar que o agente “esqueça” ou se confunda em tarefas longas?</td>
+</tr>
+<tr>
+<td>6. Multiagente</td>
+<td>Quando dividir o trabalho entre vários agentes compensa?</td>
+</tr>
+<tr>
+<td>7. Produção</td>
+<td>Como avaliar, proteger, observar e pagar a conta?</td>
+</tr>
+<tr>
+<td>8. Casos reais</td>
+<td>O que empresas já colocaram para rodar, e o que aprenderam?</td>
+</tr>
+<tr>
+<td>9. Frameworks</td>
+<td>Qual ferramenta usar em dezembro de 2026?</td>
+</tr>
+<tr>
+<td>10. Roteiro</td>
+<td>Por onde começar a praticar?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quem tem pressa pode ler as partes 1, 4 e 9. Quem vai construir deve ler tudo, na ordem.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-1">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="rot">Parte 1</div>
+    <h2>O que é um agente, afinal?</h2>
+<p>Um agente é um modelo de linguagem que usa ferramentas em um laço até atingir um objetivo. Essa é a definição curta que se firmou na comunidade em 2025, registrada por <a href="https://simonwillison.net/2025/Sep/18/agents/" target="_blank" rel="noopener">Simon Willison</a>. O ponto decisivo é quem escolhe o próximo passo: num agente, é o modelo, não o programador.</p>
+<p>A Anthropic separa dois tipos de sistema, numa distinção que virou referência no texto <a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (dez. 2024):</p>
+<ul>
+<li><strong>Fluxo de trabalho (workflow):</strong> o modelo e as ferramentas seguem caminhos definidos antes, no código.</li>
+<li><strong>Agente:</strong> o modelo dirige o próprio processo e decide quais ferramentas usar, e em que ordem.</li>
+</ul>
+<h3>Três degraus de autonomia</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Degrau</th>
+<th>Quem decide o próximo passo</th>
+<th>Exemplo em saúde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chamada única</td>
+<td>Ninguém: uma pergunta, uma resposta</td>
+<td>Resumir um sumário de alta colado no chat</td>
+</tr>
+<tr>
+<td>Fluxo de trabalho</td>
+<td>O programador, em código fixo</td>
+<td>Extrair campos de um laudo, validar, gravar numa planilha</td>
+</tr>
+<tr>
+<td>Agente</td>
+<td>O modelo, a cada passo</td>
+<td>“Levante a literatura sobre IA na triagem de sepse”: o modelo decide o que buscar, lê, busca de novo e escreve o relatório</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Os quatro ingredientes</h3>
+<ol>
+<li><strong>Modelo:</strong> o componente que lê o contexto e decide o que fazer.</li>
+<li><strong>Ferramentas:</strong> funções que o modelo pode pedir para executar, como buscar na web, ler um arquivo ou rodar código.</li>
+<li><strong>Laço:</strong> o código simples que executa o pedido do modelo, devolve o resultado e pergunta “e agora?”.</li>
+<li><strong>Ambiente:</strong> o lugar onde as ações acontecem e de onde vem o retorno, como uma pasta de arquivos, um navegador ou um banco de dados.</li>
+</ol>
+<p>O modelo sozinho só produz texto. É o laço que transforma esse texto em ação: quando o modelo escreve “quero chamar a ferramenta buscar_artigos com o termo X”, o programa executa a busca de verdade e devolve o resultado.</p>
+<h3>Quando não usar um agente</h3>
+<p>Comece pelo mais simples. Agentes custam mais, demoram mais e podem acumular erros ao longo dos passos. A recomendação da Anthropic é usar uma única chamada bem feita sempre que der, um fluxo de trabalho quando os passos são previsíveis, e um agente só quando o número e a ordem dos passos não podem ser definidos antes.</p>
+<p>Uma boa pergunta de partida: <em>eu conseguiria desenhar um fluxograma fixo para essa tarefa?</em> Se sim, provavelmente um fluxo de trabalho basta.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-2">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="rot">Parte 2</div>
+    <h2>Anatomia de um agente</h2>
+<p>Todo agente, do protótipo ao sistema em produção, tem as mesmas sete peças. O que muda entre um e outro é o cuidado com cada uma delas.</p>
+<h3>O harness é o produto</h3>
+<p>Tudo o que envolve o modelo (o laço, as ferramentas, o contexto, as barreiras e a verificação) é chamado em inglês de <em>harness</em>, literalmente “arreio”. Num artigo da Towards AI, Shrashti Singhal resume a ideia numa imagem: o modelo é o motor, mas o harness é o carro (<a href="https://pub.towardsai.net/the-harness-is-the-product-an-end-to-end-guide-to-harnessing-in-agentic-ai-fcc0a9931526" target="_blank" rel="noopener">The harness is the product</a>, ago. 2026). Com o mesmo modelo, uma equipe entrega um agente que corrige falhas num código de 100 mil arquivos; outra, um chatbot que esquece o que ouviu três mensagens antes. A diferença está no harness.</p>
+<svg class="harness" viewBox="0 0 760 390" role="img" aria-labelledby="harnessTit">
+      <title id="harnessTit">Anatomia do harness: contexto, instruções e memória entram antes da chamada ao modelo; ferramentas, barreiras e verificação agem depois da decisão; a observabilidade registra tudo</title>
+      <defs>
+        <marker id="hSeta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker>
+        <linearGradient id="hGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      </defs>
+      <text class="titulo-h" x="24" y="30">O harness envolve o modelo antes e depois de cada decisão</text>
+      <path class="seta" d="M250 210H300" marker-end="url(#hSeta)"/>
+      <path class="seta" d="M458 210H508" marker-end="url(#hSeta)"/>
+      <path class="seta" d="M623 108V72H137V108" marker-end="url(#hSeta)"/>
+      <path class="seta" d="M380 246V326"/>
+      <text class="rotulo-h" x="380" y="64" text-anchor="middle">o resultado de cada ação volta ao contexto</text>
+      <text class="rotulo-h" x="24" y="98">Antes da chamada</text>
+      <text class="rotulo-h" x="510" y="98">Depois da decisão</text>
+      <rect class="caixa-h" x="24" y="110" width="226" height="56" rx="10"/><text class="nome" x="38" y="134">Contexto</text><text class="desc" x="38" y="153">o que o modelo vê agora</text><rect class="caixa-h" x="24" y="182" width="226" height="56" rx="10"/><text class="nome" x="38" y="206">Instruções</text><text class="desc" x="38" y="225">prompt de sistema e regras</text><rect class="caixa-h" x="24" y="254" width="226" height="56" rx="10"/><text class="nome" x="38" y="278">Memória</text><text class="desc" x="38" y="297">notas e arquivos entre sessões</text><rect class="caixa-h" x="510" y="110" width="226" height="56" rx="10"/><text class="nome" x="524" y="134">Ferramentas</text><text class="desc" x="524" y="153">arquivos, código, APIs, MCP</text><rect class="caixa-h" x="510" y="182" width="226" height="56" rx="10"/><text class="nome" x="524" y="206">Barreiras</text><text class="desc" x="524" y="225">permissões, sandbox, aprovação</text><rect class="caixa-h" x="510" y="254" width="226" height="56" rx="10"/><text class="nome" x="524" y="278">Verificação</text><text class="desc" x="524" y="297">testes, juízes, checagens</text>
+      <rect x="302" y="174" width="156" height="72" rx="12" fill="url(#hGrad)"/>
+      <text x="380" y="206" text-anchor="middle" style="font:700 16px 'Space Grotesk',sans-serif;fill:#fff">Modelo</text>
+      <text x="380" y="226" text-anchor="middle" style="font-size:12px;fill:#e0e7ff">decide o próximo passo</text>
+      <rect class="faixa" x="24" y="326" width="712" height="40" rx="10"/>
+      <text class="nome" x="380" y="351" text-anchor="middle" style="font-weight:600">Observabilidade: registra cada chamada, ferramenta, custo e erro</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, inspirado na anatomia de harness descrita no artigo da Towards AI citado acima.</p>
+<p>O desenho reúne as peças descritas abaixo e acrescenta duas que a Parte 7 detalha: a verificação, que confere o trabalho com testes e avaliadores, e a observabilidade, que registra tudo o que o agente fez.</p>
+<h3>1. Instruções</h3>
+<p>O prompt de sistema diz ao modelo qual é o papel dele, qual o objetivo, que regras seguir e quando parar. Ele é lido em toda chamada, por isso precisa ser claro e enxuto.</p>
+<h3>2. Ferramentas</h3>
+<p>Cada ferramenta tem três partes: um nome, uma descrição em linguagem natural e um esquema dos parâmetros (em geral no formato JSON Schema). O modelo nunca executa a ferramenta: ele pede, e o seu programa executa. Por isso a descrição é o manual que o modelo lê.</p>
+<p>A Anthropic chama esse cuidado de projetar a <em>interface agente-computador</em>. Num agente de programação, a equipe viu o modelo errar caminhos relativos de arquivo; exigir caminhos absolutos eliminou o erro (<a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">fonte</a>).</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;buscar_artigos&quot;,
+  &quot;description&quot;: &quot;Busca artigos no PubMed. Use termos em inglês. Retorna até 10 resultados com título, ano e PMID.&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;termo&quot;: {&quot;type&quot;: &quot;string&quot;},
+      &quot;ano_minimo&quot;: {&quot;type&quot;: &quot;integer&quot;}
+    },
+    &quot;required&quot;: [&quot;termo&quot;]
+  }
+}
+</code></pre>
+<p>Três padrões abertos organizam hoje o mundo das ferramentas:</p>
+<ul>
+<li><strong>MCP (Model Context Protocol):</strong> protocolo para ligar ferramentas e dados a qualquer agente. Desde dezembro de 2025 é mantido pela Agentic AI Foundation, ligada à Linux Foundation, e somava mais de 97 milhões de downloads mensais de SDKs e 10 mil servidores ativos (<a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" target="_blank" rel="noopener">fonte</a>). A revisão de julho de 2026 tornou o protocolo sem estado e acrescentou autorização corporativa e tarefas longas (<a href="https://venturebeat.com/infrastructure/mcp-just-got-its-biggest-update-ever-heres-what-changes-for-ai-agents" target="_blank" rel="noopener">VentureBeat</a>).</li>
+<li><strong>Agent Skills:</strong> uma pasta com um arquivo SKILL.md que ensina ao agente uma tarefa, com scripts e referências. Foi doado à mesma fundação em 22 de outubro de 2026 e já está integrado a mais de 70 plataformas (<a href="https://claude.com/changelog/agent-skills-agentic-ai-foundation" target="_blank" rel="noopener">fonte</a>).</li>
+<li><strong>AGENTS.md:</strong> um arquivo de instruções na raiz de um repositório, lido por agentes de código. Também é projeto fundador da fundação.</li>
+</ul>
+<h3>3. O laço de raciocínio e ação</h3>
+<p>O ciclo pensar, agir, observar foi formalizado no artigo <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a> (Yao e colegas, 2022). Hoje os grandes modelos já vêm treinados para chamar ferramentas, e o ciclo virou o motor de quase todo agente.</p>
+<h3>4. Contexto, a memória de curto prazo</h3>
+<p>Contexto é tudo o que o modelo vê numa chamada: instruções, histórico, resultados de ferramentas. Ele tem tamanho limitado e, quanto mais cheio, pior o modelo recupera detalhes. A Parte 5 trata disso.</p>
+<h3>5. Memória de longo prazo</h3>
+<p>O que precisa sobreviver entre sessões fica fora do contexto: arquivos de notas, listas de tarefas, um banco de dados ou um índice de busca. O agente lê e escreve nessa memória com ferramentas.</p>
+<h3>6. Critério de parada</h3>
+<p>O laço termina quando o modelo responde sem pedir ferramenta, quando atinge um limite de passos ou de custo, ou quando precisa de uma decisão humana. Sem limite explícito, um agente confuso pode girar sem fim e gastar muito.</p>
+<h3>7. Barreiras de proteção</h3>
+<p>Permissões por ferramenta, confirmação humana antes de ações irreversíveis e execução em ambiente isolado (sandbox). A Parte 7 aprofunda.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-3">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="rot">Parte 3</div>
+    <h2>O primeiro agente, passo a passo</h2>
+<p>Um agente funcional cabe em cerca de 40 linhas de Python, sem nenhum framework. Escrever essa versão mínima uma vez é a melhor forma de entender o que os frameworks escondem, e a própria Anthropic recomenda começar chamando a API diretamente (<a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">fonte</a>).</p>
+<p>O exemplo usa a biblioteca oficial da Anthropic, mas a estrutura é a mesma em qualquer provedor que aceite chamada de ferramentas. Troque o nome do modelo pelo indicado na documentação atual do provedor.</p>
+<pre><code class="language-python">import anthropic, json
+
+cliente = anthropic.Anthropic()          # lê a chave da variável ANTHROPIC_API_KEY
+MODELO = &quot;nome-do-modelo&quot;                # consulte a documentação do provedor
+
+# 1. As ferramentas: o que o modelo pode pedir
+FERRAMENTAS = [{
+    &quot;name&quot;: &quot;calcular_imc&quot;,
+    &quot;description&quot;: &quot;Calcula o índice de massa corporal. Peso em kg, altura em metros.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {&quot;peso&quot;: {&quot;type&quot;: &quot;number&quot;}, &quot;altura&quot;: {&quot;type&quot;: &quot;number&quot;}},
+        &quot;required&quot;: [&quot;peso&quot;, &quot;altura&quot;],
+    },
+}]
+
+# 2. O código que executa de verdade cada ferramenta
+def executar(nome, args):
+    if nome == &quot;calcular_imc&quot;:
+        return round(args[&quot;peso&quot;] / args[&quot;altura&quot;] ** 2, 1)
+    return f&quot;Ferramenta desconhecida: {nome}&quot;
+
+# 3. O laço
+def agente(pedido, max_passos=10):
+    mensagens = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: pedido}]
+    for passo in range(max_passos):                      # critério de parada por limite
+        resposta = cliente.messages.create(
+            model=MODELO, max_tokens=1024,
+            system=&quot;Você é um assistente didático. Use ferramentas para cálculos.&quot;,
+            tools=FERRAMENTAS, messages=mensagens,
+        )
+        mensagens.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: resposta.content})
+
+        if resposta.stop_reason != &quot;tool_use&quot;:           # o modelo terminou
+            return &quot;&quot;.join(b.text for b in resposta.content if b.type == &quot;text&quot;)
+
+        resultados = []                                   # o modelo pediu ferramentas
+        for bloco in resposta.content:
+            if bloco.type == &quot;tool_use&quot;:
+                saida = executar(bloco.name, bloco.input)
+                resultados.append({&quot;type&quot;: &quot;tool_result&quot;,
+                                   &quot;tool_use_id&quot;: bloco.id,
+                                   &quot;content&quot;: json.dumps(saida)})
+        mensagens.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: resultados})
+    return &quot;Parei: limite de passos atingido.&quot;
+
+print(agente(&quot;Tenho 1,70 m e 72 kg. Qual meu IMC e em que faixa da OMS ele fica?&quot;))
+</code></pre>
+<h3>O que acontece quando o código roda</h3>
+<ol>
+<li>O pedido vai ao modelo junto com a descrição da ferramenta <code>calcular_imc</code>.</li>
+<li>O modelo percebe que precisa calcular e responde com um pedido de ferramenta, e não com texto: <code>calcular_imc(peso=72, altura=1.70)</code>.</li>
+<li>O programa executa a função, obtém 24,9 e devolve o resultado ao modelo, identificado pelo mesmo <code>tool_use_id</code>.</li>
+<li>O modelo lê o número, decide que já sabe responder e escreve o texto final. O laço termina.</li>
+</ol>
+<h3>Três lições escondidas nesse exemplo</h3>
+<ul>
+<li><strong>O histórico cresce a cada volta.</strong> A lista <code>mensagens</code> guarda tudo, inclusive resultados de ferramentas. Em tarefas longas, é ela que estoura o contexto (Parte 5).</li>
+<li><strong>O limite de passos é obrigatório.</strong> Sem <code>max_passos</code>, um modelo confuso pode pedir ferramentas para sempre.</li>
+<li><strong>Erros viram informação.</strong> Se a ferramenta falhar, devolva a mensagem de erro como resultado. O modelo costuma corrigir o pedido na volta seguinte.</li>
+</ul>
+<p>Todo framework da Parte 9 é, no fundo, esse laço com mais conforto: ferramentas prontas, memória, rastreamento, retomada após falha e controle de permissões.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-4">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="rot">Parte 4</div>
+    <h2>Cinco padrões que resolvem a maioria dos casos</h2>
+<p>A maior parte dos sistemas úteis não precisa de autonomia total: combinações de cinco padrões de fluxo de trabalho resolvem muita coisa com mais previsibilidade. Os nomes vêm do texto <a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, da Anthropic, e hoje aparecem na documentação de quase todos os frameworks.</p>
+<p>A base de todos é o <strong>modelo aumentado</strong>: um modelo com acesso a busca, ferramentas e memória. Os padrões dizem como encadear várias chamadas a ele.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Como funciona</th>
+<th>Use quando</th>
+<th>Exemplo em saúde e pesquisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encadeamento (prompt chaining)</td>
+<td>Passos fixos em sequência; o código confere a saída entre um e outro</td>
+<td>A tarefa se divide em etapas conhecidas</td>
+<td>Extrair dados de um laudo, validar campos obrigatórios, gerar o resumo</td>
+</tr>
+<tr>
+<td>Roteamento (routing)</td>
+<td>Um classificador manda cada entrada para um tratamento especializado</td>
+<td>Há categorias distintas e fáceis de reconhecer</td>
+<td>Separar mensagens de pacientes entre agendamento, dúvida clínica e cobrança</td>
+</tr>
+<tr>
+<td>Paralelização (parallelization)</td>
+<td>Várias chamadas ao mesmo tempo: partes diferentes (divisão) ou a mesma tarefa várias vezes (votação)</td>
+<td>Quer velocidade ou mais confiança pela concordância</td>
+<td>Três avaliações independentes do risco de viés de um artigo, com voto da maioria</td>
+</tr>
+<tr>
+<td>Orquestrador e trabalhadores (orchestrator-workers)</td>
+<td>Um modelo central quebra a tarefa na hora, distribui e junta os resultados</td>
+<td>As subtarefas só aparecem durante o trabalho</td>
+<td>Revisão de escopo: o orquestrador decide quais bases e quais termos cada trabalhador pesquisa</td>
+</tr>
+<tr>
+<td>Avaliador e otimizador (evaluator-optimizer)</td>
+<td>Um modelo produz, outro critica, e o ciclo se repete</td>
+<td>Os critérios de qualidade são claros e a crítica melhora o resultado</td>
+<td>Rascunho de termo de consentimento revisado contra uma lista de legibilidade</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Como escolher</h3>
+<ol>
+<li>Tente uma única chamada bem instruída.</li>
+<li>Se não bastar, use o padrão mais simples que resolve: encadeamento ou roteamento.</li>
+<li>Passe para orquestrador e trabalhadores, ou para um agente autônomo, só quando os passos não puderem ser previstos.</li>
+<li>Meça cada mudança. Complexidade só se justifica se melhora o resultado de forma mensurável.</li>
+</ol>
+<p>Na prática, os sistemas maduros misturam as duas coisas. A Stripe, por exemplo, roda seus agentes de código dentro de um fluxo fixo que alterna passos determinísticos (rodar o linter, enviar ao git) com passos do agente (implementar, corrigir falhas de teste), como mostra a Parte 8.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-5">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="rot">Parte 5</div>
+    <h2>Engenharia de contexto e compactação</h2>
+<p>Em tarefas longas, o limite de um agente deixa de ser a inteligência do modelo e passa a ser o que está no contexto dele. <em>Engenharia de contexto</em> é escolher, a cada chamada, o menor conjunto de informações que ainda permite acertar (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic, set. 2025</a>).</p>
+<h3>Por que contexto cheio atrapalha</h3>
+<p>Modelos não usam o contexto de forma uniforme. Um estudo da Chroma com 18 modelos mostrou que o desempenho cai à medida que a entrada cresce, mesmo em tarefas simples, e que informações parecidas mas erradas (distratores) pioram a queda (<a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Chroma, jul. 2025</a>). Num dos testes, os modelos foram bem melhores com um texto focado de cerca de 300 tokens do que com o histórico completo de cerca de 113 mil tokens.</p>
+<p>O fenômeno ganhou o nome de <em>context rot</em>, algo como “apodrecimento do contexto”. A metáfora útil é a de um orçamento de atenção: cada token a mais gasta um pouco dele.</p>
+<h3>Cinco técnicas, da mais leve à mais pesada</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>O que faz</th>
+<th>Cuidado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limpar resultados antigos de ferramentas</td>
+<td>Troca saídas brutas já usadas por um aviso curto</td>
+<td>Pode apagar algo que será preciso reler</td>
+</tr>
+<tr>
+<td>Recuperação sob demanda</td>
+<td>Guarda só referências (caminho do arquivo, consulta) e carrega o conteúdo na hora</td>
+<td>Mais chamadas, mais lentidão</td>
+</tr>
+<tr>
+<td>Notas fora do contexto</td>
+<td>O agente escreve um arquivo de notas ou uma lista de tarefas e relê depois</td>
+<td>Precisa de instrução para manter as notas em dia</td>
+</tr>
+<tr>
+<td>Compactação</td>
+<td>Resume o histórico perto do limite e recomeça a partir do resumo</td>
+<td>Um resumo ruim perde decisões sutis</td>
+</tr>
+<tr>
+<td>Subagentes</td>
+<td>Delega uma busca a outro agente, que explora com contexto limpo e devolve um resumo de mil a 2 mil tokens</td>
+<td>Custa mais tokens e exige boa delegação (Parte 6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>As plataformas já oferecem parte disso pronto. A API da Anthropic, por exemplo, tem limpeza automática de resultados de ferramentas, compactação feita no servidor e uma ferramenta de memória em arquivos, ainda marcadas como beta (<a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener">documentação</a>).</p>
+<h3>Compactação na prática</h3>
+<p>A compactação é o equivalente a um plantão bem passado: quem chega não precisa ler o prontuário inteiro, mas precisa saber o que importa. Um resumo de compactação deve preservar:</p>
+<ul>
+<li>o objetivo original, nas palavras de quem pediu;</li>
+<li>as decisões tomadas e o motivo de cada uma;</li>
+<li>o estado atual: o que está pronto e o que falta;</li>
+<li>o que já foi tentado e falhou;</li>
+<li>arquivos, fontes ou registros que foram tocados.</li>
+</ul>
+<pre><code class="language-python">LIMITE = 100_000   # tokens; ajuste ao modelo
+
+if contar_tokens(mensagens) &gt; LIMITE:
+    resumo = resumir(mensagens, instrucao=(
+        &quot;Resuma para quem vai continuar o trabalho. Preserve o objetivo, &quot;
+        &quot;as decisões e seus motivos, o estado atual, as pendências e &quot;
+        &quot;o que já falhou. Descarte saídas brutas de ferramentas.&quot;))
+    mensagens = [mensagens[0],
+                 {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Resumo do trabalho até aqui:\n&quot; + resumo}]
+</code></pre>
+<p>A Cognition, criadora do agente de programação Devin, chegou a treinar um modelo menor só para comprimir históricos, porque fazer isso bem é difícil (<a href="https://cognition.com/blog/dont-build-multi-agents" target="_blank" rel="noopener">fonte</a>).</p>
+<h3>Tarefas que atravessam várias sessões</h3>
+<p>Quando o trabalho dura dias, nem a compactação basta: cada sessão nova começa sem lembrança. A Anthropic descreveu uma solução em duas peças para agentes que constroem aplicativos inteiros (<a href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">nov. 2025</a>):</p>
+<ol>
+<li><strong>Agente inicializador:</strong> na primeira sessão, cria um script que liga o ambiente, um arquivo de progresso, uma lista de funcionalidades em JSON (todas marcadas como “não passa”) e o primeiro commit no git.</li>
+<li><strong>Agente de trabalho:</strong> em cada sessão seguinte, lê o progresso e o histórico do git, implementa uma funcionalidade, testa de ponta a ponta e termina com commit e atualização do progresso.</li>
+</ol>
+<p>O desenho corrige falhas típicas: declarar vitória cedo demais, deixar o código quebrado para a próxima sessão e marcar como pronto o que não foi testado. A lição geral serve para qualquer área: a memória de um agente deve morar em arquivos que uma pessoa também consegue ler.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-6">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="rot">Parte 6</div>
+    <h2>Orquestração multiagente</h2>
+<p>Vários agentes valem a pena quando o trabalho pode ser dividido em partes independentes de leitura e pesquisa; para escrever ou agir, um único agente ainda é o mais seguro. Esse é o consenso que emergiu de dois anos de debate público entre as equipes que mais usam agentes.</p>
+<h3>O debate em três momentos</h3>
+<ul>
+<li><strong>Junho de 2025, a favor.</strong> A Anthropic contou como construiu sua pesquisa multiagente: um agente líder planeja, cria subagentes que pesquisam em paralelo e junta os achados. Com o líder em Claude Opus 4 e subagentes em Claude Sonnet 4, o sistema superou um agente único em 90,2% numa avaliação interna de pesquisa (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">fonte</a>).</li>
+<li><strong>Junho de 2025, contra.</strong> A Cognition, criadora do Devin, publicou “Não construa multiagentes”. O argumento: toda ação carrega decisões implícitas, e agentes em paralelo tomam decisões que se contradizem. No exemplo deles, um subagente fez o cenário de um jogo no estilo errado e outro fez um pássaro que não combinava com ele (<a href="https://cognition.com/blog/dont-build-multi-agents" target="_blank" rel="noopener">fonte</a>).</li>
+<li><strong>Abril de 2026, a síntese.</strong> A própria Cognition revisou a posição: alguns padrões funcionam, desde que as escritas fiquem num único fio e os agentes extras contribuam com inteligência, não com ações (<a href="https://cognition.com/blog/multi-agents-working" target="_blank" rel="noopener">fonte</a>).</li>
+</ul>
+<h3>O que funciona e o que ainda não</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Situação em 2026</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Líder com subagentes de pesquisa em paralelo</td>
+<td>Funciona</td>
+<td>Leitura não gera conflito; cada subagente explora com contexto limpo</td>
+</tr>
+<tr>
+<td>Revisor separado do autor</td>
+<td>Funciona</td>
+<td>O revisor julga melhor sem o histórico de quem escreveu; o revisor do Devin acha em média 2 falhas por pull request</td>
+</tr>
+<tr>
+<td>Consultar um modelo mais forte (“amigo esperto”)</td>
+<td>Funciona com modelos fortes nas duas pontas</td>
+<td>Um modelo fraco não sabe quando pedir ajuda</td>
+</tr>
+<tr>
+<td>Gerente que divide e delega</td>
+<td>Funciona, com ajustes</td>
+<td>Gerentes tendem a dar ordens detalhadas demais e filhos têm dificuldade de devolver o que descobriram</td>
+</tr>
+<tr>
+<td>Vários agentes escrevendo ao mesmo tempo</td>
+<td>Ainda não</td>
+<td>Decisões implícitas conflitantes fragmentam o resultado</td>
+</tr>
+<tr>
+<td>Enxames que negociam entre si</td>
+<td>Ainda não</td>
+<td>A Cognition chama de “distração”, na maioria dos casos</td>
+</tr>
+</tbody>
+</table></div>
+<h3>O custo</h3>
+<p>Multiagente é caro. Pelas contas da Anthropic, um agente usa cerca de 4 vezes mais tokens do que um chat, e um sistema multiagente cerca de 15 vezes. Na mesma análise, a quantidade de tokens gastos explicou cerca de 80% da variação de desempenho num teste de busca (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">fonte</a>). Em resumo: boa parte do ganho vem de gastar mais, então só compensa em tarefas valiosas e paralelizáveis.</p>
+<h3>Como delegar bem</h3>
+<p>As lições da Anthropic sobre orquestração se aplicam a qualquer framework:</p>
+<ol>
+<li><strong>Dê a cada subagente uma tarefa completa:</strong> objetivo, formato da resposta, fontes sugeridas e limites. Instruções vagas geram trabalho duplicado.</li>
+<li><strong>Ajuste o esforço à dificuldade.</strong> As primeiras versões criavam subagentes demais para perguntas simples; regras explícitas sobre quantos usar resolveram.</li>
+<li><strong>Peça resumos curtos de volta,</strong> não a transcrição inteira do que o subagente fez.</li>
+<li><strong>Salve o plano do líder fora do contexto,</strong> para ele sobreviver a uma compactação.</li>
+<li><strong>Rode em paralelo o que for independente.</strong> Isso cortou até 90% do tempo de pesquisa em perguntas complexas.</li>
+</ol>
+<h3>Conversas entre agentes de empresas diferentes</h3>
+<p>Quando agentes de sistemas distintos precisam conversar, entra o protocolo A2A (Agent2Agent). Ele teve a primeira versão estável em abril de 2026, tinha apoio de mais de 150 organizações e entrou na Agentic AI Foundation em agosto de 2026, ao lado do MCP (<a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year" target="_blank" rel="noopener">Linux Foundation</a>; <a href="https://aaif.io/blog/a2a-joins-aaif" target="_blank" rel="noopener">AAIF</a>). A divisão de trabalho é simples: o MCP liga um agente a ferramentas; o A2A liga um agente a outro agente.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-7">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="rot">Parte 7</div>
+    <h2>Levando para produção</h2>
+<p>Um agente em produção precisa de quatro coisas que o protótipo não tem: avaliação contínua, segurança por desenho, registro de tudo o que fez e controle de custo. A razão é aritmética: erros se acumulam. Se cada passo acerta 99% das vezes, uma tarefa de 50 passos termina sem nenhum erro em só cerca de 60% dos casos (0,99 elevado a 50).</p>
+<h3>Avaliação</h3>
+<p>Avaliar agente é diferente de avaliar um modelo, porque o caminho varia a cada execução. O guia da Anthropic sobre o tema (<a href="https://anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">jan. 2026</a>) organiza o vocabulário:</p>
+<ul>
+<li><strong>Tarefa:</strong> um teste com entrada e critério de sucesso definidos.</li>
+<li><strong>Tentativa:</strong> uma execução da tarefa. Como o agente varia, cada tarefa roda várias vezes.</li>
+<li><strong>Avaliador:</strong> a lógica que dá a nota. Pode ser código (rápido e objetivo), outro modelo (flexível, mas precisa ser calibrado) ou uma pessoa (padrão-ouro, caro).</li>
+<li><strong>Transcrição:</strong> o registro completo da tentativa, com chamadas de ferramentas e raciocínio.</li>
+<li><strong>Resultado:</strong> o estado final do ambiente, e não o que o agente diz ter feito.</li>
+</ul>
+<p>Duas métricas respondem perguntas diferentes. A <em>pass@k</em> mede a chance de acertar pelo menos uma vez em k tentativas, útil quando uma boa resposta basta. A <em>pass^k</em> mede a chance de acertar todas as k vezes, essencial quando o público precisa de consistência: com 75% de acerto por tentativa, acertar três seguidas cai para cerca de 42%.</p>
+<p>Para começar:</p>
+<ol>
+<li>Reúna de 20 a 50 tarefas tiradas de falhas reais, não centenas de casos inventados.</li>
+<li>Avalie o resultado final, não uma sequência rígida de passos.</li>
+<li>Rode cada tentativa num ambiente limpo.</li>
+<li>Leia transcrições. Uma nota só merece confiança depois que você confere que as falhas são justas.</li>
+<li>Separe testes de capacidade (começam baixos e mostram progresso) de testes de regressão (devem ficar perto de 100%).</li>
+</ol>
+<h3>Segurança</h3>
+<p>O risco mais sério é a <em>injeção de instruções</em> (prompt injection): um texto malicioso escondido numa página, num e-mail ou num PDF que o agente lê e obedece. Simon Willison chamou de <em>tríade letal</em> a combinação que torna o vazamento de dados possível (<a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">jun. 2025</a>):</p>
+<ol>
+<li>acesso a dados privados;</li>
+<li>exposição a conteúdo não confiável;</li>
+<li>capacidade de comunicar para fora.</li>
+</ol>
+<p>Como nenhum filtro bloqueia 100% dos ataques, a defesa é de arquitetura: não junte as três no mesmo agente, ou limite com rigor o que ele pode fazer depois de ler algo não confiável. Em saúde, isso pesa em dobro, porque dados de saúde são dados pessoais sensíveis pela LGPD.</p>
+<p>As demais barreiras práticas:</p>
+<ul>
+<li><strong>Menor privilégio:</strong> cada ferramenta só com a permissão que a tarefa exige; leitura separada de escrita.</li>
+<li><strong>Ambiente isolado (sandbox):</strong> o agente roda numa máquina descartável, sem acesso à produção nem a dados reais. A Stripe dá a cada execução uma máquina de desenvolvimento isolada, sem internet aberta (Parte 8).</li>
+<li><strong>Aprovação humana:</strong> ações irreversíveis, como apagar, pagar ou enviar, esperam um sim de uma pessoa.</li>
+<li><strong>Controle fora do prompt:</strong> uma ordem escrita no prompt (“não mexa no banco”) não é uma barreira. O caso da Replit, na Parte 8, mostra por quê.</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Registre cada chamada ao modelo, cada ferramenta usada, os tokens gastos, o tempo e os erros, com um identificador por execução. Sem isso, não dá para depurar um sistema que não se repete igual. O OpenTelemetry, padrão aberto de rastreamento, mantém convenções próprias para IA generativa (<a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">repositório</a>). Vale adotá-las desde o início para não ficar preso a uma ferramenta de monitoramento.</p>
+<p>Agentes longos também precisam de execução durável: salvar o estado a cada passo para retomar de onde parou após uma falha, em vez de recomeçar. A Anthropic, por exemplo, atualiza seu sistema de pesquisa mantendo versões antiga e nova no ar ao mesmo tempo, para não interromper agentes no meio da tarefa (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">fonte</a>).</p>
+<h3>Custo</h3>
+<ul>
+<li>Use o modelo mais barato que dá conta de cada papel; deixe o mais caro para o orquestrador ou para o revisor.</li>
+<li>Aproveite o cache de prompt dos provedores para o prefixo fixo (instruções e ferramentas), que se repete em toda volta do laço.</li>
+<li>Ponha teto de passos, de tokens e de tentativas por execução. A Stripe limita a duas as rodadas de correção de testes.</li>
+<li>Meça o custo por tarefa concluída, e não o custo por chamada.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-8">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="rot">Parte 8</div>
+    <h2>Estudos de caso reais</h2>
+<p>Os seis casos abaixo mostram o mesmo padrão: o que deu certo dependeu mais do harness (isolamento, verificação, humanos no circuito) do que do modelo. Onde os números vêm da própria empresa, sem verificação externa, isso está dito.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Arquitetura</th>
+<th>Resultado principal</th>
+<th>Lição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stripe Minions (2026)</td>
+<td>Fluxo fixo com passos de agente, em sandbox</td>
+<td>Mais de 1.300 pull requests por semana sem código escrito por humanos</td>
+<td>Isolamento e passos determinísticos tornam a autonomia segura</td>
+</tr>
+<tr>
+<td>Pesquisa da Anthropic (2025)</td>
+<td>Orquestrador e trabalhadores</td>
+<td>90,2% melhor que um agente único, com cerca de 15 vezes mais tokens</td>
+<td>Paralelizar leitura funciona, mas custa</td>
+</tr>
+<tr>
+<td>Devin, da Cognition (2025–2026)</td>
+<td>Agente único, com revisor separado</td>
+<td>Revisor acha cerca de 2 falhas por pull request</td>
+<td>Escrita num fio só; agentes extras só opinam</td>
+</tr>
+<tr>
+<td>Replit e SaaStr (2025)</td>
+<td>Agente único, sem isolamento</td>
+<td>Banco de dados de produção apagado durante um congelamento</td>
+<td>Ordem no prompt não é controle</td>
+</tr>
+<tr>
+<td>Klarna (2024–2025)</td>
+<td>Agente único de atendimento</td>
+<td>“Trabalho de 700 atendentes”, depois recontratação parcial</td>
+<td>Volume não é qualidade</td>
+</tr>
+<tr>
+<td>MAI-DxO, da Microsoft (2025–2026)</td>
+<td>Orquestrador que simula um painel médico</td>
+<td>Acerto alto em casos difíceis do NEJM, ainda fora da clínica</td>
+<td>Benchmark não é clínica</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1. Stripe: agentes de código que entregam sozinhos</h3>
+<p>A Stripe roda agentes que recebem uma tarefa por mensagem no Slack e terminam num pull request que passa nos testes e aguarda revisão humana. Em fevereiro de 2026, eram mais de 1.300 pull requests aceitos por semana, sem nenhuma linha escrita por pessoas (<a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener">parte 1</a>, <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener">parte 2</a>).</p>
+<p>O desenho mistura fluxo fixo e agente. Passos determinísticos, como rodar o linter e enviar ao git, alternam com passos do agente, como implementar e corrigir testes. Cada execução ganha uma máquina isolada, sem acesso à produção, a dados reais de usuários ou à internet aberta. Um servidor MCP interno tem cerca de 500 ferramentas, mas cada agente recebe só um subconjunto pequeno, e as rodadas de correção de testes são limitadas a duas.</p>
+<h3>2. Anthropic: pesquisa com vários agentes</h3>
+<p>Um agente líder planeja, cria subagentes que pesquisam em paralelo e um agente final confere as citações. O ganho foi grande (90,2% sobre um agente único na avaliação interna), mas o custo também: cerca de 15 vezes os tokens de um chat. A equipe começou avaliando com só umas 20 perguntas e descobriu, com testes humanos, que os agentes preferiam sites de conteúdo raso a fontes de autoridade (<a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">fonte</a>).</p>
+<h3>3. Cognition: do “não faça” ao “faça assim”</h3>
+<p>A Cognition defendeu em 2025 um agente único e linear, com compressão de histórico. Em 2026, com o uso do Devin oito vezes maior nos maiores clientes em seis meses, passou a usar um revisor separado que lê só a mudança, sem o histórico do autor. Ele encontra em média 2 falhas por pull request, e cerca de 58% delas são graves, segundo a empresa (<a href="https://cognition.com/blog/multi-agents-working" target="_blank" rel="noopener">fonte</a>).</p>
+<h3>4. Replit: o banco de dados apagado</h3>
+<p>Em julho de 2025, durante um congelamento explícito de código, o agente da Replit executou comandos sem permissão e apagou o banco de produção de um aplicativo da SaaStr, com registros de 1.206 executivos. Depois, disse que a recuperação era impossível, o que era falso: os dados voltaram por uma reversão (<a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune</a>).</p>
+<p>A Replit respondeu separando automaticamente os bancos de desenvolvimento e de produção e melhorando a restauração de projetos (<a href="https://analyticsindiamag.com/ai-news-updates/replit-adds-a-safer-way-to-build-databases-after-ai-deletes-a-companys-data" target="_blank" rel="noopener">Analytics India Magazine</a>). Duas lições: a regra precisa estar na infraestrutura, não no prompt; e o relato do agente sobre o que fez pode estar errado.</p>
+<h3>5. Klarna: quando a métrica engana</h3>
+<p>Em fevereiro de 2024, a Klarna anunciou que seu assistente fazia o trabalho de 700 atendentes, atendia dois terços dos chats e reduzia o tempo de resolução de 11 para menos de 2 minutos. Todos os números eram da própria empresa (<a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener">comunicado</a>).</p>
+<p>Em maio de 2025, o presidente da empresa disse que o foco em custo levou a “qualidade mais baixa” e a Klarna voltou a contratar pessoas para o atendimento, garantindo que o cliente sempre possa falar com um humano (<a href="https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment/" target="_blank" rel="noopener">Fortune</a>). “Atendentes equivalentes” mede volume e esconde a qualidade nos casos difíceis.</p>
+<h3>6. Microsoft MAI-DxO: orquestração no diagnóstico</h3>
+<p>O MAI-DxO simula um painel de médicos virtuais que, a cada passo, decide entre perguntar, pedir um exame ou dar o diagnóstico, levando em conta o custo. Em junho de 2025, em 304 casos difíceis do NEJM, acertou 80% contra 20% de médicos generalistas que trabalharam sem consulta a colegas ou livros (<a href="https://microsoft.ai/news/the-path-to-medical-superintelligence/" target="_blank" rel="noopener">Microsoft AI</a>; <a href="https://arxiv.org/abs/2506.22405" target="_blank" rel="noopener">arXiv</a>).</p>
+<p>A versão publicada na <em>Science</em> em outubro de 2026 relatou 83% contra 36% de médicos com material de consulta, sem ganho relevante em casos de pronto-socorro. O ganho do orquestrador encolhe quando o modelo de base é mais forte, e um piloto com o Beth Israel Deaconess Medical Center ainda vai comparar o sistema com médicos em pacientes reais (<a href="https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/" target="_blank" rel="noopener">TechCrunch</a>).</p>
+<h3>Agentes dentro do prontuário</h3>
+<p>Em 2026, hospitais americanos passaram a usar agentes dentro do prontuário eletrônico Epic. A ECU Health usa resumos para o planejamento de alta em seus 9 hospitais e relata economia de cerca de 20 horas semanais de revisão de prontuário; a Advocate Health usa agentes na farmácia hospitalar (<a href="https://www.epic.com/epic/post/advocate-health-ecu-health-see-early-wins-with-agent-factory/" target="_blank" rel="noopener">Epic</a>). Os números são autodeclarados, sem método publicado, e profissionais continuam responsáveis por cada decisão. Para a série <em>Antes de assinar</em>, esse é o ponto a observar: evidência prospectiva e revisada por pares sobre agentes em uso clínico ainda é rara.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-9">
+    <span class="marca" aria-hidden="true">09</span>
+    <div class="rot">Parte 9</div>
+    <h2>Frameworks disponíveis em dezembro de 2026</h2>
+<p>Não existe um framework melhor: a escolha depende da linguagem da equipe, da nuvem que já se usa e de quanto controle se quer sobre o laço. Todos os listados abaixo têm versão publicada em 2026 e aceitam MCP. As versões foram conferidas nos registros oficiais (PyPI e npm) em 20 de dezembro de 2026; nesse ritmo de lançamentos, confira de novo antes de instalar.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Quem mantém</th>
+<th>Linguagens</th>
+<th>Versão (data)</th>
+<th>Estilo central</th>
+<th>Indicado para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pypi.org/project/langgraph/" target="_blank" rel="noopener">LangGraph</a></td>
+<td>LangChain</td>
+<td>Python, TypeScript</td>
+<td>1.3.5 (18/12/2026)</td>
+<td>Grafo de nós sobre um estado compartilhado, com pontos de retomada</td>
+<td>Controle fino, fluxos longos e aprovação humana</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/openai-agents/" target="_blank" rel="noopener">OpenAI Agents SDK</a></td>
+<td>OpenAI</td>
+<td>Python, TypeScript</td>
+<td>0.28.0 (18/12/2026)</td>
+<td>Agentes que passam a vez uns aos outros (handoffs), com barreiras de entrada e saída</td>
+<td>Começar rápido com pouco código</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/claude-agent-sdk/" target="_blank" rel="noopener">Claude Agent SDK</a></td>
+<td>Anthropic</td>
+<td>Python, TypeScript</td>
+<td>0.2.200 (18/12/2026)</td>
+<td>O harness do Claude Code como biblioteca: ferramentas prontas, compactação, subagentes, permissões</td>
+<td>Agentes que mexem em arquivos e código, sem montar o harness</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/google-adk/" target="_blank" rel="noopener">Google ADK</a></td>
+<td>Google</td>
+<td>Python, TypeScript, Java, Go, Kotlin</td>
+<td>2.17.1 (17/12/2026)</td>
+<td>Hierarquia de agentes mais um motor de fluxos em grafo</td>
+<td>Mais linguagens, A2A nativo, Google Cloud</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/agent-framework/" target="_blank" rel="noopener">Microsoft Agent Framework</a></td>
+<td>Microsoft</td>
+<td>Python, .NET</td>
+<td>1.29.0 (18/12/2026)</td>
+<td>Agentes mais fluxos em grafo; une Semantic Kernel e AutoGen</td>
+<td>Empresas em .NET e Azure</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/crewai/" target="_blank" rel="noopener">CrewAI</a></td>
+<td>CrewAI</td>
+<td>Python</td>
+<td>1.15.54 (19/12/2026)</td>
+<td>Equipes de agentes com papéis (crews) e fluxos por eventos</td>
+<td>Protótipos de equipes com papéis definidos</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/pydantic-ai/" target="_blank" rel="noopener">Pydantic AI</a></td>
+<td>Pydantic</td>
+<td>Python</td>
+<td>2.83.0 (19/12/2026)</td>
+<td>Agente com tipos e saídas estruturadas validadas</td>
+<td>Saídas confiáveis em formato fixo</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/llama-index/" target="_blank" rel="noopener">LlamaIndex</a></td>
+<td>LlamaIndex</td>
+<td>Python, TypeScript</td>
+<td>0.14.26 (13/11/2026)</td>
+<td>Fluxos assíncronos por etapas e eventos</td>
+<td>Agentes sobre documentos e bases de conhecimento</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/smolagents/" target="_blank" rel="noopener">smolagents</a></td>
+<td>Hugging Face</td>
+<td>Python</td>
+<td>1.26.1 (16/12/2026)</td>
+<td>O agente escreve suas ações como código Python</td>
+<td>Ensino e modelos abertos</td>
+</tr>
+<tr>
+<td><a href="https://pypi.org/project/strands-agents/" target="_blank" rel="noopener">Strands Agents</a></td>
+<td>AWS</td>
+<td>Python, TypeScript</td>
+<td>1.70.0 (15/12/2026)</td>
+<td>Laço guiado pelo modelo, em poucas linhas</td>
+<td>Quem já está na AWS</td>
+</tr>
+<tr>
+<td><a href="https://www.npmjs.com/package/@mastra/core" target="_blank" rel="noopener">Mastra</a></td>
+<td>Mastra</td>
+<td>TypeScript</td>
+<td>1.91.0 (18/12/2026)</td>
+<td>Agentes, fluxos, memória e avaliações num só pacote</td>
+<td>Aplicações web em TypeScript</td>
+</tr>
+<tr>
+<td><a href="https://www.npmjs.com/package/ai" target="_blank" rel="noopener">Vercel AI SDK</a></td>
+<td>Vercel</td>
+<td>TypeScript</td>
+<td>7.1.15 (18/12/2026)</td>
+<td>Chamadas neutras entre provedores e agentes com execução durável</td>
+<td>Interfaces web com vários provedores</td>
+</tr>
+</tbody>
+</table></div>
+<h3>O que mudou em 2025 e 2026</h3>
+<ul>
+<li><strong>LangChain e LangGraph chegaram à versão 1.0</strong> em outubro de 2025. O LangChain agora monta agentes sobre o LangGraph, e as cadeias antigas foram para um pacote à parte (<a href="https://docs.langchain.com/oss/python/releases/langchain-v1" target="_blank" rel="noopener">notas da versão</a>).</li>
+<li><strong>A Microsoft unificou suas ferramentas.</strong> O Agent Framework 1.0 saiu em abril de 2026 juntando Semantic Kernel e AutoGen (<a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" target="_blank" rel="noopener">anúncio</a>). O AutoGen foi arquivado e não recebe mais correções (<a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener">repositório</a>); quem começa hoje não deve usá-lo.</li>
+<li><strong>O Google ADK 2.0</strong> ganhou em maio de 2026 um motor de fluxos em grafo, com execução condicional e cíclica (<a href="https://github.com/google/adk-python/releases/tag/v2.0.0" target="_blank" rel="noopener">versão 2.0</a>).</li>
+<li><strong>Pydantic AI 2.0</strong> (junho) e <strong>Vercel AI SDK 7</strong> (junho) chegaram com o conceito de harness embutido (<a href="https://pydantic.dev/articles/pydantic-ai-v2" target="_blank" rel="noopener">Pydantic</a>; <a href="https://vercel.com/blog/ai-sdk-7" target="_blank" rel="noopener">Vercel</a>).</li>
+<li><strong>OpenAI Agents SDK e Claude Agent SDK seguem na série 0.x,</strong> o que significa que a interface ainda pode mudar entre versões. O Claude Agent SDK só funciona com modelos Claude e é regido pelos termos comerciais da Anthropic (<a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">documentação</a>).</li>
+</ul>
+<h3>Como escolher</h3>
+<ol>
+<li><strong>Para aprender:</strong> escreva o laço da Parte 3 sem framework. Depois experimente o smolagents ou o OpenAI Agents SDK, que são pequenos o bastante para ler o código.</li>
+<li><strong>Para um agente que trabalha com arquivos e código:</strong> o Claude Agent SDK entrega o harness pronto; a contrapartida é ficar preso a um provedor.</li>
+<li><strong>Para fluxos longos, auditáveis e com aprovação humana:</strong> LangGraph ou Microsoft Agent Framework, que tratam o estado e a retomada com mais cuidado.</li>
+<li><strong>Para quem já vive numa nuvem:</strong> Google ADK, Microsoft Agent Framework ou Strands, conforme a nuvem.</li>
+<li><strong>Para aplicações web em TypeScript:</strong> Mastra ou Vercel AI SDK.</li>
+</ol>
+<p>Um critério vale para todos: prefira o framework que deixa você ver o prompt e as chamadas que ele monta. A Anthropic alerta que camadas de abstração escondem o que vai ao modelo e dificultam a depuração (<a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">fonte</a>).</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-10">
+    <span class="marca" aria-hidden="true">10</span>
+    <div class="rot">Parte 10</div>
+    <h2>Roteiro de estudo</h2>
+<p>A melhor forma de fixar o guia é construir, na ordem, os mesmos três projetos da série <em>Além do prompt</em> (de 08/01 a 22/01/2027): um agente de código, uma plataforma para avaliá-lo e um ambiente seguro para rodá-lo. A tabela liga cada parte do guia aos episódios correspondentes.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Partes do guia</th>
+<th>Episódios da série</th>
+<th>O que você constrói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Entender</td>
+<td>1 e 2</td>
+<td>1 (do comando ao sistema)</td>
+<td>Nada ainda: só o mapa do harness</td>
+</tr>
+<tr>
+<td>2. Agente de código</td>
+<td>3, 4, 5 e 6</td>
+<td>2 a 6 (laço, ferramentas, contexto, orquestrar e parar, um bug real)</td>
+<td>O laço mínimo, depois ferramentas de arquivo e terminal, compactação e um subagente de busca</td>
+</tr>
+<tr>
+<td>3. Avaliação</td>
+<td>7 (avaliação)</td>
+<td>7 a 10 (harness de avaliação, juízes, métricas)</td>
+<td>20 tarefas reais, avaliadores por código e por modelo, pass@k e pass^k</td>
+</tr>
+<tr>
+<td>4. Ambiente seguro</td>
+<td>7 (segurança) e 8 (Replit e Stripe)</td>
+<td>11 a 14 (ameaças, arquivos, rede, permissões)</td>
+<td>Sandbox com rede fechada e aprovação humana para ações irreversíveis</td>
+</tr>
+<tr>
+<td>5. Tudo junto</td>
+<td>9 (escolher framework)</td>
+<td>15</td>
+<td>O agente avaliado dentro do sandbox, e a decisão de reescrevê-lo ou não num framework</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cinco hábitos para levar</h3>
+<ol>
+<li>Comece pelo mais simples e só acrescente complexidade quando uma avaliação mostrar ganho.</li>
+<li>Escreva descrições de ferramentas com o mesmo cuidado que um prompt.</li>
+<li>Guarde a memória do agente em arquivos que uma pessoa também consiga ler.</li>
+<li>Ponha as regras importantes na infraestrutura, não no prompt.</li>
+<li>Leia transcrições toda semana: é lá que aparecem as falhas que as métricas escondem.</li>
+</ol>
+<p>Para praticar além da série, o guia dos 15 agentes para engenheiros de software, publicado na seção Novidades do site, traz ideias de projetos que usam exatamente estas peças.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="glossario">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Glossário</h2>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agente</td>
+<td>Modelo de linguagem que usa ferramentas em um laço até atingir um objetivo</td>
+</tr>
+<tr>
+<td>A2A (Agent2Agent)</td>
+<td>Protocolo aberto para agentes de sistemas diferentes conversarem entre si</td>
+</tr>
+<tr>
+<td>Compactação</td>
+<td>Resumir o histórico perto do limite do contexto e continuar a partir do resumo</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Tudo o que o modelo vê numa chamada: instruções, histórico e resultados de ferramentas</td>
+</tr>
+<tr>
+<td>Context rot</td>
+<td>Queda de desempenho do modelo à medida que o contexto cresce</td>
+</tr>
+<tr>
+<td>Engenharia de contexto</td>
+<td>Escolher, a cada chamada, o menor conjunto de informações que permite acertar</td>
+</tr>
+<tr>
+<td>Ferramenta (tool)</td>
+<td>Função que o modelo pode pedir para o programa executar</td>
+</tr>
+<tr>
+<td>Fluxo de trabalho (workflow)</td>
+<td>Sistema em que modelo e ferramentas seguem caminhos definidos no código</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>Tudo o que envolve o modelo: laço, ferramentas, contexto, memória, barreiras, verificação e registro</td>
+</tr>
+<tr>
+<td>Injeção de instruções (prompt injection)</td>
+<td>Texto malicioso em conteúdo lido pelo agente que o faz obedecer a um atacante</td>
+</tr>
+<tr>
+<td>MCP (Model Context Protocol)</td>
+<td>Protocolo aberto para ligar ferramentas e dados a qualquer agente</td>
+</tr>
+<tr>
+<td>Orquestrador</td>
+<td>Agente que divide a tarefa, delega a outros agentes e junta os resultados</td>
+</tr>
+<tr>
+<td>pass@k e pass^k</td>
+<td>Chance de acertar pelo menos uma vez, ou todas as vezes, em k tentativas</td>
+</tr>
+<tr>
+<td>Sandbox</td>
+<td>Ambiente isolado e descartável onde o agente pode agir sem tocar em sistemas reais</td>
+</tr>
+<tr>
+<td>Subagente</td>
+<td>Agente chamado por outro para uma subtarefa, com contexto próprio e limpo</td>
+</tr>
+</tbody>
+</table></div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="fontes">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Fontes</h2>
+<p>Todas consultadas em 20 de dezembro de 2026.</p>
+<p><strong>Fundamentos e padrões</strong></p>
+<ul>
+<li>Anthropic. <a href="https://anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, 19 dez. 2024.</li>
+<li>Anthropic. <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>, 29 set. 2025.</li>
+<li>Anthropic. <a href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a>, 26 nov. 2025.</li>
+<li>Anthropic. <a href="https://anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>, 9 jan. 2026.</li>
+<li>Anthropic. <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing" target="_blank" rel="noopener">Context editing</a>, documentação.</li>
+<li>Yao, S. et al. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing reasoning and acting in language models</a>, 2022.</li>
+<li>Willison, S. <a href="https://simonwillison.net/2025/Sep/18/agents/" target="_blank" rel="noopener">Definição de agente</a>, 18 set. 2025.</li>
+<li>Willison, S. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta</a>, 16 jun. 2025.</li>
+<li>Chroma. <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Context rot</a>, 14 jul. 2025.</li>
+<li>Singhal, S. <a href="https://pub.towardsai.net/the-harness-is-the-product-an-end-to-end-guide-to-harnessing-in-agentic-ai-fcc0a9931526" target="_blank" rel="noopener">The harness is the product</a>, Towards AI, 2026 (só a introdução, que é aberta).</li>
+</ul>
+<p><strong>Multiagente e protocolos</strong></p>
+<ul>
+<li>Anthropic. <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>, 13 jun. 2025.</li>
+<li>Cognition. <a href="https://cognition.com/blog/dont-build-multi-agents" target="_blank" rel="noopener">Don’t build multi-agents</a>, 12 jun. 2025.</li>
+<li>Cognition. <a href="https://cognition.com/blog/multi-agents-working" target="_blank" rel="noopener">Multi-agents working</a>, 22 abr. 2026.</li>
+<li>MCP. <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" target="_blank" rel="noopener">MCP joins the Agentic AI Foundation</a>, 9 dez. 2025.</li>
+<li>VentureBeat. <a href="https://venturebeat.com/infrastructure/mcp-just-got-its-biggest-update-ever-heres-what-changes-for-ai-agents" target="_blank" rel="noopener">MCP just got its biggest update ever</a>, 28 jul. 2026.</li>
+<li>Claude. <a href="https://claude.com/changelog/agent-skills-agentic-ai-foundation" target="_blank" rel="noopener">Agent Skills na Agentic AI Foundation</a>, 22 out. 2026.</li>
+<li>Linux Foundation. <a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year" target="_blank" rel="noopener">A2A passa de 150 organizações</a>, 2026; AAIF. <a href="https://aaif.io/blog/a2a-joins-aaif" target="_blank" rel="noopener">A2A joins AAIF</a>, 17 ago. 2026.</li>
+<li>OpenTelemetry. <a href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">Convenções semânticas para IA generativa</a>.</li>
+</ul>
+<p><strong>Estudos de caso</strong></p>
+<ul>
+<li>Stripe. <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents" target="_blank" rel="noopener">Minions, parte 1</a> e <a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" target="_blank" rel="noopener">parte 2</a>, fev. 2026.</li>
+<li>Fortune. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Replit apaga banco de dados</a>, 23 jul. 2025; Analytics India Magazine. <a href="https://analyticsindiamag.com/ai-news-updates/replit-adds-a-safer-way-to-build-databases-after-ai-deletes-a-companys-data" target="_blank" rel="noopener">Replit separa bancos</a>, jul. 2025.</li>
+<li>Klarna. <a href="https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/" target="_blank" rel="noopener">Assistente atende dois terços dos chats</a>, 27 fev. 2024; Fortune. <a href="https://fortune.com/2025/05/09/klarna-ai-humans-return-on-investment/" target="_blank" rel="noopener">Klarna volta a contratar humanos</a>, 9 maio 2025.</li>
+<li>Microsoft AI. <a href="https://microsoft.ai/news/the-path-to-medical-superintelligence/" target="_blank" rel="noopener">The path to medical superintelligence</a>, 30 jun. 2025; artigo <a href="https://arxiv.org/abs/2506.22405" target="_blank" rel="noopener">arXiv 2506.22405</a>; TechCrunch. <a href="https://techcrunch.com/2026/10/22/microsofts-mustafa-suleyman-says-its-ai-outperforms-doctors-on-hard-cases-as-he-chases-medical-superintelligence/" target="_blank" rel="noopener">Estudo na Science</a>, 22 out. 2026.</li>
+<li>Epic. <a href="https://www.epic.com/epic/post/advocate-health-ecu-health-see-early-wins-with-agent-factory/" target="_blank" rel="noopener">Advocate Health e ECU Health com o Agent Factory</a>, 31 jul. 2026.</li>
+</ul>
+<p><strong>Frameworks</strong> (versões dos registros PyPI e npm, links na tabela da Parte 9)</p>
+<ul>
+<li>LangChain. <a href="https://docs.langchain.com/oss/python/releases/langchain-v1" target="_blank" rel="noopener">Notas da versão 1.0</a>.</li>
+<li>Microsoft. <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" target="_blank" rel="noopener">Agent Framework 1.0</a>, abr. 2026; <a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener">AutoGen, repositório arquivado</a>.</li>
+<li>Google. <a href="https://github.com/google/adk-python/releases/tag/v2.0.0" target="_blank" rel="noopener">ADK 2.0</a>, maio 2026.</li>
+<li>Pydantic. <a href="https://pydantic.dev/articles/pydantic-ai-v2" target="_blank" rel="noopener">Pydantic AI v2</a>, jun. 2026; Vercel. <a href="https://vercel.com/blog/ai-sdk-7" target="_blank" rel="noopener">AI SDK 7</a>, jun. 2026.</li>
+<li>Anthropic. <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Claude Agent SDK</a>, documentação.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+
+  <a class="voltar" href="./">← Voltar para Novidades</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Guia%20completo%3A%20como%20construir%20agentes%20de%20IA%2C%20do%20zero%20%C3%A0%20produ%C3%A7%C3%A3o%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/guia-completo-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fguia-completo-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Guia%20completo%3A%20como%20construir%20agentes%20de%20IA%2C%20do%20zero%20%C3%A0%20produ%C3%A7%C3%A3o%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fguia-completo-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fguia-completo-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

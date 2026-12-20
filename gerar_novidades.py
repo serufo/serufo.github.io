@@ -154,6 +154,18 @@ EDICOES = [
     },
 ]
 
+# Guias: textos longos de referência, gerados por scripts próprios
+# (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
+GUIAS = [
+    {
+        "slug": "15-agentes-de-ia-para-engenheiros",
+        "titulo": "15 agentes de IA para engenheiros de software construírem em 2027",
+        "publicada": "20/12/2026",
+        "resumo": "Um guia prático, do pesquisador com citações ao avaliador de agentes: o que cada um faz, "
+                  "como construir e onde estão os riscos.",
+    },
+]
+
 CSS_EXTRA = """
   .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
     border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
@@ -162,6 +174,9 @@ CSS_EXTRA = """
   .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
   .edicao-card p{color:var(--muted)}
   .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
   .bloco-tema{margin-top:40px}
   .nov .data{margin-bottom:10px}
   .nov p{margin-top:8px;color:var(--ink)}
@@ -185,10 +200,10 @@ def header_novidades():
     return h
 
 
-def cabecalho(titulo, descricao, pagina, og_titulo, og_descricao):
+def cabecalho(titulo, descricao, pagina, og_titulo, og_descricao, og_img=None, og_alt=None, css_extra=""):
     url = URL_BASE + pagina
-    og_img = "https://serufo.github.io/assets/og/novidades.jpg"
-    og_alt = "Novidades de IA do Serufo, com fonte e o que muda na prática"
+    og_img = og_img or "https://serufo.github.io/assets/og/novidades.jpg"
+    og_alt = og_alt or "Novidades de IA do Serufo, com fonte e o que muda na prática"
     e = html.escape
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -212,7 +227,7 @@ def cabecalho(titulo, descricao, pagina, og_titulo, og_descricao):
 <meta name="twitter:image" content="{og_img}">
 <meta name="twitter:image:alt" content="{e(og_alt)}">
 <title>{e(titulo)} | Serufo</title>
-{gs.HEAD_LINKS}{gs.TELEMETRIA}<style>{gs.CSS}{CSS_EXTRA}</style>
+{gs.HEAD_LINKS}{gs.TELEMETRIA}<style>{gs.CSS}{CSS_EXTRA}{css_extra}</style>
 </head>
 <body>
 {header_novidades()}"""
@@ -230,6 +245,14 @@ def pagina_indice():
       <p>{html.escape(ed['resumo'])}</p>
       <span class="ler">Ler a edição →</span>
     </a>""")
+    guias = []
+    for g in GUIAS:
+        guias.append(f"""    <a class="edicao-card guia-card" href="{g['slug']}.html">
+      <span class="data">Guia · publicado em {g['publicada']}</span>
+      <h3>{html.escape(g['titulo'])}</h3>
+      <p>{html.escape(g['resumo'])}</p>
+      <span class="ler">Ler o guia →</span>
+    </a>""")
     titulo = "Novidades de IA"
     desc = ("O que saiu de mais novo em inteligência artificial, com foco em saúde: pesquisa, "
             "produtos e regulação, cada novidade com fonte e o que muda na prática.")
@@ -245,6 +268,11 @@ def pagina_indice():
     <h2>Edições</h2>
     <p class="serie-desc">A mais recente primeiro.</p>
 {chr(10).join(cards)}
+  </section>
+  <section>
+    <h2>Guias</h2>
+    <p class="serie-desc">Textos de referência para estudar com calma.</p>
+{chr(10).join(guias)}
   </section>
   <div class="nota"><strong>Quer o passo a passo para usar IA com segurança?</strong> As <a href="../series/">Séries</a>
   explicam, um episódio por dia, como validar a IA antes de assinar, como ela aprende com os dados e muito mais.</div>

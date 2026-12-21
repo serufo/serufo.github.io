@@ -1,130 +1,4 @@
 {
-  "clarity": {
-    "cliques_mortos_pct": 16.67,
-    "desempenho": 92,
-    "paginas_por_sessao": 2.61,
-    "rolagem_media_pct": 53.62,
-    "sessoes": 18,
-    "tempo_ativo_medio_seg": 60,
-    "usuarios_unicos": 10
-  },
-  "coletado_em": "2026-12-21T10:58:43-03:00",
-  "fonte": "Microsoft Clarity (últimos 3 dias) + Google Analytics 4 (números mantidos da coleta anterior; painel bloqueado nesta coleta — permissões ausentes), coleta automática do Muse",
-  "ga4": {
-    "cliques": [
-      {
-        "evento": "clique_secao",
-        "rotulo": "Seções do menu",
-        "total": 56
-      },
-      {
-        "evento": "clique_rede_social",
-        "rotulo": "Redes sociais",
-        "total": 14
-      },
-      {
-        "evento": "clique_compartilhar",
-        "rotulo": "Compartilhar",
-        "total": 6
-      },
-      {
-        "evento": "clique_consultoria",
-        "rotulo": "Consultoria",
-        "total": 11
-      },
-      {
-        "evento": "clique_email",
-        "rotulo": "E-mail",
-        "total": 5
-      }
-    ],
-    "origens": [
-      {
-        "origem": "Direto",
-        "sessoes": 139
-      },
-      {
-        "origem": "Facebook (m.facebook.com)",
-        "sessoes": 12
-      },
-      {
-        "origem": "Instagram (ig/social)",
-        "sessoes": 7
-      },
-      {
-        "origem": "Instagram (l.instagram.com)",
-        "sessoes": 5
-      },
-      {
-        "origem": "Facebook (facebook.com)",
-        "sessoes": 4
-      },
-      {
-        "origem": "Threads (l.threads.com)",
-        "sessoes": 3
-      },
-      {
-        "origem": "(not set)",
-        "sessoes": 1
-      }
-    ],
-    "paginas": [
-      {
-        "caminho": "/",
-        "rotulo": "Página inicial",
-        "visualizacoes": 128
-      },
-      {
-        "caminho": "/series/",
-        "rotulo": "Séries",
-        "visualizacoes": 58
-      },
-      {
-        "caminho": "/ia-sem-complicacao/",
-        "rotulo": "IA sem complicação",
-        "visualizacoes": 46
-      },
-      {
-        "caminho": "/dashboard/",
-        "rotulo": "Dashboard",
-        "visualizacoes": 35
-      },
-      {
-        "caminho": "/consultoria/",
-        "rotulo": "Consultoria",
-        "visualizacoes": 14
-      },
-      {
-        "caminho": "/series/antes-de-assinar.html",
-        "rotulo": "Antes de assinar",
-        "visualizacoes": 12
-      },
-      {
-        "caminho": "/series/engenharia-de-contexto.html",
-        "rotulo": "Engenharia de Contexto",
-        "visualizacoes": 12
-      },
-      {
-        "caminho": "/novidades/",
-        "rotulo": "Novidades",
-        "visualizacoes": 11
-      },
-      {
-        "caminho": "/novidades/2026-12-ia-em-saude.html",
-        "rotulo": "Novidades — IA em saúde (dez/2026)",
-        "visualizacoes": 6
-      },
-      {
-        "caminho": "/series/engenharia-em-profundidade.html",
-        "rotulo": "Engenharia em profundidade",
-        "visualizacoes": 6
-      }
-    ],
-    "sessoes": 170,
-    "usuarios": 105,
-    "visualizacoes": 348
-  },
-  "periodo": "GA4: acumulado 12–20/12/2026 (mantido; coleta bloqueada em 21/12); Clarity: últimos 3 dias",
   "analises_detalhadas": {
     "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 20/12/2026 ~17:00",
     "formato_livre": {
@@ -284,5 +158,131 @@
         }
       ]
     }
-  }
+  },
+  "clarity": {
+    "cliques_mortos_pct": 12.5,
+    "desempenho": 92,
+    "paginas_por_sessao": 2.09,
+    "rolagem_media_pct": 49.94,
+    "sessoes": 32,
+    "tempo_ativo_medio_seg": 47,
+    "usuarios_unicos": 23
+  },
+  "coletado_em": "2026-12-21T16:58:25-03:00",
+  "fonte": "Microsoft Clarity (últimos 3 dias) + Google Analytics 4 (números mantidos da coleta anterior; painel bloqueado nesta coleta — permissões ausentes), coleta automática do Muse",
+  "ga4": {
+    "cliques": [
+      {
+        "evento": "clique_secao",
+        "rotulo": "Seções do menu",
+        "total": 56
+      },
+      {
+        "evento": "clique_rede_social",
+        "rotulo": "Redes sociais",
+        "total": 14
+      },
+      {
+        "evento": "clique_compartilhar",
+        "rotulo": "Compartilhar",
+        "total": 6
+      },
+      {
+        "evento": "clique_consultoria",
+        "rotulo": "Consultoria",
+        "total": 11
+      },
+      {
+        "evento": "clique_email",
+        "rotulo": "E-mail",
+        "total": 5
+      }
+    ],
+    "origens": [
+      {
+        "origem": "Direto",
+        "sessoes": 139
+      },
+      {
+        "origem": "Facebook (m.facebook.com)",
+        "sessoes": 12
+      },
+      {
+        "origem": "Instagram (ig/social)",
+        "sessoes": 7
+      },
+      {
+        "origem": "Instagram (l.instagram.com)",
+        "sessoes": 5
+      },
+      {
+        "origem": "Facebook (facebook.com)",
+        "sessoes": 4
+      },
+      {
+        "origem": "Threads (l.threads.com)",
+        "sessoes": 3
+      },
+      {
+        "origem": "(not set)",
+        "sessoes": 1
+      }
+    ],
+    "paginas": [
+      {
+        "caminho": "/",
+        "rotulo": "Página inicial",
+        "visualizacoes": 128
+      },
+      {
+        "caminho": "/series/",
+        "rotulo": "Séries",
+        "visualizacoes": 58
+      },
+      {
+        "caminho": "/ia-sem-complicacao/",
+        "rotulo": "IA sem complicação",
+        "visualizacoes": 46
+      },
+      {
+        "caminho": "/dashboard/",
+        "rotulo": "Dashboard",
+        "visualizacoes": 35
+      },
+      {
+        "caminho": "/consultoria/",
+        "rotulo": "Consultoria",
+        "visualizacoes": 14
+      },
+      {
+        "caminho": "/series/antes-de-assinar.html",
+        "rotulo": "Antes de assinar",
+        "visualizacoes": 12
+      },
+      {
+        "caminho": "/series/engenharia-de-contexto.html",
+        "rotulo": "Engenharia de Contexto",
+        "visualizacoes": 12
+      },
+      {
+        "caminho": "/novidades/",
+        "rotulo": "Novidades",
+        "visualizacoes": 11
+      },
+      {
+        "caminho": "/novidades/2026-12-ia-em-saude.html",
+        "rotulo": "Novidades — IA em saúde (dez/2026)",
+        "visualizacoes": 6
+      },
+      {
+        "caminho": "/series/engenharia-em-profundidade.html",
+        "rotulo": "Engenharia em profundidade",
+        "visualizacoes": 6
+      }
+    ],
+    "sessoes": 170,
+    "usuarios": 105,
+    "visualizacoes": 348
+  },
+  "periodo": "GA4: acumulado 12–20/12/2026 (mantido; coleta bloqueada em 21/12); Clarity: últimos 3 dias"
 }

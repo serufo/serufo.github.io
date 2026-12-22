@@ -384,6 +384,24 @@ def traduzir_pagina(caminho, lang, dic, faltas):
             pars['text'] = titulo
         consulta = '&'.join(k + '=' + q(v, safe='') for k, v in pars.items())
         el['href'] = f'{partes.scheme}://{partes.netloc}{partes.path}?{consulta}'
+    # assunto e corpo dos e-mails (mailto) no idioma da página
+    MT = dic.get('mailto', {})
+    for el in sopa.find_all(True):
+        for a in ('href', 'action'):
+            h = el.get(a)
+            if not h or not h.startswith('mailto:') or '?' not in h:
+                continue
+            dest, consulta = h.split('?', 1)
+            pars = parse_qsl(consulta, keep_blank_values=True)
+            novos = []
+            for k, v in pars:
+                if k in ('subject', 'body'):
+                    if v in MT:
+                        v = MT[v]
+                    else:
+                        faltas.setdefault('mailto: ' + v[:80], set()).add(caminho)
+                novos.append(k + '=' + q(v, safe=''))
+            el[a] = dest + '?' + '&'.join(novos)
     # scripts embutidos
     for s in sopa.find_all('script'):
         if s.string:

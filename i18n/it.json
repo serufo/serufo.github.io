@@ -567,5 +567,17 @@
   "`${certFiles.length} certificados`": "`${certFiles.length} certificati`",
   "'pt-BR'": "'it'",
   "`${certFiles.length} certificados e documentos`": "`${certFiles.length} certificati e documenti`"
+ },
+ "mailto": {
+  "Quero receber o resumo semanal": "Voglio ricevere il riepilogo settimanale",
+  "Consultoria em IA para saúde — conversa inicial": "Consulenza sull'IA in sanità — primo colloquio",
+  "Olá, Serufo!\n\nQuero solicitar a conversa inicial gratuita de consultoria em IA para saúde.\n\nOrganização: \nMeu papel: \nO problema que queremos resolver: \nPrazo ou urgência: \n\nObrigado(a)!": "Ciao, Serufo!\n\nVorrei richiedere il primo colloquio gratuito di consulenza sull'IA in sanità.\n\nOrganizzazione: \nIl mio ruolo: \nIl problema che vogliamo risolvere: \nTempi o urgenza: \n\nGrazie!",
+  "Consultoria em IA para saúde — Diagnóstico": "Consulenza sull'IA in sanità — Diagnosi",
+  "Consultoria em IA para saúde — Roadmap": "Consulenza sull'IA in sanità — Roadmap",
+  "Consultoria em IA para saúde — Acompanhamento": "Consulenza sull'IA in sanità — Affiancamento",
+  "Consultoria em IA para saúde — Palestra": "Consulenza sull'IA in sanità — Conferenza",
+  "Consultoria em IA para saúde — Validação": "Consulenza sull'IA in sanità — Validazione",
+  "Patrocínio — IA sem complicação": "Sponsorizzazione — IA sem complicação",
+  "Olá, Serufo!\n\nTenho interesse em patrocinar a série IA sem complicação.\n\nEmpresa/marca: \nMeu papel: \nO que buscamos: \n": "Ciao, Serufo!\n\nMi interessa sponsorizzare la serie IA sem complicação.\n\nAzienda/marchio: \nIl mio ruolo: \nCosa cerchiamo: \n"
  }
 }

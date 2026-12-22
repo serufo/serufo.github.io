@@ -15,6 +15,20 @@ const SESSION_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
 let catalogFiles = [];
 let catalogLoaded = false;
 let loadSequence = 0;
+// A pasta Certificados vira uma página própria e sai do catálogo de materiais.
+// Só entram arquivos com "certificado" no nome; cópias repetidas e documentos
+// pessoais (declarações, termos, comprovantes) ficam fora do site.
+const PASTA_CERTIFICADOS = 'Certificados';
+let certFiles = [];
+function separar(files) {
+  const todos = files || [];
+  certFiles = todos.filter(f => (f.pasta || '') === PASTA_CERTIFICADOS
+    && /certificado/i.test(f.name || '')
+    && !/\(c[óo]pia\)/i.test(f.name || ''));
+  return todos.filter(f => (f.pasta || '') !== PASTA_CERTIFICADOS);
+}
+// Pasta a abrir já filtrada quando alguém clica num destaque.
+let pastaPendente = null;
 
 // ---------- Navegação SPA ----------
 function closeAllDropdowns() {
@@ -58,7 +72,7 @@ function showPage(rawPageId) {
   closeMobileMenu();
   closeAllDropdowns();
 
-  if (pageId === 'outros' && !catalogLoaded) {
+  if (['home', 'outros', 'certificados'].includes(pageId) && !catalogLoaded) {
     loadDriveCatalog(false);
   }
 }
@@ -206,7 +220,7 @@ async function loadDriveCatalog(forceRefresh = false) {
   if (!forceRefresh) {
     const cached = readSessionCache(catalogUrl);
     if (cached) {
-      catalogFiles = cached.files;
+      catalogFiles = separar(cached.files);
       catalogLoaded = true;
       updateFolderFilter(catalogFiles);
       setStatus(`${catalogFiles.length} arquivo(s) carregado(s) do Google Drive.`);
@@ -233,7 +247,7 @@ async function loadDriveCatalog(forceRefresh = false) {
       throw new Error(data.error || 'O Apps Script retornou um erro ao ler a pasta do Drive.');
     }
 
-    const files = Array.isArray(data.files) ? data.files : [];
+    const files = separar(Array.isArray(data.files) ? data.files : []);
     catalogFiles = files;
     catalogLoaded = true;
     writeSessionCache(catalogUrl, data);
@@ -345,9 +359,26 @@ function updateFolderFilter(files) {
   select.innerHTML = '<option value="todos">Todas as pastas</option>' +
     pastas.map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}/</option>`).join('');
   if ([...select.options].some(o => o.value === current)) select.value = current;
+  if (pastaPendente && [...select.options].some(o => o.value === pastaPendente)) {
+    select.value = pastaPendente;
+    pastaPendente = null;
+  }
 }
 
+// Destaques que abrem o catálogo já filtrado por uma pasta
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-pasta]');
+  if (!link) return;
+  e.preventDefault();
+  pastaPendente = link.dataset.pasta;
+  if (catalogLoaded) { updateFolderFilter(catalogFiles); renderCatalog(); }
+  if (window.location.hash === '#outros') showPage('outros');
+  else window.location.hash = 'outros';
+});
+
 function renderCatalog() {
+  renderRecentes();
+  renderCertificados();
   const tree = document.getElementById('pdfTree');
   const empty = document.getElementById('pdfEmpty');
   const emptyTitle = document.getElementById('pdfEmptyTitle');
@@ -483,4 +514,46 @@ function escapeAttr(str) {
     .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+
+// ---------- Materiais mais recentes (página inicial) ----------
+function renderRecentes() {
+  const box = document.getElementById('recentes');
+  const bloco = document.getElementById('recentesBloco');
+  if (!box) return;
+  const lista = [...catalogFiles]
+    .filter(f => f.updatedAt)
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    .slice(0, 6);
+  if (lista.length === 0) {
+    if (bloco) bloco.style.display = 'none';
+    return;
+  }
+  if (bloco) bloco.style.display = '';
+  box.innerHTML = lista.map(fileCard).join('');
+}
+
+// ---------- Certificados ----------
+function renderCertificados() {
+  const tree = document.getElementById('certTree');
+  const status = document.getElementById('certStatus');
+  if (!tree) return;
+  if (!catalogLoaded) return;
+  if (certFiles.length === 0) {
+    tree.innerHTML = '';
+    if (status) status.textContent = 'Nenhum certificado disponível no momento.';
+    return;
+  }
+  const porAno = {};
+  for (const f of certFiles) {
+    const m = String(f.name || '').match(/^(\d{4})/);
+    const ano = m ? m[1] : 'Sem data';
+    (porAno[ano] = porAno[ano] || []).push(f);
+  }
+  const anos = Object.keys(porAno).sort((a, b) => b.localeCompare(a));
+  if (status) status.textContent = certFiles.length === 1 ? '1 certificado' : `${certFiles.length} certificados`;
+  tree.innerHTML = anos.map(ano => `
+      <h2 class="cert-ano">${escapeHtml(ano)}</h2>
+      <div class="pdf-cards">${porAno[ano].map(fileCard).join('')}</div>`).join('');
 }

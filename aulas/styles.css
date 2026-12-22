@@ -6,9 +6,9 @@
 }
 
 :root {
-  --primary: #0d9488;
-  --primary-dark: #0f766e;
-  --primary-light: #14b8a6;
+  --primary: #2563eb;
+  --primary-dark: #6d28d9;
+  --primary-light: #93c5fd;
   --bg: #0f172a;
   --bg-card: #1e293b;
   --text: #f1f5f9;
@@ -113,7 +113,7 @@ img {
 .nav-portfolio-link:focus-visible {
   color: var(--primary-light);
   border-color: var(--primary);
-  background: rgba(20, 184, 166, 0.1);
+  background: rgba(37, 99, 235, 0.1);
 }
 
 .nav-links {
@@ -141,7 +141,7 @@ img {
 .nav-link:focus-visible,
 .nav-link.active {
   color: var(--text);
-  background: rgba(20, 184, 166, 0.12);
+  background: rgba(37, 99, 235, 0.12);
 }
 
 .dropdown {
@@ -195,7 +195,7 @@ img {
 
 .dropdown-content a:hover,
 .dropdown-content a:focus-visible {
-  background: rgba(20, 184, 166, 0.15);
+  background: rgba(37, 99, 235, 0.15);
   color: var(--primary-light);
 }
 
@@ -249,7 +249,7 @@ img {
 }
 
 .hero-home {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #312e81 100%);
   min-height: 520px;
 }
 
@@ -969,3 +969,27 @@ img {
     padding: 2.5rem 0 3.5rem;
   }
 }
+
+/* ===== Revisão de 2026-12 ===== */
+.hero-ia { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); min-height: 320px; }
+.hero-title-sm { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; letter-spacing: 0; text-transform: none; max-width: 820px; margin-inline: auto; }
+.hero-actions { justify-content: center; margin-top: 1.6rem; flex-wrap: wrap; }
+.intro-card { display: block; text-decoration: none; color: inherit; }
+.intro-card .card-icon { color: var(--primary-light); }
+.intro-card:hover h3, .intro-card:focus-visible h3 { color: var(--primary-light); }
+.aviso-turmas { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; align-items: center; justify-content: space-between; margin: 2.2rem 0; padding: 1.2rem 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+.aviso-turmas p { margin: 0; }
+.destaques { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.destaque h2 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.lista-materiais { margin: 0.6rem 0 1rem 1.1rem; display: grid; gap: 0.35rem; color: var(--text-muted); }
+.nav-cta { background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff !important; border-radius: 999px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.hero-cert { background: linear-gradient(135deg, #3b0764 0%, #0f172a 100%); min-height: 300px; }
+.recentes-bloco { margin: 2.5rem 0 3rem; }
+.recentes-mais { margin-top: 1rem; text-align: right; font-weight: 600; }
+.recentes-mais a { color: var(--primary-light); }
+.recentes-carregando, .cert-status { color: var(--text-muted); }
+.arquivo-nota { color: var(--text-muted); margin: -0.6rem 0 1.4rem; }
+.cert-ano { font-size: 1.15rem; margin: 2rem 0 1rem; color: var(--primary-light); }

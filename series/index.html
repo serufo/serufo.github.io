@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
 <script>
@@ -196,26 +196,7 @@
   .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tema-verde.css">
-<!--i18n:inicio-->
-<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/series/">
-<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/series/">
-<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/series/">
-<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/series/">
-<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/series/">
-<style id="i18n-css">
-details.lang-switch{position:relative;display:inline-block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
-.lang-switch summary{list-style:none;white-space:nowrap;height:40px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
-.lang-switch summary::-webkit-details-marker{display:none}
-.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
-.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
-.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
-.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
-.lang-switch li a span{opacity:.6;font-size:.75rem}
-</style>
-<!--i18n:fim--></head>
+</head>
 <body>
     <!-- ========== HEADER ========== -->
     <header id="header">
@@ -227,19 +208,23 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 
             <nav id="nav" aria-label="Navegação principal">
                 <ul>
-                    <li><a href="../series/" class="active">Séries</a></li>
-                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
-                    <li><a href="../novidades/">Novidades</a></li>
-                    <li><a href="../aulas/">Aulas</a></li>
-                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#home">Início</a></li>
                     <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/" class="active">Séries</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
                     <li><a href="../#contact">Contato</a></li>
-                    <li><a href="../#captura">Resumo semanal</a></li>
                 </ul>
             </nav>
 
-            <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/series/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/series/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/series/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/series/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
-                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
@@ -294,7 +279,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
         <div class="info">
           <h3><a href="o-que-a-ia-aprende-com-os-dados.html">O que a IA aprende com os dados</a></h3>
           <p>Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos e os erros silenciosos que chegam à clínica. São 10 episódios para quem quer usar IA na saúde sem cair nas armadilhas dos próprios dados. Um episódio por dia às 8h.</p>
-          <div class="meta">3 episódios · <a href="o-que-a-ia-aprende-com-os-dados.html">ver os carrosséis →</a></div>
+          <div class="meta">4 episódios · <a href="o-que-a-ia-aprende-com-os-dados.html">ver os carrosséis →</a></div>
         </div>
       </article>
       <article class="serie-card" style="--cor:#be3c28">
@@ -581,22 +566,22 @@ Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
 <script>
         // ========== THEME TOGGLE ==========
         const themeToggle = document.getElementById('themeToggle');
-        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
-        const TEMAS = ['light', 'dark', 'terminal'];
-        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
-        let temaAtual = 'light';
-        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
-        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
-        const aplicarTema = t => {
-            if (t === 'light') document.documentElement.removeAttribute('data-theme');
-            else document.documentElement.setAttribute('data-theme', t);
-            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
-        };
-        aplicarTema(temaAtual);
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
         themeToggle.addEventListener('click', () => {
-            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
-            aplicarTema(temaAtual);
-            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
         });
 
         // ========== MOBILE MENU ==========
@@ -623,9 +608,5 @@ Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
             document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
         });
 </script>
-<!--i18n:inicio--><script id="i18n-js">
-document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
-</script>
-<!--i18n:fim--></body>
+</body>
 </html>

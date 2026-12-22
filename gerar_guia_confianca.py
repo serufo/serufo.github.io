@@ -468,7 +468,7 @@ def montar_main():
     <p class="sub">A inteligência artificial é uma transformação contínua, mas só gera valor com propósito claro,
     dados confiáveis e responsabilidade humana. Um guia com fluxos, números conferidos e exemplos de saúde.</p>
     <div class="chips">
-      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 10 partes</span>
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 11 partes</span>
       <span class="chip"><i class="fas fa-diagram-project" aria-hidden="true"></i> 9 diagramas e gráficos</span>
       <span class="chip"><i class="fas fa-notes-medical" aria-hidden="true"></i> Exemplos de saúde</span>
       <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 18 minutos</span>

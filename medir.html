@@ -28,13 +28,15 @@ function medir(doc, win) {
     if (el.parentElement !== doc.body && (pb.right > W + 1 || pb.left < -1)) paiEstoura = true;
     while (a && a !== doc.body && a !== doc.documentElement) {
       const ac = win.getComputedStyle(a);
-      if (ac.overflowX !== 'visible' || ac.position === 'fixed' || ac.display === 'none') { const ab = a.getBoundingClientRect(); if (ab.right <= W + 1 && ab.left >= -1) { cortado = true; break; } }
+      if (ac.overflowX === 'auto' || ac.overflowX === 'scroll' || ac.position === 'fixed') { const ab = a.getBoundingClientRect(); if (ab.right <= W + 1 && ab.left >= -1) { cortado = true; break; } }
       a = a.parentElement;
     }
     if (cortado || paiEstoura) continue;
     // ignora elementos escondidos de propósito fora da tela (menus off-canvas, skip links)
     if (b.left >= W - 1 || b.right <= 1) continue;
     const cls = (typeof el.className === 'string' && el.className.trim()) ? '.' + el.className.trim().split(/\s+/).slice(0,3).join('.') : '';
+    const dec = !(el.textContent||'').trim() && !el.querySelector('img,svg,video,canvas,iframe,input,button') && !/^(IMG|SVG|VIDEO|CANVAS|IFRAME|INPUT|BUTTON)$/i.test(el.tagName);
+    if (dec) continue;
     const txt = (el.textContent || '').trim().replace(/\s+/g,' ').slice(0, 30);
     res.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls + ' [' + Math.round(b.left) + '..' + Math.round(b.right) + '] "' + txt + '"');
   }

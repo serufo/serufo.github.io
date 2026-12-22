@@ -283,7 +283,7 @@
       h('label', { 'for': 'at-entrada', 'class': 'at-sr', text: T.digitar }), el.entrada,
       h('button', { type: 'submit', text: T.perguntar })
     ]);
-    el.janela = h('section', { id: 'at-janela', 'class': 'at-janela', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'at-titulo', hidden: true, 'data-clarity-mask': 'true' }, [
+    el.janela = h('div', { id: 'at-janela', 'class': 'at-janela', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'at-titulo', hidden: true, 'data-clarity-mask': 'true' }, [
       h('div', { 'class': 'at-topo' }, [h('div', null, [h('h2', { id: 'at-titulo', text: T.titulo }), h('p', { text: T.subtitulo })]), el.fechar]),
       h('p', { 'class': 'at-aviso' }, [h('span', { text: T.aviso }), botaoPriv]),
       priv, el.corpo, entrada

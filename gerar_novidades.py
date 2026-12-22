@@ -235,8 +235,13 @@ CSS_EXTRA = """
 def header_novidades():
     h = gs.HEADER.replace('<li><a href="../series/" class="active">Séries</a></li>',
                           '<li><a href="../series/">Séries</a></li>')
-    h = h.replace('<li><a href="../novidades/">Novidades</a></li>',
-                  '<li><a href="../novidades/" class="active">Novidades</a></li>')
+    if '../novidades/' in h:
+        h = h.replace('<li><a href="../novidades/">Novidades</a></li>',
+                      '<li><a href="../novidades/" class="active">Novidades</a></li>')
+    else:  # menu enxuto do HEADER não traz Novidades: insere após Séries
+        h = h.replace('<li><a href="../series/">Séries</a></li>',
+                      '<li><a href="../series/">Séries</a></li>\n'
+                      '                    <li><a href="../novidades/" class="active">Novidades</a></li>')
     assert 'class="active">Novidades' in h, "HEADER de gerar_series.py sem o link Novidades"
     return h
 
@@ -277,6 +282,51 @@ def cabecalho(titulo, descricao, pagina, og_titulo, og_descricao, og_img=None, o
 RODAPE = gs.RODAPE.replace("Séries de carrosséis", "Novidades de IA")
 
 
+# Artigos avulsos (páginas próprias fora deste gerador, só o card entra no índice)
+ARTIGOS = [
+    {
+        "slug": "agentes-de-ia-na-saude",
+        "titulo": "Agentes de IA na saúde: o que são e por que estão mudando a operação hospitalar",
+        "publicada": "22/12/2026",
+        "resumo": "A IA virou executora de tarefas: o que são os agentes, onde já mudam a operação "
+                  "hospitalar, os riscos e como começar com método.",
+    },
+    {
+        "slug": "video-diario",
+        "titulo": "Vídeo diário de IA: arquivo",
+        "publicada": "desde 21/12/2026",
+        "resumo": "Um vídeo curto por dia sobre IA na saúde e no trabalho, com a fonte conferida "
+                  "fora da ferramenta que gerou o vídeo.",
+    },
+]
+
+# Arquivo do vídeo diário de IA (novidades/video-diario.html).
+# ROTINA DIÁRIA: acrescente o vídeo novo no TOPO desta lista (data, título,
+# resumo de 1-2 frases, id do YouTube Shorts e, quando houver, a fonte
+# conferida) e rode `python3 gerar_novidades.py` + `python3 gerar_sitemap.py`.
+# Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
+VIDEOS_DIARIOS = [
+    {
+        "data": "22/12/2026",
+        "titulo": "Como a IA reduz faltas de pacientes numa clínica real",
+        "resumo": "Confirmação automática de consultas no WhatsApp: a clínica reduz ausências "
+                  "sem sobrecarregar a recepção, e a equipe ganha tempo para o acolhimento.",
+        "youtube": "taCnc1deH8Q",
+        "fonte": "Lembretes por WhatsApp reduziram o absenteísmo em Ribeirão Preto (2022-2023, "
+                 "cerca de 245 mil mensagens): atenção primária 17,97% de faltas com lembrete "
+                 "contra 21,07% sem; especialidades 13,26% contra 23,37%.",
+    },
+    {
+        "data": "21/12/2026",
+        "titulo": "Você deixaria a IA mexer no seu código sozinha?",
+        "resumo": "Com MCP, agentes de IA leem e editam arquivos direto no projeto. A regra: "
+                  "sandbox para isolar, testes para validar e revisão humana antes do merge.",
+        "youtube": "r8yOW9_SIhw",
+        "fonte": "",
+    },
+]
+
+
 def pagina_indice():
     cards = []
     for ed in EDICOES:
@@ -285,6 +335,14 @@ def pagina_indice():
       <h3>{html.escape(ed['titulo'])}</h3>
       <p>{html.escape(ed['resumo'])}</p>
       <span class="ler">Ler a edição →</span>
+    </a>""")
+    artigos = []
+    for a in ARTIGOS:
+        artigos.append(f"""    <a class="edicao-card" href="{a['slug']}.html">
+      <span class="data">Artigo · {a['publicada']}</span>
+      <h3>{html.escape(a['titulo'])}</h3>
+      <p>{html.escape(a['resumo'])}</p>
+      <span class="ler">Ler o artigo →</span>
     </a>""")
     guias = []
     for g in GUIAS:
@@ -306,6 +364,10 @@ def pagina_indice():
     ou trabalha com IA.</p>
   </div>
   <section>
+    <h2>Artigos</h2>
+{chr(10).join(artigos)}
+  </section>
+  <section>
     <h2>Edições</h2>
     <p class="serie-desc">A mais recente primeiro.</p>
 {chr(10).join(cards)}
@@ -319,6 +381,44 @@ def pagina_indice():
   explicam, um episódio por dia, como validar a IA antes de assinar, como ela aprende com os dados e muito mais.</div>
 {bloco_acompanhe()}
 {gs.barra_compartilhar("Novidades de IA, com fonte e o que muda na prática | Serufo", URL_BASE)}
+</main>
+""" + RODAPE
+
+
+def pagina_video_diario():
+    itens = []
+    for v in VIDEOS_DIARIOS:
+        fonte = (f'<p class="importa"><strong>Fonte conferida:</strong> {html.escape(v["fonte"])}</p>'
+                 if v.get("fonte") else "")
+        itens.append(f"""    <article class="episodio nov">
+      <div class="num">{html.escape(v['data'])}</div>
+      <h3>{html.escape(v['titulo'])}</h3>
+      <div style="max-width:360px;margin:14px auto;aspect-ratio:9/16">
+        <iframe src="https://www.youtube.com/embed/{v['youtube']}" title="{html.escape(v['titulo'])}"
+          style="width:100%;height:100%;border:0;border-radius:16px" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <p>{html.escape(v['resumo'])}</p>
+      {fonte}
+      <div class="fontes"><a href="https://youtube.com/shorts/{v['youtube']}" target="_blank" rel="noopener">Ver no YouTube</a></div>
+    </article>""")
+    titulo = "Vídeo diário de IA: arquivo"
+    desc = ("Arquivo do vídeo diário de IA do Serufo: um vídeo curto por dia sobre IA na saúde "
+            "e no trabalho, com a fonte conferida.")
+    return cabecalho(titulo, desc, "video-diario.html",
+                     "Vídeo diário de IA — arquivo | Serufo", desc) + f"""<main style="--cor:{COR}">
+  <div class="hero">
+    <div class="kicker">Novidades · Vídeo diário</div>
+    <h1>Vídeo diário de IA</h1>
+    <p>Um vídeo curto por dia, gerado com IA e publicado depois da minha conferência da fonte.
+    Aqui fica o arquivo, do mais recente para o mais antigo.</p>
+  </div>
+  <section>
+{chr(10).join(itens)}
+  </section>
+{bloco_acompanhe()}
+{gs.barra_compartilhar("Vídeo diário de IA — arquivo | Serufo", URL_BASE + "video-diario.html")}
 </main>
 """ + RODAPE
 
@@ -437,6 +537,10 @@ def main():
         with open(caminho, "w", encoding="utf-8") as f:
             f.write(_tema(pagina_edicao(ed)))
         gerados.append(caminho)
+    vd = os.path.join(OUT, "video-diario.html")
+    with open(vd, "w", encoding="utf-8") as f:
+        f.write(_tema(pagina_video_diario()))
+    gerados.append(vd)
     indice = os.path.join(OUT, "index.html")
     with open(indice, "w", encoding="utf-8") as f:
         f.write(_tema(pagina_indice()))

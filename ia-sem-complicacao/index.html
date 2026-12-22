@@ -136,24 +136,7 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
-<!--i18n:inicio-->
-<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/ia-sem-complicacao/">
-<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/ia-sem-complicacao/">
-<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/ia-sem-complicacao/">
-<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/ia-sem-complicacao/">
-<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/ia-sem-complicacao/">
-<style id="i18n-css">
-details.lang-switch{position:relative;display:inline-block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
-.lang-switch summary{list-style:none;white-space:nowrap;height:40px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
-.lang-switch summary::-webkit-details-marker{display:none}
-.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
-.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
-.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
-.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
-.lang-switch li a span{opacity:.6;font-size:.75rem}
-</style>
-<!--i18n:fim--></head>
+</head>
 <body>
     <!-- ========== HEADER ========== -->
     <header id="header">
@@ -176,7 +159,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
                 </ul>
             </nav>
 
-            <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/ia-sem-complicacao/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/ia-sem-complicacao/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/ia-sem-complicacao/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/ia-sem-complicacao/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+            <div class="header-actions">
                 <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
                     <i class="fas fa-moon" aria-hidden="true"></i>
                 </button>
@@ -382,9 +365,5 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
             document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
         });
 </script>
-<!--i18n:inicio--><script id="i18n-js">
-document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
-</script>
-<!--i18n:fim--></body>
+</body>
 </html>

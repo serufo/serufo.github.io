@@ -522,9 +522,17 @@ function renderRecentes() {
   const box = document.getElementById('recentes');
   const bloco = document.getElementById('recentesBloco');
   if (!box) return;
+  // Um mesmo material em vários formatos (PDF, Slides, PPTX) aparece uma vez só.
+  const vistos = new Set();
   const lista = [...catalogFiles]
     .filter(f => f.updatedAt)
     .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    .filter(f => {
+      const chave = normalizeText(stripExtension(f.name));
+      if (vistos.has(chave)) return false;
+      vistos.add(chave);
+      return true;
+    })
     .slice(0, 6);
   if (lista.length === 0) {
     if (bloco) bloco.style.display = 'none';
@@ -551,7 +559,12 @@ function renderCertificados() {
     const ano = m ? m[1] : 'Sem data';
     (porAno[ano] = porAno[ano] || []).push(f);
   }
-  const anos = Object.keys(porAno).sort((a, b) => b.localeCompare(a));
+  // Anos do mais novo ao mais antigo; "Sem data" fica por último.
+  const anos = Object.keys(porAno).sort((a, b) => {
+    if (a === 'Sem data') return 1;
+    if (b === 'Sem data') return -1;
+    return b.localeCompare(a);
+  });
   if (status) status.textContent = certFiles.length === 1 ? '1 certificado' : `${certFiles.length} certificados`;
   tree.innerHTML = anos.map(ano => `
       <h2 class="cert-ano">${escapeHtml(ano)}</h2>

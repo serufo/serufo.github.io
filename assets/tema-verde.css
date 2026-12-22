@@ -42,3 +42,13 @@ html:not([data-theme="dark"]):not([data-theme="terminal"]) ::selection{backgroun
 [data-theme="terminal"] img{filter:none}
 [data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
 [data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+
+/* Terminal: texto escuro sobre o verde vivo dos botões e faixas (contraste ~14:1) */
+[data-theme="terminal"] a.btn:not(.sec),[data-theme="terminal"] button.btn:not(.sec),
+[data-theme="terminal"] .passo .num{
+  background:#00ff41!important;color:#031a07!important;-webkit-text-fill-color:#031a07;text-shadow:none;border-color:#00ff41}
+[data-theme="terminal"] a.btn:not(.sec):hover{background:#5dff86!important;color:#031a07!important;opacity:1}
+[data-theme="terminal"] .captura{background:#0b140c!important;color:#b8f5c4!important;border:1px solid #1f3a23}
+[data-theme="terminal"] .captura p{color:#b8f5c4}
+[data-theme="terminal"] .captura .btn.sec{background:transparent!important;color:#7dffa0!important;-webkit-text-fill-color:#7dffa0;border:1px solid #00ff41}
+[data-theme="terminal"] .acompanhe a.btn,[data-theme="terminal"] .acompanhe a.btn:hover{background:#031a07!important;color:#00ff41!important;-webkit-text-fill-color:#00ff41;border:0}

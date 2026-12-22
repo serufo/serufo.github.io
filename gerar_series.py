@@ -79,7 +79,8 @@ SERIES = [
       (3, "CAIO, CIO, CTO ou Head of AI?", "serie-novos-cargos-ia/episodio-03", "dez/2026"),
       (4, "O modelo operacional vai mudar", "serie-novos-cargos-ia/episodio-04", "dez/2026"),
       (5, "Descentralizar a IA: gerentes de linha", "serie-novos-cargos-ia/episodio-05", "dez/2026"),
-      (6, "Engenheiro de Prompt: do pedido ao workflow", "serie-novos-cargos-ia/episodio-06", "dez/2026")]),
+      (6, "Engenheiro de Prompt: do pedido ao workflow", "serie-novos-cargos-ia/episodio-06", "dez/2026"),
+      (7, "Guardrails: limites da IA", "serie-novos-cargos-ia/episodio-07", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -90,7 +91,8 @@ SERIES = [
       (2, "Identificação indireta: idade, zona e condição rara", "serie-antes-de-assinar/episodio-02", "dez/2026"),
       (3, "Foto de laudo: tarja não basta", "serie-antes-de-assinar/episodio-03", "dez/2026"),
       (4, "Por onde começar a conferência: o maior dano primeiro", "serie-antes-de-assinar/episodio-04", "dez/2026"),
-      (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026")]),
+      (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026"),
+      (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -146,12 +148,10 @@ PROXIMOS = {
         (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
     ],
     "antes-de-assinar": [
-        (6, "Documento clínico: o que faltou importa mais", "22/12/2026"),
         (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "23/12/2026"),
         (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [
-        (7, "Guardrails: limites da IA", "22/12/2026"),
         (8, "Engenharia de Contexto", "23/12/2026"),
         (9, "Tokens: a conta da IA", "24/12/2026"),
         (10, "Engenheiro de AI Evals", "25/12/2026"),
@@ -510,7 +510,6 @@ CSS = """
   .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
   .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
-  main a,main code{overflow-wrap:anywhere}
 """
 
 JS = """

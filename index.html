@@ -26,16 +26,22 @@
     
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --primary: #0f172a;
             --primary-light: #1e293b;
-            --secondary: #2563eb;
-            --secondary-hover: #2563eb;
-            --accent: #6d28d9;
-            --accent-hover: #7c3aed;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
@@ -54,6 +60,12 @@
         [data-theme="dark"] {
             --secondary: #60a5fa;
             --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
             --primary: #f1f5f9;
             --primary-light: #e2e8f0;
             --text: #f1f5f9;
@@ -208,7 +220,7 @@
         nav ul li a:hover,
         nav ul li a.active {
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.08);
+            background: rgba(var(--tint), 0.08);
         }
 
         .header-actions {
@@ -254,8 +266,8 @@
             align-items: center;
             padding-top: var(--header-height);
             background: 
-                radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
                 var(--bg);
             position: relative;
             overflow: hidden;
@@ -270,14 +282,14 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(var(--tint), 0.1);
             color: var(--secondary);
             font-size: 0.85rem;
             font-weight: 600;
             padding: 8px 18px;
             border-radius: 50px;
             margin-bottom: 24px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(var(--tint), 0.2);
         }
 
         .hero .badge i {
@@ -328,12 +340,12 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--secondary), var(--accent));
             color: white;
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.45);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
         }
 
         .btn-outline {
@@ -345,7 +357,7 @@
         .btn-outline:hover {
             border-color: var(--secondary);
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.05);
+            background: rgba(var(--tint), 0.05);
         }
 
         .hero-stats {
@@ -499,7 +511,7 @@
             font-size: 1.1rem;
         }
 
-        .skill-card.ai h3 i { background: rgba(139, 92, 246, 0.12); color: var(--accent); }
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
         .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
         .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
 
@@ -582,7 +594,7 @@
 
         .timeline-date {
             display: inline-block;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(var(--tint), 0.1);
             color: var(--secondary);
             font-size: 0.8rem;
             font-weight: 600;
@@ -782,7 +794,7 @@
             width: 64px;
             height: 64px;
             margin: 0 auto 20px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.12));
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
             border-radius: 16px;
             display: flex;
             align-items: center;
@@ -913,7 +925,7 @@
         .form-control:focus {
             outline: none;
             border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
         }
 
         textarea.form-control {
@@ -971,8 +983,8 @@
             font-weight: 600;
             font-family: inherit;
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.25);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
             border-radius: 999px;
             cursor: pointer;
             transition: var(--transition);
@@ -1137,15 +1149,15 @@
             animation: fadeInUp 0.6s ease both;
         }
         /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
-.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,#2563eb,#6d28d9)!important}
-.hero .badge,.timeline-date{color:#1d4ed8}
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
 [data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
-.hero h1 span{background:linear-gradient(135deg,#2563eb,#6d28d9);-webkit-background-clip:text;background-clip:text}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
 [data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .nowrap{white-space:nowrap}
-.nav-cta{background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff!important;border-radius:999px!important}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
 @media (max-width:1200px){
  nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
  nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
@@ -1156,7 +1168,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
 .hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
 .hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
-.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb,#6d28d9);cursor:pointer}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
 .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
 .hero-links a{color:var(--secondary)}
 .hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
@@ -1166,7 +1178,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
 details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
 details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
-    </style>
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
 <script>
@@ -1215,7 +1274,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
       </ul>
     </nav>
     <div class="header-actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
       <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
   </div>
@@ -1437,7 +1496,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
 <style>
 .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
 .compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
-.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-titulo i{color:var(--accent,#166534)}
 .compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
 .comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
 .comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
@@ -1446,8 +1505,8 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
 .comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
 .comp-x:hover{border-color:var(--text,#0f172a)}
 .comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
-.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
-.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+.comp-copiar i{color:var(--secondary,#15803d)}.comp-copiar:hover{border-color:var(--secondary,#15803d)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#15803d),var(--accent,#166534));color:#fff;border-color:transparent}
 @media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
 </style>
 <section class="compartilhar" aria-label="Compartilhar esta página">
@@ -1501,7 +1560,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
       <a href="./series/">Séries</a><a href="./ia-sem-complicacao/">IA sem complicação</a><a href="./novidades/">Novidades</a><a href="./aulas/">Aulas</a><a href="./consultoria/">Consultoria</a><a href="#about">Sobre</a><a href="#contact">Contato</a>
       
     </div>
-    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:#93c5fd">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
     <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
   </div>
 </footer>
@@ -1528,15 +1587,21 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
   const root = document.documentElement;
   // tema (mesma chave das outras páginas)
   const tt = document.getElementById('themeToggle');
-  const icon = d => tt.innerHTML = '<i class="fas ' + (d ? 'fa-sun' : 'fa-moon') + '" aria-hidden="true"></i>';
-  let saved = 'light';
-  try { saved = localStorage.getItem('theme') || 'light'; } catch (e) {}
-  if (saved === 'dark') { root.setAttribute('data-theme', 'dark'); icon(true); }
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
   tt.addEventListener('click', () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
-    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-    icon(!dark);
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
   });
   // menu compacto
   const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');

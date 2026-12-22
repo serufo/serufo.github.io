@@ -73,6 +73,8 @@ function medir(doc, win) {
         f.style.width = w + 'px';
         await new Promise(res => { f.onload = res; f.srcdoc = h; setTimeout(res, 15000); });
         await espera(1200);
+        const sel = q.get('clique');
+        if (sel) { try { const alvo = f.contentDocument.querySelector(sel); if (alvo) { alvo.click(); await espera(2500); } else out.textContent += 'sem ' + sel + ' em ' + p + '\n'; } catch (e) {} }
         let m;
         try { m = medir(f.contentDocument, f.contentWindow); } catch (e) { out.textContent += 'ERRO medir ' + p + ' ' + e + '\n'; continue; }
         if (m.res.length || m.sw > m.W + 1) { ruins++; out.textContent += 'X ' + p + ' ' + w + ' ' + t + ' W=' + m.W + ' sw=' + m.sw + '\n   ' + m.res.slice(0, 6).join('\n   ') + '\n'; }

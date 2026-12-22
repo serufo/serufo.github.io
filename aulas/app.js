@@ -15,6 +15,11 @@ const SESSION_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutos
 let catalogFiles = [];
 let catalogLoaded = false;
 let loadSequence = 0;
+// Pastas que não aparecem no catálogo público do site (documentos pessoais).
+const PASTAS_OCULTAS = ['Certificados'];
+const visiveis = (files) => (files || []).filter(f => !PASTAS_OCULTAS.includes(f.pasta || 'Geral'));
+// Pasta a abrir já filtrada quando alguém clica num destaque.
+let pastaPendente = null;
 
 // ---------- Navegação SPA ----------
 function closeAllDropdowns() {
@@ -206,7 +211,7 @@ async function loadDriveCatalog(forceRefresh = false) {
   if (!forceRefresh) {
     const cached = readSessionCache(catalogUrl);
     if (cached) {
-      catalogFiles = cached.files;
+      catalogFiles = visiveis(cached.files);
       catalogLoaded = true;
       updateFolderFilter(catalogFiles);
       setStatus(`${catalogFiles.length} arquivo(s) carregado(s) do Google Drive.`);
@@ -233,7 +238,7 @@ async function loadDriveCatalog(forceRefresh = false) {
       throw new Error(data.error || 'O Apps Script retornou um erro ao ler a pasta do Drive.');
     }
 
-    const files = Array.isArray(data.files) ? data.files : [];
+    const files = visiveis(Array.isArray(data.files) ? data.files : []);
     catalogFiles = files;
     catalogLoaded = true;
     writeSessionCache(catalogUrl, data);
@@ -345,7 +350,22 @@ function updateFolderFilter(files) {
   select.innerHTML = '<option value="todos">Todas as pastas</option>' +
     pastas.map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}/</option>`).join('');
   if ([...select.options].some(o => o.value === current)) select.value = current;
+  if (pastaPendente && [...select.options].some(o => o.value === pastaPendente)) {
+    select.value = pastaPendente;
+    pastaPendente = null;
+  }
 }
+
+// Destaques que abrem o catálogo já filtrado por uma pasta
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-pasta]');
+  if (!link) return;
+  e.preventDefault();
+  pastaPendente = link.dataset.pasta;
+  if (catalogLoaded) { updateFolderFilter(catalogFiles); renderCatalog(); }
+  if (window.location.hash === '#outros') showPage('outros');
+  else window.location.hash = 'outros';
+});
 
 function renderCatalog() {
   const tree = document.getElementById('pdfTree');

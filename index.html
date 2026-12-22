@@ -1146,7 +1146,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .nowrap{white-space:nowrap}
 .nav-cta{background:linear-gradient(135deg,#2563eb,#6d28d9);color:#fff!important;border-radius:999px!important}
-@media (max-width:1100px){
+@media (max-width:1200px){
  nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
  nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
  .mobile-toggle{display:block}
@@ -1207,6 +1207,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
         <li><a href="./series/">Séries</a></li>
         <li><a href="./ia-sem-complicacao/">IA sem complicação</a></li>
         <li><a href="./novidades/">Novidades</a></li>
+        <li><a href="./aulas/">Aulas</a></li>
         <li><a href="./consultoria/">Consultoria</a></li>
         <li><a href="#about">Sobre</a></li>
         <li><a href="#contact">Contato</a></li>
@@ -1238,6 +1239,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
         <p class="hero-note" id="heroMsg">Um e-mail por semana com o que saiu nas séries. Grátis, cancele quando quiser.</p>
         <div class="hero-links">
           <a href="#grade"><i class="fas fa-calendar-day" aria-hidden="true"></i> Ver a grade de hoje</a>
+          <a href="./aulas/"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Aulas e materiais abertos</a>
           <a href="./consultoria/"><i class="fas fa-stethoscope" aria-hidden="true"></i> Consultoria para instituições de saúde</a>
         </div>
         
@@ -1285,6 +1287,31 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
     </form>
     <p class="hero-note" style="text-align:center">Ao se inscrever, você aceita receber o resumo semanal e avisos de cursos. Dá para cancelar a qualquer momento.</p>
     
+  </div>
+</section>
+
+<section id="aulas" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Aulas</span>
+      <h2>Aulas e materiais abertos</h2>
+      <p>Slides, guias e laboratórios das minhas aulas e palestras, livres para estudar e usar com a sua turma.</p>
+    </div>
+    <div class="aulas-grid">
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
+        <h3>IA na saúde</h3>
+        <p>Aulas e palestras na Faculdade de Medicina da UFMG: engenharia de contexto, IA na pesquisa e escrita científica.</p>
+        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver materiais</span></a></div>
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+        <h3>Informática em biomedicina</h3>
+        <p>Aulas de bioinformática sobre dados biomédicos, prontuário eletrônico, LIMS e segurança da informação.</p>
+        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver aulas</span></a></div>
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+        <h3>Disciplinas de computação</h3>
+        <p>Algoritmos e Estruturas de Dados, Sistemas Operacionais, jogos e aplicativos móveis.</p>
+        <a href="./aulas/" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver disciplinas</span></a></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a href="./aulas/#outros" style="color:var(--secondary);font-weight:600">Buscar em todos os materiais →</a> · <a href="https://docs.google.com/presentation/d/1KMbRroMaodx8yZXxzmvzq0lDean-ftfMzHFcvLkvJ-Q/edit?usp=sharing" target="_blank" rel="noopener" style="color:var(--secondary);font-weight:600">Apresentação de aula no Google Slides</a></p>
   </div>
 </section>
 
@@ -1376,24 +1403,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
   </div>
 </section>
 
-<section id="aulas" style="background:var(--bg)">
-  <div class="container">
-    <div class="section-header">
-      <span class="badge">Aulas</span>
-      <div><h2>Aulas e materiais</h2></div>
-    </div>
-    <div class="aulas-grid">
-      <div class="aula-card"><div class="aula-icon"><i class="fas fa-person-chalkboard" aria-hidden="true"></i></div>
-        <h3>Apresentação principal</h3><p>Slides da aula no Google Slides.</p>
-        <a href="https://docs.google.com/presentation/d/1KMbRroMaodx8yZXxzmvzq0lDean-ftfMzHFcvLkvJ-Q/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Abrir slides</span></a>
-        
-      </div>
-      <div class="aula-card"><div class="aula-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
-        <h3>Disciplinas ministradas</h3><p>Sistemas Operacionais · Aplicativos Móveis e Jogos · Algoritmos e Estruturas de Dados</p>
-        <a href="./aulas/" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Abrir aulas</span></a></div>
-    </div>
-    </div>
-</section>
+
 
 <section id="contact">
   <div class="container">
@@ -1488,7 +1498,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
   <div class="container footer-inner">
     <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
     <div class="footer-links">
-      <a href="./series/">Séries</a><a href="./ia-sem-complicacao/">IA sem complicação</a><a href="./novidades/">Novidades</a><a href="./consultoria/">Consultoria</a><a href="#about">Sobre</a><a href="#contact">Contato</a>
+      <a href="./series/">Séries</a><a href="./ia-sem-complicacao/">IA sem complicação</a><a href="./novidades/">Novidades</a><a href="./aulas/">Aulas</a><a href="./consultoria/">Consultoria</a><a href="#about">Sobre</a><a href="#contact">Contato</a>
       
     </div>
     <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:#93c5fd">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>

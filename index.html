@@ -26,21 +26,27 @@
     
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --primary: #0f172a;
             --primary-light: #1e293b;
-            --secondary: #3b82f6;
-            --secondary-hover: #2563eb;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
             --success: #10b981;
             --warning: #f59e0b;
             --danger: #ef4444;
             --text: #0f172a;
-            --text-muted: #64748b;
+            --text-muted: #475569;
             --bg: #f8fafc;
             --bg-card: #ffffff;
             --border: #e2e8f0;
@@ -52,6 +58,14 @@
         }
 
         [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
             --primary: #f1f5f9;
             --primary-light: #e2e8f0;
             --text: #f1f5f9;
@@ -206,7 +220,7 @@
         nav ul li a:hover,
         nav ul li a.active {
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.08);
+            background: rgba(var(--tint), 0.08);
         }
 
         .header-actions {
@@ -252,8 +266,8 @@
             align-items: center;
             padding-top: var(--header-height);
             background: 
-                radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
                 var(--bg);
             position: relative;
             overflow: hidden;
@@ -268,14 +282,14 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(var(--tint), 0.1);
             color: var(--secondary);
             font-size: 0.85rem;
             font-weight: 600;
             padding: 8px 18px;
             border-radius: 50px;
             margin-bottom: 24px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(var(--tint), 0.2);
         }
 
         .hero .badge i {
@@ -326,12 +340,12 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--secondary), var(--accent));
             color: white;
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.45);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
         }
 
         .btn-outline {
@@ -343,7 +357,7 @@
         .btn-outline:hover {
             border-color: var(--secondary);
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.05);
+            background: rgba(var(--tint), 0.05);
         }
 
         .hero-stats {
@@ -497,7 +511,7 @@
             font-size: 1.1rem;
         }
 
-        .skill-card.ai h3 i { background: rgba(139, 92, 246, 0.12); color: var(--accent); }
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
         .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
         .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
 
@@ -580,7 +594,7 @@
 
         .timeline-date {
             display: inline-block;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(var(--tint), 0.1);
             color: var(--secondary);
             font-size: 0.8rem;
             font-weight: 600;
@@ -780,7 +794,7 @@
             width: 64px;
             height: 64px;
             margin: 0 auto 20px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.12));
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
             border-radius: 16px;
             display: flex;
             align-items: center;
@@ -911,7 +925,7 @@
         .form-control:focus {
             outline: none;
             border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
         }
 
         textarea.form-control {
@@ -969,8 +983,8 @@
             font-weight: 600;
             font-family: inherit;
             color: var(--secondary);
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.25);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
             border-radius: 999px;
             cursor: pointer;
             transition: var(--transition);
@@ -1134,7 +1148,84 @@
         .animate {
             animation: fadeInUp 0.6s ease both;
         }
-    </style>
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
 <script>
@@ -1151,6 +1242,7 @@
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -1162,614 +1254,266 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zrwcjoa1un");
 </script>
-</head>
-<body>
-    <!-- ========== HEADER ========== -->
-    <header id="header">
-        <div class="container header-inner">
-            <a href="#home" class="logo">
-                <i class="fas fa-brain"></i>
-                <span>Serufo</span>
-            </a>
-
-            <nav id="nav" aria-label="Navegação principal">
-                <ul>
-                    <li><a href="#home" data-i18n="nav_home">Início</a></li>
-                    <li><a href="#about" data-i18n="nav_about">Sobre</a></li>
-                    <li><a href="#skills" data-i18n="nav_skills">Habilidades</a></li>
-                    <li><a href="#experience" data-i18n="nav_experience">Experiência</a></li>
-                    <li><a href="#education" data-i18n="nav_education">Formação</a></li>
-                    <li><a href="#projects" data-i18n="nav_projects">Projetos</a></li>
-                    <li><a href="#publications" data-i18n="nav_publications">Publicações</a></li>
-                    <li><a href="#aulas" data-i18n="nav_aulas">Aulas</a></li>
-                    <li><a href="./ia-sem-complicacao/">IA sem complicação</a></li>
-                    <li><a href="./series/">Séries</a></li>
-                    <li><a href="./novidades/">Novidades</a></li>
-                    <li><a href="./consultoria/">Consultoria</a></li>
-                    <li><a href="#contact" data-i18n="nav_contact">Contato</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-                <button type="button" class="lang-switch" id="langSwitch" title="Alternar idioma" aria-label="Alternar idioma">EN</button>
-                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ========== HERO ========== -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content animate">
-                <div class="badge">
-                    <i class="fas fa-circle" style="font-size:0.5rem"></i>
-                    <span data-i18n="hero_badge">Disponível para consultoria e pesquisa</span>
-                </div>
-                <h1 data-i18n="hero_title">José Carlos<br><span>Serufo Filho</span></h1>
-                <p class="subtitle" data-i18n="hero_subtitle">IA responsável e útil, sem complicação: séries diárias gratuitas, consultoria e aulas sobre IA na saúde e no trabalho, de quem é professor, pesquisador e desenvolvedor em Inteligência Artificial e Informática em Saúde.</p>
-                <div class="hero-btns">
-                    <a href="./consultoria/" class="btn btn-primary">
-                        <i class="fas fa-stethoscope" aria-hidden="true"></i>
-                        <span data-i18n="hero_btn_consultoria">Consultoria em IA para saúde</span>
-                    </a>
-                    <a href="./ia-sem-complicacao/" class="btn btn-outline">
-                        <i class="fas fa-play-circle" aria-hidden="true"></i>
-                        <span data-i18n="hero_btn_ia">IA sem complicação</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <h3>20+</h3>
-                        <p data-i18n="stat_years">Anos em tecnologia</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>PhD</h3>
-                        <p data-i18n="stat_phd">Doutorado UFMG</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>AI + Health</h3>
-                        <p data-i18n="stat_focus">Foco principal</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== HOJE NA GRADE ========== -->
-    <section id="grade" style="padding:56px 0">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="grade_badge">Todos os dias</span>
-                <h2 data-i18n="grade_title">Hoje na grade</h2>
-                <p data-i18n="grade_desc">Conteúdo gratuito sobre IA, em quatro horários — escolha o seu e volte amanhã.</p>
-            </div>
-            <div class="about-highlights">
-                <a class="highlight-card" href="./series/" style="text-decoration:none;color:inherit"><i class="fas fa-layer-group" aria-hidden="true"></i><h4>8h · Série principal</h4><p data-i18n="grade_8h">Carrossel diário de IA na saúde e tecnologia</p></a>
-                <a class="highlight-card" href="./series/engenharia-em-profundidade.html" style="text-decoration:none;color:inherit"><i class="fas fa-gears" aria-hidden="true"></i><h4>11h · Engenharia em profundidade</h4><p data-i18n="grade_11h">A série técnica, para quem constrói</p></a>
-                <a class="highlight-card" href="./series/novos-cargos-da-ia.html" style="text-decoration:none;color:inherit"><i class="fas fa-briefcase" aria-hidden="true"></i><h4>14h · Novos cargos da IA</h4><p data-i18n="grade_14h">As profissões que a IA está criando</p></a>
-                <a class="highlight-card" href="./ia-sem-complicacao/" style="text-decoration:none;color:inherit"><i class="fas fa-play-circle" aria-hidden="true"></i><h4>19h · IA sem complicação</h4><p data-i18n="grade_19h">Vídeo curto para usar IA no trabalho</p></a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
-    <section id="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="about_badge">Sobre Mim</span>
-                <h2 data-i18n="about_title">Trajetória e Expertise</h2>
-                <p data-i18n="about_desc">Unindo Ciência da Computação, Medicina Tropical e Inteligência Artificial para resolver problemas reais em saúde.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ilustração de tecnologia e informática aplicada à saúde">
-                </div>
-                <div class="about-text">
-                    <h3 data-i18n="about_heading">Professor e Pesquisador em IA aplicada à Saúde</h3>
-                    <p data-i18n="about_p1">Possuo graduação em Ciência da Computação pela Universidade Federal de Minas Gerais (UFMG, 2010), mestrado em Infectologia e Medicina Tropical pela UFMG (2013–2014), doutorado na mesma área pela UFMG (2015–2019) e especialização em Informática em Saúde pela Universidade Federal de São Paulo (UNIFESP, 2015–2017).</p>
-                    <p data-i18n="about_p2">Minha trajetória combina expertise técnica em análise de dados, infraestrutura e sistemas com aplicações práticas em gestão hospitalar e sistemas de saúde. Atualmente dedico-me ao desenvolvimento de soluções de Inteligência Artificial, com foco em predição de desfechos clínicos, modelagem preditiva e produtos de dados escaláveis.</p>
-                    <div class="about-highlights">
-                        <div class="highlight-card">
-                            <i class="fas fa-hospital"></i>
-                            <h4 data-i18n="highlight1_title">Gestão Hospitalar</h4>
-                            <p data-i18n="highlight1_desc">Sistemas e indicadores de saúde</p>
-                        </div>
-                        <div class="highlight-card">
-                            <i class="fas fa-brain"></i>
-                            <h4 data-i18n="highlight2_title">Inteligência Artificial</h4>
-                            <p data-i18n="highlight2_desc">ML, Deep Learning e NLP</p>
-                        </div>
-                        <div class="highlight-card">
-                            <i class="fas fa-chart-line"></i>
-                            <h4 data-i18n="highlight3_title">Produtos de Dados</h4>
-                            <p data-i18n="highlight3_desc">BI, analytics e predição</p>
-                        </div>
-                        <div class="highlight-card">
-                            <i class="fas fa-graduation-cap"></i>
-                            <h4 data-i18n="highlight4_title">Docência</h4>
-                            <p data-i18n="highlight4_desc">Formação de profissionais</p>
-                        </div>
-                    </div>
-                    <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="btn btn-primary">
-                        <i class="fas fa-external-link-alt"></i>
-                        <span data-i18n="about_btn_lattes">Ver Currículo Lattes</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== SKILLS ========== -->
-    <section id="skills" style="background: var(--bg);">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="skills_badge">Habilidades</span>
-                <h2 data-i18n="skills_title">Competências Técnicas</h2>
-                <p data-i18n="skills_desc">Ferramentas e tecnologias que utilizo no dia a dia para criar soluções de alto impacto.</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card ai">
-                    <h3><i class="fas fa-robot"></i> <span data-i18n="skill_ai">Inteligência Artificial</span></h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Machine Learning</span>
-                        <span class="skill-tag">Deep Learning</span>
-                        <span class="skill-tag">NLP</span>
-                        <span class="skill-tag" data-i18n="skill_cv">Visão Computacional</span>
-                        <span class="skill-tag" data-i18n="skill_nn">Redes Neurais</span>
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">PyTorch</span>
-                        <span class="skill-tag">Scikit-learn</span>
-                        <span class="skill-tag">Keras</span>
-                        <span class="skill-tag">OpenCV</span>
-                    </div>
-                </div>
-                <div class="skill-card dev">
-                    <h3><i class="fas fa-code"></i> <span data-i18n="skill_dev">Desenvolvimento</span></h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">HTML/CSS</span>
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">APIs REST</span>
-                    </div>
-                </div>
-                <div class="skill-card data">
-                    <h3><i class="fas fa-database"></i> <span data-i18n="skill_data">Dados & Análise</span></h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag" data-i18n="skill_da">Análise de Dados</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Pandas</span>
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">Matplotlib</span>
-                        <span class="skill-tag">Seaborn</span>
-                        <span class="skill-tag">Power BI</span>
-                        <span class="skill-tag">Tableau</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">PostgreSQL</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== EXPERIENCE ========== -->
-    <section id="experience">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="exp_badge">Experiência</span>
-                <h2 data-i18n="exp_title">Experiência Profissional</h2>
-                <p data-i18n="exp_desc">Trajetória construída na interseção entre tecnologia, saúde e gestão.</p>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date" data-i18n="exp0_date">2020 – hoje</span>
-                        <h3 data-i18n="exp0_title">Atuação atual: tecnologia, dados e IA em saúde</h3>
-                        <div class="org" data-i18n="exp0_org">Liderança executiva de tecnologia (CTO) · produtos de dados · consultoria e docência</div>
-                        <p data-i18n="exp0_desc">Desde 2020, atuo na intersecção entre Ciência da Computação, gestão de produtos de dados e inovação em saúde: liderança executiva de tecnologia, arquiteturas analíticas e de BI, modelagem preditiva e produtos de dados escaláveis para eficiência operacional e gestão de indicadores complexos — com governança, segurança e alta disponibilidade. É dessa prática, somada à pesquisa, que nascem as séries diárias e a consultoria em IA para saúde.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2017 – 2020</span>
-                        <h3 data-i18n="exp1_title">Professor</h3>
-                        <div class="org">Faculdade de Ciências Sociais Aplicadas de Belo Horizonte</div>
-                        <p data-i18n="exp1_desc">Ministrei disciplinas de Sistemas Operacionais, Desenvolvimento de Aplicativos Móveis e Jogos, Algoritmos e Estruturas de Dados.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2010 – 2012</span>
-                        <h3 data-i18n="exp2_title">Consultor</h3>
-                        <div class="org">IAG SAÚDE – Instituto de Acreditação Gestão Desenvolvimento de Software</div>
-                        <p data-i18n="exp2_desc">Desenvolvimento e avaliação de diretivas de segurança segundo normas da SBIS. Desenvolvimento de ferramenta de BI utilizando Pentaho.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2009 – 2011</span>
-                        <h3 data-i18n="exp3_title">Gerente de Tecnologia</h3>
-                        <div class="org">Santa Clara Construção e Incorporação Ltda</div>
-                        <p data-i18n="exp3_desc">Desenvolvimento de ferramentas gerenciais e técnicas. Atuação também como gerente administrativo-financeiro.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2007 – 2008</span>
-                        <h3 data-i18n="exp4_title">Diretor Presidente</h3>
-                        <div class="org">Incubadora de Empresas Tecnológicas da UFMG</div>
-                        <p data-i18n="exp4_desc">Incubação de empresa de desenvolvimento de sistemas de gerenciamento de recursos computacionais.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2003 – 2007</span>
-                        <h3 data-i18n="exp5_title">Presidente</h3>
-                        <div class="org">UFMG Informática Junior</div>
-                        <p data-i18n="exp5_desc">Estudo e implementação de metodologias de desenvolvimento de software, gerenciamento de projetos e engenharia de software.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== EDUCATION ========== -->
-    <section id="education" style="background: var(--bg);">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="edu_badge">Formação</span>
-                <h2 data-i18n="edu_title">Formação Acadêmica</h2>
-                <p data-i18n="edu_desc">Base sólida em Ciência da Computação e Medicina Tropical.</p>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2015 – 2017</span>
-                        <h3 data-i18n="edu1_title">Especialização em Informática em Saúde</h3>
-                        <div class="org">Universidade Federal de São Paulo (UNIFESP)</div>
-                        <p data-i18n="edu1_desc">Formação complementar voltada à aplicação de tecnologias da informação em contextos de saúde.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2013 – 2019</span>
-                        <h3 data-i18n="edu2_title">Mestrado e Doutorado em Infectologia e Medicina Tropical</h3>
-                        <div class="org">Universidade Federal de Minas Gerais (UFMG)</div>
-                        <p data-i18n="edu2_desc">Mestrado (2013–2014) e doutorado (2015–2019): pesquisa na interseção entre tecnologia da informação e medicina, com foco em sistemas de saúde e análise de dados clínicos.</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2003 – 2010</span>
-                        <h3 data-i18n="edu3_title">Bacharelado em Ciência da Computação</h3>
-                        <div class="org">Universidade Federal de Minas Gerais (UFMG)</div>
-                        <p data-i18n="edu3_desc">Formação completa em computação, algoritmos, sistemas e engenharia de software.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== PROJECTS ========== -->
-    <section id="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="proj_badge">Projetos</span>
-                <h2 data-i18n="proj_title">Projetos em Destaque</h2>
-                <p data-i18n="proj_desc">Soluções práticas que unem tecnologia e impacto em saúde e educação.</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sistema de Gestão Hospitalar">
-                    </div>
-                    <div class="project-body">
-                        <h3 data-i18n="proj1_title">Sistema de Gestão Hospitalar</h3>
-                        <p data-i18n="proj1_desc">Sistema completo para gestão de hospitais, incluindo prontuário eletrônico, agendamento e controle de leitos.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">Django</span>
-                            <span class="project-tag">PostgreSQL</span>
-                            <span class="project-tag">React</span>
-                        </div>
-                        <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="project-link">
-                            <span data-i18n="proj_link">Saiba mais</span> <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Análise de Dados em Saúde">
-                    </div>
-                    <div class="project-body">
-                        <h3 data-i18n="proj2_title">Análise de Dados em Saúde (DRG)</h3>
-                        <p data-i18n="proj2_desc">Ferramenta de análise de produtividade hospitalar utilizando a metodologia Diagnosis Related Groups (DRG).</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">Pandas</span>
-                            <span class="project-tag">Machine Learning</span>
-                            <span class="project-tag">Power BI</span>
-                        </div>
-                        <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="project-link">
-                            <span data-i18n="proj_link">Saiba mais</span> <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sistema de Recomendação">
-                    </div>
-                    <div class="project-body">
-                        <h3 data-i18n="proj3_title">Sistema de Recomendação Educacional</h3>
-                        <p data-i18n="proj3_desc">Sistema de recomendação baseado em machine learning para personalização de conteúdo em plataformas educacionais.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">TensorFlow</span>
-                            <span class="project-tag">NLP</span>
-                            <span class="project-tag">APIs</span>
-                        </div>
-                        <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="project-link">
-                            <span data-i18n="proj_link">Saiba mais</span> <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== PUBLICATIONS ========== -->
-    <section id="publications" style="background: var(--bg);">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="pub_badge">Publicações</span>
-                <h2 data-i18n="pub_title">Publicações Selecionadas</h2>
-                <p data-i18n="pub_desc">Contribuições científicas recentes em bancos de dados e informática em saúde.</p>
-            </div>
-            <div class="pub-list">
-                <div class="pub-item">
-                    <div class="pub-year">2025</div>
-                    <div class="pub-content">
-                        <h3>Avaliando as Limitações e Potenciais do Algoritmo k-Vizinhos Mais Próximos (kNN) na Imputação de Dados Clínicos</h3>
-                        <div class="venue">40th Brazilian Symposium on Databases (SBBD)</div>
-                        <p data-i18n="pub1_desc">Estudo sobre o uso de kNN para imputação de dados clínicos ausentes, avaliando limitações e potenciais da técnica.</p>
-                    </div>
-                </div>
-                <div class="pub-item">
-                    <div class="pub-year">2021</div>
-                    <div class="pub-content">
-                        <h3>A System for Structuring, Storage and Georeferenciation of Dengue Vector Surveillance Data</h3>
-                        <div class="venue">MEDINFO 2021 – One World, One Health</div>
-                        <p data-i18n="pub2_desc">Sistema para estruturação, armazenamento e georreferenciamento de dados de vigilância de vetores da dengue.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== AULAS ========== -->
-    <section id="aulas">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="aulas_badge">Aulas</span>
-                <h2 data-i18n="aulas_title">Materiais e Aulas</h2>
-                <p data-i18n="aulas_desc">Conteúdos e apresentações disponíveis para consulta e estudo.</p>
-            </div>
-            <div class="aulas-grid">
-                <div class="aula-card">
-                    <div class="aula-icon">
-                        <i class="fas fa-person-chalkboard" aria-hidden="true"></i>
-                    </div>
-                    <h3 data-i18n="aula1_title">Apresentação Principal</h3>
-                    <p data-i18n="aula1_desc">Material de aula disponível no Google Slides. Clique para acessar e navegar pelo conteúdo.</p>
-                    <a href="https://docs.google.com/presentation/d/1KMbRroMaodx8yZXxzmvzq0lDean-ftfMzHFcvLkvJ-Q/edit?usp=sharing" 
-                       target="_blank" rel="noopener" class="btn btn-primary">
-                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                        <span data-i18n="aula1_btn">Abrir Apresentação</span>
-                    </a>
-                </div>
-                <div class="aula-card">
-                    <div class="aula-icon">
-                        <i class="fas fa-laptop-code" aria-hidden="true"></i>
-                    </div>
-                    <h3 data-i18n="aula2_title">Disciplinas Ministradas</h3>
-                    <p data-i18n="aula2_desc">Sistemas Operacionais · Desenvolvimento de Aplicativos Móveis e Jogos · Algoritmos e Estruturas de Dados</p>
-                    <a href="./aulas/" class="btn btn-primary">
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        <span data-i18n="aula2_btn">Abrir Aulas</span>
-                    </a>
-                </div>
-                <div class="aula-card">
-                    <div class="aula-icon">
-                        <i class="fas fa-book-open" aria-hidden="true"></i>
-                    </div>
-                    <h3 data-i18n="aula3_title">Áreas de Ensino</h3>
-                    <p data-i18n="aula3_desc">Ciência da Computação · Informática em Saúde · Análise de Dados · Inteligência Artificial aplicada</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" style="background: var(--bg);">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge" data-i18n="contact_badge">Contato</span>
-                <h2 data-i18n="contact_title">Vamos Conversar</h2>
-                <p data-i18n="contact_desc">Interessado em consultoria, pesquisa ou colaboração? Envie uma mensagem.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
-                        <div class="contact-details">
-                            <h4 data-i18n="contact_email">Email</h4>
-                            <div class="email-row">
-                                <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>
-                                <button type="button" class="copy-email-inline" data-copy-email aria-label="Copiar e-mail serufo@ufmg.br">
-                                    <i class="far fa-copy" aria-hidden="true"></i>
-                                    <span data-i18n="copy_short">Copiar</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
-                        <div class="contact-details">
-                            <h4 data-i18n="contact_location">Localização</h4>
-                            <p>Belo Horizonte – MG</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div>
-                        <div class="contact-details">
-                            <h4 data-i18n="contact_consultoria">Consultoria</h4>
-                            <p><a href="./consultoria/" data-i18n="contact_consultoria_link">Agendar conversa inicial</a></p>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="social-link" title="Currículo Lattes" aria-label="Currículo Lattes">
-                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://github.com/serufo" target="_blank" rel="noopener" class="social-link" title="GitHub" aria-label="GitHub">
-                            <i class="fab fa-github" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener" class="social-link" title="ORCID" aria-label="ORCID">
-                            <i class="fab fa-orcid" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.instagram.com/serufo/" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram" aria-label="Instagram de Serufo">
-                            <i class="fab fa-instagram" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn" aria-label="LinkedIn de Serufo">
-                            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@serufoia" target="_blank" rel="noopener noreferrer" class="social-link" title="YouTube" aria-label="YouTube Serufo — IA sem complicação">
-                            <i class="fab fa-youtube" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.tiktok.com/@serufo.ia" target="_blank" rel="noopener noreferrer" class="social-link" title="TikTok" aria-label="TikTok de Serufo">
-                            <i class="fab fa-tiktok" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://www.threads.net/@serufo" target="_blank" rel="noopener noreferrer" class="social-link" title="Threads" aria-label="Threads de Serufo">
-                            <i class="fab fa-threads" aria-hidden="true"></i>
-                        </a>
-                        <a href="https://x.com/serufoia" target="_blank" rel="noopener noreferrer" class="social-link" title="X" aria-label="X de Serufo">
-                            <i class="fab fa-x-twitter" aria-hidden="true"></i>
-                        </a>
-                        <a href="mailto:serufo@ufmg.br" class="social-link" title="Email" aria-label="Enviar e-mail para serufo@ufmg.br">
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="contact-form">
-                    <form id="contactForm" action="mailto:serufo@ufmg.br?subject=Contato%20pelo%20site" method="post" enctype="text/plain">
-                        <div class="form-group">
-                            <label for="name" data-i18n="form_name">Seu Nome</label>
-                            <input type="text" id="name" name="name" class="form-control" required placeholder="Nome completo">
-                        </div>
-                        <div class="form-group">
-                            <label for="email" data-i18n="form_email">Seu Email</label>
-                            <input type="email" id="email" name="email" class="form-control" required placeholder="seu@email.com">
-                        </div>
-                        <div class="form-group">
-                            <label for="subject" data-i18n="form_subject">Assunto</label>
-                            <input type="text" id="subject" name="subject" class="form-control" required placeholder="Assunto da mensagem">
-                        </div>
-                        <div class="form-group">
-                            <label for="message" data-i18n="form_message">Mensagem</label>
-                            <textarea id="message" name="message" class="form-control" required placeholder="Escreva sua mensagem aqui..."></textarea>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                                <span data-i18n="form_submit">Enviar por Email</span>
-                            </button>
-                            <button type="button" class="btn btn-outline" data-copy-email>
-                                <i class="far fa-copy" aria-hidden="true"></i>
-                                <span data-i18n="copy_email">Copiar serufo@ufmg.br</span>
-                            </button>
-                        </div>
-                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="captura" style="padding:56px 0">
-        <div class="container">
-            <div class="section-header">
-                <span class="badge">Resumo semanal</span>
-                <h2>Receba as séries no seu e-mail</h2>
-                <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
-            </div>
-            <div style="max-width:640px;margin:0 auto">
-<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
-     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
-     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
-     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
-<style>
-.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
-.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
-.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
-.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
-.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
-.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
-.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/">
+<style id="i18n-css">
+details.lang-switch{position:relative;display:inline-block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;white-space:nowrap;height:40px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<form class="captura-form" data-captura data-origem="home" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
-  <div class="captura-campos">
-    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
-    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
-    <button type="submit">Quero receber</button>
-  </div>
-  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
-  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
-  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
-</form>
-<script>
-(function(){
-  document.querySelectorAll('form[data-captura]').forEach(function(f){
-    if(f.dataset.ligado) return; f.dataset.ligado='1';
-    f.addEventListener('submit',function(e){
-      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
-      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
-      e.preventDefault();
-      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
-      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
-    });
-  });
-})();
-</script>
-            </div>
-        </div>
-    </section>
+<!--i18n:fim--></head>
+<body>
 
-    <div class="container">
+
+<header id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="./series/">Séries</a></li>
+        <li><a href="./ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="./novidades/">Novidades</a></li>
+        <li><a href="./aulas/">Aulas</a></li>
+        <li><a href="./consultoria/">Consultoria</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#contact">Contato</a></li>
+        <li><a href="#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <p class="eyebrow">José Carlos Serufo Filho · professor e pesquisador em IA e Informática em Saúde, doutor pela UFMG</p>
+        <h1>IA responsável na saúde e no trabalho, <span>sem complicação</span></h1>
+        <p class="subtitle">Séries diárias gratuitas, guias práticos e consultoria para quem quer usar IA com segurança e método.</p>
+        
+      </div>
+      <div>
+        <form class="hero-form" data-captura data-origem="home-topo" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+          <label class="nowrap" for="heroEmail" style="position:absolute;left:-9999px">Seu e-mail</label>
+          <input id="heroEmail" name="email" type="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
+          <button type="submit">Quero o resumo semanal</button>
+        </form>
+        <p class="hero-note" id="heroMsg">Um e-mail por semana com o que saiu nas séries. Grátis, cancele quando quiser.</p>
+        <div class="hero-links">
+          <a href="#grade"><i class="fas fa-calendar-day" aria-hidden="true"></i> Ver a grade de hoje</a>
+          <a href="./aulas/"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> Aulas e materiais abertos</a>
+          <a href="./consultoria/"><i class="fas fa-stethoscope" aria-hidden="true"></i> Consultoria para instituições de saúde</a>
+        </div>
+        
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><h3>20+</h3><p>anos em tecnologia</p></div>
+        <div class="stat-item"><h3>PhD</h3><p>doutorado UFMG</p></div>
+        <div class="stat-item"><h3>IESS</h3><p>e Acredita Minas: prêmios</p></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grade" style="padding:56px 0">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Todos os dias</span>
+      <h2>Hoje na grade</h2>
+      <div><p>Conteúdo gratuito sobre IA em seis horários. Escolha o seu.</p></div>
+    </div>
+    <div class="grade-6">
+      <a class="highlight-card" href="./series/"><i class="fas fa-layer-group" aria-hidden="true"></i><h4>8h · Série principal</h4><p>Carrossel de IA na saúde e tecnologia</p></a>
+      <a class="highlight-card" href="./series/engenharia-em-profundidade.html"><i class="fas fa-gears" aria-hidden="true"></i><h4>11h · Técnica</h4><p>Engenharia em profundidade, para quem constrói</p></a>
+      <a class="highlight-card" href="./series/"><i class="fas fa-building" aria-hidden="true"></i><h4>12h30 · Empresarial</h4><p>IA nas empresas</p></a>
+      <a class="highlight-card" href="./series/novos-cargos-da-ia.html"><i class="fas fa-briefcase" aria-hidden="true"></i><h4>14h · Carreira</h4><p>Novos cargos da IA</p></a>
+      <a class="highlight-card" href="./series/antes-de-assinar.html"><i class="fas fa-hospital" aria-hidden="true"></i><h4>17h · Saúde e gestão</h4><p>Antes de assinar: IA na clínica com checklist</p></a>
+      <a class="highlight-card" href="./ia-sem-complicacao/"><i class="fas fa-play-circle" aria-hidden="true"></i><h4>19h · IA sem complicação</h4><p>Vídeo curto para usar IA no trabalho</p></a>
+      <div style="grid-column:1/-1"></div>
+    </div>
+  </div>
+</section>
+
+<section id="captura" style="padding:56px 0;background:var(--bg-card)">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:24px">
+      <span class="badge">Resumo semanal</span>
+      <h2>Receba o resumo semanal no seu <span class="nowrap">e‑mail</span></h2>
+      <p>Toda semana: o que saiu nas séries, o material de apoio e o aviso de turmas e cursos. Sem spam.</p>
+    </div>
+    <form class="hero-form" style="margin:0 auto 10px" data-captura data-origem="home" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+      <input type="text" name="nome" placeholder="Seu nome (opcional)" aria-label="Seu nome (opcional)" autocomplete="name">
+      <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" autocomplete="email" required>
+      <button type="submit">Quero receber</button>
+    </form>
+    <p class="hero-note" style="text-align:center">Ao se inscrever, você aceita receber o resumo semanal e avisos de cursos. Dá para cancelar a qualquer momento.</p>
+    
+  </div>
+</section>
+
+<section id="aulas" style="background:var(--bg)">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Aulas</span>
+      <h2>Aulas e materiais abertos</h2>
+      <p>Slides, guias e laboratórios das minhas aulas e palestras, livres para estudar e usar com a sua turma.</p>
+    </div>
+    <div class="aulas-grid">
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
+        <h3>IA na saúde</h3>
+        <p>Aulas e palestras na Faculdade de Medicina da UFMG: engenharia de contexto, IA na pesquisa e escrita científica.</p>
+        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver materiais</span></a></div>
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+        <h3>Informática em biomedicina</h3>
+        <p>Aulas de bioinformática sobre dados biomédicos, prontuário eletrônico, LIMS e segurança da informação.</p>
+        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver aulas</span></a></div>
+      <div class="aula-card"><div class="aula-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+        <h3>Disciplinas de computação</h3>
+        <p>Arquivo das disciplinas de 2017 a 2020: algoritmos, sistemas operacionais, jogos e aplicativos móveis.</p>
+        <a href="./aulas/" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver disciplinas</span></a></div>
+    </div>
+    <p style="text-align:center;margin-top:24px"><a href="./aulas/#outros" style="color:var(--secondary);font-weight:600">Buscar em todos os materiais →</a> · <a href="./aulas/#certificados" style="color:var(--secondary);font-weight:600">Certificados →</a></p>
+  </div>
+</section>
+
+<section id="about">
+  <span id="skills"></span>
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Sobre</span>
+      <div><h2>Quem é Serufo</h2></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ilustração de tecnologia e informática aplicada à saúde"></div>
+      <div class="about-text">
+        <div>
+          <h3>Professor e pesquisador em IA aplicada à saúde</h3>
+          <p>Sou formado em Ciência da Computação pela UFMG, com mestrado e doutorado em Infectologia e Medicina Tropical pela UFMG e especialização em Informática em Saúde pela UNIFESP.</p>
+          <p>Minha trajetória une análise de dados, sistemas e gestão hospitalar. Fui diretor de tecnologia (CTO) e hoje me dedico a IA para predição de desfechos clínicos e produtos de dados. É dessa prática, somada à pesquisa, que nascem as séries e a consultoria.</p>
+          
+        </div>
+        <ul class="compact-list">
+          <li><b>Ferramentas do dia a dia:</b> Python, SQL, PyTorch, TensorFlow, scikit-learn, Power BI</li>
+          <li><b>Áreas:</b> IA e aprendizado de máquina, produtos de dados, gestão hospitalar, docência</li>
+          
+        </ul>
+        <a href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Ver currículo Lattes</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--bg)">
+  <span id="education"></span>
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Trajetória</span>
+      <div><h2>Experiência e formação</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content">
+        <span class="timeline-date">2020 – hoje</span>
+        <h3>Tecnologia, dados e IA em saúde</h3>
+        <div class="org">Diretor de tecnologia (CTO) · produtos de dados · consultoria e docência</div>
+        <p>Lidero arquitetura analítica e de BI, modelos preditivos e produtos de dados para a gestão em saúde, com governança e segurança.</p>
+        
+      </div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content">
+        <span class="timeline-date">2017 – 2020</span><h3>Professor</h3>
+        <div class="org">Faculdade de Ciências Sociais Aplicadas de Belo Horizonte</div>
+        <p>Sistemas Operacionais, Desenvolvimento de Aplicativos Móveis e Jogos, Algoritmos e Estruturas de Dados.</p>
+      </div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content">
+        <span class="timeline-date">2003 – 2019</span><h3>Formação</h3>
+        <ul class="compact-list" style="margin:6px 0 0">
+          <li>Mestrado e doutorado em Infectologia e Medicina Tropical, UFMG (2013–2019)</li>
+          <li>Especialização em Informática em Saúde, UNIFESP (2015–2017)</li>
+          <li>Bacharelado em Ciência da Computação, UFMG (2003–2010)</li>
+        </ul>
+      </div></div>
+    </div>
+    <details class="antigas">
+      <summary>Ver trajetória anterior (2003 – 2012)</summary>
+      <ul class="compact-list">
+        <li><b>2010 – 2012 · Consultor</b>, IAG Saúde: diretivas de segurança segundo normas da SBIS e ferramenta de BI com Pentaho.</li>
+        <li><b>2009 – 2011 · Gerente de tecnologia</b>, Santa Clara Construção e Incorporação.</li>
+        <li><b>2007 – 2008 · Diretor-presidente</b>, Incubadora de Empresas Tecnológicas da UFMG.</li>
+        <li><b>2003 – 2007 · Presidente</b>, UFMG Informática Júnior.</li>
+      </ul>
+      
+    </details>
+  </div>
+</section>
+
+<section id="publications">
+  <span id="projects"></span>
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Publicações</span>
+      <div><h2>Publicações selecionadas</h2></div>
+    </div>
+    <div class="pub-list">
+      <div class="pub-item"><div class="pub-year">2025</div><div class="pub-content">
+        <h3>Avaliando as Limitações e Potenciais do Algoritmo k-Vizinhos Mais Próximos (kNN) na Imputação de Dados Clínicos</h3>
+        <div class="venue">40th Brazilian Symposium on Databases (SBBD)</div></div></div>
+      <div class="pub-item"><div class="pub-year">2021</div><div class="pub-content">
+        <h3>A System for Structuring, Storage and Georeferenciation of Dengue Vector Surveillance Data</h3>
+        <div class="venue">MEDINFO 2021 – One World, One Health</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:20px"><a href="https://orcid.org/0000-0002-5758-687X" style="color:var(--secondary);font-weight:600">Ver todas as publicações no ORCID →</a></div>
+  </div>
+</section>
+
+
+
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Contato</span>
+      <h2>Vamos conversar</h2>
+      <p>Consultoria, pesquisa ou colaboração: escreva para mim.</p>
+    </div>
+    <div class="contact-info" style="max-width:640px;margin:0 auto">
+      <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div><div class="contact-details"><h4>E-mail</h4><div class="email-row"><a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> <button type="button" class="copy-email-inline" data-copy-email aria-label="Copiar e-mail serufo@ufmg.br"><i class="far fa-copy" aria-hidden="true"></i> <span>Copiar</span></button></div></div></div>
+      <div class="contact-item"><div class="contact-icon"><i class="fas fa-calendar-check" aria-hidden="true"></i></div><div class="contact-details"><h4>Consultoria</h4><p><a href="./consultoria/">Pedir uma conversa inicial gratuita</a></p></div></div>
+      <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div><div class="contact-details"><h4>Localização</h4><p>Belo Horizonte – MG, atendimento remoto em todo o Brasil</p></div></div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/serufo/" class="social-link" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.youtube.com/@serufoia" class="social-link" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+        <a href="https://www.threads.net/@serufo" class="social-link" aria-label="Threads"><i class="fab fa-threads" aria-hidden="true"></i></a>
+        <a href="https://x.com/serufoia" class="social-link" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+        <a href="https://www.tiktok.com/@serufo.ia" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+        <a href="http://lattes.cnpq.br/6493186083666611" class="social-link" aria-label="Lattes"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+        <a href="https://orcid.org/0000-0002-5758-687X" class="social-link" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+        <a href="https://github.com/serufo" class="social-link" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<div class="container">
 <!-- Compartilhar -->
 <style>
 .compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
 .compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
-.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-titulo i{color:var(--accent,#166534)}
 .compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
 .comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
 .comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
@@ -1778,8 +1522,8 @@
 .comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
 .comp-x:hover{border-color:var(--text,#0f172a)}
 .comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
-.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
-.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+.comp-copiar i{color:var(--secondary,#15803d)}.comp-copiar:hover{border-color:var(--secondary,#15803d)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#15803d),var(--accent,#166534));color:#fff;border-color:transparent}
 @media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
 </style>
 <section class="compartilhar" aria-label="Compartilhar esta página">
@@ -1825,468 +1569,90 @@
 </script>
     </div>
 
-    <!-- ========== FOOTER ========== -->
-    <footer>
-        <div class="container footer-inner">
-            <div class="footer-logo">
-                <i class="fas fa-brain" aria-hidden="true"></i>
-                <span>Serufo</span>
-            </div>
-            <div class="footer-links">
-                <a href="#home" data-i18n="nav_home">Início</a>
-                <a href="#about" data-i18n="nav_about">Sobre</a>
-                <a href="#skills" data-i18n="nav_skills">Habilidades</a>
-                <a href="#experience" data-i18n="nav_experience">Experiência</a>
-                <a href="#education" data-i18n="nav_education">Formação</a>
-                <a href="#projects" data-i18n="nav_projects">Projetos</a>
-                <a href="#publications" data-i18n="nav_publications">Publicações</a>
-                <a href="#aulas" data-i18n="nav_aulas">Aulas</a>
-                <a href="./ia-sem-complicacao/">IA sem complicação</a>
-                <a href="./series/">Séries</a>
-                <a href="./consultoria/">Consultoria</a>
-                <a href="#contact" data-i18n="nav_contact">Contato</a>
-            </div>
-            <div class="copyright">
-                <p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color: #93c5fd;">serufo@ufmg.br</a>. <span data-i18n="footer_rights">Todos os direitos reservados.</span></p>
-            </div>
-        </div>
-    <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+    
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="./series/">Séries</a><a href="./ia-sem-complicacao/">IA sem complicação</a><a href="./novidades/">Novidades</a><a href="./aulas/">Aulas</a><a href="./consultoria/">Consultoria</a><a href="#about">Sobre</a><a href="#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
 </footer>
 
-    <script>
-        const CONTACT_EMAIL = 'serufo@ufmg.br';
 
-        // ========== TRANSLATIONS ==========
-        const translations = {
-            pt: {
-                page_title: "Serufo | IA responsável e útil, sem complicação",
-                nav_home: "Início",
-                nav_about: "Sobre",
-                nav_skills: "Habilidades",
-                nav_experience: "Experiência",
-                nav_education: "Formação",
-                nav_projects: "Projetos",
-                nav_publications: "Publicações",
-                nav_aulas: "Aulas",
-                nav_contact: "Contato",
-                hero_badge: "Disponível para consultoria e pesquisa",
-                hero_title: "José Carlos<br><span>Serufo Filho</span>",
-                hero_subtitle: "IA responsável e útil, sem complicação: séries diárias gratuitas, consultoria e aulas sobre IA na saúde e no trabalho, de quem é professor, pesquisador e desenvolvedor em Inteligência Artificial e Informática em Saúde.",
-                hero_btn_consultoria: "Consultoria em IA para saúde",
-                hero_btn_ia: "IA sem complicação",
-                grade_badge: "Todos os dias", grade_title: "Hoje na grade", grade_desc: "Conteúdo gratuito sobre IA, em quatro horários — escolha o seu e volte amanhã.", grade_8h: "Carrossel diário de IA na saúde e tecnologia", grade_11h: "A série técnica, para quem constrói", grade_14h: "As profissões que a IA está criando", grade_19h: "Vídeo curto para usar IA no trabalho",
-                stat_years: "Anos em tecnologia",
-                stat_phd: "Doutorado UFMG",
-                stat_focus: "Foco principal",
-                about_badge: "Sobre Mim",
-                about_title: "Trajetória e Expertise",
-                about_desc: "Unindo Ciência da Computação, Medicina Tropical e Inteligência Artificial para resolver problemas reais em saúde.",
-                about_heading: "Professor e Pesquisador em IA aplicada à Saúde",
-                about_p1: "Possuo graduação em Ciência da Computação pela Universidade Federal de Minas Gerais (UFMG, 2010), mestrado em Infectologia e Medicina Tropical pela UFMG (2013–2014), doutorado na mesma área pela UFMG (2015–2019) e especialização em Informática em Saúde pela Universidade Federal de São Paulo (UNIFESP, 2015–2017).",
-                about_p2: "Minha trajetória combina expertise técnica em análise de dados, infraestrutura e sistemas com aplicações práticas em gestão hospitalar e sistemas de saúde. Atualmente dedico-me ao desenvolvimento de soluções de Inteligência Artificial, com foco em predição de desfechos clínicos, modelagem preditiva e produtos de dados escaláveis.",
-                highlight1_title: "Gestão Hospitalar",
-                highlight1_desc: "Sistemas e indicadores de saúde",
-                highlight2_title: "Inteligência Artificial",
-                highlight2_desc: "ML, Deep Learning e NLP",
-                highlight3_title: "Produtos de Dados",
-                highlight3_desc: "BI, analytics e predição",
-                highlight4_title: "Docência",
-                highlight4_desc: "Formação de profissionais",
-                about_btn_lattes: "Ver Currículo Lattes",
-                skills_badge: "Habilidades",
-                skills_title: "Competências Técnicas",
-                skills_desc: "Ferramentas e tecnologias que utilizo no dia a dia para criar soluções de alto impacto.",
-                skill_ai: "Inteligência Artificial",
-                skill_dev: "Desenvolvimento",
-                skill_data: "Dados & Análise",
-                skill_cv: "Visão Computacional",
-                skill_nn: "Redes Neurais",
-                skill_da: "Análise de Dados",
-                exp_badge: "Experiência",
-                exp0_date: "2020 – hoje", exp0_title: "Atuação atual: tecnologia, dados e IA em saúde", exp0_org: "Liderança executiva de tecnologia (CTO) · produtos de dados · consultoria e docência", exp0_desc: "Desde 2020, atuo na intersecção entre Ciência da Computação, gestão de produtos de dados e inovação em saúde: liderança executiva de tecnologia, arquiteturas analíticas e de BI, modelagem preditiva e produtos de dados escaláveis para eficiência operacional e gestão de indicadores complexos — com governança, segurança e alta disponibilidade. É dessa prática, somada à pesquisa, que nascem as séries diárias e a consultoria em IA para saúde.",
-                exp_title: "Experiência Profissional",
-                exp_desc: "Trajetória construída na interseção entre tecnologia, saúde e gestão.",
-                exp1_title: "Professor",
-                exp1_desc: "Ministrei disciplinas de Sistemas Operacionais, Desenvolvimento de Aplicativos Móveis e Jogos, Algoritmos e Estruturas de Dados.",
-                exp2_title: "Consultor",
-                exp2_desc: "Desenvolvimento e avaliação de diretivas de segurança segundo normas da SBIS. Desenvolvimento de ferramenta de BI utilizando Pentaho.",
-                exp3_title: "Gerente de Tecnologia",
-                exp3_desc: "Desenvolvimento de ferramentas gerenciais e técnicas. Atuação também como gerente administrativo-financeiro.",
-                exp4_title: "Diretor Presidente",
-                exp4_desc: "Incubação de empresa de desenvolvimento de sistemas de gerenciamento de recursos computacionais.",
-                exp5_title: "Presidente",
-                exp5_desc: "Estudo e implementação de metodologias de desenvolvimento de software, gerenciamento de projetos e engenharia de software.",
-                edu_badge: "Formação",
-                edu_title: "Formação Acadêmica",
-                edu_desc: "Base sólida em Ciência da Computação e Medicina Tropical.",
-                edu1_title: "Especialização em Informática em Saúde",
-                edu1_desc: "Formação complementar voltada à aplicação de tecnologias da informação em contextos de saúde.",
-                edu2_title: "Mestrado e Doutorado em Infectologia e Medicina Tropical",
-                edu2_desc: "Mestrado (2013–2014) e doutorado (2015–2019): pesquisa na interseção entre tecnologia da informação e medicina, com foco em sistemas de saúde e análise de dados clínicos.",
-                edu3_title: "Bacharelado em Ciência da Computação",
-                edu3_desc: "Formação completa em computação, algoritmos, sistemas e engenharia de software.",
-                proj_badge: "Projetos",
-                proj_title: "Projetos em Destaque",
-                proj_desc: "Soluções práticas que unem tecnologia e impacto em saúde e educação.",
-                proj1_title: "Sistema de Gestão Hospitalar",
-                proj1_desc: "Sistema completo para gestão de hospitais, incluindo prontuário eletrônico, agendamento e controle de leitos.",
-                proj2_title: "Análise de Dados em Saúde (DRG)",
-                proj2_desc: "Ferramenta de análise de produtividade hospitalar utilizando a metodologia Diagnosis Related Groups (DRG).",
-                proj3_title: "Sistema de Recomendação Educacional",
-                proj3_desc: "Sistema de recomendação baseado em machine learning para personalização de conteúdo em plataformas educacionais.",
-                proj_link: "Saiba mais",
-                pub_badge: "Publicações",
-                pub_title: "Publicações Selecionadas",
-                pub_desc: "Contribuições científicas recentes em bancos de dados e informática em saúde.",
-                pub1_desc: "Estudo sobre o uso de kNN para imputação de dados clínicos ausentes, avaliando limitações e potenciais da técnica.",
-                pub2_desc: "Sistema para estruturação, armazenamento e georreferenciamento de dados de vigilância de vetores da dengue.",
-                aulas_badge: "Aulas",
-                aulas_title: "Materiais e Aulas",
-                aulas_desc: "Conteúdos e apresentações disponíveis para consulta e estudo.",
-                aula1_title: "Apresentação Principal",
-                aula1_desc: "Material de aula disponível no Google Slides. Clique para acessar e navegar pelo conteúdo.",
-                aula1_btn: "Abrir Apresentação",
-                aula2_btn: "Abrir Aulas",
-                aula2_title: "Disciplinas Ministradas",
-                aula2_desc: "Sistemas Operacionais · Desenvolvimento de Aplicativos Móveis e Jogos · Algoritmos e Estruturas de Dados",
-                aula3_title: "Áreas de Ensino",
-                aula3_desc: "Ciência da Computação · Informática em Saúde · Análise de Dados · Inteligência Artificial aplicada",
-                contact_badge: "Contato",
-                contact_title: "Vamos Conversar",
-                contact_desc: "Interessado em consultoria, pesquisa ou colaboração? Envie uma mensagem.",
-                contact_email: "Email",
-                contact_location: "Localização",
-                contact_consultoria: "Consultoria",
-                contact_consultoria_link: "Agendar conversa inicial",
-                copy_short: "Copiar",
-                copy_email: "Copiar serufo@ufmg.br",
-                form_name: "Seu Nome",
-                form_email: "Seu Email",
-                form_subject: "Assunto",
-                form_message: "Mensagem",
-                form_submit: "Enviar por Email",
-                footer_rights: "Todos os direitos reservados."
-            },
-            en: {
-                page_title: "Serufo | Responsible, useful AI, without the complications",
-                nav_home: "Home",
-                nav_about: "About",
-                nav_skills: "Skills",
-                nav_experience: "Experience",
-                nav_education: "Education",
-                nav_projects: "Projects",
-                nav_publications: "Publications",
-                nav_aulas: "Classes",
-                nav_contact: "Contact",
-                hero_badge: "Available for consulting and research",
-                hero_title: "José Carlos<br><span>Serufo Filho</span>",
-                hero_subtitle: "Responsible, useful AI, without the complications: free daily series, consulting and classes on AI in health and at work, from a professor, researcher and developer in Artificial Intelligence and Health Informatics.",
-                hero_btn_consultoria: "AI consulting for health",
-                hero_btn_ia: "AI without the complications",
-                grade_badge: "Every day", grade_title: "Today's lineup", grade_desc: "Free AI content at four times a day — pick yours and come back tomorrow.", grade_8h: "Daily carousel on AI in health and technology", grade_11h: "The technical series, for builders", grade_14h: "The jobs AI is creating", grade_19h: "Short video to use AI at work",
-                stat_years: "Years in technology",
-                stat_phd: "PhD UFMG",
-                stat_focus: "Main focus",
-                about_badge: "About Me",
-                about_title: "Background & Expertise",
-                about_desc: "Bridging Computer Science, Tropical Medicine and Artificial Intelligence to solve real-world health problems.",
-                about_heading: "Professor and Researcher in AI applied to Health",
-                about_p1: "I hold a Bachelor's degree in Computer Science from the Federal University of Minas Gerais (UFMG, 2010), a Master's in Infectious Diseases and Tropical Medicine from UFMG (2013–2014), a PhD in the same field from UFMG (2015–2019), and a specialization in Health Informatics from the Federal University of São Paulo (UNIFESP, 2015–2017).",
-                about_p2: "My career combines technical expertise in data analysis, infrastructure and systems with practical applications in hospital management and health systems. I currently focus on developing Artificial Intelligence solutions, with emphasis on clinical outcome prediction, predictive modeling and scalable data products.",
-                highlight1_title: "Hospital Management",
-                highlight1_desc: "Health systems and indicators",
-                highlight2_title: "Artificial Intelligence",
-                highlight2_desc: "ML, Deep Learning & NLP",
-                highlight3_title: "Data Products",
-                highlight3_desc: "BI, analytics and prediction",
-                highlight4_title: "Teaching",
-                highlight4_desc: "Professional training",
-                about_btn_lattes: "View Lattes CV",
-                skills_badge: "Skills",
-                skills_title: "Technical Competencies",
-                skills_desc: "Tools and technologies I use daily to create high-impact solutions.",
-                skill_ai: "Artificial Intelligence",
-                skill_dev: "Development",
-                skill_data: "Data & Analytics",
-                skill_cv: "Computer Vision",
-                skill_nn: "Neural Networks",
-                skill_da: "Data Analysis",
-                exp_badge: "Experience",
-                exp0_date: "2020 – present", exp0_title: "Current work: technology, data and AI in health", exp0_org: "Executive technology leadership (CTO) · data products · consulting and teaching", exp0_desc: "Since 2020 I have worked at the intersection of Computer Science, data product management and health innovation: executive technology leadership, analytics and BI architectures, predictive modeling and scalable data products for operational efficiency and complex indicator management — with governance, security and high availability. The daily series and the AI consulting for health grow out of this practice, combined with research.",
-                exp_title: "Professional Experience",
-                exp_desc: "A career built at the intersection of technology, health and management.",
-                exp1_title: "Professor",
-                exp1_desc: "Taught Operating Systems, Mobile and Game Development, Algorithms and Data Structures.",
-                exp2_title: "Consultant",
-                exp2_desc: "Development and evaluation of security directives according to SBIS standards. Development of BI tool using Pentaho.",
-                exp3_title: "Technology Manager",
-                exp3_desc: "Development of management and technical tools. Also acted as administrative-financial manager.",
-                exp4_title: "CEO",
-                exp4_desc: "Incubation of a company developing computational resource management systems.",
-                exp5_title: "President",
-                exp5_desc: "Study and implementation of software development methodologies, project management and software engineering.",
-                edu_badge: "Education",
-                edu_title: "Academic Background",
-                edu_desc: "Solid foundation in Computer Science and Tropical Medicine.",
-                edu1_title: "Specialization in Health Informatics",
-                edu1_desc: "Complementary training focused on applying information technologies in health contexts.",
-                edu2_title: "Master's and PhD in Infectious Diseases and Tropical Medicine",
-                edu2_desc: "Master's (2013–2014) and PhD (2015–2019): research at the intersection of information technology and medicine, focusing on health systems and clinical data analysis.",
-                edu3_title: "Bachelor's in Computer Science",
-                edu3_desc: "Complete training in computing, algorithms, systems and software engineering.",
-                proj_badge: "Projects",
-                proj_title: "Featured Projects",
-                proj_desc: "Practical solutions that combine technology with impact in health and education.",
-                proj1_title: "Hospital Management System",
-                proj1_desc: "Complete system for hospital management, including electronic health records, scheduling and bed control.",
-                proj2_title: "Health Data Analysis (DRG)",
-                proj2_desc: "Hospital productivity analysis tool using the Diagnosis Related Groups (DRG) methodology.",
-                proj3_title: "Educational Recommendation System",
-                proj3_desc: "Machine learning-based recommendation system for content personalization in educational platforms.",
-                proj_link: "Learn more",
-                pub_badge: "Publications",
-                pub_title: "Selected Publications",
-                pub_desc: "Recent scientific contributions in databases and health informatics.",
-                pub1_desc: "Study on the use of kNN for imputation of missing clinical data, evaluating limitations and potential of the technique.",
-                pub2_desc: "System for structuring, storage and georeferencing of dengue vector surveillance data.",
-                aulas_badge: "Classes",
-                aulas_title: "Materials & Classes",
-                aulas_desc: "Content and presentations available for consultation and study.",
-                aula1_title: "Main Presentation",
-                aula1_desc: "Class material available on Google Slides. Click to access and navigate through the content.",
-                aula1_btn: "Open Presentation",
-                aula2_btn: "Open Classes",
-                aula2_title: "Courses Taught",
-                aula2_desc: "Operating Systems · Mobile and Game Development · Algorithms and Data Structures",
-                aula3_title: "Teaching Areas",
-                aula3_desc: "Computer Science · Health Informatics · Data Analysis · Applied Artificial Intelligence",
-                contact_badge: "Contact",
-                contact_title: "Let's Talk",
-                contact_desc: "Interested in consulting, research or collaboration? Send a message.",
-                contact_email: "Email",
-                contact_location: "Location",
-                contact_consultoria: "Consulting",
-                contact_consultoria_link: "Book an initial conversation",
-                copy_short: "Copy",
-                copy_email: "Copy serufo@ufmg.br",
-                form_name: "Your Name",
-                form_email: "Your Email",
-                form_subject: "Subject",
-                form_message: "Message",
-                form_submit: "Send via Email",
-                footer_rights: "All rights reserved."
-            }
-        };
-
-        const copyrightYearEl = document.getElementById('copyrightYear');
-        if (copyrightYearEl) copyrightYearEl.textContent = new Date().getFullYear();
-
-        let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'pt';
-
-        function setLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('lang', lang);
-            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-            document.title = translations[lang].page_title;
-            document.getElementById('langSwitch').textContent = lang === 'pt' ? 'EN' : 'PT';
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
-
-            // Update placeholders
-            const placeholders = {
-                pt: {
-                    name: 'Nome completo',
-                    email: 'seu@email.com',
-                    subject: 'Assunto da mensagem',
-                    message: 'Escreva sua mensagem aqui...'
-                },
-                en: {
-                    name: 'Full name',
-                    email: 'your@email.com',
-                    subject: 'Message subject',
-                    message: 'Write your message here...'
-                }
-            };
-            document.getElementById('name').placeholder = placeholders[lang].name;
-            document.getElementById('email').placeholder = placeholders[lang].email;
-            document.getElementById('subject').placeholder = placeholders[lang].subject;
-            document.getElementById('message').placeholder = placeholders[lang].message;
-        }
-
-        setLanguage(currentLang);
-
-        document.getElementById('langSwitch').addEventListener('click', () => {
-            setLanguage(currentLang === 'pt' ? 'en' : 'pt');
-        });
-
-        // ========== THEME TOGGLE ==========
-        const themeToggle = document.getElementById('themeToggle');
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        if (savedTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
-        }
-
-        themeToggle.addEventListener('click', () => {
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            if (isDark) {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
-            }
-        });
-
-        // ========== MOBILE MENU ==========
-        const mobileToggle = document.getElementById('mobileToggle');
-        const nav = document.getElementById('nav');
-
-        mobileToggle.addEventListener('click', () => {
-            const isOpen = nav.classList.toggle('active');
-            mobileToggle.setAttribute('aria-expanded', String(isOpen));
-            const icon = mobileToggle.querySelector('i');
-            icon.classList.toggle('fa-bars', !isOpen);
-            icon.classList.toggle('fa-times', isOpen);
-        });
-
-        // Close mobile menu on link click
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('active');
-                mobileToggle.setAttribute('aria-expanded', 'false');
-                mobileToggle.querySelector('i').classList.add('fa-bars');
-                mobileToggle.querySelector('i').classList.remove('fa-times');
-            });
-        });
-
-        // ========== HEADER SCROLL ==========
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // ========== SMOOTH SCROLL ==========
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // ========== COPY EMAIL ==========
-        async function copyContactEmail(triggerBtn) {
-            let copied = false;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(CONTACT_EMAIL);
-                    copied = true;
-                }
-            } catch (_) {}
-
-            if (!copied) {
-                const tmp = document.createElement('textarea');
-                tmp.value = CONTACT_EMAIL;
-                tmp.setAttribute('readonly', '');
-                tmp.style.position = 'fixed';
-                tmp.style.opacity = '0';
-                document.body.appendChild(tmp);
-                tmp.select();
-                try { copied = document.execCommand('copy'); } catch (_) {}
-                document.body.removeChild(tmp);
-            }
-
-            const formStatus = document.getElementById('formStatus');
-            if (formStatus) {
-                formStatus.className = 'form-status ' + (copied ? 'success' : 'error');
-                formStatus.textContent = copied
-                    ? (currentLang === 'pt'
-                        ? `Email ${CONTACT_EMAIL} copiado para a área de transferência!`
-                        : `Email ${CONTACT_EMAIL} copied to clipboard!`)
-                    : (currentLang === 'pt'
-                        ? `Não foi possível copiar automaticamente. Use: ${CONTACT_EMAIL}`
-                        : `Could not copy automatically. Please use: ${CONTACT_EMAIL}`);
-            }
-
-            if (copied && triggerBtn) {
-                const span = triggerBtn.querySelector('span');
-                const icon = triggerBtn.querySelector('i');
-                if (span) {
-                    const origKey = span.getAttribute('data-i18n');
-                    span.textContent = currentLang === 'pt' ? 'Copiado!' : 'Copied!';
-                    if (icon) icon.className = 'fas fa-check';
-                    setTimeout(() => {
-                        if (origKey && translations[currentLang][origKey]) {
-                            span.textContent = translations[currentLang][origKey];
-                        }
-                        if (icon) icon.className = 'far fa-copy';
-                    }, 2200);
-                }
-            }
-        }
-
-        document.querySelectorAll('[data-copy-email]').forEach(btn => {
-            btn.addEventListener('click', () => copyContactEmail(btn));
-        });
-
-        // ========== FORM SUBMISSION (MAILTO) ==========
-        const form = document.getElementById('contactForm');
-        const formStatus = document.getElementById('formStatus');
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const subject = document.getElementById('subject').value.trim();
-            const message = document.getElementById('message').value.trim();
-
-            const bodyLines = currentLang === 'pt'
-                ? [`Olá Prof. Serufo,`, '', message, '', '---', `Nome: ${name}`, `Email: ${email}`]
-                : [`Hello Prof. Serufo,`, '', message, '', '---', `Name: ${name}`, `Email: ${email}`];
-
-            const mailtoUrl =
-                `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
-
-            window.location.href = mailtoUrl;
-
-            formStatus.className = 'form-status success';
-            formStatus.textContent = currentLang === 'pt'
-                ? `Seu aplicativo de e-mail foi aberto com a mensagem pronta para ${CONTACT_EMAIL}. Caso não tenha aberto, use o botão "Copiar ${CONTACT_EMAIL}".`
-                : `Your email client has been opened with a draft to ${CONTACT_EMAIL}. If it did not open, use the "Copy ${CONTACT_EMAIL}" button.`;
-        });
-
-        // ========== ACTIVE NAV HIGHLIGHT ==========
-        const sections = document.querySelectorAll('section[id]');
-        window.addEventListener('scroll', () => {
-            const scrollY = window.pageYOffset;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                const navLink = document.querySelector(`nav a[href="#${sectionId}"]`);
-                if (navLink) {
-                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                        navLink.classList.add('active');
-                    } else {
-                        navLink.classList.remove('active');
-                    }
-                }
-            });
-        });
-    </script>
-</body>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=((f.nome&&f.nome.value)||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
 </html>

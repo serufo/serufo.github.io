@@ -18,6 +18,12 @@ from PIL import Image, ImageDraw, ImageFont
 import gerar_series as gs
 from ilustracoes_novidades import ILUSTRACOES
 
+from aplicar_tema import aplicar as _aplicar_tema
+
+def _tema(html):
+    # Tema verde do site (claro verde, escuro azul, terminal).
+    return _aplicar_tema(html)[0]
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "novidades")
 COR = "#6366f1"
@@ -422,11 +428,11 @@ def main():
     for ed in EDICOES:
         caminho = os.path.join(OUT, f"{ed['slug']}.html")
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write(pagina_edicao(ed))
+            f.write(_tema(pagina_edicao(ed)))
         gerados.append(caminho)
     indice = os.path.join(OUT, "index.html")
     with open(indice, "w", encoding="utf-8") as f:
-        f.write(pagina_indice())
+        f.write(_tema(pagina_indice()))
     gerados.append(indice)
     gerados.append(gerar_og())
     for c in gerados:

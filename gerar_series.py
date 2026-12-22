@@ -16,6 +16,12 @@ from urllib.parse import quote
 from datetime import date, timedelta
 from PIL import Image
 
+from aplicar_tema import aplicar as _aplicar_tema
+
+def _tema(html):
+    # Tema verde do site (claro verde, escuro azul, terminal).
+    return _aplicar_tema(html)[0]
+
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
 HORARIOS = {"engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
@@ -1035,17 +1041,17 @@ def main():
             print("FALTANDO:", faltando); continue
         caminho = os.path.join(OUT, f"{slug}.html")
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write(pagina_serie(slug, serie, cor, desc, eps))
+            f.write(_tema(pagina_serie(slug, serie, cor, desc, eps)))
         gerados.append(caminho)
     for item in FUTURAS:
         slug = item[0]
         caminho = os.path.join(OUT, f"{slug}.html")
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write(pagina_futura(*item))
+            f.write(_tema(pagina_futura(*item)))
         gerados.append(caminho)
     indice = os.path.join(OUT, "index.html")
     with open(indice, "w", encoding="utf-8") as f:
-        f.write(pagina_indice())
+        f.write(_tema(pagina_indice()))
     gerados.append(indice)
     # remove páginas antigas por episódio (formato anterior, sem link)
     for nome in os.listdir(OUT):

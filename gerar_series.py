@@ -510,6 +510,7 @@ CSS = """
   .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
   .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+  main a,main code{overflow-wrap:anywhere}
 """
 
 JS = """

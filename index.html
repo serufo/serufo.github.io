@@ -1254,7 +1254,24 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zrwcjoa1un");
 </script>
-</head>
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/">
+<style id="i18n-css">
+.lang-switch{position:relative;display:inline-block;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
 <body>
 
 
@@ -1273,7 +1290,7 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
         <li><a href="#captura" class="nav-cta">Resumo semanal</a></li>
       </ul>
     </nav>
-    <div class="header-actions">
+    <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
       <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
@@ -1632,5 +1649,9 @@ details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
   const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
 }
 </script>
-</body>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
 </html>

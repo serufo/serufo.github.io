@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://serufo.github.io/en/ia-sem-complicacao/" rel="canonical"/>
+<meta content="IA sem complicação — practical tips on artificial intelligence for your work, one episode a day, with professor and researcher Serufo." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="https://serufo.github.io/en/ia-sem-complicacao/" property="og:url"/>
+<meta content="IA sem complicação — one video a day | Serufo" property="og:title"/>
+<meta content="Practical tips for using AI in your work, one video a day, without jargon. Start today and save time on your very first task." property="og:description"/>
+<meta content="https://serufo.github.io/assets/og/ia-sem-complicacao.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="IA sem complicação — one video a day to use AI at work" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="IA sem complicação — one video a day | Serufo" name="twitter:title"/>
+<meta content="Practical tips for using AI in your work, one video a day, without jargon. Start today and save time on your very first task." name="twitter:description"/>
+<meta content="https://serufo.github.io/assets/og/ia-sem-complicacao.jpg" name="twitter:image"/>
+<meta content="IA sem complicação — one video a day to use AI at work" name="twitter:image:alt"/>
+<title>IA sem complicação | Serufo</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:640px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .ep{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+  .ep .num{color:#be3c28;font-weight:800;font-size:.85rem;letter-spacing:.06em}
+  .ep h3{font-size:1.08rem;margin:6px 0 8px;line-height:1.35}
+  .ep p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .ep code{display:block;margin-top:12px;background:var(--code-bg);border-radius:10px;padding:10px 12px;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:620px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .caminho{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .caminho h3{margin-bottom:8px}
+  .caminho p{color:var(--muted);font-size:.95rem}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/ia-sem-complicacao/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/ia-sem-complicacao/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/ia-sem-complicacao/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/ia-sem-complicacao/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/ia-sem-complicacao/">
+<style id="i18n-css">
+.lang-switch{position:relative;display:inline-block;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
+<body>
+<!-- ========== HEADER ========== -->
+<header id="header">
+<div class="container header-inner">
+<a class="logo" href="/en/">
+
+<i class="fas fa-brain"></i> <span>Serufo</span>
+</a>
+<nav aria-label="Main navigation" id="nav">
+<ul>
+<li><a href="/en/#home">Home</a></li>
+<li><a href="/en/#about">About</a></li>
+<li><a href="/en/#skills">Skills</a></li>
+<li><a href="/en/#experience">Experience</a></li>
+<li><a href="/en/#education">Education</a></li>
+<li><a href="/en/#projects">Projects</a></li>
+<li><a href="/en/#publications">Publications</a></li>
+<li><a href="/en/#aulas">Classes</a></li>
+<li><a class="active" href="/en/ia-sem-complicacao/">IA sem complicação</a></li>
+<li><a href="/en/series/">Series</a></li>
+<li><a href="/en/novidades/">News</a></li>
+<li><a href="/en/consultoria/">Consulting</a></li>
+<li><a href="/en/#contact">Contact</a></li>
+</ul>
+</nav>
+<div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Language: EN"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>EN</summary><ul><li><a href="/ia-sem-complicacao/" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/ia-sem-complicacao/" hreflang="en" lang="en" aria-current="true">English<span>EN</span></a></li><li><a href="/es/ia-sem-complicacao/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/ia-sem-complicacao/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+<button aria-label="Switch between light and dark theme" class="theme-toggle" id="themeToggle" title="Switch theme" type="button">
+<i aria-hidden="true" class="fas fa-moon"></i>
+</button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Open menu" class="mobile-toggle" id="mobileToggle" type="button">
+<i aria-hidden="true" class="fas fa-bars"></i>
+</button>
+</div>
+</div>
+</header>
+<main>
+<div class="hero">
+<div class="kicker">Daily video series</div>
+<h1>IA sem complicação</h1>
+<p>Practical AI for your work, one episode a day. Short, direct tips so you can use artificial intelligence with confidence — no jargon, no complications. The videos are in Portuguese.</p>
+<div class="botoes">
+<a class="btn" href="https://www.tiktok.com/@serufo.ia" rel="noopener" target="_blank">TikTok @serufo.ia</a> <a class="btn" href="https://www.youtube.com/@serufoia" rel="noopener" target="_blank">YouTube @serufoia</a> <a class="btn sec" href="https://www.instagram.com/serufo/" rel="noopener" target="_blank">Instagram @serufo</a> <a class="btn sec" href="https://x.com/serufoia" rel="noopener" target="_blank">X @serufoia</a>
+</div>
+</div>
+<section class="sobre">
+<h2>Your host</h2>
+<p><strong>Serufo</strong> is a professor, researcher and developer focused on artificial intelligence and health informatics. With a PhD and a master's from UFMG and a specialization in Health Informatics from UNIFESP, he translates frontier AI into real use at work — one short episode a day.</p>
+<p style="margin-top:10px"><a href="/en/">See the full career</a> · <a href="http://lattes.cnpq.br/6493186083666611" rel="noopener" target="_blank">Lattes CV</a></p>
+</section>
+<section>
+<h2>The first 10 episodes</h2>
+<div class="grade">
+<article class="ep"><div class="num">EPISODE 1</div><h3>The mistake that makes AI produce generic text</h3><p>A vague request gets a vague answer. Specify the role, the audience and the format.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/itkCmgTff88" title="Episode 1 — The mistake that makes AI produce generic text" width="100%"></iframe></div><code>Act as a teacher. Explain high blood pressure to a 70-year-old patient, in plain language, with 3 practical tips.</code><p style="margin-top:10px"><a href="https://youtube.com/shorts/itkCmgTff88" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://www.instagram.com/serufo/" rel="noopener" target="_blank">Watch on Instagram</a></p></article>
+<article class="ep"><div class="num">EPISODE 2</div><h3>“Act as an expert”</h3><p>The trick that changes the quality of the answer: give the AI a role before you ask.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/YVYk27aa0OE" title="Episode 2 — Act as an expert" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/YVYk27aa0OE" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://x.com/serufoia/status/2131933262927069255" rel="noopener" target="_blank">Watch on X</a></p></article>
+<article class="ep"><div class="num">EPISODE 3</div><h3>Summarize any document in seconds</h3><p>Report, minutes or contract: the right summary to decide quickly.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/nOPcOylXDik" title="Episode 3 — Summarize any document in seconds" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/nOPcOylXDik" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://x.com/serufoia/status/2132239775113633905" rel="noopener" target="_blank">Watch on X</a></p></article>
+<article class="ep"><div class="num">EPISODE 4</div><h3>AI makes things up</h3><p>How to check an answer in 1 minute before using it at work.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/G6ljiwNiA6E" title="Episode 4 — AI makes things up" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/G6ljiwNiA6E" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://x.com/serufoia/status/2132656613802541138" rel="noopener" target="_blank">Watch on X</a> · <a href="https://facebook.com/reel/1843168507808772/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7719286727793249557" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 5</div><h3>A photo of a document becomes editable text</h3><p>A receipt, a meeting whiteboard or a form, straight into your editor.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/rvnrIs52mpQ" title="Episode 5 — A photo of a document becomes editable text" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/rvnrIs52mpQ" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://x.com/serufoia/status/2132965462984270032" rel="noopener" target="_blank">Watch on X</a> · <a href="https://facebook.com/reel/1187108070461850/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7719658965700840725" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 6</div><h3>Ask for 3 versions and choose</h3><p>How to decide without getting stuck: compare alternatives instead of accepting the first one.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/gGFxoq7TKB4" title="Episode 6 — Ask for 3 versions and choose" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/gGFxoq7TKB4" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://facebook.com/reel/1685128649913113/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7720052924054834438" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 7</div><h3>The difficult email</h3><p>Reply firmly and politely, with help from AI.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/CUyb6FrYvbo" title="Episode 7 — The difficult email" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/CUyb6FrYvbo" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://facebook.com/reel/4276195229338460/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7720398989161532690" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 8</div><h3>Learn any subject fast</h3><p>Explanations at your level, without jargon, at the pace you need.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/cOl6hTFq4yg" title="Episode 8 — Learn any subject fast" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/cOl6hTFq4yg" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://facebook.com/reel/1010281935064515/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7721528887246589190" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 9</div><h3>What never to paste into an AI</h3><p>Customer data, passwords and confidential information: the safety limits.</p><div style="margin-top:12px;border-radius:12px;overflow:hidden;aspect-ratio:9/16;max-width:320px"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="100%" loading="lazy" src="https://www.youtube.com/embed/W1hmYKH5WoE" title="Episode 9 — What never to paste into an AI" width="100%"></iframe></div><p style="margin-top:10px"><a href="https://youtube.com/shorts/W1hmYKH5WoE" rel="noopener" target="_blank">Watch on YouTube</a> · <a href="https://facebook.com/reel/2526891398075334/" rel="noopener" target="_blank">Watch on Facebook</a> · <a href="https://www.tiktok.com/@serufo.ia/video/7721889285598629121" rel="noopener" target="_blank">Watch on TikTok</a></p></article>
+<article class="ep"><div class="num">EPISODE 10</div><h3>Script and plan in 1 minute</h3><p>A trip, an event or a project: a first plan in seconds.</p></article>
+</div>
+</section>
+<section class="captura" id="captura">
+<h2>Get the weekly digest in your inbox</h2>
+<p>Want to go beyond the videos? Every week you get the series recap, the supporting material for the episodes and news of upcoming classes and courses. In Portuguese. No spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" class="captura-form" data-captura="" data-endpoint="" data-origem="ia-sem-complicacao" enctype="text/plain" method="post">
+<div class="captura-campos">
+<input aria-label="Your name (optional)" autocomplete="name" name="nome" placeholder="Your name (optional)" type="text"/>
+<input aria-label="Your email" autocomplete="email" name="email" placeholder="Your best email" required="" type="email"/>
+<button type="submit">Sign me up</button>
+</div>
+<label class="captura-consent"><input name="consentimento" required="" type="checkbox"/>
+<span>I agree to receive the weekly series digest, the supporting material for the episodes and announcements of classes and courses. No spam; I can unsubscribe anytime.</span></label>
+<p class="captura-nota">One email a week, with what came out in the series and material to apply at work.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Hello, Serufo!\n\nI would like to receive the weekly series digest, the supporting material for the episodes and announcements of classes and courses.\n\nName: '+(nome||'(not provided)')+'\nE-mail: '+email+'\nInterests: weekly digest, supporting material, classes and courses\nSource: '+(f.dataset.origem||location.pathname)+'\n\nI agree to receive these emails and know I can unsubscribe anytime.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('I want the weekly digest')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+</section>
+<section>
+<h2>Learn, hire, sponsor</h2>
+<div class="caminhos">
+<a class="caminho" href="#captura" style="display:block;text-decoration:none;color:inherit"><h3>Learn</h3><p>Applied AI classes, talks and training for teams and professionals. Join the list to get the weekly digest and class announcements.</p><p><strong>I want to learn →</strong></p></a>
+<a class="caminho" href="/en/consultoria/" style="display:block;text-decoration:none;color:inherit"><h3>Hire</h3><p>Consulting in AI, data and health informatics for your organization.</p><p><strong>See the consulting →</strong></p></a>
+<a class="caminho" href="mailto:serufo@ufmg.br?subject=Patroc%C3%ADnio%20%E2%80%94%20IA%20sem%20complica%C3%A7%C3%A3o&amp;body=Ol%C3%A1%2C%20Serufo%21%0A%0ATenho%20interesse%20em%20patrocinar%20a%20s%C3%A9rie%20IA%20sem%20complica%C3%A7%C3%A3o.%0A%0AEmpresa/marca%3A%20%0AMeu%20papel%3A%20%0AO%20que%20buscamos%3A%20%0A" style="display:block;text-decoration:none;color:inherit"><h3>Sponsor</h3><p>Your brand in front of a professional audience that learns AI every day.</p><p><strong>Talk about sponsorship →</strong></p></a>
+</div>
+<p style="margin-top:18px">Direct contact: <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a></p>
+</section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section aria-label="Share this page" class="compartilhar">
+<span class="compartilhar-titulo"><i aria-hidden="true" class="fas fa-share-nodes"></i> Share</span>
+<div class="compartilhar-botoes">
+<button class="comp-btn comp-nativo" data-share="nativo" hidden="" type="button"><i aria-hidden="true" class="fas fa-share-nodes"></i><span>Share</span></button> <a aria-label="Share on WhatsApp" class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=IA%20sem%20complica%C3%A7%C3%A3o%20%E2%80%94%20um%20v%C3%ADdeo%20por%20dia%20%7C%20Serufo%20https%3A//serufo.github.io/en/ia-sem-complicacao/" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-whatsapp"></i><span>WhatsApp</span></a> <a aria-label="Share on LinkedIn" class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fen%2Fia-sem-complicacao%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-linkedin-in"></i><span>LinkedIn</span></a> <a aria-label="Share on X" class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=IA%20sem%20complica%C3%A7%C3%A3o%20%E2%80%94%20um%20v%C3%ADdeo%20por%20dia%20%7C%20Serufo&amp;url=https%3A%2F%2Fserufo.github.io%2Fen%2Fia-sem-complicacao%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-x-twitter"></i><span>X</span></a> <a aria-label="Share on Facebook" class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fen%2Fia-sem-complicacao%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-facebook-f"></i><span>Facebook</span></a> <button class="comp-btn comp-copiar" data-share="copiar" type="button"><i aria-hidden="true" class="fas fa-link"></i><span>Copy link</span></button>
+</div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copied!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</main>
+<footer>
+  Serufo · IA sem complicação · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="/en/">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">This site uses Google Analytics and Microsoft Clarity for visitor statistics.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
+</html>

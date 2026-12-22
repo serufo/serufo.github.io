@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lezioni e materiali di IA e informatica sanitaria | Serufo</title>
+<link href="https://serufo.github.io/it/aulas/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="it_IT" property="og:locale"/>
+<meta content="https://serufo.github.io/it/aulas/" property="og:url"/>
+<meta content="Lezioni e Materiali | Serufo" property="og:title"/>
+<meta content="Materiali di lezioni e formazione su IA e informatica sanitaria, a cura del Prof. Serufo." property="og:description"/>
+<meta content="https://serufo.github.io/assets/og/aulas.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://serufo.github.io/assets/og/aulas.jpg" name="twitter:image"/>
+<meta content="Lezioni e materiali aperti di IA e informatica sanitaria del Prof. José Carlos Serufo Filho (UFMG): slide, guide e laboratori, oltre ai corsi di informatica." name="description"/>
+<meta content="https://script.google.com/macros/s/AKfycbzoTK7E7r1MSILdGPQA2Qe5nMKH0xPJj23kGmjjR3i6-4RB792ppfdoDmCXZKpYg464KQ/exec" name="drive-catalog-url"/>
+<meta content="https://drive.google.com/drive/folders/1QPJn-eJP5-Sh8jvajASOQuNzWkamwjaW" name="drive-folder-url"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/aulas/styles.css" rel="stylesheet"/>
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/aulas/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/aulas/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/aulas/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/aulas/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/aulas/">
+<style id="i18n-css">
+.lang-switch{position:relative;display:inline-block;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
+<body>
+<!-- Navbar -->
+<header class="navbar" id="navbar">
+<div class="nav-container">
+<div class="nav-brand">
+<a class="logo" data-page="home" href="#home">
+<span aria-hidden="true" class="logo-badge">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+<path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+<path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+</svg>
+</span>
+<span>Prof. Serufo</span>
+</a>
+<a class="nav-portfolio-link" href="/it/" title="Torna al sito principale">← Sito principale</a>
+</div>
+<nav aria-label="Navigazione principale" class="nav-links" id="navLinks">
+<a class="nav-link active" data-page="home" href="#home">Home</a>
+<a class="nav-link" data-page="ia-saude" href="#ia-saude">IA e sanità</a>
+<div class="dropdown">
+<button aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-btn" type="button">Corsi (2017–2020) <span aria-hidden="true" class="chevron">▾</span></button>
+<div class="dropdown-content">
+<a data-page="algoritmos" href="#algoritmos">Algoritmi e Strutture Dati</a> <a data-page="so" href="#so">Sistemi Operativi</a> <a data-page="jogos" href="#jogos">Sviluppo di Videogiochi</a> <a data-page="intro-jogos" href="#intro-jogos">Introduzione a Videogiochi e Mobile</a> <a data-page="mobile" href="#mobile">Dispositivi Mobili</a>
+</div>
+</div>
+<a class="nav-link" data-page="outros" href="#outros">Tutti i materiali</a>
+<a class="nav-link" data-page="certificados" href="#certificados">Certificati</a>
+<a class="nav-link nav-cta" href="/it/#captura">Riepilogo settimanale</a>
+</nav>
+<!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Lingua: IT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>IT</summary><ul><li><a href="/aulas/" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/aulas/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/aulas/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/aulas/" hreflang="it" lang="it" aria-current="true">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim--><button aria-controls="navLinks" aria-expanded="false" aria-label="Apri il menu" class="menu-toggle" id="menuToggle" type="button">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main id="app">
+<!-- HOME -->
+<section class="page active" id="home">
+<div class="hero hero-home">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<p class="hero-subtitle">Lezioni e materiali aperti</p>
+<div class="hero-line"></div>
+<h1 class="hero-title hero-title-sm">IA e informatica sanitaria, dalla teoria alla pratica</h1>
+<p class="hero-name">Prof. José Carlos Serufo Filho · dottore di ricerca all'UFMG</p>
+<div class="action-buttons hero-actions">
+<a class="btn btn-primary" data-page="ia-saude" href="#ia-saude">Vedi i materiali di IA e sanità</a> <a class="btn btn-secondary" data-page="outros" href="#outros">Cerca in tutti i materiali</a>
+</div>
+</div>
+</div>
+<div class="container section">
+<div class="intro-grid">
+<a class="intro-card" data-page="ia-saude" href="#ia-saude">
+<div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path><path d="M8 12h2l1-2 2 4 1-2h2"></path></svg></div>
+<h3>IA in sanità</h3>
+<p>Lezioni, conferenze e laboratori della Facoltà di Medicina dell'UFMG.</p>
+</a>
+<a class="intro-card" data-pasta="BIOINFORMATICA" href="#outros">
+<div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg></div>
+<h3>Informatica biomedica</h3>
+<p>Lezioni di bioinformatica: dati biomedici, cartella clinica, LIMS e sicurezza.</p>
+</a>
+<a class="intro-card" data-page="algoritmos" href="#algoritmos">
+<div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+<h3>Corsi di informatica</h3>
+<p>Archivio dei corsi dal 2017 al 2020: algoritmi, sistemi operativi, videogiochi e mobile.</p>
+</a>
+</div>
+<div class="aviso-turmas">
+<p><strong>I nuovi corsi e le nuove lezioni</strong> vengono annunciati prima nel riepilogo settimanale via email.</p>
+<a class="btn btn-primary" href="/it/#captura">Voglio riceverlo</a>
+</div>
+<div class="recentes-bloco" id="recentesBloco">
+<h2 class="section-title">Materiali più recenti</h2>
+<div class="pdf-cards" id="recentes"><p class="recentes-carregando">Caricamento dei materiali più recenti…</p></div>
+<p class="recentes-mais"><a data-page="outros" href="#outros">Vedi tutti i materiali →</a></p>
+</div>
+<div class="courses-preview">
+<h2 class="section-title">Archivio: corsi di informatica (dal 2017 al 2020)</h2>
+<p class="arquivo-nota">Materiale dei corsi che ho tenuto alla Faculdade de Ciências Sociais Aplicadas de Belo Horizonte.</p>
+<div class="course-grid">
+<a class="course-card" data-page="algoritmos" href="#algoritmos">
+<div class="course-card-bg algo"></div>
+<div class="course-card-content">
+<h3>Algoritmi e Strutture Dati</h3>
+<span class="course-link">Vedi il materiale →</span>
+</div>
+</a>
+<a class="course-card" data-page="so" href="#so">
+<div class="course-card-bg so"></div>
+<div class="course-card-content">
+<h3>Sistemi Operativi</h3>
+<span class="course-link">Vedi il materiale →</span>
+</div>
+</a>
+<a class="course-card" data-page="jogos" href="#jogos">
+<div class="course-card-bg jogos"></div>
+<div class="course-card-content">
+<h3>Sviluppo di Videogiochi</h3>
+<span class="course-link">Vedi il materiale →</span>
+</div>
+</a>
+<a class="course-card" data-page="intro-jogos" href="#intro-jogos">
+<div class="course-card-bg intro"></div>
+<div class="course-card-content">
+<h3>Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</h3>
+<span class="course-link">Vedi il materiale →</span>
+</div>
+</a>
+<a class="course-card" data-page="mobile" href="#mobile">
+<div class="course-card-bg mobile"></div>
+<div class="course-card-content">
+<h3>Programmazione di Dispositivi Mobili</h3>
+<span class="course-link">Vedi il materiale →</span>
+</div>
+</a>
+<a class="course-card" data-page="outros" href="#outros">
+<div class="course-card-bg outros"></div>
+<div class="course-card-content">
+<h3>Tutti i materiali</h3>
+<span class="course-link">Cerca →</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ALGORITMOS -->
+<section class="page" id="algoritmos">
+<div class="hero hero-algo">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">ALGORITMI E<br/>STRUTTURE DATI</h1>
+<div class="hero-line"></div>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Il corso</h2>
+<p>Studio dei principali algoritmi e strutture dati usati per costruire software efficiente. Comprende analisi della complessità, liste, pile, code, alberi, grafi e tecniche di ordinamento e ricerca.</p>
+<div class="action-buttons">
+<a class="btn btn-primary" data-page="algoritmos-material" href="#algoritmos-material">Vedi il materiale</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="algoritmos-material">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">MATERIALE</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Algoritmi e Strutture Dati</p>
+</div>
+</div>
+<div class="container section">
+<div class="material-card">
+<div class="slides-embed">
+<div class="slides-placeholder">
+<div aria-hidden="true" class="slides-icon">📊</div>
+<h3>Algoritmi e Strutture Dati</h3>
+<p>Prof. Serufo</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/algoritmos-e-estrutras-de-dados/material" rel="noopener" target="_blank">
+                Apri Google Slides
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SISTEMAS OPERACIONAIS -->
+<section class="page" id="so">
+<div class="hero hero-so">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">SISTEMI<br/>OPERATIVI</h1>
+<div class="hero-line"></div>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Il corso</h2>
+<p>Concetti fondamentali dei sistemi operativi: processi, thread, gestione della memoria, file system, scheduling, sincronizzazione e comunicazione tra processi.</p>
+<div class="action-buttons">
+<a class="btn btn-secondary" data-page="so-programa" href="#so-programa">Programma</a> <a class="btn btn-primary" data-page="so-material" href="#so-material">Materiale</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="so-programa">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">PROGRAMMA</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Sistemi Operativi</p>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Programma del corso</h2>
+<p>Contenuti del corso di Sistemi Operativi.</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/sistemas-operacionais/programa" rel="noopener" target="_blank">
+            Vedi il programma completo su Google Sites
+          </a>
+</div>
+</div>
+</section>
+<section class="page" id="so-material">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">MATERIALE</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Sistemi Operativi</p>
+</div>
+</div>
+<div class="container section">
+<div class="material-card">
+<div class="slides-embed">
+<div class="slides-placeholder">
+<div aria-hidden="true" class="slides-icon">💻</div>
+<h3>SISTEMI OPERATIVI</h3>
+<p>Prof. Serufo</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/sistemas-operacionais/material" rel="noopener" target="_blank">
+                Apri Google Slides
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DESENVOLVIMENTO DE JOGOS -->
+<section class="page" id="jogos">
+<div class="hero hero-jogos">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">SVILUPPO<br/>DI VIDEOGIOCHI</h1>
+<div class="hero-line"></div>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Il corso</h2>
+<p>Introduzione allo sviluppo di videogiochi. Concetti di game design, engine, fisica, collisioni, sprite, audio e pubblicazione dei giochi.</p>
+<div class="action-buttons">
+<a class="btn btn-secondary" data-page="jogos-programa" href="#jogos-programa">Programma</a> <a class="btn btn-primary" data-page="jogos-material" href="#jogos-material">Materiale</a> <a class="btn btn-secondary" data-page="jogos-aulas" href="#jogos-aulas">Lezioni</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="jogos-programa">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">PROGRAMMA</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Sviluppo di Videogiochi</p>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Programma del corso</h2>
+<p>Contenuti del corso di Sviluppo di Videogiochi.</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/desenvolvimento-de-jogos/programa" rel="noopener" target="_blank">
+            Vedi il programma completo su Google Sites
+          </a>
+</div>
+</div>
+</section>
+<section class="page" id="jogos-material">
+<div class="hero hero-material-jogos">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">MATERIALE</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Sviluppo di Videogiochi</p>
+</div>
+</div>
+<div class="container section">
+<div class="material-card">
+<div class="slides-embed">
+<div class="slides-placeholder">
+<div aria-hidden="true" class="slides-icon">🎮</div>
+<h3>SVILUPPO DI VIDEOGIOCHI</h3>
+<p>Prof. Serufo</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/desenvolvimento-de-jogos/material" rel="noopener" target="_blank">
+                Apri Google Slides
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="jogos-aulas">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">LEZIONI</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Sviluppo di Videogiochi</p>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Materiale delle lezioni</h2>
+<p>Lezioni e contenuti integrativi del corso.</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/desenvolvimento-de-jogos/material/aulas" rel="noopener" target="_blank">
+            Vedi le lezioni su Google Sites
+          </a>
+</div>
+</div>
+</section>
+<!-- INTRODUÇÃO PROGRAMAÇÃO DE JOGOS E DISPOSITIVOS MÓVEIS -->
+<section class="page" id="intro-jogos">
+<div class="hero hero-intro">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">INTRODUZIONE ALLA<br/>PROGRAMMAZIONE DI VIDEOGIOCHI<br/>E DISPOSITIVI MOBILI</h1>
+<div class="hero-line"></div>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Il corso</h2>
+<p>Introduzione ai concetti di programmazione applicati a videogiochi e dispositivi mobili. Fondamenti di sviluppo multipiattaforma e interfacce interattive.</p>
+<div class="action-buttons">
+<a class="btn btn-secondary" data-page="intro-jogos-programa" href="#intro-jogos-programa">Programma</a> <a class="btn btn-primary" data-page="intro-jogos-material" href="#intro-jogos-material">Materiale</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="intro-jogos-programa">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">PROGRAMMA</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</p>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Programma del corso</h2>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/introdu%C3%A7%C3%A3o-programa%C3%A7%C3%A3o-de-jogos-e-dispositivos-m%C3%B3veis/programa" rel="noopener" target="_blank">
+            Vedi il programma completo su Google Sites
+          </a>
+</div>
+</div>
+</section>
+<section class="page" id="intro-jogos-material">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">MATERIALE</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</p>
+</div>
+</div>
+<div class="container section">
+<div class="material-card">
+<div class="slides-embed">
+<div class="slides-placeholder">
+<div aria-hidden="true" class="slides-icon">📱</div>
+<h3>Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</h3>
+<p>Prof. Serufo</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/introdu%C3%A7%C3%A3o-programa%C3%A7%C3%A3o-de-jogos-e-dispositivos-m%C3%B3veis/material" rel="noopener" target="_blank">
+                Apri Google Slides
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PROGRAMAÇÃO DE DISPOSITIVOS MÓVEIS -->
+<section class="page" id="mobile">
+<div class="hero hero-mobile">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">PROGRAMMAZIONE DI<br/>DISPOSITIVI MOBILI</h1>
+<div class="hero-line"></div>
+</div>
+</div>
+<div class="container section">
+<div class="content-box">
+<h2>Il corso</h2>
+<p>Sviluppo di applicazioni per dispositivi mobili. Concetti di UI/UX mobile, framework, archiviazione locale, sensori e pubblicazione negli store.</p>
+<div class="action-buttons">
+<a class="btn btn-primary" data-page="mobile-material" href="#mobile-material">Vedi il materiale</a>
+</div>
+</div>
+</div>
+</section>
+<section class="page" id="mobile-material">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">MATERIALE</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Programmazione di Dispositivi Mobili</p>
+</div>
+</div>
+<div class="container section">
+<div class="material-card">
+<div class="slides-embed">
+<div class="slides-placeholder">
+<div aria-hidden="true" class="slides-icon">📲</div>
+<h3>Programmazione di Dispositivi Mobili</h3>
+<p>Prof. Serufo</p>
+<a class="btn btn-primary" href="https://sites.google.com/view/serufo/programa%C3%A7%C3%A3o-de-dispositivos-m%C3%B3veis/material" rel="noopener" target="_blank">
+                Apri Google Slides
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- IA E SAÚDE -->
+<section class="page" id="ia-saude">
+<div class="hero hero-ia">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title hero-title-sm">IA e informatica sanitaria</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Materiali delle lezioni e delle conferenze</p>
+</div>
+</div>
+<div class="container section">
+<div class="destaques">
+<article class="content-box destaque">
+<h2>Facoltà di Medicina dell'UFMG</h2>
+<p>Lezioni e conferenze sull'IA nella ricerca e nella pratica clinica:</p>
+<ul class="lista-materiais">
+<li>Ingegneria del contesto nella pratica clinica e scientifica</li>
+<li>IA applicata alla ricerca in sanità e laboratori pratici</li>
+<li>LaTeX e IA per la scrittura scientifica in sanità</li>
+<li>Conferenza “Cosa impara l'IA dai dati, e cosa impara male” (XI Incontro PPG-IMT)</li>
+</ul>
+<div class="action-buttons"><a class="btn btn-primary" data-pasta="Faculdade de Medicina - UFMG" href="#outros">Apri i materiali</a></div>
+</article>
+<article class="content-box destaque">
+<h2>Bioinformatica e sistemi informativi biomedici</h2>
+<p>Una sequenza di lezioni su informazione clinica, gestione dei dati biomedici, cartella clinica elettronica, LIMS, qualità, sicurezza, interoperabilità e usabilità.</p>
+<div class="action-buttons"><a class="btn btn-primary" data-pasta="BIOINFORMATICA" href="#outros">Apri le lezioni</a></div>
+</article>
+<article class="content-box destaque">
+<h2>Ripasso dei concetti di IA</h2>
+<p>Un riassunto dei concetti essenziali di IA da studiare o ripassare prima di una lezione.</p>
+<div class="action-buttons">
+<a class="btn btn-primary" data-pasta="IA" href="#outros">Apri il documento</a> <a class="btn btn-secondary" href="/series/revisao-completa-em-ia.html">Vedi la serie a caroselli</a>
+</div>
+</article>
+</div>
+<div class="aviso-turmas">
+<p>Vuoi portare una lezione o un workshop sull'IA al tuo team sanitario?</p>
+<a class="btn btn-secondary" href="/it/consultoria/">Parliamo di conferenze e workshop</a>
+</div>
+</div>
+</section>
+<!-- CERTIFICADOS -->
+<section class="page" id="certificados">
+<div class="hero hero-cert">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">CERTIFICATI</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Corsi, eventi e partecipazioni</p>
+</div>
+</div>
+<div class="container section">
+<p class="cert-status" id="certStatus" role="status">Caricamento dei certificati…</p>
+<div id="certTree"></div>
+</div>
+</section>
+<!-- OUTROS - Catálogo sincronizado com o Google Drive -->
+<section class="page" id="outros">
+<div class="hero hero-outros">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">TUTTI I MATERIALI</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Slide, PDF e documenti delle lezioni, senza i certificati</p>
+</div>
+</div>
+<div class="container section">
+<div class="pdf-toolbar">
+<div class="search-box">
+<input aria-label="Cerca materiali" autocomplete="off" id="pdfSearch" placeholder="Cerca per nome, cartella o tipo (es.: PDF, Slides)..." type="search"/>
+<span aria-hidden="true" class="search-icon">🔍</span>
+</div>
+<div class="filter-group">
+<label for="pdfFilter">Cartella:</label>
+<select id="pdfFilter">
+<option value="todos">Tutte le cartelle</option>
+</select>
+</div>
+<a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1QPJn-eJP5-Sh8jvajASOQuNzWkamwjaW" id="btnOpenDrive" rel="noopener" target="_blank">
+            Apri su Drive
+          </a>
+<button class="btn btn-primary" id="btnRefreshPdfs" title="Aggiorna l'elenco di Google Drive" type="button">
+            Aggiorna
+          </button>
+</div>
+<div aria-live="polite" class="pdf-status" id="pdfStatus" role="status"></div>
+<div class="pdf-count" id="pdfCount"></div>
+<!-- Árvore de pastas + arquivos -->
+<div class="pdf-tree" id="pdfTree"></div>
+<div class="pdf-empty" id="pdfEmpty" style="display:none;">
+<div aria-hidden="true" class="empty-icon">📁</div>
+<h3 id="pdfEmptyTitle">Nessun file trovato</h3>
+<p id="pdfEmptyDesc">Prova a cancellare la ricerca oppure apri direttamente la cartella condivisa su Google Drive.</p>
+<a class="btn btn-primary" href="https://drive.google.com/drive/folders/1QPJn-eJP5-Sh8jvajASOQuNzWkamwjaW" rel="noopener" style="margin-top: 1rem;" target="_blank">
+            Apri la cartella su Google Drive
+          </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a class="footer-link" href="mailto:serufo@ufmg.br">serufo@ufmg.br</a></p>
+<p class="footer-note">
+<a class="footer-link" href="/it/">Torna al sito principale</a>
+</p>
+</div>
+</footer>
+<script src="/it/aulas/app.js"></script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
+</html>

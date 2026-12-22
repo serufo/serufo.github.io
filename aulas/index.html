@@ -46,7 +46,7 @@
         <a href="#ia-saude" class="nav-link" data-page="ia-saude">IA e saúde</a>
 
         <div class="dropdown">
-          <button type="button" class="nav-link dropdown-btn" aria-haspopup="true" aria-expanded="false">Disciplinas de computação <span class="chevron" aria-hidden="true">▾</span></button>
+          <button type="button" class="nav-link dropdown-btn" aria-haspopup="true" aria-expanded="false">Disciplinas (2017–2020) <span class="chevron" aria-hidden="true">▾</span></button>
           <div class="dropdown-content">
             <a href="#algoritmos" data-page="algoritmos">Algoritmos e Estruturas de Dados</a>
             <a href="#so" data-page="so">Sistemas Operacionais</a>
@@ -57,6 +57,7 @@
         </div>
 
         <a href="#outros" class="nav-link" data-page="outros">Todos os materiais</a>
+        <a href="#certificados" class="nav-link" data-page="certificados">Certificados</a>
         <a href="../#captura" class="nav-link nav-cta">Resumo semanal</a>
       </nav>
 
@@ -99,7 +100,7 @@
           <a href="#algoritmos" class="intro-card" data-page="algoritmos">
             <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
             <h3>Disciplinas de computação</h3>
-            <p>Algoritmos, sistemas operacionais, jogos e mobile (2017 a 2020).</p>
+            <p>Arquivo das disciplinas de 2017 a 2020: algoritmos, sistemas operacionais, jogos e mobile.</p>
           </a>
         </div>
 
@@ -108,8 +109,15 @@
           <a href="../#captura" class="btn btn-primary">Quero receber</a>
         </div>
 
+        <div class="recentes-bloco" id="recentesBloco">
+          <h2 class="section-title">Materiais mais recentes</h2>
+          <div class="pdf-cards" id="recentes"><p class="recentes-carregando">Carregando os materiais mais recentes…</p></div>
+          <p class="recentes-mais"><a href="#outros" data-page="outros">Ver todos os materiais →</a></p>
+        </div>
+
         <div class="courses-preview">
-          <h2 class="section-title">Disciplinas de computação</h2>
+          <h2 class="section-title">Arquivo: disciplinas de computação (2017 a 2020)</h2>
+          <p class="arquivo-nota">Material das disciplinas que ministrei na Faculdade de Ciências Sociais Aplicadas de Belo Horizonte.</p>
           <div class="course-grid">
             <a href="#algoritmos" class="course-card" data-page="algoritmos">
               <div class="course-card-bg algo"></div>
@@ -515,6 +523,22 @@
       </div>
     </section>
 
+    <!-- CERTIFICADOS -->
+    <section id="certificados" class="page">
+      <div class="hero hero-cert">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">CERTIFICADOS</h1>
+          <div class="hero-line"></div>
+          <p class="hero-subtitle">Cursos, eventos e participações</p>
+        </div>
+      </div>
+      <div class="container section">
+        <p class="cert-status" id="certStatus" role="status">Carregando certificados…</p>
+        <div id="certTree"></div>
+      </div>
+    </section>
+
     <!-- OUTROS - Catálogo sincronizado com o Google Drive -->
     <section id="outros" class="page">
       <div class="hero hero-outros">
@@ -522,7 +546,7 @@
         <div class="hero-content">
           <h1 class="hero-title">TODOS OS MATERIAIS</h1>
           <div class="hero-line"></div>
-          <p class="hero-subtitle">Slides, PDFs e documentos para abrir ou baixar</p>
+          <p class="hero-subtitle">Slides, PDFs e documentos das aulas, sem os certificados</p>
         </div>
       </div>
 

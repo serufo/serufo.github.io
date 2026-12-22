@@ -985,3 +985,11 @@ img {
 .nav-cta { background: linear-gradient(135deg, #2563eb, #6d28d9); color: #fff !important; border-radius: 999px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.hero-cert { background: linear-gradient(135deg, #3b0764 0%, #0f172a 100%); min-height: 300px; }
+.recentes-bloco { margin: 2.5rem 0 3rem; }
+.recentes-mais { margin-top: 1rem; text-align: right; font-weight: 600; }
+.recentes-mais a { color: var(--primary-light); }
+.recentes-carregando, .cert-status { color: var(--text-muted); }
+.arquivo-nota { color: var(--text-muted); margin: -0.6rem 0 1.4rem; }
+.cert-ano { font-size: 1.15rem; margin: 2rem 0 1rem; color: var(--primary-light); }

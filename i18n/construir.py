@@ -22,13 +22,14 @@ IDIOMAS = {
 }
 PT = {'html': 'pt-BR', 'og': 'pt_BR', 'nome': 'Português', 'sigla': 'PT'}
 # páginas traduzidas (caminho do arquivo a partir da raiz)
+# Idiomas enxutos (decisão de Serufo, 22/12/2026): só home, aulas e
+# consultoria têm versão en/es/it. Séries, Novidades e IA sem complicação
+# ficam só em português; as URLs antigas traduzidas viram redirecionamento
+# para a versão pt (arquivos en|es|it/series|novidades|ia-sem-complicacao).
 PAGINAS = [
     'index.html',
-    'series/index.html',
     'aulas/index.html',
     'consultoria/index.html',
-    'novidades/index.html',
-    'ia-sem-complicacao/index.html',
 ]
 # scripts locais que também ganham cópia traduzida
 SCRIPTS = ['aulas/app.js']

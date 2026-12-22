@@ -2,7 +2,7 @@
 
 As páginas em português continuam sendo a fonte. As cópias em `en/`, `es/` e `it/` são geradas por `i18n/construir.py` a partir delas e dos dicionários `en.json`, `es.json` e `it.json`.
 
-Páginas traduzidas: início, Séries, Aulas (com Certificados), Consultoria, Novidades e IA sem complicação. Os guias de Novidades e as páginas de cada série continuam só em português, e os links das versões traduzidas levam para elas.
+Páginas traduzidas (idiomas enxutos, decisão de 22/12/2026): só início, Aulas e Consultoria. Séries, Novidades e IA sem complicação ficam só em português; as URLs antigas en/es/it dessas seções são redirecionamentos para a versão pt, e os links das versões traduzidas levam para as páginas em português.
 
 ## Depois de mudar uma página em português
 

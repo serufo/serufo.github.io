@@ -24,7 +24,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
+HORARIOS = {"ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -114,6 +114,22 @@ SERIES = [
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
       (2, "IA na pós-graduação agora tem regra (Portaria CAPES 494/2026)", "episodio-capes-portaria-494", "dez/2026")]),
+    ("ia-de-confianca", "IA de confiança", "#f59e0b",
+     "Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, "
+     "dados de qualidade, o garimpo e a proveniência dos dados, IA agêntica com governança "
+     "na saúde, LGPD, o plano brasileiro e quem responde pelo resultado. Estreia nas redes "
+     "em 16/01/2027, um episódio por dia às 17h, carrossel e vídeo — os 10 episódios já "
+     "estão aqui para ler, com o guia completo em Novidades.",
+     [(1, 'Não é hype: a IA é uma transformação contínua', "serie-ia-de-confianca/episodio-01", "jan/2027"),
+      (2, 'Propósito antes do modelo', "serie-ia-de-confianca/episodio-02", "jan/2027"),
+      (3, 'Lixo trabalhado: dado ruim, resposta bonita', "serie-ia-de-confianca/episodio-03", "jan/2027"),
+      (4, 'Garimpo: a pepita em trilhões de documentos', "serie-ia-de-confianca/episodio-04", "jan/2027"),
+      (5, 'De onde veio esse dado?', "serie-ia-de-confianca/episodio-05", "jan/2027"),
+      (6, 'Além do chatbot e do RPA: IA agêntica com governança', "serie-ia-de-confianca/episodio-06", "jan/2027"),
+      (7, '"Até 30%": como conferir uma promessa', "serie-ia-de-confianca/episodio-07", "jan/2027"),
+      (8, 'O plano brasileiro e o Centro de Transparência Algorítmica', "serie-ia-de-confianca/episodio-08", "jan/2027"),
+      (9, 'LGPD e segurança no dia a dia', "serie-ia-de-confianca/episodio-09", "jan/2027"),
+      (10, 'Quem responde?', "serie-ia-de-confianca/episodio-10", "jan/2027")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
@@ -174,6 +190,11 @@ PROXIMOS = {
 
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
+    "ia-de-confianca":
+        "Esta série estreia nas <strong>redes sociais</strong> de <strong>16 a 25/01/2027</strong>, "
+        "um episódio por dia às 17h, carrossel e vídeo. Enquanto isso, os 10 episódios já estão "
+        "aqui para ler, com o texto completo e as fontes no guia "
+        "<a href=\"../novidades/ia-dados-e-confianca.html\">IA, dados e confiança</a>, em Novidades.",
     "do-modelo-ao-agente":
         "Esta série chega ao <strong>Instagram</strong> de <strong>26/01 a 06/02/2027</strong>, "
         "um episódio por dia às 8h. Enquanto isso, os 12 episódios já estão aqui para ler "
@@ -211,6 +232,7 @@ TEMA_DA_SERIE = {
     "playbook-de-ia": "carreira",
     "xai-2026": "carreira",
     "alem-do-prompt": "engenharia",
+    "ia-de-confianca": "carreira",
     "revisao-completa-em-ia": "fundamentos",
 }
 # Capa (slide 1 do ep. 1) para o card de série futura, quando já produzida
@@ -657,6 +679,8 @@ OG_SERIES = {
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
     "xai-2026.html": ("XAI 2026: IA que se explica — estreia 03/01 às 14h | Serufo",
          "IA explicável em 2026: neuro-simbólica, SHAP, auditoria de agentes, governança e AI Act. Estreia 03/01, um episódio por dia às 14h."),
+    "ia-de-confianca.html": ("IA de confiança — estreia 16/01 às 17h | Serufo",
+         "Propósito, dados de qualidade, proveniência, LGPD e quem responde: o que torna a IA confiável. 10 episódios já no site; nas redes a partir de 16/01 às 17h."),
     "alem-do-prompt.html": ("Além do prompt — estreia 08/01 às 11h | Serufo",
          "Agentes de IA do zero à produção em 15 episódios: harness, padrões, contexto, MCP, evals e guardrails. Estreia 08/01, um por dia às 11h."),
     "playbook-de-ia.html": ("Playbook de IA — estreia 07/02 | Serufo",

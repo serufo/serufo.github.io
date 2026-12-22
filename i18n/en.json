@@ -567,5 +567,17 @@
   "`${certFiles.length} certificados`": "`${certFiles.length} certificates`",
   "'pt-BR'": "'en'",
   "`${certFiles.length} certificados e documentos`": "`${certFiles.length} certificates and documents`"
+ },
+ "mailto": {
+  "Quero receber o resumo semanal": "I want the weekly digest",
+  "Consultoria em IA para saúde — conversa inicial": "AI consulting for healthcare — initial conversation",
+  "Olá, Serufo!\n\nQuero solicitar a conversa inicial gratuita de consultoria em IA para saúde.\n\nOrganização: \nMeu papel: \nO problema que queremos resolver: \nPrazo ou urgência: \n\nObrigado(a)!": "Hello, Serufo!\n\nI would like to request the free initial conversation about AI consulting for healthcare.\n\nOrganization: \nMy role: \nThe problem we want to solve: \nTimeline or urgency: \n\nThank you!",
+  "Consultoria em IA para saúde — Diagnóstico": "AI consulting for healthcare — Assessment",
+  "Consultoria em IA para saúde — Roadmap": "AI consulting for healthcare — Roadmap",
+  "Consultoria em IA para saúde — Acompanhamento": "AI consulting for healthcare — Monthly advisory",
+  "Consultoria em IA para saúde — Palestra": "AI consulting for healthcare — Talk",
+  "Consultoria em IA para saúde — Validação": "AI consulting for healthcare — Validation",
+  "Patrocínio — IA sem complicação": "Sponsorship — IA sem complicação",
+  "Olá, Serufo!\n\nTenho interesse em patrocinar a série IA sem complicação.\n\nEmpresa/marca: \nMeu papel: \nO que buscamos: \n": "Hello, Serufo!\n\nI am interested in sponsoring the IA sem complicação series.\n\nCompany/brand: \nMy role: \nWhat we are looking for: \n"
  }
 }

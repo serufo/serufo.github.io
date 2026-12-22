@@ -567,5 +567,17 @@
   "`${certFiles.length} certificados`": "`${certFiles.length} certificados`",
   "'pt-BR'": "'es'",
   "`${certFiles.length} certificados e documentos`": "`${certFiles.length} certificados y documentos`"
+ },
+ "mailto": {
+  "Quero receber o resumo semanal": "Quiero recibir el resumen semanal",
+  "Consultoria em IA para saúde — conversa inicial": "Consultoría en IA para la salud — conversación inicial",
+  "Olá, Serufo!\n\nQuero solicitar a conversa inicial gratuita de consultoria em IA para saúde.\n\nOrganização: \nMeu papel: \nO problema que queremos resolver: \nPrazo ou urgência: \n\nObrigado(a)!": "¡Hola, Serufo!\n\nQuiero solicitar la conversación inicial gratuita de consultoría en IA para la salud.\n\nOrganización: \nMi cargo: \nEl problema que queremos resolver: \nPlazo o urgencia: \n\n¡Gracias!",
+  "Consultoria em IA para saúde — Diagnóstico": "Consultoría en IA para la salud — Diagnóstico",
+  "Consultoria em IA para saúde — Roadmap": "Consultoría en IA para la salud — Hoja de ruta",
+  "Consultoria em IA para saúde — Acompanhamento": "Consultoría en IA para la salud — Acompañamiento",
+  "Consultoria em IA para saúde — Palestra": "Consultoría en IA para la salud — Charla",
+  "Consultoria em IA para saúde — Validação": "Consultoría en IA para la salud — Validación",
+  "Patrocínio — IA sem complicação": "Patrocinio — IA sem complicação",
+  "Olá, Serufo!\n\nTenho interesse em patrocinar a série IA sem complicação.\n\nEmpresa/marca: \nMeu papel: \nO que buscamos: \n": "¡Hola, Serufo!\n\nTengo interés en patrocinar la serie IA sem complicação.\n\nEmpresa/marca: \nMi cargo: \nLo que buscamos: \n"
  }
 }

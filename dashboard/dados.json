@@ -160,37 +160,37 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 12.2,
-    "desempenho": 92,
-    "paginas_por_sessao": 1.95,
-    "rolagem_media_pct": 46.19,
-    "sessoes": 41,
-    "tempo_ativo_medio_seg": 42,
+    "cliques_mortos_pct": 12.5,
+    "desempenho": 94,
+    "paginas_por_sessao": 1.75,
+    "rolagem_media_pct": 42.97,
+    "sessoes": 40,
+    "tempo_ativo_medio_seg": 34,
     "usuarios_unicos": 29
   },
-  "coletado_em": "2026-12-21T22:58:13-03:00",
-  "fonte": "Microsoft Clarity (últimos 3 dias) + Google Analytics 4 (números mantidos da coleta anterior; painel bloqueado nesta coleta — permissões ausentes), coleta automática do Muse",
+  "coletado_em": "2026-12-22T05:08:29-03:00",
+  "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse (GA4 parcial: totais, origens e cliques coletados em 22/12; páginas e análises detalhadas mantidas da coleta de 20/12 por bloqueio 'permissões ausentes' ao reler as linhas)",
   "ga4": {
     "cliques": [
       {
         "evento": "clique_secao",
         "rotulo": "Seções do menu",
-        "total": 56
+        "total": 75
       },
       {
         "evento": "clique_rede_social",
         "rotulo": "Redes sociais",
-        "total": 14
+        "total": 15
       },
       {
         "evento": "clique_compartilhar",
         "rotulo": "Compartilhar",
-        "total": 6
+        "total": 8
       },
       {
         "evento": "clique_consultoria",
         "rotulo": "Consultoria",
-        "total": 11
+        "total": 15
       },
       {
         "evento": "clique_email",
@@ -201,15 +201,19 @@
     "origens": [
       {
         "origem": "Direto",
-        "sessoes": 139
+        "sessoes": 167
       },
       {
         "origem": "Facebook (m.facebook.com)",
-        "sessoes": 12
+        "sessoes": 17
+      },
+      {
+        "origem": "Threads (l.threads.com)",
+        "sessoes": 16
       },
       {
         "origem": "Instagram (ig/social)",
-        "sessoes": 7
+        "sessoes": 8
       },
       {
         "origem": "Instagram (l.instagram.com)",
@@ -220,12 +224,8 @@
         "sessoes": 4
       },
       {
-        "origem": "Threads (l.threads.com)",
-        "sessoes": 3
-      },
-      {
         "origem": "(not set)",
-        "sessoes": 1
+        "sessoes": 4
       }
     ],
     "paginas": [
@@ -280,9 +280,9 @@
         "visualizacoes": 6
       }
     ],
-    "sessoes": 170,
-    "usuarios": 105,
-    "visualizacoes": 348
+    "sessoes": 217,
+    "usuarios": 140,
+    "visualizacoes": 474
   },
-  "periodo": "GA4: acumulado 12–20/12/2026 (mantido; coleta bloqueada em 21/12); Clarity: últimos 3 dias"
+  "periodo": "GA4: acumulado 12–22/12/2026 (páginas e análises detalhadas: 12–20/12/2026, mantidas por bloqueio); Clarity: últimos 3 dias"
 }

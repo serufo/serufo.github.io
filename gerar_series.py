@@ -99,7 +99,8 @@ SERIES = [
       (2, "Tutorial: o processo numa clínica real", "serie-ia-que-da-resultado/episodio-02", "dez/2026"),
       (3, "IA de escala empresarial: 6 características", "serie-ia-que-da-resultado/episodio-03-identidade2", "dez/2026"),
       (4, "Tutorial: 14 casos de uso de IA nos negócios", "serie-ia-que-da-resultado/episodio-04-identidade3", "dez/2026"),
-      (5, "Tutorial: 7 benefícios da IA empresarial", "serie-ia-que-da-resultado/episodio-beneficios-ia-empresarial", "dez/2026")]),
+      (5, "Tutorial: 7 benefícios da IA empresarial", "serie-ia-que-da-resultado/episodio-beneficios-ia-empresarial", "dez/2026"),
+      (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -119,7 +120,6 @@ SERIES = [
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-que-da-resultado": [
-        (6, "O que é IA empresarial (IBM Think)", "22/12/2026"),
         (7, "Por que a IA empresarial importa agora (IBM Think)", "23/12/2026"),
         (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "24/12/2026"),
         (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "25/12/2026"),

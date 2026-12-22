@@ -900,6 +900,49 @@ def lista_episodios_futuros(cor, itens):
         for num, titulo, data in itens)
     return f'    <ol class="ep-lista" style="--cor:{cor}">\n{lis}\n    </ol>'
 
+# Vídeos avatar (20/12/2026) exibidos na página Avulsos: título, resumo,
+# capa em ~/workspace/instagram/videos-avatar-20dez/ e link do TikTok.
+VIDEOS_AVATAR = [
+    ("IA na saúde: diagnóstico mais preciso, médico mais presente",
+     "A IA não substitui o médico: diagnóstico apoiado por dados e menos burocracia "
+     "devolvem tempo para olhar para o paciente.",
+     "capa-v1.jpg", "https://www.tiktok.com/@serufo.ia/video/7721502862437666069"),
+    ("IA na empresa: reunião resumida, decisão acelerada",
+     "Resumo de reuniões, análise de dados e automação de tarefas repetitivas: o ganho "
+     "real é a decisão estratégica mais rápida.",
+     "capa-v2.jpg", "https://www.tiktok.com/@serufo.ia/video/7721503111843532053"),
+    ("Na urgência, IA sem supervisão humana é risco",
+     "Em urgência, cada segundo conta e cada decisão também: IA exige rigor, validação "
+     "e supervisão humana o tempo todo.",
+     "capa-v3.jpg", "https://www.tiktok.com/@serufo.ia/video/7721503358057450773"),
+    ("3 regras antes de usar IA na sua empresa",
+     "Proteja dados sensíveis, valide cada resposta e mantenha a decisão final humana.",
+     "capa-v4.jpg", "https://www.tiktok.com/@serufo.ia/video/7721503599863323412"),
+]
+
+def bloco_videos_avatar(cor):
+    cards = []
+    for titulo, resumo, capa, link in VIDEOS_AVATAR:
+        img = data_uri(os.path.join(INSTA, "videos-avatar-20dez", capa), 360)
+        cards.append(f"""    <article class="episodio" style="--cor:{cor}">
+      <div class="num">VÍDEO AVATAR · dez/2026</div>
+      <h3>{html.escape(titulo)}</h3>
+      <a href="{link}" target="_blank" rel="noopener">
+        <img src="{img}" alt="Capa do vídeo: {html.escape(titulo)}" loading="lazy"
+             style="display:block;width:min(300px,80%);margin:14px auto;border-radius:16px">
+      </a>
+      <p>{html.escape(resumo)}</p>
+      <div class="fontes"><a href="{link}" target="_blank" rel="noopener">Assistir no TikTok</a>
+      · também no Instagram, Facebook, Threads, LinkedIn, X e YouTube Shorts (@serufoia)</div>
+    </article>""")
+    return f"""
+  <section>
+    <h2>Vídeos avatar</h2>
+    <p class="serie-desc">Quatro vídeos curtos com o avatar metade robô, publicados em 20/12/2026.</p>
+{chr(10).join(cards)}
+  </section>"""
+
+
 def pagina_serie(slug, serie, cor, desc, eps):
     blocos = []
     for idx, (num, titulo, pasta, data) in enumerate(eps):
@@ -923,7 +966,7 @@ def pagina_serie(slug, serie, cor, desc, eps):
     <h1>{html.escape(serie)}</h1>
     <p>{html.escape(desc)} Deslize cada carrossel para ver os slides.</p>
   </div>{nota}
-{chr(10).join(blocos)}{proximos}
+{chr(10).join(blocos)}{bloco_videos_avatar(cor) if slug == 'avulsos' else ''}{proximos}
 {bloco_acompanhe(HORARIOS.get(slug, "8h"))}
   <a class="voltar" href="./">← Voltar para Séries</a>
 {barra_compartilhar(OG_SERIES.get(slug + ".html", (serie + " | Serufo",))[0], "https://serufo.github.io/series/" + slug + ".html")}

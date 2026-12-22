@@ -164,6 +164,13 @@ EDICOES = [
 # (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
 GUIAS = [
     {
+        "slug": "ia-dados-e-confianca",
+        "titulo": "IA, dados e confiança: do hype ao valor real",
+        "publicada": "22/12/2026",
+        "resumo": "Propósito claro, dados de qualidade, proveniência, LGPD, o plano brasileiro de IA e "
+                  "responsabilidade humana, com fluxos e exemplos de saúde.",
+    },
+    {
         "slug": "10-termos-novos-de-ia",
         "titulo": "10 termos novos de IA para entender o que mudou em 2026",
         "publicada": "20/12/2026",

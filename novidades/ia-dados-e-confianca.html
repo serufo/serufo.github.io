@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, dados de qualidade, proveniência, LGPD, o plano brasileiro de IA e responsabilidade humana, com exemplos de saúde.">
+<link rel="canonical" href="https://serufo.github.io/novidades/ia-dados-e-confianca.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/ia-dados-e-confianca.html">
+<meta property="og:title" content="IA, dados e confiança: do hype ao valor real | Serufo">
+<meta property="og:description" content="Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, dados de qualidade, proveniência, LGPD, o plano brasileiro de IA e responsabilidade humana, com exemplos de saúde.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-ia-dados-confianca.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IA, dados e confiança: do hype ao valor real, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IA, dados e confiança: do hype ao valor real | Serufo">
+<meta name="twitter:description" content="Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, dados de qualidade, proveniência, LGPD, o plano brasileiro de IA e responsabilidade humana, com exemplos de saúde.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-ia-dados-confianca.jpg">
+<meta name="twitter:image:alt" content="IA, dados e confiança: do hype ao valor real, guia do Serufo">
+<title>IA, dados e confiança: do hype ao valor real | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+
+  .harness .num{font:700 13px 'Space Grotesk',sans-serif;fill:#fff}
+  .harness .peq{font-size:11px;fill:var(--muted)}
+  .harness .sim{font-size:12px;font-weight:700;fill:#10b981}
+  .harness .nao{font-size:12px;font-weight:700;fill:#f43f5e}
+  .harness .branco{font:700 14px 'Space Grotesk',sans-serif;fill:#fff}
+  .harness .branco-d{font-size:11.5px;fill:#e0e7ff}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tema-verde.css">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../#home">Início</a></li>
+                    <li><a href="../#about">Sobre</a></li>
+                    <li><a href="../#skills">Habilidades</a></li>
+                    <li><a href="../#experience">Experiência</a></li>
+                    <li><a href="../#education">Formação</a></li>
+                    <li><a href="../#projects">Projetos</a></li>
+                    <li><a href="../#publications">Publicações</a></li>
+                    <li><a href="../#aulas">Aulas</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#f59e0b">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-gem" aria-hidden="true"></i> Guia · Novidades</span>
+    <h1>IA, dados e confiança: <span class="grad">do hype ao valor real</span></h1>
+    <p class="sub">A inteligência artificial é uma transformação contínua, mas só gera valor com propósito claro,
+    dados confiáveis e responsabilidade humana. Um guia com fluxos, números conferidos e exemplos de saúde.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 10 partes</span>
+      <span class="chip"><i class="fas fa-diagram-project" aria-hidden="true"></i> 9 diagramas e gráficos</span>
+      <span class="chip"><i class="fas fa-notes-medical" aria-hidden="true"></i> Exemplos de saúde</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 18 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 22/12/2026</span>
+    </div>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> Texto próprio, base da série IA de confiança. Cada número tem a fonte
+    ao lado, e as páginas foram conferidas em 22/12/2026. Os exemplos de saúde são ilustrativos e não usam dados
+    de pacientes.</p>
+  </div>
+
+  <section id="sumario">
+    <div class="sec-titulo"><span class="tag">Sumário</span></div>
+    <h2>O caminho do guia</h2>
+    <div class="sumario">
+    <a href="#parte-1"><i class="fas fa-arrow-trend-up" aria-hidden="true"></i>
+      <span><span>Parte 1</span><strong>Não é hype: é uma transformação contínua</strong></span></a>
+    <a href="#parte-2"><i class="fas fa-bullseye" aria-hidden="true"></i>
+      <span><span>Parte 2</span><strong>Propósito antes do modelo</strong></span></a>
+    <a href="#parte-3"><i class="fas fa-trash-can" aria-hidden="true"></i>
+      <span><span>Parte 3</span><strong>Lixo trabalhado: dado ruim, resposta bonita</strong></span></a>
+    <a href="#parte-4"><i class="fas fa-gem" aria-hidden="true"></i>
+      <span><span>Parte 4</span><strong>Garimpo: a pepita em trilhões de documentos</strong></span></a>
+    <a href="#parte-5"><i class="fas fa-fingerprint" aria-hidden="true"></i>
+      <span><span>Parte 5</span><strong>De onde veio esse dado? Proveniência</strong></span></a>
+    <a href="#parte-6"><i class="fas fa-robot" aria-hidden="true"></i>
+      <span><span>Parte 6</span><strong>Além do chatbot e do RPA: IA agêntica com governança</strong></span></a>
+    <a href="#parte-7"><i class="fas fa-scale-balanced" aria-hidden="true"></i>
+      <span><span>Parte 7</span><strong>&quot;Até 30%&quot;: como conferir uma promessa</strong></span></a>
+    <a href="#parte-8"><i class="fas fa-landmark" aria-hidden="true"></i>
+      <span><span>Parte 8</span><strong>O plano brasileiro de IA e o Centro de Transparência Algorítmica</strong></span></a>
+    <a href="#parte-9"><i class="fas fa-shield-halved" aria-hidden="true"></i>
+      <span><span>Parte 9</span><strong>LGPD, segurança e o marco legal</strong></span></a>
+    <a href="#parte-10"><i class="fas fa-user-check" aria-hidden="true"></i>
+      <span><span>Parte 10</span><strong>Quem responde? Responsabilidade humana</strong></span></a>
+    <a href="#parte-11"><i class="fas fa-list-check" aria-hidden="true"></i>
+      <span><span>Parte 11</span><strong>Resumo e fontes</strong></span></a>
+    </div>
+  </section>
+
+  <section class="parte" id="parte-1">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="rot">Parte 1</div>
+    <h2>Não é hype: é uma transformação contínua</h2>
+<p>Toda tecnologia nova passa por uma fase de exagero. A diferença da inteligência artificial é que a adoção não parou quando o barulho diminuiu: ela continua crescendo, ficando mais barata e entrando em áreas sensíveis como a saúde. Por isso vale tratá-la como uma transformação contínua, e não como uma moda.</p>
+<p>Os números do <a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noopener">AI Index 2025</a>, da Universidade Stanford, mostram as duas faces dessa transformação:</p>
+<ul>
+<li><strong>Adoção:</strong> 78% das organizações disseram usar IA em 2024. Em 2023 eram 55%.</li>
+<li><strong>Custo:</strong> rodar um modelo do nível do GPT-3.5 custava US$ 20 por milhão de tokens em novembro de 2022 e US$ 0,07 em outubro de 2024, uma queda de mais de 280 vezes.</li>
+<li><strong>Saúde:</strong> a agência americana FDA aprovou 223 dispositivos médicos com IA em 2023. Em 2015 foram 6.</li>
+<li><strong>Riscos:</strong> a base de incidentes de IA registrou 233 casos em 2024, um recorde e 56,4% a mais que em 2023.</li>
+</ul>
+<p>Ou seja: a IA está ficando mais presente e mais acessível, e os problemas crescem junto. O que separa uma da outra, o valor real do incidente, não é o modelo mais novo. É uma cadeia de cuidados que começa antes do modelo e continua depois dele.</p>
+<svg class="harness" viewBox="0 0 760 276" role="img" aria-labelledby="cadTit">
+      <title id="cadTit">Cadeia do valor: propósito, dados, modelo, governança e valor real, com uma pessoa responsável em todas as etapas</title>
+      <defs><marker id="cad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">A cadeia que transforma IA em valor</text><rect class="caixa-h" x="22" y="58" width="132" height="82" rx="10"/><rect x="22" y="58" width="5" height="82" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="80">Propósito</text><text class="desc" x="36" y="98">problema real e</text><text class="desc" x="36" y="113">medida de valor</text><path class="seta" d="M154 99H167" marker-end="url(#cad)"/><rect class="caixa-h" x="168" y="58" width="132" height="82" rx="10"/><rect x="168" y="58" width="5" height="82" rx="2.5" fill="#8b5cf6"/><text class="nome" x="182" y="80">Dados</text><text class="desc" x="182" y="98">de qualidade, com</text><text class="desc" x="182" y="113">origem conhecida</text><path class="seta" d="M300 99H313" marker-end="url(#cad)"/><rect class="caixa-h" x="314" y="58" width="132" height="82" rx="10"/><rect x="314" y="58" width="5" height="82" rx="2.5" fill="#ec4899"/><text class="nome" x="328" y="80">Modelo</text><text class="desc" x="328" y="98">escolhido para</text><text class="desc" x="328" y="113">o problema</text><path class="seta" d="M446 99H459" marker-end="url(#cad)"/><rect class="caixa-h" x="460" y="58" width="132" height="82" rx="10"/><rect x="460" y="58" width="5" height="82" rx="2.5" fill="#f59e0b"/><text class="nome" x="474" y="80">Governança</text><text class="desc" x="474" y="98">regras, LGPD,</text><text class="desc" x="474" y="113">segurança</text><path class="seta" d="M592 99H605" marker-end="url(#cad)"/><rect class="caixa-h" x="606" y="58" width="132" height="82" rx="10"/><rect x="606" y="58" width="5" height="82" rx="2.5" fill="#10b981"/><text class="nome" x="620" y="80">Valor real</text><text class="desc" x="620" y="98">medido e</text><text class="desc" x="620" y="113">monitorado</text><rect class="faixa" x="22" y="170" width="716" height="58" rx="12"/><text class="nome" x="40" y="194">Pessoa responsável em todas as etapas</text><text class="desc" x="40" y="213">define o propósito, confere os dados e o resultado, e responde por ele</text><path class="seta" d="M88 168V144" style="stroke-dasharray:4 4"/><path class="seta" d="M234 168V144" style="stroke-dasharray:4 4"/><path class="seta" d="M380 168V144" style="stroke-dasharray:4 4"/><path class="seta" d="M526 168V144" style="stroke-dasharray:4 4"/><path class="seta" d="M672 168V144" style="stroke-dasharray:4 4"/><text class="rotulo-h" x="24" y="258">Se um elo falha, o valor some: modelo avançado não compensa propósito vago nem dado ruim.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. Cada parte deste guia trata de um elo da cadeia.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-2">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="rot">Parte 2</div>
+    <h2>Propósito antes do modelo</h2>
+<p>A pergunta que mais economiza dinheiro num projeto de IA é a primeira: qual problema isso resolve? Se a resposta for "usar IA" ou "não ficar para trás", o projeto já começou sem rumo. Propósito claro quer dizer três coisas: uma tarefa definida, quem vai usar e uma medida de valor que dá para acompanhar.</p>
+<p>Dois exemplos da saúde mostram a diferença:</p>
+<div class="tabela"><table>
+<thead><tr><th>Pergunta</th><th>Redução de glosas</th><th>Conciliação medicamentosa</th></tr></thead>
+<tbody>
+<tr><td>Qual tarefa?</td><td>Conferir, antes do envio, se a conta bate com o prontuário e com o contrato</td><td>Comparar o que o paciente usa em casa com o que foi prescrito na internação</td></tr>
+<tr><td>Quem usa?</td><td>Equipe de faturamento e auditoria</td><td>Farmacêutico clínico</td></tr>
+<tr><td>Como medir o valor?</td><td>Glosas evitadas e tempo gasto com recursos</td><td>Discrepâncias encontradas e resolvidas antes da alta</td></tr>
+<tr><td>Medida que engana</td><td>Quantas contas a IA leu</td><td>Quantos alertas a IA gerou</td></tr>
+</tbody></table></div>
+<p>Glosa é o valor que a operadora de saúde se recusa a pagar ao hospital, muitas vezes por divergência entre o que foi registrado e o que foi cobrado. Conciliação medicamentosa é a checagem que evita que um remédio de uso contínuo seja esquecido, duplicado ou dado na dose errada durante a internação.</p>
+<p>Às vezes, a resposta honesta é que o problema não precisa de IA. Se uma regra simples ou uma planilha resolvem, a IA só acrescenta custo e risco.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-3">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="rot">Parte 3</div>
+    <h2>Lixo trabalhado: dado ruim, resposta bonita</h2>
+<p>Um modelo avançado alimentado com dados ruins não entrega uma resposta ruim com cara de ruim. Ele entrega lixo trabalhado: um texto fluente, bem formatado e convincente, construído em cima de um erro. Quanto melhor o modelo, mais bonito o erro.</p>
+<p>Dado ruim, na prática, é dado incompleto, desatualizado, mal rotulado ou coletado numa população diferente daquela em que a IA vai ser usada. O problema raramente aparece de uma vez. Ele se acumula.</p>
+<p>Uma pesquisa do Google, <a href="https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/" target="_blank" rel="noopener">Data Cascades in High-Stakes AI</a> (CHI 2021), entrevistou 53 profissionais de IA que trabalhavam em áreas de alto risco, como saúde, na Índia, na África e nos Estados Unidos. Desses, 92% relataram pelo menos uma "cascata de dados": um problema pequeno nos dados que se propaga pelas etapas do projeto e vira um erro grande no resultado. O título do estudo resume a causa: todo mundo quer trabalhar no modelo, ninguém quer trabalhar nos dados.</p>
+<svg class="harness" viewBox="0 0 760 346" role="img" aria-labelledby="casTit">
+      <title id="casTit">Cascata de dados: uma alergia anotada só em texto livre some na extração, na base e no modelo, e termina numa prescrição sem alerta</title>
+      <defs><marker id="cas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f43f5e"/></marker></defs><text class="titulo-h" x="24" y="30">Uma cascata de dados, passo a passo</text><rect class="caixa-h" x="22" y="52" width="136" height="72" rx="10"/><rect x="22" y="52" width="5" height="72" rx="2.5" fill="#f59e0b"/><text class="nome" x="36" y="74">Origem</text><text class="desc" x="36" y="92">alergia anotada</text><text class="desc" x="36" y="107">só em texto livre</text><circle cx="142" cy="70" r="11" fill="#f59e0b"/><text class="num" x="142" y="74.5" text-anchor="middle">1</text><path class="seta" d="M158 88H196V94" marker-end="url(#cas)"/><rect class="caixa-h" x="166" y="96" width="136" height="72" rx="10"/><rect x="166" y="96" width="5" height="72" rx="2.5" fill="#f97316"/><text class="nome" x="180" y="118">Extração</text><text class="desc" x="180" y="136">o campo de alergia</text><text class="desc" x="180" y="151">fica vazio</text><circle cx="286" cy="114" r="11" fill="#f97316"/><text class="num" x="286" y="118.5" text-anchor="middle">2</text><path class="seta" d="M302 132H340V138" marker-end="url(#cas)"/><rect class="caixa-h" x="310" y="140" width="136" height="72" rx="10"/><rect x="310" y="140" width="5" height="72" rx="2.5" fill="#ef4444"/><text class="nome" x="324" y="162">Base</text><text class="desc" x="324" y="180">o paciente aparece</text><text class="desc" x="324" y="195">sem alergia</text><circle cx="430" cy="158" r="11" fill="#ef4444"/><text class="num" x="430" y="162.5" text-anchor="middle">3</text><path class="seta" d="M446 176H484V182" marker-end="url(#cas)"/><rect class="caixa-h" x="454" y="184" width="136" height="72" rx="10"/><rect x="454" y="184" width="5" height="72" rx="2.5" fill="#e11d48"/><text class="nome" x="468" y="206">Modelo</text><text class="desc" x="468" y="224">aprende sem</text><text class="desc" x="468" y="239">esse dado</text><circle cx="574" cy="202" r="11" fill="#e11d48"/><text class="num" x="574" y="206.5" text-anchor="middle">4</text><path class="seta" d="M590 220H628V226" marker-end="url(#cas)"/><rect class="caixa-h" x="598" y="228" width="136" height="72" rx="10"/><rect x="598" y="228" width="5" height="72" rx="2.5" fill="#be123c"/><text class="nome" x="612" y="250">Resultado</text><text class="desc" x="612" y="268">prescrição sem</text><text class="desc" x="612" y="283">alerta, bem escrita</text><circle cx="718" cy="246" r="11" fill="#be123c"/><text class="num" x="718" y="250.5" text-anchor="middle">5</text><text class="rotulo-h" x="24" y="330">Um problema pequeno na origem cresce a cada etapa. No fim, o erro chega bem escrito e convincente.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, com um exemplo inventado. A cascata é invisível porque cada etapa parece correta isoladamente.</p>
+<p>Três perguntas ajudam a avaliar qualquer base de dados antes de confiar no que sai dela: de onde veio, quem conferiu e quando foi atualizada pela última vez.</p>
+<div class="nota"><strong>Para aprofundar.</strong> A série <a href="../series/o-que-a-ia-aprende-com-os-dados.html">O que a IA aprende com os dados</a> mostra, episódio a episódio, como viés e atalhos estatísticos nos dados chegam à clínica.</div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-4">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="rot">Parte 4</div>
+    <h2>Garimpo: a pepita em trilhões de documentos</h2>
+<p>Minerar dados é parecido com garimpar ouro. Existe uma quantidade enorme de cascalho, trilhões de documentos, registros e mensagens, e no meio dele algumas pepitas: um padrão útil, uma relação que ninguém tinha visto, um grupo de pacientes que precisa de atenção.</p>
+<p>A comparação ajuda a lembrar duas coisas. A primeira: a maior parte do trabalho é tirar cascalho, não achar ouro. A segunda: o que parece ouro precisa ser conferido por quem entende, porque há muito ouro de tolo nos dados.</p>
+<p>O artigo clássico de Fayyad, Piatetsky-Shapiro e Smyth, <a href="https://www.doi.org/10.1609/AIMAG.V17I3.1230" target="_blank" rel="noopener">From Data Mining to Knowledge Discovery in Databases</a> (AI Magazine, 1996), já mostrava a mineração como uma etapa de um processo maior, a descoberta de conhecimento em bases de dados. Antes dela vêm selecionar, limpar e transformar os dados. Depois dela vem interpretar o que foi achado.</p>
+<svg class="harness" viewBox="0 0 760 410" role="img" aria-labelledby="garTit">
+      <title id="garTit">Funil do garimpo de dados: de trilhões de documentos, passando por seleção, limpeza, transformação, mineração e interpretação, até a pepita de conhecimento conferido</title>
+      <defs><marker id="gar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">O garimpo dos dados</text><rect x="30.0" y="50" width="700" height="40" rx="10" fill="#78716c" opacity=".92"/><text class="branco" x="380" y="68" text-anchor="middle">Trilhões de documentos</text><text class="branco-d" x="380" y="83" text-anchor="middle">o cascalho: tudo o que existe</text><rect x="85.0" y="98" width="590" height="40" rx="10" fill="#a8a29e" opacity=".92"/><text class="branco" x="380" y="116" text-anchor="middle">Seleção</text><text class="branco-d" x="380" y="131" text-anchor="middle">o que tem relação com a pergunta</text><rect x="140.0" y="146" width="480" height="40" rx="10" fill="#3b82f6" opacity=".92"/><text class="branco" x="380" y="164" text-anchor="middle">Limpeza</text><text class="branco-d" x="380" y="179" text-anchor="middle">tirar duplicados, erros e ruído</text><rect x="190.0" y="194" width="380" height="40" rx="10" fill="#8b5cf6" opacity=".92"/><text class="branco" x="380" y="212" text-anchor="middle">Transformação</text><text class="branco-d" x="380" y="227" text-anchor="middle">padronizar formatos e termos</text><rect x="235.0" y="242" width="290" height="40" rx="10" fill="#ec4899" opacity=".92"/><text class="branco" x="380" y="260" text-anchor="middle">Mineração</text><text class="branco-d" x="380" y="275" text-anchor="middle">achar padrões com algoritmos</text><rect x="275.0" y="290" width="210" height="40" rx="10" fill="#10b981" opacity=".92"/><text class="branco" x="380" y="308" text-anchor="middle">Interpretação</text><text class="branco-d" x="380" y="323" text-anchor="middle">o especialista confere o achado</text><path class="seta" d="M380 338V352" marker-end="url(#gar)"/><circle cx="380" cy="374" r="20" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><path d="M370 370l6-6 8 2 4 7-5 7-9 1z" fill="#fde68a"/><text class="nome" x="412" y="370">A pepita</text><text class="desc" x="412" y="387">um conhecimento útil, novo e conferido</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, inspirado nas etapas do processo de descoberta de conhecimento descrito por Fayyad e colegas.</p>
+<p>Exemplo de saúde, inventado: num hospital, milhares de evoluções clínicas em texto livre podem esconder reações adversas a medicamentos que nunca foram notificadas. A mineração encontra os candidatos. Mas só a farmacovigilância, olhando caso a caso, transforma esses candidatos em notificações de verdade.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-5">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="rot">Parte 5</div>
+    <h2>De onde veio esse dado? Proveniência</h2>
+<p>Ninguém confiaria num resultado de exame sem saber de que laboratório ele veio. Com dados de IA deveria ser igual. Proveniência é a história do dado: quem o criou, de onde foi tirado, com que licença, quando, e que transformações sofreu até chegar ao modelo.</p>
+<p>O problema é que essa história costuma se perder. Uma auditoria publicada na Nature Machine Intelligence em 2024, <a href="https://www.media.mit.edu/publications/a-large-scale-audit-of-dataset-licensing-and-attribution-in-ai/" target="_blank" rel="noopener">A large-scale audit of dataset licensing and attribution in AI</a>, examinou mais de 1.800 bases de texto usadas para treinar modelos de linguagem. Nas plataformas que hospedam essas bases, a licença estava ausente em mais de 70% dos casos, e a categoria da licença estava errada em mais de 50%.</p>
+<p>Sem proveniência, é impossível responder a perguntas básicas: esse dado podia ser usado para isso? Ele representa os pacientes que eu atendo? Ele foi anonimizado direito?</p>
+<p>Uma ficha mínima resolve boa parte do problema. Para cada base usada num projeto de IA, registre:</p>
+<ul>
+<li><strong>Origem:</strong> quem gerou os dados e em que sistema.</li>
+<li><strong>Data:</strong> período coberto e data da última atualização.</li>
+<li><strong>Licença ou base legal:</strong> o que autoriza o uso para esta finalidade.</li>
+<li><strong>População:</strong> de quem são os dados, e quem ficou de fora.</li>
+<li><strong>Tratamento:</strong> o que foi limpo, transformado ou anonimizado, e por quem.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-6">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="rot">Parte 6</div>
+    <h2>Além do chatbot e do RPA: IA agêntica com governança</h2>
+<p>Muita gente já se frustrou com dois tipos de automação. O chatbot engessado, que só entende as perguntas do roteiro. E a automação rígida, conhecida como RPA, que repete cliques e passos fixos e trava na primeira exceção. Os dois funcionam bem enquanto o mundo se comporta como o previsto. Na saúde, o mundo raramente se comporta assim.</p>
+<p>A IA agêntica é diferente: ela compreende o contexto, planeja os passos, usa ferramentas e executa a tarefa do início ao fim. Mas essa capacidade só é segura quando o agente opera sob parâmetros rígidos de governança: o que pode ler, o que pode apenas sugerir, o que nunca pode alterar sozinho e quem aprova cada decisão.</p>
+<svg class="harness" viewBox="0 0 760 292" role="img" aria-labelledby="cmpTit">
+      <title id="cmpTit">Comparação entre chatbot engessado, automação rígida e IA agêntica com regras diante de uma exceção</title>
+      <defs><marker id="cmp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">O que acontece diante de uma exceção</text><rect class="caixa-h" x="22" y="50" width="228" height="200" rx="12"/><rect x="22" y="50" width="228" height="34" rx="12" fill="#ec4899"/><rect x="22" y="72" width="228" height="12" fill="#ec4899"/><text class="branco" x="36" y="72">Chatbot engessado</text><text class="rotulo-h" x="36" y="108">O que faz</text><text class="desc" x="36" y="128">segue um roteiro fixo</text><text class="desc" x="36" y="144">de perguntas e respostas</text><path d="M36 162H236" stroke="var(--border)" stroke-width="1"/><text class="rotulo-h" x="36" y="184">Diante do inesperado</text><text class="nao" x="36" y="206">responde fora do assunto</text><text class="nao" x="36" y="224">ou repete o menu</text><rect class="caixa-h" x="266" y="50" width="228" height="200" rx="12"/><rect x="266" y="50" width="228" height="34" rx="12" fill="#f59e0b"/><rect x="266" y="72" width="228" height="12" fill="#f59e0b"/><text class="branco" x="280" y="72">Automação rígida (RPA)</text><text class="rotulo-h" x="280" y="108">O que faz</text><text class="desc" x="280" y="128">repete cliques e passos</text><text class="desc" x="280" y="144">sempre na mesma ordem</text><path d="M280 162H480" stroke="var(--border)" stroke-width="1"/><text class="rotulo-h" x="280" y="184">Diante do inesperado</text><text class="nao" x="280" y="206">para no meio e abre</text><text class="nao" x="280" y="224">um chamado</text><rect class="caixa-h" x="510" y="50" width="228" height="200" rx="12"/><rect x="510" y="50" width="228" height="34" rx="12" fill="#10b981"/><rect x="510" y="72" width="228" height="12" fill="#10b981"/><text class="branco" x="524" y="72">IA agêntica com regras</text><text class="rotulo-h" x="524" y="108">O que faz</text><text class="desc" x="524" y="128">entende o contexto, planeja</text><text class="desc" x="524" y="144">e usa ferramentas</text><path d="M524 162H724" stroke="var(--border)" stroke-width="1"/><text class="rotulo-h" x="524" y="184">Diante do inesperado</text><text class="sim" x="524" y="206">resolve dentro das regras</text><text class="sim" x="524" y="224">ou passa para uma pessoa</text><text class="rotulo-h" x="24" y="276">Exemplo de exceção: um procedimento cobrado com código diferente do que está no prontuário.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. Na exceção, o agente bem configurado não improvisa fora das regras: resolve dentro delas ou passa o caso para uma pessoa.</p>
+<h3>Exemplo 1: redução de glosas</h3>
+<p>Um agente pode fazer auditoria e conciliação contínua entre o prontuário e o faturamento, antes de a conta ser enviada à operadora. Ele compara o que foi registrado com o que será cobrado e com as regras do contrato. Quando encontra uma divergência, não corrige sozinho: prepara a sugestão de ajuste, mostra a evidência e deixa a decisão com o faturista.</p>
+<svg class="harness" viewBox="0 0 760 346" role="img" aria-labelledby="gloTit">
+      <title id="gloTit">Fluxo do agente de conciliação contra glosas: prontuário e conta entram, o agente compara com o contrato; se não diverge, segue; se diverge, sugere ajuste com evidência e o faturista decide; tudo vai para o registro de auditoria</title>
+      <defs><marker id="glo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">Agente de conciliação contra glosas</text><rect class="caixa-h" x="22" y="52" width="150" height="62" rx="10"/><rect x="22" y="52" width="5" height="62" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="74">Prontuário</text><text class="desc" x="36" y="92">o que foi feito</text><rect class="caixa-h" x="22" y="132" width="150" height="62" rx="10"/><rect x="22" y="132" width="5" height="62" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="154">Conta</text><text class="desc" x="36" y="172">o que será cobrado</text><path class="seta" d="M172 83H196V112H210" marker-end="url(#glo)"/><path class="seta" d="M172 163H196V134H210" marker-end="url(#glo)"/><rect class="caixa-h" x="212" y="88" width="176" height="70" rx="10"/><rect x="212" y="88" width="5" height="70" rx="2.5" fill="#8b5cf6"/><text class="nome" x="226" y="110">Agente concilia</text><text class="desc" x="226" y="128">compara com as regras</text><text class="desc" x="226" y="143">do contrato</text><circle cx="372" cy="106" r="11" fill="#8b5cf6"/><text class="num" x="372" y="110.5" text-anchor="middle">1</text><path class="seta" d="M388 123H398" marker-end="url(#glo)"/><path d="M452 91L504 123L452 155L400 123Z" fill="var(--card)" stroke="#f59e0b" stroke-width="1.6"/><text class="nome" x="452" y="127" text-anchor="middle">Diverge?</text><path class="seta" d="M452 91V66H540" marker-end="url(#glo)"/><text class="sim" x="462" y="60">Não</text><rect class="caixa-h" x="542" y="40" width="196" height="52" rx="10"/><rect x="542" y="40" width="5" height="52" rx="2.5" fill="#10b981"/><text class="nome" x="556" y="62">Segue para envio</text><text class="desc" x="556" y="80">sem intervenção</text><path class="seta" d="M452 155V186H540" marker-end="url(#glo)"/><text class="nao" x="462" y="180">Sim</text><rect class="caixa-h" x="542" y="156" width="196" height="62" rx="10"/><rect x="542" y="156" width="5" height="62" rx="2.5" fill="#f59e0b"/><text class="nome" x="556" y="178">Sugere um ajuste</text><text class="desc" x="556" y="196">e mostra a evidência</text><circle cx="722" cy="174" r="11" fill="#f59e0b"/><text class="num" x="722" y="178.5" text-anchor="middle">2</text><path class="seta" d="M640 218V238" marker-end="url(#glo)"/><rect class="caixa-h" x="542" y="240" width="196" height="62" rx="10"/><rect x="542" y="240" width="5" height="62" rx="2.5" fill="#ec4899"/><text class="nome" x="556" y="262">Faturista decide</text><text class="desc" x="556" y="280">aprova, corrige ou recusa</text><circle cx="722" cy="258" r="11" fill="#ec4899"/><text class="num" x="722" y="262.5" text-anchor="middle">3</text><rect class="faixa" x="22" y="240" width="500" height="62" rx="12"/><text class="nome" x="40" y="264">Registro de auditoria</text><text class="desc" x="40" y="283">cada leitura, sugestão e decisão fica guardada, com data e autor</text><path class="seta" d="M540 271H524" style="stroke-dasharray:4 4"/><text class="rotulo-h" x="24" y="330">Regra de ouro: o agente lê e sugere; quem altera a conta é uma pessoa.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, com um fluxo ilustrativo. As regras de cada contrato e os perfis de acesso são definidos pela instituição.</p>
+<h3>Exemplo 2: eficiência assistencial</h3>
+<p>Na farmácia clínica, um agente pode apoiar a avaliação farmacêutica e a checagem da conciliação medicamentosa: comparar a lista de remédios de casa com a prescrição da internação e organizar as discrepâncias, cada uma com a fonte da informação. O farmacêutico avalia, e a equipe médica decide a conduta.</p>
+<svg class="harness" viewBox="0 0 760 240" role="img" aria-labelledby="conTit">
+      <title id="conTit">Fluxo de apoio à conciliação medicamentosa: lista de casa e prescrição da internação entram, o agente compara e lista discrepâncias com a fonte, o farmacêutico avalia e a equipe médica decide</title>
+      <defs><marker id="con" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">Apoio à conciliação medicamentosa</text><rect class="caixa-h" x="22" y="52" width="160" height="62" rx="10"/><rect x="22" y="52" width="5" height="62" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="74">Lista de casa</text><text class="desc" x="36" y="92">paciente e família</text><rect class="caixa-h" x="22" y="132" width="160" height="62" rx="10"/><rect x="22" y="132" width="5" height="62" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="154">Prescrição</text><text class="desc" x="36" y="172">da internação</text><path class="seta" d="M182 83H200V112H214" marker-end="url(#con)"/><path class="seta" d="M182 163H200V134H214" marker-end="url(#con)"/><rect class="caixa-h" x="216" y="82" width="176" height="82" rx="10"/><rect x="216" y="82" width="5" height="82" rx="2.5" fill="#8b5cf6"/><text class="nome" x="230" y="104">Agente compara</text><text class="desc" x="230" y="122">dose, via, frequência,</text><text class="desc" x="230" y="137">omissões, duplicidades</text><circle cx="376" cy="100" r="11" fill="#8b5cf6"/><text class="num" x="376" y="104.5" text-anchor="middle">1</text><path class="seta" d="M392 123H404" marker-end="url(#con)"/><rect class="caixa-h" x="406" y="82" width="154" height="82" rx="10"/><rect x="406" y="82" width="5" height="82" rx="2.5" fill="#f59e0b"/><text class="nome" x="420" y="104">Discrepâncias</text><text class="desc" x="420" y="122">cada uma com a</text><text class="desc" x="420" y="137">fonte da informação</text><circle cx="544" cy="100" r="11" fill="#f59e0b"/><text class="num" x="544" y="104.5" text-anchor="middle">2</text><path class="seta" d="M560 123H568V83H576" marker-end="url(#con)"/><rect class="caixa-h" x="578" y="52" width="160" height="62" rx="10"/><rect x="578" y="52" width="5" height="62" rx="2.5" fill="#ec4899"/><text class="nome" x="592" y="74">Farmacêutico</text><text class="desc" x="592" y="92">avalia cada item</text><circle cx="722" cy="70" r="11" fill="#ec4899"/><text class="num" x="722" y="74.5" text-anchor="middle">3</text><path class="seta" d="M658 114V130" marker-end="url(#con)"/><rect class="caixa-h" x="578" y="132" width="160" height="62" rx="10"/><rect x="578" y="132" width="5" height="62" rx="2.5" fill="#10b981"/><text class="nome" x="592" y="154">Equipe médica</text><text class="desc" x="592" y="172">decide a conduta</text><circle cx="722" cy="150" r="11" fill="#10b981"/><text class="num" x="722" y="154.5" text-anchor="middle">4</text><text class="rotulo-h" x="24" y="224">O agente não prescreve nem suspende nada: ele organiza a comparação para quem decide.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio, com um fluxo ilustrativo. O agente organiza a comparação; ele não prescreve nem suspende medicamentos.</p>
+<h3>Exemplo 3: descompressão da equipe</h3>
+<p>O terceiro benefício prometido é devolver tempo à equipe, diminuindo o trabalho administrativo e burocrático. É uma promessa importante, porque o excesso de burocracia pesa no cansaço de quem cuida. E é justamente por ser importante que ela merece ser medida com cuidado, como mostra a próxima parte.</p>
+<div class="nota"><strong>Para aprofundar.</strong> A série <a href="../series/ia-agentica-na-empresa.html">IA Agêntica na Empresa</a> trata de arquiteturas, fornecedores e governança de agentes para gestores.</div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-7">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="rot">Parte 7</div>
+    <h2>&quot;Até 30%&quot;: como conferir uma promessa</h2>
+<p>Frases como "redução de até 30% do tempo gasto com tarefas administrativas" aparecem com frequência em apresentações de ferramentas de IA para a saúde. A palavra "até" merece atenção: ela pode significar a média, o melhor caso ou o resultado de um único cliente. Eu não encontrei um estudo publicado que sustente esse número específico. Isso não quer dizer que ele seja falso, e sim que ele precisa ser conferido no seu contexto.</p>
+<p>Um bom contraponto é um dos poucos ensaios clínicos randomizados sobre o tema, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/" target="_blank" rel="noopener">Ambient AI Scribes in Clinical Practice</a>, publicado na NEJM AI em novembro de 2025. Pesquisadores da UCLA sortearam 238 médicos de ambulatório, de 14 especialidades, em três grupos: duas ferramentas de transcrição por IA e um grupo sem ferramenta.</p>
+<svg class="harness" viewBox="0 0 760 306" role="img" aria-labelledby="proTit">
+      <title id="proTit">Gráfico de barras: a promessa de até 30% de redução, sem estudo publicado encontrado, contra 9,5% e 1,7% medidos num ensaio randomizado</title>
+      <defs><marker id="pro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">Promessa e medida: redução do tempo de documentação</text><text class="nome" x="24" y="62">Promessa comum no mercado</text><text class="desc" x="290" y="62">sem estudo publicado que eu tenha achado</text><rect x="24" y="72" width="600" height="24" rx="6" fill="#a8a29e" stroke="#78716c" stroke-dasharray="5 4" stroke-width="1.5" fill-opacity=".35"/><text class="nome" x="634" y="89">até 30%</text><text class="nome" x="24" y="134">Ferramenta A no ensaio da UCLA</text><text class="desc" x="290" y="134">diferença estatística confirmada</text><rect x="24" y="144" width="190.0" height="24" rx="6" fill="#10b981"/><text class="nome" x="224.0" y="161">9,5%</text><text class="nome" x="24" y="206">Ferramenta B no ensaio da UCLA</text><text class="desc" x="290" y="206">sem diferença estatística</text><rect x="24" y="216" width="34.0" height="24" rx="6" fill="#f59e0b"/><text class="nome" x="68.0" y="233">1,7%</text><text class="rotulo-h" x="24" y="290">Ensaio randomizado com 238 médicos, NEJM AI, novembro de 2025. A medida não incluiu o tempo de corrigir o rascunho.</text>
+    </svg>
+    <p class="legenda-fig">Gráfico próprio com os números do ensaio. A promessa de 30% aparece tracejada porque não tem estudo publicado que eu tenha encontrado.</p>
+<p>Uma das ferramentas reduziu o tempo de documentação em 9,5% em relação ao grupo controle. A outra, em 1,7%, sem diferença estatística. As duas melhoraram indicadores de esgotamento, mas os autores pedem confirmação em estudos maiores. Imprecisões clinicamente relevantes apareceram "ocasionalmente". E a medida de tempo não incluía o tempo de corrigir o rascunho escrito pela IA, o que pode superestimar o ganho.</p>
+<p>Diante de qualquer promessa de ganho, quatro perguntas ajudam:</p>
+<ol>
+<li><strong>Quem mediu?</strong> O fornecedor, um cliente ou um estudo independente?</li>
+<li><strong>Comparado com o quê?</strong> Havia um grupo sem a ferramenta?</li>
+<li><strong>Em quantas pessoas e por quanto tempo?</strong> Um piloto de duas semanas não é a rotina de um ano.</li>
+<li><strong>O que ficou de fora da conta?</strong> Tempo de revisão, erros corrigidos, treinamento da equipe.</li>
+</ol>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-8">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="rot">Parte 8</div>
+    <h2>O plano brasileiro de IA e o Centro de Transparência Algorítmica</h2>
+<p>Confiança não depende só de cada hospital ou empresa. Também depende de o país ter capacidade técnica para avaliar os sistemas de IA que chegam ao mercado. É aqui que entra o <a href="https://conteudo.sidi.org.br/hubfs/202409%20PBIA%202024-2028%20IA%20Para%20o%20Bem%20de%20Todos.pdf?hsLang=pt-br" target="_blank" rel="noopener">Plano Brasileiro de Inteligência Artificial 2024-2028</a>, chamado IA para o Bem de Todos.</p>
+<p>O plano prevê R$ 23,03 bilhões em cinco eixos, valor que depende da programação orçamentária de cada ano. O eixo 5, de apoio ao processo regulatório e à governança da IA, tem R$ 103,25 milhões. Entre as ações desse eixo estão o Observatório Brasileiro de Inteligência Artificial, os Guias para IA Ética e Responsável e o <strong>Centro Nacional de Transparência Algorítmica e IA Confiável</strong>.</p>
+<svg class="harness" viewBox="0 0 760 316" role="img" aria-labelledby="pbiTit">
+      <title id="pbiTit">Gráfico de barras com o valor previsto por eixo do Plano Brasileiro de IA, com destaque para o eixo 5, regulação e governança, com R$ 103 milhões</title>
+      <defs><marker id="pbi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">Plano Brasileiro de IA 2024-2028: previsto por eixo</text><text class="desc" x="24" y="65">Eixo 4 · Inovação empresarial</text><rect x="300" y="50" width="330.96" height="22" rx="5" fill="#64748b" opacity="0.55"/><text class="nome" x="638.96" y="66">R$ 13,79 bi</text><text class="desc" x="24" y="103">Eixo 1 · Infraestrutura e desenvolvimento</text><rect x="300" y="88" width="138.96" height="22" rx="5" fill="#64748b" opacity="0.55"/><text class="nome" x="446.96000000000004" y="104">R$ 5,79 bi</text><text class="desc" x="24" y="141">Eixo 3 · Serviços públicos</text><rect x="300" y="126" width="42.24" height="22" rx="5" fill="#64748b" opacity="0.55"/><text class="nome" x="350.24" y="142">R$ 1,76 bi</text><text class="desc" x="24" y="179">Eixo 2 · Formação e capacitação</text><rect x="300" y="164" width="27.599999999999998" height="22" rx="5" fill="#64748b" opacity="0.55"/><text class="nome" x="335.6" y="180">R$ 1,15 bi</text><text class="desc" x="24" y="217">Ações de impacto imediato</text><rect x="300" y="202" width="10.44" height="22" rx="5" fill="#64748b" opacity="0.55"/><text class="nome" x="318.44" y="218">R$ 435 mi</text><text class="nome" x="24" y="255">Eixo 5 · Regulação e governança</text><rect x="300" y="240" width="3" height="22" rx="5" fill="#f59e0b" opacity="1"/><text class="nome" x="311" y="256">R$ 103 mi</text><path d="M300 44V278" stroke="var(--border)" stroke-width="1"/><text class="rotulo-h" x="24" y="300">O eixo onde está o Centro Nacional de Transparência Algorítmica e IA Confiável tem menos de 0,5% do total previsto.</text>
+    </svg>
+    <p class="legenda-fig">Gráfico próprio com os valores previstos no Plano Brasileiro de IA 2024-2028.</p>
+<p>O que se sabe sobre o centro até agora:</p>
+<ul>
+<li><strong>Origem:</strong> em janeiro de 2026, segundo a <a href="https://www.cgi.br/reunioes/pdf/2026/01/23/ordinaria/CGI.br_Ata_Reuniao_23_01_2026.pdf" target="_blank" rel="noopener">ata da reunião do CGI.br</a>, o Ministério da Ciência, Tecnologia e Inovação ainda estruturava a proposta.</li>
+<li><strong>Anúncio:</strong> em agosto de 2026, o governo anunciou R$ 50 milhões do FNDCT para o centro, que será conduzido por pesquisadores da UFMG, segundo a <a href="https://exame.com/brasil/governo-anuncia-r-23-bilhoes-para-infraestrutura-de-ia-e-supercomputador-no-brasil/" target="_blank" rel="noopener">Exame</a> e a <a href="https://agenciagov.ebc.com.br/noticias/202608/brasil-avanca-em-infraestrutura-propria-para-inteligencia-artificial-com-supercomputacao-e-nuvem-nacional" target="_blank" rel="noopener">Agência Gov</a>.</li>
+<li><strong>Função:</strong> produzir análises técnicas sobre riscos e falhas de modelos de IA disponíveis no mercado.</li>
+<li><strong>Limite:</strong> a função é técnico-científica. Fiscalizar e aplicar sanções continua com as autoridades legalmente responsáveis.</li>
+</ul>
+<p>Para quem usa IA na saúde, um centro assim pode virar uma referência independente: em vez de depender só da palavra do fornecedor, gestores e profissionais terão análises técnicas sobre como os modelos falham. Esse trabalho conversa diretamente com os temas deste guia: proveniência dos dados, segurança, LGPD e responsabilidade humana.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-9">
+    <span class="marca" aria-hidden="true">09</span>
+    <div class="rot">Parte 9</div>
+    <h2>LGPD, segurança e o marco legal</h2>
+<p>Dado de saúde é dado pessoal sensível na <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener">Lei Geral de Proteção de Dados</a> (Lei nº 13.709/2018). Isso exige uma base legal específica para o tratamento e cuidados maiores de segurança. Na prática, três atitudes resolvem a maior parte dos riscos do dia a dia:</p>
+<ul>
+<li><strong>Usar só ambientes aprovados pela instituição.</strong> O que se cola num chat público sai do controle de quem colou.</li>
+<li><strong>Acesso mínimo.</strong> Cada pessoa, e cada agente, acessa só os dados de que precisa para a tarefa.</li>
+<li><strong>Registro.</strong> Guardar quem acessou o quê, quando e para quê.</li>
+</ul>
+<p>A LGPD também protege quem é afetado por decisões automatizadas. Pelo art. 20, na redação dada pela <a href="https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13853.htm" target="_blank" rel="noopener">Lei nº 13.853/2019</a>, o titular dos dados pode pedir a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais que afetem seus interesses.</p>
+<p>O Brasil ainda discute uma lei específica para IA. O PL 2338/2023, o marco legal da IA, foi aprovado no Senado e está na Câmara. Lá, a urgência foi aprovada em 16/12/2026 por 298 votos a 154, segundo a <a href="https://www.tecstudio.com.br/brasil/camara-vota-hoje-o-marco-legal-da-ia-o-que-muda-para-voce-e-para-as-big-techs/" target="_blank" rel="noopener">TecStudio</a>. A votação, marcada para 21/12, foi adiada para fevereiro de 2027 por falta de acordo, principalmente sobre direitos autorais, segundo o <a href="https://www.metropoles.com/brasil/apos-impasse-camara-decide-adiar-votacao-do-marco-legal-da-ia" target="_blank" rel="noopener">Metrópoles</a>.</p>
+<div class="nota"><strong>Para aprofundar.</strong> A série <a href="../series/ia-responsavel-pesquisa-clinica.html">IA Responsável na Pesquisa Clínica</a> trata de LGPD, consentimento e comitê de ética em projetos de pesquisa.</div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-10">
+    <span class="marca" aria-hidden="true">10</span>
+    <div class="rot">Parte 10</div>
+    <h2>Quem responde? Responsabilidade humana</h2>
+<p>A IA sugere. Alguém assina. Essa frase resume o último elo da cadeia. A responsabilidade por uma conduta clínica, uma conta enviada ou um laudo liberado não passa para o software, por mais sofisticado que ele seja.</p>
+<p>Supervisão humana só funciona quando é de verdade. Isso quer dizer três coisas: a pessoa que revisa sabe o que procurar, tem tempo para revisar e tem autoridade para recusar a sugestão da IA. Um revisor sobrecarregado, que aprova tudo para dar conta da fila, não é supervisão: é carimbo.</p>
+<p>Por isso, todo uso de IA deveria ter um responsável com nome, e não apenas "a equipe" ou "o sistema". Nos exemplos deste guia, o faturista responde pelo ajuste da conta e o farmacêutico, pela avaliação das discrepâncias.</p>
+<svg class="harness" viewBox="0 0 760 284" role="img" aria-labelledby="chkTit">
+      <title id="chkTit">Checklist de confiança com seis perguntas: propósito, qualidade dos dados, proveniência, segurança e LGPD, responsável e monitoramento</title>
+      <defs><marker id="chk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker></defs><text class="titulo-h" x="24" y="30">Checklist de confiança: seis perguntas antes de usar</text><rect class="caixa-h" x="22" y="52" width="228" height="80" rx="10"/><rect x="22" y="52" width="5" height="80" rx="2.5" fill="#3b82f6"/><text class="nome" x="36" y="74">Propósito</text><text class="desc" x="36" y="92">qual problema e qual</text><text class="desc" x="36" y="107">medida de valor?</text><circle cx="234" cy="70" r="11" fill="#3b82f6"/><text class="num" x="234" y="74.5" text-anchor="middle">1</text><rect class="caixa-h" x="266" y="52" width="228" height="80" rx="10"/><rect x="266" y="52" width="5" height="80" rx="2.5" fill="#8b5cf6"/><text class="nome" x="280" y="74">Qualidade dos dados</text><text class="desc" x="280" y="92">completos, atuais e da</text><text class="desc" x="280" y="107">população certa?</text><circle cx="478" cy="70" r="11" fill="#8b5cf6"/><text class="num" x="478" y="74.5" text-anchor="middle">2</text><rect class="caixa-h" x="510" y="52" width="228" height="80" rx="10"/><rect x="510" y="52" width="5" height="80" rx="2.5" fill="#ec4899"/><text class="nome" x="524" y="74">Proveniência</text><text class="desc" x="524" y="92">de onde vieram, com</text><text class="desc" x="524" y="107">que licença?</text><circle cx="722" cy="70" r="11" fill="#ec4899"/><text class="num" x="722" y="74.5" text-anchor="middle">3</text><rect class="caixa-h" x="22" y="148" width="228" height="80" rx="10"/><rect x="22" y="148" width="5" height="80" rx="2.5" fill="#f59e0b"/><text class="nome" x="36" y="170">Segurança e LGPD</text><text class="desc" x="36" y="188">base legal, acesso</text><text class="desc" x="36" y="203">mínimo, registro?</text><circle cx="234" cy="166" r="11" fill="#f59e0b"/><text class="num" x="234" y="170.5" text-anchor="middle">4</text><rect class="caixa-h" x="266" y="148" width="228" height="80" rx="10"/><rect x="266" y="148" width="5" height="80" rx="2.5" fill="#10b981"/><text class="nome" x="280" y="170">Responsável</text><text class="desc" x="280" y="188">quem revisa, quem</text><text class="desc" x="280" y="203">decide, quem responde?</text><circle cx="478" cy="166" r="11" fill="#10b981"/><text class="num" x="478" y="170.5" text-anchor="middle">5</text><rect class="caixa-h" x="510" y="148" width="228" height="80" rx="10"/><rect x="510" y="148" width="5" height="80" rx="2.5" fill="#64748b"/><text class="nome" x="524" y="170">Monitoramento</text><text class="desc" x="524" y="188">como os erros são</text><text class="desc" x="524" y="203">achados e corrigidos?</text><circle cx="722" cy="166" r="11" fill="#64748b"/><text class="num" x="722" y="170.5" text-anchor="middle">6</text><text class="rotulo-h" x="24" y="268">Uma resposta "não sei" em qualquer item é motivo para parar e perguntar antes de assinar.</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. As seis perguntas resumem a cadeia do valor apresentada na Parte 1.</p>
+<div class="nota"><strong>Para usar na prática.</strong> A série <a href="../series/antes-de-assinar.html">Antes de assinar</a> traz checklists para validar uma IA antes de adotá-la na clínica.</div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-11">
+    <span class="marca" aria-hidden="true">11</span>
+    <div class="rot">Parte 11</div>
+    <h2>Resumo e fontes</h2>
+<p>O guia inteiro cabe em sete frases:</p>
+<ol>
+<li>A IA é uma transformação contínua, e os riscos crescem junto com a adoção.</li>
+<li>Comece pelo problema e pela medida de valor, não pela ferramenta.</li>
+<li>Modelo avançado com dado ruim entrega lixo trabalhado.</li>
+<li>Minerar dados é garimpar: muito cascalho, pouca pepita, e a pepita precisa ser conferida.</li>
+<li>Sem proveniência, não há como saber se o dado podia ser usado nem se ele representa seus pacientes.</li>
+<li>Agentes só são seguros com regras claras, registro e uma pessoa que aprova.</li>
+<li>Promessas de ganho precisam de medida independente, e alguém precisa responder pelo resultado.</li>
+</ol>
+<h3>Fontes</h3>
+<ul>
+<li>Stanford HAI, <a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noopener">AI Index 2025: State of AI in 10 Charts</a>.</li>
+<li>Sambasivan e colegas, <a href="https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/" target="_blank" rel="noopener">Everyone wants to do the model work, not the data work: Data Cascades in High-Stakes AI</a>, CHI 2021.</li>
+<li>Fayyad, Piatetsky-Shapiro e Smyth, <a href="https://www.doi.org/10.1609/AIMAG.V17I3.1230" target="_blank" rel="noopener">From Data Mining to Knowledge Discovery in Databases</a>, AI Magazine 17(3), 1996.</li>
+<li>Longpre e colegas, <a href="https://www.media.mit.edu/publications/a-large-scale-audit-of-dataset-licensing-and-attribution-in-ai/" target="_blank" rel="noopener">A large-scale audit of dataset licensing and attribution in AI</a>, Nature Machine Intelligence 6, 2024.</li>
+<li>Lukac e colegas, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12768499/" target="_blank" rel="noopener">Ambient AI Scribes in Clinical Practice: A Randomized Trial</a>, NEJM AI 2(12), 2025.</li>
+<li>MCTI, <a href="https://conteudo.sidi.org.br/hubfs/202409%20PBIA%202024-2028%20IA%20Para%20o%20Bem%20de%20Todos.pdf?hsLang=pt-br" target="_blank" rel="noopener">Plano Brasileiro de Inteligência Artificial 2024-2028: IA para o Bem de Todos</a>.</li>
+<li>Agência Gov, <a href="https://agenciagov.ebc.com.br/noticias/202608/brasil-avanca-em-infraestrutura-propria-para-inteligencia-artificial-com-supercomputacao-e-nuvem-nacional" target="_blank" rel="noopener">Brasil avança em infraestrutura própria para inteligência artificial</a>, 21/08/2026.</li>
+<li>Exame, <a href="https://exame.com/brasil/governo-anuncia-r-23-bilhoes-para-infraestrutura-de-ia-e-supercomputador-no-brasil/" target="_blank" rel="noopener">Governo anuncia R$ 2,3 bilhões para infraestrutura de IA e supercomputador no Brasil</a>, 20/08/2026.</li>
+<li>CGI.br, <a href="https://www.cgi.br/reunioes/pdf/2026/01/23/ordinaria/CGI.br_Ata_Reuniao_23_01_2026.pdf" target="_blank" rel="noopener">ata da reunião de 23/01/2026</a>.</li>
+<li><a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener">Lei nº 13.709/2018 (LGPD)</a> e <a href="https://planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13853.htm" target="_blank" rel="noopener">Lei nº 13.853/2019</a>, art. 20.</li>
+<li>Metrópoles, <a href="https://www.metropoles.com/brasil/apos-impasse-camara-decide-adiar-votacao-do-marco-legal-da-ia" target="_blank" rel="noopener">Após impasse, Câmara decide adiar votação do marco legal da IA</a>, 21/12/2026.</li>
+<li>TecStudio, <a href="https://www.tecstudio.com.br/brasil/camara-vota-hoje-o-marco-legal-da-ia-o-que-muda-para-voce-e-para-as-big-techs/" target="_blank" rel="noopener">Câmara vota hoje o Marco Legal da IA</a>, 21/12/2026.</li>
+</ul>
+<p>Os exemplos de glosas, conciliação medicamentosa e alergia em texto livre são ilustrativos e não usam dados de pacientes. Os diagramas e gráficos são desenhos próprios.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+
+  <a class="voltar" href="./">← Voltar para Novidades</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=IA%2C%20dados%20e%20confian%C3%A7a%3A%20do%20hype%20ao%20valor%20real%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/ia-dados-e-confianca.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fia-dados-e-confianca.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=IA%2C%20dados%20e%20confian%C3%A7a%3A%20do%20hype%20ao%20valor%20real%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fia-dados-e-confianca.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fia-dados-e-confianca.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

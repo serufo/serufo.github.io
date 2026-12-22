@@ -558,7 +558,11 @@
                 font-size: 2rem;
             }
         }
-    </style>
+    
+        /* Celular (ajuste de 22/12/2026) */
+        .diagram-step > div:last-child { min-width: 0; overflow-wrap: break-word; }
+        @media (max-width: 480px) { .architecture-diagram { padding: 16px; } .diagram-step { padding: 14px; } .step-number { margin-right: 12px; flex-shrink: 0; } }
+</style>
 </head>
 <body>
     <!-- Hero Section -->

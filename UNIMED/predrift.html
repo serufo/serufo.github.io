@@ -84,6 +84,9 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
 .callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
 .callout.warn{border-color:var(--mid);background:var(--mid-soft)}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.patients,.three,.help-grid{grid-template-columns:1fr}.toc{position:static}}
+
+/* Celular (ajuste de 22/12/2026): cartões encolhem até a tela e rolam por dentro se precisarem */
+.grid>*{min-width:0} .card{overflow-x:auto}
 </style>
 </head>
 <body>

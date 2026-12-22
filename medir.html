@@ -18,7 +18,7 @@ function medir(doc, win) {
   const todos = doc.querySelectorAll('body *');
   for (const el of todos) {
     const cs = win.getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const b = el.getBoundingClientRect();
     if (b.width === 0 || b.height === 0) continue;
     if (b.right <= W + 1 && b.left >= -1) continue;
@@ -28,7 +28,7 @@ function medir(doc, win) {
     if (el.parentElement !== doc.body && (pb.right > W + 1 || pb.left < -1)) paiEstoura = true;
     while (a && a !== doc.body && a !== doc.documentElement) {
       const ac = win.getComputedStyle(a);
-      if (ac.overflowX === 'auto' || ac.overflowX === 'scroll' || ac.position === 'fixed') { const ab = a.getBoundingClientRect(); if (ab.right <= W + 1 && ab.left >= -1) { cortado = true; break; } }
+      if (ac.overflowX === 'auto' || ac.overflowX === 'scroll') { const ab = a.getBoundingClientRect(); if (ab.right <= W + 1 && ab.left >= -1) { cortado = true; break; } }
       a = a.parentElement;
     }
     if (cortado || paiEstoura) continue;
@@ -39,6 +39,17 @@ function medir(doc, win) {
     if (dec) continue;
     const txt = (el.textContent || '').trim().replace(/\s+/g,' ').slice(0, 30);
     res.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls + ' [' + Math.round(b.left) + '..' + Math.round(b.right) + '] "' + txt + '"');
+  }
+  // sobreposição no cabeçalho
+  const cab = doc.querySelector('header, .header, nav');
+  if (cab) {
+    const its = [...cab.querySelectorAll('a, button, summary, .logo, h1')].filter(e => { const c = win.getComputedStyle(e); const b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && b.width > 0 && b.height > 0 && b.top < 200 && b.left < W && b.right > 0; });
+    for (let i = 0; i < its.length; i++) for (let j = i + 1; j < its.length; j++) {
+      const a = its[i], c = its[j]; if (a.contains(c) || c.contains(a)) continue;
+      const A = a.getBoundingClientRect(), C = c.getBoundingClientRect();
+      const ix = Math.min(A.right, C.right) - Math.max(A.left, C.left), iy = Math.min(A.bottom, C.bottom) - Math.max(A.top, C.top);
+      if (ix > 2 && iy > 2) res.push('SOBREPOE ' + (a.textContent||a.className).trim().slice(0,20) + ' x ' + (c.textContent||c.className).trim().slice(0,20));
+    }
   }
   return { W, sw, res };
 }

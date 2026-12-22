@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>medir largura</title>
+<style>body{font:12px monospace;margin:4px}iframe{border:1px solid #888;height:700px;display:block}pre{white-space:pre-wrap;word-break:break-all}</style></head>
+<body><div id="st">iniciando</div><pre id="out"></pre><iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const paginas = (q.get('p') || '/').split(',');
+const larguras = (q.get('w') || '320,360,412').split(',').map(Number);
+const temas = (q.get('t') || 'light').split(',');
+const ramo = q.get('ramo'); // se vazio, site no ar
+const LIVE = 'https://serufo.github.io';
+const baseRaiz = ramo ? 'https://raw.githack.com/serufo/serufo.github.io/' + ramo : LIVE;
+const out = document.getElementById('out'), st = document.getElementById('st'), f = document.getElementById('f');
+const espera = ms => new Promise(r => setTimeout(r, ms));
+function medir(doc, win) {
+  const W = doc.documentElement.clientWidth;
+  const sw = Math.max(doc.documentElement.scrollWidth, doc.body ? doc.body.scrollWidth : 0);
+  const res = [];
+  const todos = doc.querySelectorAll('body *');
+  for (const el of todos) {
+    const cs = win.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+    const b = el.getBoundingClientRect();
+    if (b.width === 0 || b.height === 0) continue;
+    if (b.right <= W + 1 && b.left >= -1) continue;
+    // ignora se um ancestral (abaixo do body) recorta ou rola e cabe na tela
+    let a = el.parentElement, cortado = false, paiEstoura = false;
+    const pb = el.parentElement.getBoundingClientRect();
+    if (el.parentElement !== doc.body && (pb.right > W + 1 || pb.left < -1)) paiEstoura = true;
+    while (a && a !== doc.body && a !== doc.documentElement) {
+      const ac = win.getComputedStyle(a);
+      if (ac.overflowX !== 'visible' || ac.position === 'fixed' || ac.display === 'none') { const ab = a.getBoundingClientRect(); if (ab.right <= W + 1 && ab.left >= -1) { cortado = true; break; } }
+      a = a.parentElement;
+    }
+    if (cortado || paiEstoura) continue;
+    // ignora elementos escondidos de propósito fora da tela (menus off-canvas, skip links)
+    if (b.left >= W - 1 || b.right <= 1) continue;
+    const cls = (typeof el.className === 'string' && el.className.trim()) ? '.' + el.className.trim().split(/\s+/).slice(0,3).join('.') : '';
+    const txt = (el.textContent || '').trim().replace(/\s+/g,' ').slice(0, 30);
+    res.push(el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls + ' [' + Math.round(b.left) + '..' + Math.round(b.right) + '] "' + txt + '"');
+  }
+  return { W, sw, res };
+}
+(async () => {
+  const cache = {};
+  let n = 0, ruins = 0;
+  for (const p of paginas) {
+    let html = cache[p];
+    if (!html) {
+      try { const r = await fetch(baseRaiz + p + (p.endsWith('/') ? 'index.html' : '') + (ramo ? '?v=' + Date.now() : ''), {cache:'no-store'}); html = await r.text(); cache[p] = html; }
+      catch (e) { out.textContent += 'ERRO fetch ' + p + ' ' + e + '\n'; continue; }
+    }
+    const dir = p.endsWith('/') ? p : p.replace(/[^/]*$/, '');
+    let h = html;
+    if (ramo) h = h.replace(/(href|src)="\/(?!\/)/g, '$1="' + baseRaiz + '/');
+    h = h.replace(/<head([^>]*)>/i, '<head$1><base href="' + baseRaiz + dir + '"><style>html{scrollbar-width:none}</style>');
+    for (const t of temas) {
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      for (const w of larguras) {
+        n++; st.textContent = n + ' ' + p + ' ' + w + ' ' + t;
+        f.style.width = w + 'px';
+        await new Promise(res => { f.onload = res; f.srcdoc = h; setTimeout(res, 15000); });
+        await espera(1200);
+        let m;
+        try { m = medir(f.contentDocument, f.contentWindow); } catch (e) { out.textContent += 'ERRO medir ' + p + ' ' + e + '\n'; continue; }
+        if (m.res.length || m.sw > m.W + 1) { ruins++; out.textContent += 'X ' + p + ' ' + w + ' ' + t + ' W=' + m.W + ' sw=' + m.sw + '\n   ' + m.res.slice(0, 6).join('\n   ') + '\n'; }
+      }
+    }
+  }
+  st.textContent = 'FIM ' + n + ' medicoes, ' + ruins + ' com estouro';
+})();
+</script></body></html>

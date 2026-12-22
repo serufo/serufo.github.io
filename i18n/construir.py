@@ -367,6 +367,23 @@ def traduzir_pagina(caminho, lang, dic, faltas):
         for velho, novo in ((quote(pub, safe=''), quote(nova, safe='')), (pub.replace('https://', 'https%3A//'), nova.replace('https://', 'https%3A//')), (quote(pub, safe=':/'), quote(nova, safe=':/'))):
             h = h.replace(velho, novo)
         el['href'] = h
+    # texto de compartilhar (WhatsApp e X) no idioma da página
+    from urllib.parse import urlsplit, parse_qsl, quote as q
+    titulo = sopa.title.string.strip() if sopa.title and sopa.title.string else ''
+    for el in sopa.find_all('a', href=True):
+        h = el['href']
+        if not titulo or not re.match(r'https://(wa\.me|twitter\.com/intent/tweet|x\.com/intent/tweet)', h):
+            continue
+        partes = urlsplit(h)
+        pars = dict(parse_qsl(partes.query, keep_blank_values=True))
+        if 'text' not in pars:
+            continue
+        if partes.netloc == 'wa.me':
+            pars['text'] = titulo + ' ' + nova
+        else:
+            pars['text'] = titulo
+        consulta = '&'.join(k + '=' + q(v, safe='') for k, v in pars.items())
+        el['href'] = f'{partes.scheme}://{partes.netloc}{partes.path}?{consulta}'
     # scripts embutidos
     for s in sopa.find_all('script'):
         if s.string:

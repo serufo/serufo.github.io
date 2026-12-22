@@ -1,0 +1,44 @@
+/* Tema verde do site (claro verde, escuro azul, terminal verde).
+   Carregado depois do estilo de cada página. */
+
+/* ----- Claro: verde ----- */
+html:not([data-theme="dark"]):not([data-theme="terminal"]){
+  --secondary:#15803d;--secondary-hover:#166534;--accent:#166534;--accent-hover:#14532d;
+  --blue:#15803d;--violet:#166534;
+}
+html:not([data-theme="dark"]):not([data-theme="terminal"]) nav ul li a:hover,
+html:not([data-theme="dark"]):not([data-theme="terminal"]) nav ul li a.active{background:rgba(21,128,61,.08)}
+html:not([data-theme="dark"]):not([data-theme="terminal"]) .compartilhar-titulo i{color:#166534}
+html:not([data-theme="dark"]):not([data-theme="terminal"]) .comp-copiar i{color:#15803d}
+html:not([data-theme="dark"]):not([data-theme="terminal"]) ::selection{background:#bbf7d0}
+
+/* ----- Terminal: verde estilo Matrix ----- */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;--muted:#74c487;--ink:#b8f5c4;
+  --bg:#050a05;--bg-card:#0b140c;--card:#0b140c;--border:#1f3a23;--blue:#00ff41;--violet:#00ff41;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+}
+[data-theme="terminal"] body{background:#050a05;color:#b8f5c4}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea,[data-theme="terminal"] select{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.3)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92)!important;border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502!important;color:#74c487!important;border-top-color:#1f3a23}
+[data-theme="terminal"] a{color:#7dffa0}
+[data-theme="terminal"] a:hover{color:#00ff41}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .logo i,[data-theme="terminal"] .acompanhe,[data-theme="terminal"] .aba-btn.ativa,
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .comp-nativo,
+[data-theme="terminal"] .cartao .icone{background:#00ff41!important;color:#031a07!important;-webkit-text-fill-color:#031a07}
+[data-theme="terminal"] .acompanhe *{color:#031a07!important;text-shadow:none}
+[data-theme="terminal"] .theme-toggle{background:#0b140c;border-color:#1f3a23;color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea,[data-theme="terminal"] select{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i{color:#00ff41}
+[data-theme="terminal"] img{filter:none}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}

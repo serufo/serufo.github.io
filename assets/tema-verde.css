@@ -52,3 +52,4 @@ html:not([data-theme="dark"]):not([data-theme="terminal"]) ::selection{backgroun
 [data-theme="terminal"] .captura p{color:#b8f5c4}
 [data-theme="terminal"] .captura .btn.sec{background:transparent!important;color:#7dffa0!important;-webkit-text-fill-color:#7dffa0;border:1px solid #00ff41}
 [data-theme="terminal"] .acompanhe a.btn,[data-theme="terminal"] .acompanhe a.btn:hover{background:#031a07!important;color:#00ff41!important;-webkit-text-fill-color:#00ff41;border:0}
+[data-theme="terminal"] .acompanhe button{background:#031a07!important;color:#00ff41!important;-webkit-text-fill-color:#00ff41;border:0}

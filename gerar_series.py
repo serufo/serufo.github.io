@@ -64,7 +64,10 @@ SERIES = [
      "por dia às 11h, carrossel e vídeo, destrinchando cada tema com exemplo e armadilhas.",
      [(1, "MCP: ferramentas para agentes", "serie-engenharia-profundidade/episodio-01", "dez/2026"),
       (2, "MCP: navegador e web", "serie-engenharia-profundidade/episodio-02", "dez/2026"),
-      (3, "MCP: código e arquivos", "serie-engenharia-profundidade/episodio-03", "dez/2026")]),
+      (3, "MCP: código e arquivos", "serie-engenharia-profundidade/episodio-03", "dez/2026"),
+      (4, "MCP: documentos e design", "serie-engenharia-profundidade/episodio-04", "dez/2026"),
+      (5, "MCP: produção e dados", "serie-engenharia-profundidade/episodio-05", "dez/2026"),
+      (6, "Blue-Green: deploy sem downtime", "serie-engenharia-profundidade/episodio-06", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -72,7 +75,10 @@ SERIES = [
      "reportagem da Exame, com crédito à fonte.",
      [(1, "Cargos nascem, não só somem", "serie-novos-cargos-ia/episodio-01", "dez/2026"),
       (2, "Chief AI Officer: 76% já têm", "serie-novos-cargos-ia/episodio-02", "dez/2026"),
-      (3, "CAIO, CIO, CTO ou Head of AI?", "serie-novos-cargos-ia/episodio-03", "dez/2026")]),
+      (3, "CAIO, CIO, CTO ou Head of AI?", "serie-novos-cargos-ia/episodio-03", "dez/2026"),
+      (4, "O modelo operacional vai mudar", "serie-novos-cargos-ia/episodio-04", "dez/2026"),
+      (5, "Descentralizar a IA: gerentes de linha", "serie-novos-cargos-ia/episodio-05", "dez/2026"),
+      (6, "Engenheiro de Prompt: do pedido ao workflow", "serie-novos-cargos-ia/episodio-06", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -80,19 +86,28 @@ SERIES = [
      "curso “Introdução à Inteligência Artificial aplicada à saúde” da Fiocruz, com crédito "
      "à fonte. Um episódio por dia às 17h, carrossel e vídeo.",
      [(1, "Passo zero eliminatório: o que nunca colar no chat", "serie-antes-de-assinar/episodio-01", "dez/2026"),
-      (2, "Identificação indireta: idade, zona e condição rara", "serie-antes-de-assinar/episodio-02", "dez/2026")]),
+      (2, "Identificação indireta: idade, zona e condição rara", "serie-antes-de-assinar/episodio-02", "dez/2026"),
+      (3, "Foto de laudo: tarja não basta", "serie-antes-de-assinar/episodio-03", "dez/2026"),
+      (4, "Por onde começar a conferência: o maior dano primeiro", "serie-antes-de-assinar/episodio-04", "dez/2026"),
+      (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
      "Um episódio por dia às 12h30, carrossel e vídeo.",
      [(1, "Processo para gerar resultado", "serie-ia-que-da-resultado/episodio-01", "dez/2026"),
-      (2, "Tutorial: o processo numa clínica real", "serie-ia-que-da-resultado/episodio-02", "dez/2026")]),
+      (2, "Tutorial: o processo numa clínica real", "serie-ia-que-da-resultado/episodio-02", "dez/2026"),
+      (3, "IA de escala empresarial: 6 características", "serie-ia-que-da-resultado/episodio-03-identidade2", "dez/2026"),
+      (4, "Tutorial: 14 casos de uso de IA nos negócios", "serie-ia-que-da-resultado/episodio-04-identidade3", "dez/2026"),
+      (5, "Tutorial: 7 benefícios da IA empresarial", "serie-ia-que-da-resultado/episodio-beneficios-ia-empresarial", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
      "e os erros silenciosos que chegam à clínica. São 10 episódios para quem quer usar IA "
      "na saúde sem cair nas armadilhas dos próprios dados. Um episódio por dia às 8h.",
-     [(1, "A IA não enxerga o paciente", "serie-ia-dados/carrossel-1", "dez/2026")]),
+     [(1, "A IA não enxerga o paciente", "serie-ia-dados/carrossel-1", "dez/2026"),
+      (2, "Padrão não é causa", "serie-ia-dados/carrossel-2", "dez/2026"),
+      (3, "O mesmo sintoma, outro país", "serie-ia-dados/carrossel-3", "dez/2026"),
+      (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -103,72 +118,57 @@ SERIES = [
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-que-da-resultado": [
-        (3, "IA de escala empresarial: 6 características", "17/12/2026"),
-        (4, "Tutorial: 14 casos de uso de IA nos negócios", "18/12/2026"),
-        (5, "Tutorial: 7 benefícios da IA empresarial", "19/12/2026"),
-        (6, "O que é IA empresarial (IBM Think)", "20/12/2026"),
-        (7, "Por que a IA empresarial importa agora (IBM Think)", "21/12/2026"),
-        (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "22/12/2026"),
-        (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "23/12/2026"),
-        (10, "Desafios da IA empresarial (IBM Think)", "24/12/2026"),
-        (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "25/12/2026"),
-        (12, "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora", "26/12/2026"),
-        (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "27/12/2026"),
-        (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "28/12/2026"),
+        (6, "O que é IA empresarial (IBM Think)", "22/12/2026"),
+        (7, "Por que a IA empresarial importa agora (IBM Think)", "23/12/2026"),
+        (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "24/12/2026"),
+        (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "25/12/2026"),
+        (10, "Desafios da IA empresarial (IBM Think)", "26/12/2026"),
+        (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "27/12/2026"),
+        (12, "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora", "28/12/2026"),
+        (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "29/12/2026"),
+        (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
     ],
     "antes-de-assinar": [
-        (3, "Foto de laudo: tarja não basta", "17/12/2026"),
-        (4, "Por onde começar a conferência: o maior dano primeiro", "18/12/2026"),
-        (5, "Transcrição de exames: item a item contra o laudo", "19/12/2026"),
-        (6, "Documento clínico: o que faltou importa mais", "20/12/2026"),
-        (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "21/12/2026"),
-        (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "22/12/2026"),
+        (6, "Documento clínico: o que faltou importa mais", "22/12/2026"),
+        (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "23/12/2026"),
+        (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [
-        (4, "O modelo operacional vai mudar", "17/12/2026"),
-        (5, "Descentralizar a IA", "18/12/2026"),
-        (6, "Engenheiro de Prompt", "19/12/2026"),
-        (7, "Guardrails: limites da IA", "20/12/2026"),
-        (8, "Engenharia de Contexto", "21/12/2026"),
-        (9, "Tokens: a conta da IA", "22/12/2026"),
-        (10, "Engenheiro de AI Evals", "23/12/2026"),
-        (11, "Forward Deployed Engineer", "24/12/2026"),
-        (12, "Agentes de IA no organograma", "25/12/2026"),
-        (13, "AI Workforce Manager", "26/12/2026"),
-        (14, "Agent Operations e AI Agent Specialist", "27/12/2026"),
-        (15, "Permissões, indicadores e custo dos agentes", "28/12/2026"),
-        (16, "Incidentes de IA: os 36%", "29/12/2026"),
-        (17, "Agentes não autorizados: o risco invisível", "30/12/2026"),
-        (18, "Governança: quem vigia a IA", "31/12/2026"),
-        (19, "Comitês de ética: quem decide?", "01/01/2027"),
-        (20, "Cargo ou competência transversal?", "02/01/2027"),
+        (7, "Guardrails: limites da IA", "22/12/2026"),
+        (8, "Engenharia de Contexto", "23/12/2026"),
+        (9, "Tokens: a conta da IA", "24/12/2026"),
+        (10, "Engenheiro de AI Evals", "25/12/2026"),
+        (11, "Forward Deployed Engineer", "26/12/2026"),
+        (12, "Agentes de IA no organograma", "27/12/2026"),
+        (13, "AI Workforce Manager", "28/12/2026"),
+        (14, "Agent Operations e AI Agent Specialist", "29/12/2026"),
+        (15, "Permissões, indicadores e custo dos agentes", "30/12/2026"),
+        (16, "Incidentes de IA: os 36%", "31/12/2026"),
+        (17, "Agentes não autorizados: o risco invisível", "01/01/2027"),
+        (18, "Governança: quem vigia a IA", "02/01/2027"),
+        (19, "Comitês de ética: quem decide?", "03/01/2027"),
+        (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "o-que-a-ia-aprende-com-os-dados": [
-        (2, "Padrão não é causa", "18/12/2026"),
-        (3, "O mesmo sintoma, outro país", "19/12/2026"),
-        (4, "Dado limpo também falha", "20/12/2026"),
-        (5, "Dataset shift", "21/12/2026"),
-        (6, "Testar só \u201cem casa\u201d", "22/12/2026"),
-        (7, "O silêncio dos dados faltantes", "23/12/2026"),
-        (8, "Imputar sem pensar", "24/12/2026"),
-        (9, "Relógios vs. nuvens", "25/12/2026"),
-        (10, "Governar a incerteza", "26/12/2026"),
+        (5, "Dataset shift", "23/12/2026"),
+        (6, "Testar só \u201cem casa\u201d", "24/12/2026"),
+        (7, "O silêncio dos dados faltantes", "25/12/2026"),
+        (8, "Imputar sem pensar", "26/12/2026"),
+        (9, "Relógios vs. nuvens", "27/12/2026"),
+        (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
-        (4, "MCP: documentos e design", "17/12/2026"),
-        (5, "MCP: produção e dados", "18/12/2026"),
-        (6, "Blue-Green: deploy sem downtime", "19/12/2026"),
-        (7, "Canary: testar em produção, com rede", "20/12/2026"),
-        (8, "Rolling: trocar o avião em voo", "21/12/2026"),
-        (9, "Blue-green, canary ou rolling?", "22/12/2026"),
-        (10, "Replicação e sharding", "23/12/2026"),
-        (11, "Hash consistente", "24/12/2026"),
-        (12, "PubSub: publicar e assinar", "25/12/2026"),
-        (13, "Circuit breaker e retry", "26/12/2026"),
-        (14, "Eleição de líder e quórum", "27/12/2026"),
-        (15, "Saga: transações sem 2PC", "28/12/2026"),
-        (16, "Git revert e o conflito", "29/12/2026"),
-        (17, "Avaliar um agente: o eval harness", "30/12/2026"),
+        (7, "Canary: testar em produção, com rede", "22/12/2026"),
+        (8, "Rolling: trocar o avião em voo", "23/12/2026"),
+        (9, "Blue-green, canary ou rolling?", "24/12/2026"),
+        (10, "Replicação e sharding", "25/12/2026"),
+        (11, "Hash consistente", "26/12/2026"),
+        (12, "PubSub: publicar e assinar", "27/12/2026"),
+        (13, "Circuit breaker e retry", "28/12/2026"),
+        (14, "Eleição de líder e quórum", "29/12/2026"),
+        (15, "Saga: transações sem 2PC", "30/12/2026"),
+        (16, "Git revert e o conflito", "31/12/2026"),
+        (17, "Avaliar um agente: o eval harness", "01/01/2027"),
     ],
 }
 
@@ -209,6 +209,7 @@ TEMA_DA_SERIE = {
     "novos-cargos-da-ia": "carreira",
     "ia-agentica-na-empresa": "carreira",
     "playbook-de-ia": "carreira",
+    "xai-2026": "carreira",
     "revisao-completa-em-ia": "fundamentos",
 }
 # Capa (slide 1 do ep. 1) para o card de série futura, quando já produzida
@@ -219,6 +220,7 @@ CAPA_FUTURA = {
     "ia-agentica-na-empresa": "serie-ia-agentica-empresa/episodio-01",
     "tfm-gradient-boosting": "serie-tfm-gradient-boosting/episodio-01",
     "ia-responsavel-pesquisa-clinica": "serie-ia-responsavel-pesquisa-clinica/episodio-01",
+    "xai-2026": "serie-xai-2026/episodio-01",
 }
 
 # Séries futuras (vitrine de expectativa): página própria com proposta, período e
@@ -304,6 +306,24 @@ FUTURAS = [
       "Controle humano na etapa certa", "O ciclo de vida completo",
       "A ferramenta certa para o trabalho", "Aberto e colaborativo", "Compras desde o início",
       "Habilidades e expertise", "Princípios, políticas e garantia"]),
+    ("xai-2026", "XAI 2026: IA que se explica", "#2dd4a7",
+     "Inteligência Artificial Explicável em 2026: por que a explicação deixou de ser "
+     "opcional e virou requisito de confiança — IA neuro-simbólica, SHAP, sparse "
+     "autoencoders, feature steering, interpretabilidade mecanística, auditoria de "
+     "agentes autônomos, governança, AI Act e contrafactuais. Um episódio por dia "
+     "às 14h, carrossel e vídeo.",
+     date(2027, 1, 3),
+     ["XAI deixou de ser opcional: confiável por design",
+      "IA neuro-simbólica: o rastro lógico da decisão",
+      "SHAP/LIME × modelos que se explicam",
+      "Sparse autoencoders: conceitos dentro do LLM",
+      "Feature steering: baixar o volume do viés",
+      "Interpretabilidade mecanística: abrir a caixa-preta",
+      "Auditoria de agentes: logs de pensamento",
+      "Governança adaptativa em tempo real",
+      "AI Act: a explicação muda conforme o público",
+      "Contrafactuais e privacidade na explicação"],
+     "14h"),
 ]
 
 def fmt_data(d):
@@ -585,7 +605,6 @@ TELEMETRIA = '''<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
-    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -599,7 +618,7 @@ TELEMETRIA = '''<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
 </script>
 '''
 
-HEADER = '    <!-- ========== HEADER ========== -->\n    <header id="header">\n        <div class="container header-inner">\n            <a href="../" class="logo">\n                <i class="fas fa-brain"></i>\n                <span>Serufo</span>\n            </a>\n\n            <nav id="nav" aria-label="Navegação principal">\n                <ul>\n                    <li><a href="../#home">Início</a></li>\n                    <li><a href="../#about">Sobre</a></li>\n                    <li><a href="../#skills">Habilidades</a></li>\n                    <li><a href="../#experience">Experiência</a></li>\n                    <li><a href="../#education">Formação</a></li>\n                    <li><a href="../#projects">Projetos</a></li>\n                    <li><a href="../#publications">Publicações</a></li>\n                    <li><a href="../#aulas">Aulas</a></li>\n                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>\n                    <li><a href="../series/" class="active">Séries</a></li>\n                    <li><a href="../novidades/">Novidades</a></li>\n                    <li><a href="../consultoria/">Consultoria</a></li>\n                    <li><a href="../#contact">Contato</a></li>\n                </ul>\n            </nav>\n\n            <div class="header-actions">\n                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">\n                    <i class="fas fa-moon" aria-hidden="true"></i>\n                </button>\n                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">\n                    <i class="fas fa-bars" aria-hidden="true"></i>\n                </button>\n            </div>\n        </div>\n    </header>\n'
+HEADER = '    <!-- ========== HEADER ========== -->\n    <header id="header">\n        <div class="container header-inner">\n            <a href="../" class="logo">\n                <i class="fas fa-brain"></i>\n                <span>Serufo</span>\n            </a>\n\n            <nav id="nav" aria-label="Navegação principal">\n                <ul>\n                    <li><a href="../#home">Início</a></li>\n                    <li><a href="../#about">Sobre</a></li>\n                    <li><a href="../#skills">Habilidades</a></li>\n                    <li><a href="../#experience">Experiência</a></li>\n                    <li><a href="../#education">Formação</a></li>\n                    <li><a href="../#projects">Projetos</a></li>\n                    <li><a href="../#publications">Publicações</a></li>\n                    <li><a href="../#aulas">Aulas</a></li>\n                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>\n                    <li><a href="../series/" class="active">Séries</a></li>\n                    <li><a href="../consultoria/">Consultoria</a></li>\n                    <li><a href="../#contact">Contato</a></li>\n                </ul>\n            </nav>\n\n            <div class="header-actions">\n                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">\n                    <i class="fas fa-moon" aria-hidden="true"></i>\n                </button>\n                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">\n                    <i class="fas fa-bars" aria-hidden="true"></i>\n                </button>\n            </div>\n        </div>\n    </header>\n'
 
 JS_TEMA = '<script>\n        // ========== THEME TOGGLE ==========\n        const themeToggle = document.getElementById(\'themeToggle\');\n        const savedTheme = localStorage.getItem(\'theme\') || \'light\';\n        if (savedTheme === \'dark\') {\n            document.documentElement.setAttribute(\'data-theme\', \'dark\');\n            themeToggle.innerHTML = \'<i class="fas fa-sun" aria-hidden="true"></i>\';\n        }\n        themeToggle.addEventListener(\'click\', () => {\n            const isDark = document.documentElement.getAttribute(\'data-theme\') === \'dark\';\n            if (isDark) {\n                document.documentElement.removeAttribute(\'data-theme\');\n                localStorage.setItem(\'theme\', \'light\');\n                themeToggle.innerHTML = \'<i class="fas fa-moon" aria-hidden="true"></i>\';\n            } else {\n                document.documentElement.setAttribute(\'data-theme\', \'dark\');\n                localStorage.setItem(\'theme\', \'dark\');\n                themeToggle.innerHTML = \'<i class="fas fa-sun" aria-hidden="true"></i>\';\n            }\n        });\n\n        // ========== MOBILE MENU ==========\n        const mobileToggle = document.getElementById(\'mobileToggle\');\n        const nav = document.getElementById(\'nav\');\n        mobileToggle.addEventListener(\'click\', () => {\n            const isOpen = nav.classList.toggle(\'active\');\n            mobileToggle.setAttribute(\'aria-expanded\', String(isOpen));\n            const icon = mobileToggle.querySelector(\'i\');\n            icon.classList.toggle(\'fa-bars\', !isOpen);\n            icon.classList.toggle(\'fa-times\', isOpen);\n        });\n        document.querySelectorAll(\'nav a\').forEach(link => {\n            link.addEventListener(\'click\', () => {\n                nav.classList.remove(\'active\');\n                mobileToggle.setAttribute(\'aria-expanded\', \'false\');\n                mobileToggle.querySelector(\'i\').classList.add(\'fa-bars\');\n                mobileToggle.querySelector(\'i\').classList.remove(\'fa-times\');\n            });\n        });\n\n        // ========== HEADER SCROLL ==========\n        window.addEventListener(\'scroll\', () => {\n            document.getElementById(\'header\').classList.toggle(\'scrolled\', window.scrollY > 50);\n        });\n</script>\n'
 
@@ -625,6 +644,8 @@ OG_SERIES = {
          "A série técnica: MCP, implantação, sistemas distribuídos e avaliação de agentes. Um episódio por dia às 11h, carrossel e vídeo."),
     "novos-cargos-da-ia.html": ("Novos cargos da IA — estreia 14/12 às 14h | Serufo",
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
+    "xai-2026.html": ("XAI 2026: IA que se explica — estreia 03/01 às 14h | Serufo",
+         "IA explicável em 2026: neuro-simbólica, SHAP, auditoria de agentes, governança e AI Act. Estreia 03/01, um episódio por dia às 14h."),
     "playbook-de-ia.html": ("Playbook de IA — estreia 07/02 | Serufo",
          "Os princípios do AI Playbook britânico comentados para o Brasil: IA segura e responsável no setor público. Estreia 07/02, um episódio por dia."),
 }

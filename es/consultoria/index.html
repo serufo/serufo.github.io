@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://serufo.github.io/es/consultoria/" rel="canonical"/>
+<meta content="Consultoría en IA para la salud con Serufo: IA responsable y útil para clínicas, hospitales, healthtechs y aseguradoras de salud — diagnóstico, hoja de ruta, acompañamiento y validación." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="https://serufo.github.io/es/consultoria/" property="og:url"/>
+<meta content="¿Su institución está lista para la IA? | Consultoría Serufo" property="og:title"/>
+<meta content="Diagnóstico de IA responsable para clínicas, hospitales y healthtechs: seguridad, protección de datos y resultados, sin suposiciones. Agende una conversación gratuita." property="og:description"/>
+<meta content="https://serufo.github.io/assets/og/consultoria.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Consultoría en IA para la salud con Serufo — diagnóstico de IA responsable" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="¿Su institución está lista para la IA? | Consultoría Serufo" name="twitter:title"/>
+<meta content="Diagnóstico de IA responsable para clínicas, hospitales y healthtechs: seguridad, protección de datos y resultados, sin suposiciones. Agende una conversación gratuita." name="twitter:description"/>
+<meta content="https://serufo.github.io/assets/og/consultoria.jpg" name="twitter:image"/>
+<meta content="Consultoría en IA para la salud con Serufo — diagnóstico de IA responsable" name="twitter:image:alt"/>
+<title>Consultoría en IA para la salud | Serufo</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/consultoria/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/consultoria/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/consultoria/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/consultoria/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/consultoria/">
+<style id="i18n-css">
+.lang-switch{position:relative;display:inline-block;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
+<body>
+<!-- ========== HEADER ========== -->
+<header id="header">
+<div class="container header-inner">
+<a class="logo" href="/es/">
+
+<i class="fas fa-brain"></i> <span>Serufo</span>
+</a>
+<nav aria-label="Navegación principal" id="nav">
+<ul>
+<li><a href="/es/#home">Inicio</a></li>
+<li><a href="/es/#about">Sobre mí</a></li>
+<li><a href="/es/#skills">Habilidades</a></li>
+<li><a href="/es/#experience">Experiencia</a></li>
+<li><a href="/es/#education">Formación</a></li>
+<li><a href="/es/#projects">Proyectos</a></li>
+<li><a href="/es/#publications">Publicaciones</a></li>
+<li><a href="/es/#aulas">Clases</a></li>
+<li><a href="/es/ia-sem-complicacao/">IA sem complicação</a></li>
+<li><a href="/es/series/">Series</a></li>
+<li><a href="/es/novidades/">Novedades</a></li>
+<li><a class="active" href="/es/consultoria/">Consultoría</a></li>
+<li><a href="/es/#contact">Contacto</a></li>
+</ul>
+</nav>
+<div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: ES"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>ES</summary><ul><li><a href="/consultoria/" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/consultoria/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/consultoria/" hreflang="es" lang="es" aria-current="true">Español<span>ES</span></a></li><li><a href="/it/consultoria/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+<button aria-label="Cambiar entre tema claro y oscuro" class="theme-toggle" id="themeToggle" title="Cambiar tema" type="button">
+<i aria-hidden="true" class="fas fa-moon"></i>
+</button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="mobile-toggle" id="mobileToggle" type="button">
+<i aria-hidden="true" class="fas fa-bars"></i>
+</button>
+</div>
+</div>
+</header>
+<main>
+<div class="hero">
+<div class="kicker">Consultoría en IA para la salud</div>
+<h1>IA responsable y útil para servicios de salud</h1>
+<p>Ayudo a clínicas, hospitales, healthtechs y aseguradoras de salud a usar la inteligencia artificial con seguridad clínica, gobernanza de datos y resultados operativos — sin modas y sin promesas vacías. Alguien que habla el idioma del médico y el del ingeniero, en la misma conversación.</p>
+<div class="botoes">
+<a class="btn" data-evento="clique_consultoria" href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20conversa%20inicial&amp;body=Ol%C3%A1%2C%20Serufo%21%0A%0AQuero%20solicitar%20a%20conversa%20inicial%20gratuita%20de%20consultoria%20em%20IA%20para%20sa%C3%BAde.%0A%0AOrganiza%C3%A7%C3%A3o%3A%20%0AMeu%20papel%3A%20%0AO%20problema%20que%20queremos%20resolver%3A%20%0APrazo%20ou%20urg%C3%AAncia%3A%20%0A%0AObrigado%28a%29%21">Solicitar una conversación inicial gratuita</a> <a class="btn sec" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" rel="noopener" target="_blank">Conectar en LinkedIn</a>
+</div>
+</div>
+<section>
+<h2>Para quién es</h2>
+<div class="grade">
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-hospital icone"></i>
+<h3>Clínicas y hospitales</h3>
+<p>Servicios de salud que quieren IA en la atención, en la historia clínica, en el triaje y en la gestión de camas y filas, con criterio clínico y retorno medible.</p>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-laptop-medical icone"></i>
+<h3>Healthtechs y software de salud</h3>
+<p>Empresas que necesitan validación clínica, gobernanza de datos y credibilidad técnica para vender e implantar productos de IA en salud.</p>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-network-wired icone"></i>
+<h3>Aseguradoras y redes de salud</h3>
+<p>Organizaciones con programas de innovación que necesitan priorizar casos de uso, evaluar proveedores y gobernar la IA a escala.</p>
+</article>
+</div>
+</section>
+<section>
+<h2>Los problemas que resolvemos juntos</h2>
+<p class="intro">La frase que más escucho de los gestores de salud es: “queremos usar IA, pero tenemos miedo de equivocarnos”. Justamente ahí entra la consultoría.</p>
+<div class="dores">
+<article class="cartao"><h3>Sesgo y seguridad del paciente</h3><p>Los modelos aprenden de los datos que reciben, incluidos sus errores. Evaluamos dónde la IA puede discriminar, alucinar o fallar en silencio, antes de que eso llegue al paciente.</p></article>
+<article class="cartao"><h3>LGPD y gobernanza de datos</h3><p>Los datos de salud son sensibles por definición. Mapeamos flujos, accesos y responsabilidades para que la IA opere dentro de la ley (incluida la LGPD brasileña) y de la ética.</p></article>
+<article class="cartao"><h3>Integración con lo que ya existe</h3><p>La historia clínica, los sistemas heredados y los procesos reales no desaparecen porque llegó una IA nueva. El plan respeta su infraestructura y a su equipo.</p></article>
+<article class="cartao"><h3>Retorno de la inversión</h3><p>Casos de uso priorizados por impacto y viabilidad, con indicadores claros, para que sepa si la IA está pagando su propio costo.</p></article>
+</div>
+</section>
+<section>
+<h2>Cómo puedo ayudar</h2>
+<p class="intro">Formatos con alcance cerrado, diseñados para que sepa exactamente lo que recibe. Los valores se definen en la conversación, según el tamaño y el momento de su institución; solicite una propuesta.</p>
+<div class="grade">
+<article class="cartao">
+<div class="selo">Puerta de entrada · 2 a 3 semanas</div>
+<h3>Diagnóstico de IA Responsable</h3>
+<p>El punto de partida para decidir con seguridad.</p>
+<ul>
+<li>Entrevistas con líderes y equipos</li>
+<li>Mapa de datos, procesos y sistemas</li>
+<li>Riesgos: sesgo, protección de datos y seguridad del paciente</li>
+<li>Oportunidades priorizadas</li>
+<li>Informe y presentación ejecutiva</li>
+</ul>
+<p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Diagn%C3%B3stico">Solicite una propuesta →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">4 a 6 semanas</div>
+<h3>Hoja de ruta de implementación de IA</h3>
+<p>Del diagnóstico al plan ejecutable.</p>
+<ul>
+<li>Casos de uso por impacto y viabilidad</li>
+<li>Arquitectura e integración con los sistemas actuales</li>
+<li>Evaluación de proveedores</li>
+<li>Indicadores y gobernanza</li>
+</ul>
+<p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Roadmap">Solicite una propuesta →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">Continuo</div>
+<h3>Acompañamiento mensual</h3>
+<p>Una mirada sénior e independiente junto a la dirección.</p>
+<ul>
+<li>Reuniones quincenales de seguimiento</li>
+<li>Revisión de proyectos y proveedores</li>
+<li>Apoyo en decisiones de IA y datos</li>
+</ul>
+<p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Acompanhamento">Solicite una propuesta →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">1 a 3 horas</div>
+<h3>Charla y taller ejecutivo</h3>
+<p>Para líderes y equipos que necesitan entender la IA antes de decidir sobre ella: qué hace, dónde falla y cómo gobernarla.</p>
+<p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Palestra">Solicite una propuesta →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">Para healthtechs</div>
+<h3>Validación de productos de IA en salud</h3>
+<p>Dictamen técnico-clínico independiente y plan de validación para que su producto gane credibilidad ante clientes y reguladores.</p>
+<p class="acao"><a href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20Valida%C3%A7%C3%A3o">Solicite una propuesta →</a></p>
+</article>
+</div>
+</section>
+<section>
+<h2>Cómo funciona</h2>
+<div class="passos">
+<div class="passo"><span class="num">1</span><h3>Conversación inicial gratuita</h3><p>30 minutos para entender su momento, sus problemas y si tiene sentido que trabajemos juntos. Sin compromiso.</p></div>
+<div class="passo"><span class="num">2</span><h3>Diagnóstico</h3><p>Inmersión estructurada en sus datos, procesos y riesgos, con informe y presentación para la dirección.</p></div>
+<div class="passo"><span class="num">3</span><h3>Plan</h3><p>Hoja de ruta priorizada: qué hacer, en qué orden, con qué proveedores y con qué indicadores de éxito.</p></div>
+<div class="passo"><span class="num">4</span><h3>Acompañamiento</h3><p>Presencia continua para que la implementación no se descarrile y para que la gobernanza acompañe el crecimiento.</p></div>
+</div>
+</section>
+<section>
+<h2>Quién es Serufo</h2>
+<p class="intro">Profesor, investigador y desarrollador en la intersección entre Ciencia de la Computación, gestión de productos de datos e innovación en salud.</p>
+<ul class="credenciais">
+<li><i aria-hidden="true" class="fas fa-graduation-cap"></i>Doctor y magíster en Infectología y Medicina Tropical por la UFMG</li>
+<li><i aria-hidden="true" class="fas fa-stethoscope"></i>Especialización en Informática en Salud por la UNIFESP</li>
+<li><i aria-hidden="true" class="fas fa-code"></i>Licenciatura en Ciencia de la Computación por la UFMG</li>
+<li><i aria-hidden="true" class="fas fa-briefcase"></i>Experiencia ejecutiva como Director de Tecnología (CTO)</li>
+<li><i aria-hidden="true" class="fas fa-chalkboard-teacher"></i>Profesor e investigador en IA y salud</li>
+<li><i aria-hidden="true" class="fas fa-award"></i>Premios IESS y Acredita Minas</li>
+</ul>
+<p style="margin-top:16px"><a href="/es/">Trayectoria completa</a> · <a href="http://lattes.cnpq.br/6493186083666611" rel="noopener" target="_blank">Currículum Lattes</a> · <a href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" rel="noopener" target="_blank">LinkedIn</a></p>
+</section>
+<section class="sobre">
+<h2>Conocimiento abierto, todos los días</h2>
+<p>Antes de contratar, vea cómo pienso. Publico series diarias y gratuitas sobre IA aplicada (en portugués), con el mismo rigor que llevo a la consultoría:</p>
+<ul style="margin:12px 0 0 18px;color:var(--muted)">
+<li><a href="/series/engenharia-de-contexto.html">Engenharia de Contexto</a> — cómo configurar la IA para la práctica clínica y científica</li>
+<li><a href="/series/o-que-a-ia-aprende-com-os-dados.html">O que a IA aprende com os dados</a> — sesgo, datos imperfectos e IA responsable en la clínica</li>
+<li><a href="/series/ia-com-responsabilidade.html">IA com Responsabilidade</a> — gobernanza y ética aplicadas</li>
+<li><a href="/es/series/">Todas las series</a> y la serie de videos <a href="/es/ia-sem-complicacao/">IA sem complicação</a></li>
+</ul>
+</section>
+<section>
+<h2>Preguntas frecuentes</h2>
+<div class="dores">
+<article class="cartao"><h3>¿Cuánto cuesta?</h3><p>Los valores se definen en la conversación inicial, según el tamaño de la institución y el alcance. Recibe una propuesta cerrada antes de cualquier compromiso, sin sorpresas después.</p></article>
+<article class="cartao"><h3>¿Cómo empezamos?</h3><p>Usted solicita la conversación inicial por correo, contando su organización, su cargo, el problema y el plazo. Hago la evaluación y respondo proponiendo el próximo paso: la conversación de 30 minutos o, si no es mi perfil, la indicación de otro camino.</p></article>
+<article class="cartao"><h3>¿Y la confidencialidad de nuestros datos?</h3><p>La confidencialidad es parte del trabajo: los datos de la institución se tratan de forma confidencial, con acuerdo de confidencialidad (NDA) cuando es necesario, y ningún dato sensible tiene que salir de su institución para empezar.</p></article>
+<article class="cartao"><h3>¿Es remoto o presencial?</h3><p>Atención presencial en Belo Horizonte y remota en todo Brasil. Los diagnósticos y acompañamientos funcionan bien a distancia, con visitas puntuales cuando el proyecto lo requiere.</p></article>
+<article class="cartao"><h3>¿Vende alguna herramienta?</h3><p>No. La consultoría es independiente: evalúo proveedores y soluciones en interés de su institución, sin comisiones de fabricantes. Si la mejor respuesta es “no compre nada ahora”, eso es lo que va a escuchar.</p></article>
+<article class="cartao"><h3>¿Necesitamos tener IA implementada?</h3><p>No. Buena parte del trabajo es justamente decidir por dónde empezar — o si vale la pena empezar — antes de gastar en tecnología.</p></article>
+</div>
+</section>
+<section class="captura">
+<h2>¿Conversamos sobre la IA en su institución?</h2>
+<p>Solicite por correo la conversación inicial gratuita de 30 minutos: cuente en pocas líneas su organización, su cargo, el problema y el plazo. La leo, la evalúo y respondo proponiendo el mejor próximo paso, con franqueza sobre si puedo ayudar y cómo. Atención presencial en Belo Horizonte y remota en todo Brasil.</p>
+<div class="botoes">
+<a class="btn" data-evento="clique_consultoria" href="mailto:serufo@ufmg.br?subject=Consultoria%20em%20IA%20para%20sa%C3%BAde%20%E2%80%94%20conversa%20inicial&amp;body=Ol%C3%A1%2C%20Serufo%21%0A%0AQuero%20solicitar%20a%20conversa%20inicial%20gratuita%20de%20consultoria%20em%20IA%20para%20sa%C3%BAde.%0A%0AOrganiza%C3%A7%C3%A3o%3A%20%0AMeu%20papel%3A%20%0AO%20problema%20que%20queremos%20resolver%3A%20%0APrazo%20ou%20urg%C3%AAncia%3A%20%0A%0AObrigado%28a%29%21">Solicitar conversación inicial — serufo@ufmg.br</a> <a class="btn sec" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" rel="noopener" target="_blank">Hablar por LinkedIn</a>
+</div>
+</section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section aria-label="Compartir esta página" class="compartilhar">
+<span class="compartilhar-titulo"><i aria-hidden="true" class="fas fa-share-nodes"></i> Comparta</span>
+<div class="compartilhar-botoes">
+<button class="comp-btn comp-nativo" data-share="nativo" hidden="" type="button"><i aria-hidden="true" class="fas fa-share-nodes"></i><span>Compartir</span></button> <a aria-label="Compartir en WhatsApp" class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Sua%20institui%C3%A7%C3%A3o%20est%C3%A1%20pronta%20para%20a%20IA%3F%20%7C%20Consultoria%20Serufo%20https%3A//serufo.github.io/es/consultoria/" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-whatsapp"></i><span>WhatsApp</span></a> <a aria-label="Compartir en LinkedIn" class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fes%2Fconsultoria%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-linkedin-in"></i><span>LinkedIn</span></a> <a aria-label="Compartir en X" class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Sua%20institui%C3%A7%C3%A3o%20est%C3%A1%20pronta%20para%20a%20IA%3F%20%7C%20Consultoria%20Serufo&amp;url=https%3A%2F%2Fserufo.github.io%2Fes%2Fconsultoria%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-x-twitter"></i><span>X</span></a> <a aria-label="Compartir en Facebook" class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fes%2Fconsultoria%2F" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-facebook-f"></i><span>Facebook</span></a> <button class="comp-btn comp-copiar" data-share="copiar" type="button"><i aria-hidden="true" class="fas fa-link"></i><span>Copiar enlace</span></button>
+</div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='¡Enlace copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</main>
+<footer>
+  Serufo · Consultoría en IA para la salud · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="/es/">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este sitio usa Google Analytics y Microsoft Clarity para estadísticas de acceso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
+</html>

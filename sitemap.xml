@@ -1,46 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://serufo.github.io/</loc></url>
+  <url><loc>https://serufo.github.io/atendimento.html</loc></url>
+  <url><loc>https://serufo.github.io/aulas/</loc></url>
   <url><loc>https://serufo.github.io/consultoria/</loc></url>
   <url><loc>https://serufo.github.io/ia-sem-complicacao/</loc></url>
-  <url><loc>https://serufo.github.io/series/</loc></url>
   <url><loc>https://serufo.github.io/novidades/</loc></url>
   <url><loc>https://serufo.github.io/novidades/10-termos-novos-de-ia.html</loc></url>
-  <url><loc>https://serufo.github.io/novidades/ia-dados-e-confianca.html</loc></url>
-  <url><loc>https://serufo.github.io/series/ia-de-confianca.html</loc></url>
-  <url><loc>https://serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html</loc></url>
-  <url><loc>https://serufo.github.io/novidades/okf-open-knowledge-format.html</loc></url>
-  <url><loc>https://serufo.github.io/novidades/guia-completo-agentes-de-ia.html</loc></url>
   <url><loc>https://serufo.github.io/novidades/15-agentes-de-ia-para-engenheiros.html</loc></url>
   <url><loc>https://serufo.github.io/novidades/2026-12-ia-em-saude.html</loc></url>
   <url><loc>https://serufo.github.io/novidades/agentes-de-ia-na-saude.html</loc></url>
-  <url><loc>https://serufo.github.io/aulas/</loc></url>
+  <url><loc>https://serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html</loc></url>
+  <url><loc>https://serufo.github.io/novidades/guia-completo-agentes-de-ia.html</loc></url>
+  <url><loc>https://serufo.github.io/novidades/ia-dados-e-confianca.html</loc></url>
+  <url><loc>https://serufo.github.io/novidades/okf-open-knowledge-format.html</loc></url>
+  <url><loc>https://serufo.github.io/novidades/video-diario.html</loc></url>
+  <url><loc>https://serufo.github.io/series/</loc></url>
+  <url><loc>https://serufo.github.io/series/alem-do-prompt.html</loc></url>
+  <url><loc>https://serufo.github.io/series/antes-de-assinar.html</loc></url>
+  <url><loc>https://serufo.github.io/series/avulsos-ep1.html</loc></url>
   <url><loc>https://serufo.github.io/series/avulsos.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep1.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep10.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep11.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep12.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep2.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep3.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep4.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep5.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep6.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep7.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep8.html</loc></url>
+  <url><loc>https://serufo.github.io/series/do-modelo-ao-agente-ep9.html</loc></url>
   <url><loc>https://serufo.github.io/series/do-modelo-ao-agente.html</loc></url>
   <url><loc>https://serufo.github.io/series/engenharia-de-agentes.html</loc></url>
+  <url><loc>https://serufo.github.io/series/engenharia-de-contexto-ep1.html</loc></url>
+  <url><loc>https://serufo.github.io/series/engenharia-de-contexto-ep2.html</loc></url>
   <url><loc>https://serufo.github.io/series/engenharia-de-contexto.html</loc></url>
   <url><loc>https://serufo.github.io/series/engenharia-em-profundidade.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-agentica-na-empresa.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-com-responsabilidade-ep1.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-com-responsabilidade-ep2.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-com-responsabilidade-ep3.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-com-responsabilidade-ep4.html</loc></url>
   <url><loc>https://serufo.github.io/series/ia-com-responsabilidade.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-de-confianca.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-que-da-resultado.html</loc></url>
+  <url><loc>https://serufo.github.io/series/ia-responsavel-pesquisa-clinica.html</loc></url>
   <url><loc>https://serufo.github.io/series/novos-cargos-da-ia.html</loc></url>
   <url><loc>https://serufo.github.io/series/o-que-a-ia-aprende-com-os-dados.html</loc></url>
   <url><loc>https://serufo.github.io/series/playbook-de-ia.html</loc></url>
   <url><loc>https://serufo.github.io/series/revisao-completa-em-ia.html</loc></url>
+  <url><loc>https://serufo.github.io/series/tfm-gradient-boosting.html</loc></url>
+  <url><loc>https://serufo.github.io/series/xai-2026.html</loc></url>
   <url><loc>https://serufo.github.io/en/</loc></url>
-  <url><loc>https://serufo.github.io/en/series/</loc></url>
   <url><loc>https://serufo.github.io/en/aulas/</loc></url>
   <url><loc>https://serufo.github.io/en/consultoria/</loc></url>
-  <url><loc>https://serufo.github.io/en/novidades/</loc></url>
-  <url><loc>https://serufo.github.io/en/ia-sem-complicacao/</loc></url>
   <url><loc>https://serufo.github.io/es/</loc></url>
-  <url><loc>https://serufo.github.io/es/series/</loc></url>
   <url><loc>https://serufo.github.io/es/aulas/</loc></url>
   <url><loc>https://serufo.github.io/es/consultoria/</loc></url>
-  <url><loc>https://serufo.github.io/es/novidades/</loc></url>
-  <url><loc>https://serufo.github.io/es/ia-sem-complicacao/</loc></url>
   <url><loc>https://serufo.github.io/it/</loc></url>
-  <url><loc>https://serufo.github.io/it/series/</loc></url>
   <url><loc>https://serufo.github.io/it/aulas/</loc></url>
   <url><loc>https://serufo.github.io/it/consultoria/</loc></url>
-  <url><loc>https://serufo.github.io/it/novidades/</loc></url>
-  <url><loc>https://serufo.github.io/it/ia-sem-complicacao/</loc></url>
 </urlset>

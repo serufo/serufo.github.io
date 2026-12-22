@@ -24,7 +24,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
+HORARIOS = {"engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -67,7 +67,8 @@ SERIES = [
       (3, "MCP: código e arquivos", "serie-engenharia-profundidade/episodio-03", "dez/2026"),
       (4, "MCP: documentos e design", "serie-engenharia-profundidade/episodio-04", "dez/2026"),
       (5, "MCP: produção e dados", "serie-engenharia-profundidade/episodio-05", "dez/2026"),
-      (6, "Blue-Green: deploy sem downtime", "serie-engenharia-profundidade/episodio-06", "dez/2026")]),
+      (6, "Blue-Green: deploy sem downtime", "serie-engenharia-profundidade/episodio-06", "dez/2026"),
+      (7, "Canary: testar em produção, com rede", "serie-engenharia-profundidade/episodio-07", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -108,21 +109,6 @@ SERIES = [
       (2, "Padrão não é causa", "serie-ia-dados/carrossel-2", "dez/2026"),
       (3, "O mesmo sintoma, outro país", "serie-ia-dados/carrossel-3", "dez/2026"),
       (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026")]),
-    ("ia-de-confianca", "IA de confiança", "#f59e0b",
-     "Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, dados "
-     "de qualidade, o garimpo e a proveniência dos dados, IA agêntica com governança na saúde, LGPD, "
-     "o plano brasileiro de IA e responsabilidade humana. Dez episódios, com o guia completo em Novidades.",
-     [
-      (1, "Não é hype: a IA é uma transformação contínua", "serie-ia-de-confianca/episodio-01", "dez/2026"),
-      (2, "Propósito antes do modelo", "serie-ia-de-confianca/episodio-02", "dez/2026"),
-      (3, "Lixo trabalhado: dado ruim, resposta bonita", "serie-ia-de-confianca/episodio-03", "dez/2026"),
-      (4, "Garimpo: a pepita em trilhões de documentos", "serie-ia-de-confianca/episodio-04", "dez/2026"),
-      (5, "De onde veio esse dado?", "serie-ia-de-confianca/episodio-05", "dez/2026"),
-      (6, "Além do chatbot e do RPA: IA agêntica com governança", "serie-ia-de-confianca/episodio-06", "dez/2026"),
-      (7, "\"Até 30%\": como conferir uma promessa", "serie-ia-de-confianca/episodio-07", "dez/2026"),
-      (8, "O plano brasileiro e o Centro de Transparência Algorítmica", "serie-ia-de-confianca/episodio-08", "dez/2026"),
-      (9, "LGPD e segurança no dia a dia", "serie-ia-de-confianca/episodio-09", "dez/2026"),
-      (10, "Quem responde?", "serie-ia-de-confianca/episodio-10", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -173,7 +159,6 @@ PROXIMOS = {
         (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
-        (7, "Canary: testar em produção, com rede", "22/12/2026"),
         (8, "Rolling: trocar o avião em voo", "23/12/2026"),
         (9, "Blue-green, canary ou rolling?", "24/12/2026"),
         (10, "Replicação e sharding", "25/12/2026"),
@@ -189,9 +174,6 @@ PROXIMOS = {
 
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
-    "ia-de-confianca":
-        "O texto completo desta série, com fluxos, gráficos e fontes, está no guia "
-        "<a href=\"../novidades/ia-dados-e-confianca.html\">IA, dados e confiança: do hype ao valor real</a>, em Novidades.",
     "do-modelo-ao-agente":
         "Esta série chega ao <strong>Instagram</strong> de <strong>26/01 a 06/02/2027</strong>, "
         "um episódio por dia às 8h. Enquanto isso, os 12 episódios já estão aqui para ler "
@@ -216,7 +198,6 @@ TEMA_DA_SERIE = {
     "engenharia-de-contexto": "saude-dados",
     "ia-com-responsabilidade": "saude-dados",
     "o-que-a-ia-aprende-com-os-dados": "saude-dados",
-    "ia-de-confianca": "saude-dados",
     "antes-de-assinar": "saude-dados",
     "ia-que-da-resultado": "empresarial",
     "ia-responsavel-pesquisa-clinica": "saude-dados",
@@ -229,6 +210,7 @@ TEMA_DA_SERIE = {
     "ia-agentica-na-empresa": "carreira",
     "playbook-de-ia": "carreira",
     "xai-2026": "carreira",
+    "alem-do-prompt": "engenharia",
     "revisao-completa-em-ia": "fundamentos",
 }
 # Capa (slide 1 do ep. 1) para o card de série futura, quando já produzida
@@ -240,6 +222,7 @@ CAPA_FUTURA = {
     "tfm-gradient-boosting": "serie-tfm-gradient-boosting/episodio-01",
     "ia-responsavel-pesquisa-clinica": "serie-ia-responsavel-pesquisa-clinica/episodio-01",
     "xai-2026": "serie-xai-2026/episodio-01",
+    "alem-do-prompt": "serie-alem-do-prompt/episodio-01",
 }
 
 # Séries futuras (vitrine de expectativa): página própria com proposta, período e
@@ -343,6 +326,15 @@ FUTURAS = [
       "AI Act: a explicação muda conforme o público",
       "Contrafactuais e privacidade na explicação"],
      "14h"),
+    ("alem-do-prompt", "Além do prompt", "#22d3ee",
+     "Sair do dar comandos para construir o sistema em volta do modelo: o que é um "
+     "agente, anatomia e harness, padrões de fluxo, contexto e memória, ferramentas "
+     "(MCP, skills, AGENTS.md), multiagente, evals, guardrails, observabilidade, "
+     "casos reais e frameworks — a série do guia completo de agentes de IA do site. "
+     "Um episódio por dia às 11h, carrossel e vídeo.",
+     date(2027, 1, 8),
+     ['O que é um agente: chatbot × workflow × agente', 'Anatomia de um agente: as 7 peças', 'Harness é o produto', 'Seu primeiro agente em 40 linhas', 'Padrões de fluxo I: encadear, rotear, paralelizar', 'Padrões de fluxo II: orquestrar e avaliar', 'Contexto e memória: quando o agente esquece', 'Ferramentas: MCP, skills e AGENTS.md', 'Multiagente: quando dividir compensa', 'Evals: provar que o agente dá conta', 'Guardrails e segurança: o agente sob controle', 'Observabilidade e custo: ver e pagar a conta', 'Casos reais: o que empresas aprenderam', 'Frameworks em 2027: como escolher', 'Roteiro de prática: do zero à produção'],
+     "11h"),
 ]
 
 def fmt_data(d):
@@ -604,8 +596,6 @@ def data_uri(path, width, quality=66):
 
 def slides_da_pasta(pasta):
     d = os.path.join(INSTA, pasta)
-    if not os.path.isdir(d):  # slides guardados no próprio repositório (ex.: série IA de confiança)
-        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slides-series", pasta)
     return [os.path.join(d, f"slide-{i:02d}.jpg") for i in range(1, 8)]
 
 HEAD_LINKS = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0%25\' stop-color=\'%233b82f6\'/%3E%3Cstop offset=\'100%25\' stop-color=\'%238b5cf6\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'url(%23g)\'/%3E%3Ctext x=\'50%25\' y=\'54%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Space Grotesk,Inter,sans-serif\' font-size=\'32\' font-weight=\'700\' fill=\'white\'%3ES%3C/text%3E%3C/svg%3E">\n<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">\n<script>if(localStorage.getItem(\'theme\')===\'dark\')document.documentElement.setAttribute(\'data-theme\',\'dark\');</script>\n'
@@ -655,8 +645,6 @@ OG_SERIES = {
          "De LLM e tokens a RAG, MCP e guardrails: os 12 conceitos que levam do modelo ao agente, um por episódio. Deslize e domine o mapa."),
     "avulsos.html": ("Avulsos — IA no atendimento público | Serufo",
          "Carrosséis únicos sobre IA: por onde começar no atendimento público e outros temas que não cabem numa série. Deslize e leia em minutos."),
-    "ia-de-confianca.html": ("IA de confiança: propósito, dados e responsabilidade | Serufo",
-         "Dez episódios sobre o que torna a IA confiável: propósito, qualidade e proveniência dos dados, LGPD, o plano brasileiro de IA e responsabilidade humana."),
     "o-que-a-ia-aprende-com-os-dados.html": ("O que a IA aprende com os dados — estreia 17/12 | Serufo",
          "Viés, atalhos estatísticos e erros silenciosos: o que a IA aprende com dados imperfeitos na clínica. Estreia 17/12, um episódio por dia."),
     "revisao-completa-em-ia.html": ("Revisão Completa em IA — estreia 27/12 | Serufo",
@@ -669,6 +657,8 @@ OG_SERIES = {
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
     "xai-2026.html": ("XAI 2026: IA que se explica — estreia 03/01 às 14h | Serufo",
          "IA explicável em 2026: neuro-simbólica, SHAP, auditoria de agentes, governança e AI Act. Estreia 03/01, um episódio por dia às 14h."),
+    "alem-do-prompt.html": ("Além do prompt — estreia 08/01 às 11h | Serufo",
+         "Agentes de IA do zero à produção em 15 episódios: harness, padrões, contexto, MCP, evals e guardrails. Estreia 08/01, um por dia às 11h."),
     "playbook-de-ia.html": ("Playbook de IA — estreia 07/02 | Serufo",
          "Os princípios do AI Playbook britânico comentados para o Brasil: IA segura e responsável no setor público. Estreia 07/02, um episódio por dia."),
 }

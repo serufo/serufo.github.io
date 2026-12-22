@@ -16,15 +16,16 @@ let catalogFiles = [];
 let catalogLoaded = false;
 let loadSequence = 0;
 // A pasta Certificados vira uma página própria e sai do catálogo de materiais.
-// Só entram arquivos com "certificado" no nome; cópias repetidas e documentos
-// pessoais (declarações, termos, comprovantes) ficam fora do site.
+// Entra tudo o que está na pasta (certificados, declarações, termos e outros
+// documentos), menos cópias repetidas e a Carteira de Trabalho Digital, que traz
+// CPF e PIS.
 const PASTA_CERTIFICADOS = 'Certificados';
 let certFiles = [];
 function separar(files) {
   const todos = files || [];
   certFiles = todos.filter(f => (f.pasta || '') === PASTA_CERTIFICADOS
-    && /certificado/i.test(f.name || '')
-    && !/\(c[óo]pia\)/i.test(f.name || ''));
+    && !/\(c[óo]pia\)/i.test(f.name || '')
+    && !/carteira de trabalho/i.test(f.name || ''));
   return todos.filter(f => (f.pasta || '') !== PASTA_CERTIFICADOS);
 }
 // Pasta a abrir já filtrada quando alguém clica num destaque.
@@ -571,7 +572,7 @@ function renderCertificados() {
       ? String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
       : String(b.name || '').localeCompare(String(a.name || ''), 'pt-BR', { numeric: true }));
   }
-  if (status) status.textContent = certFiles.length === 1 ? '1 certificado' : `${certFiles.length} certificados`;
+  if (status) status.textContent = certFiles.length === 1 ? '1 arquivo' : `${certFiles.length} certificados e documentos`;
   tree.innerHTML = anos.map(ano => `
       <h2 class="cert-ano">${escapeHtml(ano)}</h2>
       <div class="pdf-cards">${porAno[ano].map(fileCard).join('')}</div>`).join('');

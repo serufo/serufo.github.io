@@ -1,0 +1,346 @@
+{
+  "lingua": "português",
+  "botao": "Fale comigo",
+  "botaoAria": "Abrir atendimento",
+  "fechar": "Fechar atendimento",
+  "titulo": "Atendimento",
+  "subtitulo": "Tiro dúvidas sobre o site e levo o seu pedido ao WhatsApp do Serufo.",
+  "aviso": "Não envie aqui dados de pacientes ou de saúde.",
+  "privacidadeBotao": "Como uso seus dados",
+  "privacidade": "Este atendimento roda no seu navegador e não guarda nada. O que você escrever só sai daqui quando você tocar em Abrir no WhatsApp ou Enviar por e-mail, e quem envia é você. A partir daí, a mensagem segue as regras do WhatsApp ou do seu e-mail. O responsável pelos dados é José Carlos Serufo Filho, serufo@ufmg.br, a quem você pode pedir acesso, correção ou exclusão. O site usa Google Analytics e Microsoft Clarity para estatísticas de acesso, e o texto desta conversa fica oculto nas gravações.",
+  "saudacao": "Olá! Sobre o que você quer falar?",
+  "digitar": "Ou digite sua dúvida",
+  "perguntar": "Perguntar",
+  "resolveu": "Isso resolveu",
+  "falar": "Quero falar com o Serufo",
+  "outros": "Ver outros assuntos",
+  "bom": "Que bom! Se precisar de mais alguma coisa, é só escolher um assunto.",
+  "naoAchei": "Não achei essa resposta no conteúdo do site. Quer mandar a pergunta para o Serufo no WhatsApp?",
+  "pedirDados": "Para o Serufo responder melhor, conte um pouco sobre você e o seu pedido.",
+  "campos": {
+    "nome": "Seu nome",
+    "instituicao": "Instituição ou empresa (opcional)",
+    "papel": "Seu papel ou cargo (opcional)",
+    "pedido": "O que você precisa, em uma ou duas frases",
+    "prazo": "Prazo, se houver (opcional)",
+    "periodo": "Melhor período para contato (opcional)",
+    "periodos": [
+      "",
+      "manhã",
+      "tarde",
+      "noite"
+    ],
+    "semPreferencia": "Sem preferência",
+    "obrigatorio": "Preencha este campo.",
+    "continuar": "Ver a mensagem"
+  },
+  "previa": "Esta é a mensagem que vai para o WhatsApp. Você pode editar antes de enviar.",
+  "previaRotulo": "Mensagem",
+  "abrirWhats": "Abrir no WhatsApp",
+  "copiar": "Copiar mensagem",
+  "copiado": "Mensagem copiada.",
+  "copiarFalhou": "Não consegui copiar. Selecione o texto e copie.",
+  "email": "Enviar por e-mail",
+  "emailTexto": "Prefere e-mail? Escreva para",
+  "semNumero": "Prévia: o número do WhatsApp ainda não foi configurado, então o WhatsApp vai pedir para você escolher o contato.",
+  "recomecar": "Recomeçar",
+  "voce": "Você",
+  "bot": "Atendimento",
+  "mensagem": {
+    "ola": "Olá, Serufo! Sou {nome}.",
+    "de": "Instituição: {instituicao}",
+    "papel": "Papel: {papel}",
+    "assunto": "Assunto: {assunto}",
+    "pedido": "Pedido: {pedido}",
+    "prazo": "Prazo: {prazo}",
+    "periodo": "Melhor período: {periodo}",
+    "origem": "(Enviado pelo site, página {pagina}, em {lingua})",
+    "emailAssunto": "Contato pelo site: {assunto}"
+  },
+  "paginas": {
+    "/": "Início",
+    "/consultoria/": "Consultoria",
+    "/series/": "Séries",
+    "/aulas/": "Aulas",
+    "/novidades/": "Novidades",
+    "/ia-sem-complicacao/": "IA sem complicação"
+  },
+  "assuntos": [
+    {
+      "id": "consultoria",
+      "rotulo": "Consultoria para instituição de saúde",
+      "prazo": true,
+      "respostas": [
+        "O primeiro passo é uma conversa inicial gratuita de 30 minutos, sem compromisso, para ver se faz sentido trabalharmos juntos.",
+        "Os serviços: diagnóstico de IA responsável (2 a 3 semanas), roteiro de implantação de IA (4 a 6 semanas), acompanhamento mensal e validação de produto de IA para healthtechs.",
+        "Os valores são definidos na conversa, conforme o porte e o escopo, e você recebe uma proposta fechada antes de qualquer compromisso. Atendimento presencial em Belo Horizonte e remoto em todo o Brasil."
+      ],
+      "links": [
+        {
+          "texto": "Ver a página de Consultoria",
+          "url": "/consultoria/"
+        }
+      ]
+    },
+    {
+      "id": "palestra",
+      "rotulo": "Palestra ou workshop para equipe",
+      "prazo": true,
+      "respostas": [
+        "Palestras e workshops executivos têm de 1 a 3 horas, para líderes e equipes de saúde.",
+        "Conte o tema, o público e a data que eu levo o pedido ao Serufo."
+      ],
+      "links": [
+        {
+          "texto": "Ver Palestra e workshop na Consultoria",
+          "url": "/consultoria/"
+        }
+      ]
+    },
+    {
+      "id": "aulas",
+      "rotulo": "Aulas, materiais e certificados",
+      "respostas": [
+        "Os materiais abertos de IA na saúde, informática em biomedicina e das disciplinas de computação (2017 a 2020) estão em Aulas, com os certificados.",
+        "Novas turmas e cursos são avisados primeiro no resumo semanal por e-mail."
+      ],
+      "links": [
+        {
+          "texto": "Abrir Aulas",
+          "url": "/aulas/"
+        },
+        {
+          "texto": "Receber o resumo semanal",
+          "url": "/#captura"
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "rotulo": "Séries diárias e resumo semanal",
+      "respostas": [
+        "Sai um episódio por dia em cada horário da grade: 8h série principal, 11h técnica, 12h30 empresarial, 14h carreira, 17h saúde e gestão e 19h IA sem complicação.",
+        "O resumo semanal é um e-mail por semana com o que saiu nas séries, o material de apoio e o aviso de turmas e cursos. É gratuito e pode ser cancelado a qualquer momento."
+      ],
+      "links": [
+        {
+          "texto": "Ver todas as séries",
+          "url": "/series/"
+        },
+        {
+          "texto": "Receber o resumo semanal",
+          "url": "/#captura"
+        },
+        {
+          "texto": "Ver Novidades e guias",
+          "url": "/novidades/"
+        }
+      ]
+    },
+    {
+      "id": "patrocinio",
+      "rotulo": "Patrocínio da IA sem complicação",
+      "respostas": [
+        "A série IA sem complicação tem vídeos curtos diários para usar IA no trabalho, com uma audiência profissional que aprende IA todos os dias.",
+        "Conte a sua marca e o que vocês buscam que eu levo o pedido ao Serufo."
+      ],
+      "links": [
+        {
+          "texto": "Ver IA sem complicação",
+          "url": "/ia-sem-complicacao/"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "rotulo": "Outro assunto",
+      "direto": true,
+      "respostas": [
+        "Certo. Conte o que você precisa que eu levo ao Serufo."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "quanto custa",
+        "preco",
+        "valor",
+        "custo",
+        "orcamento",
+        "cobra"
+      ],
+      "resposta": "Os valores da consultoria são definidos na conversa inicial, conforme o porte da instituição e o escopo. Você recebe uma proposta fechada antes de qualquer compromisso."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "como comeca",
+        "comecar",
+        "conversa inicial",
+        "primeira conversa",
+        "reuniao",
+        "agendar",
+        "marcar"
+      ],
+      "resposta": "Tudo começa com uma conversa inicial gratuita de 30 minutos, sem compromisso. Conte sua organização, seu papel, o problema e o prazo, e o Serufo responde propondo o próximo passo."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "sigilo",
+        "confidencial",
+        "nda",
+        "lgpd",
+        "dados da instituicao",
+        "privacidade"
+      ],
+      "resposta": "Sigilo é parte do trabalho: os dados da instituição são tratados com confidencialidade, com acordo de sigilo (NDA) quando necessário, e nenhum dado sensível precisa sair da instituição para começar."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "remoto",
+        "presencial",
+        "online",
+        "distancia",
+        "belo horizonte",
+        "outra cidade",
+        "outro estado"
+      ],
+      "resposta": "O atendimento é presencial em Belo Horizonte e remoto para todo o Brasil, com visitas pontuais quando o projeto pede."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "vende",
+        "ferramenta",
+        "comissao",
+        "independente",
+        "fornecedor",
+        "software"
+      ],
+      "resposta": "A consultoria não vende ferramentas nem recebe comissão de fabricante. Os fornecedores são avaliados pelo interesse da sua instituição, e se a melhor resposta for não comprar nada agora, é isso que você vai ouvir."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "ja ter ia",
+        "implantada",
+        "nao temos ia",
+        "do zero",
+        "por onde comecar"
+      ],
+      "resposta": "Não é preciso já ter IA implantada. Boa parte do trabalho é decidir por onde começar, ou se vale começar, antes de gastar com tecnologia."
+    },
+    {
+      "assunto": "consultoria",
+      "palavras": [
+        "diagnostico",
+        "roteiro",
+        "implantacao",
+        "acompanhamento",
+        "healthtech",
+        "validacao",
+        "servicos"
+      ],
+      "resposta": "Os serviços são: diagnóstico de IA responsável (2 a 3 semanas), roteiro de implantação de IA (4 a 6 semanas), acompanhamento mensal, palestra e workshop executivo (1 a 3 horas) e validação de produto de IA para healthtechs."
+    },
+    {
+      "assunto": "palestra",
+      "palavras": [
+        "palestra",
+        "workshop",
+        "treinamento",
+        "evento",
+        "capacitacao"
+      ],
+      "resposta": "Palestras e workshops executivos têm de 1 a 3 horas, para líderes e equipes de saúde. Conte o tema, o público e a data para o Serufo."
+    },
+    {
+      "assunto": "series",
+      "palavras": [
+        "serie",
+        "horario",
+        "grade",
+        "episodio",
+        "carrossel",
+        "que horas"
+      ],
+      "resposta": "Sai um episódio por dia em cada horário da grade: 8h série principal, 11h técnica, 12h30 empresarial, 14h carreira, 17h saúde e gestão e 19h IA sem complicação. Todas as séries estão na página Séries."
+    },
+    {
+      "assunto": "series",
+      "palavras": [
+        "resumo semanal",
+        "newsletter",
+        "inscrever",
+        "assinar",
+        "receber por email",
+        "cancelar inscricao"
+      ],
+      "resposta": "O resumo semanal é um e-mail por semana com o que saiu nas séries, o material de apoio e o aviso de turmas e cursos. É gratuito e pode ser cancelado a qualquer momento."
+    },
+    {
+      "assunto": "aulas",
+      "palavras": [
+        "aula",
+        "material",
+        "slides",
+        "disciplina",
+        "apostila",
+        "laboratorio"
+      ],
+      "resposta": "Os materiais abertos estão em Aulas: IA na saúde, informática em biomedicina e as disciplinas de computação de 2017 a 2020."
+    },
+    {
+      "assunto": "aulas",
+      "palavras": [
+        "certificado"
+      ],
+      "resposta": "Os certificados de cursos, eventos e participações estão na seção Certificados da página Aulas."
+    },
+    {
+      "assunto": "aulas",
+      "palavras": [
+        "turma",
+        "curso",
+        "matricula",
+        "proxima turma"
+      ],
+      "resposta": "Novas turmas e cursos são avisados primeiro no resumo semanal por e-mail. Para um curso para a sua equipe, fale com o Serufo."
+    },
+    {
+      "assunto": "series",
+      "palavras": [
+        "novidade",
+        "guia",
+        "agentes",
+        "termos de ia"
+      ],
+      "resposta": "A página Novidades reúne as edições sobre o que mudou em IA e os guias, como o guia completo sobre construir agentes de IA."
+    },
+    {
+      "assunto": "patrocinio",
+      "palavras": [
+        "patrocinio",
+        "patrocinar",
+        "anunciar",
+        "parceria",
+        "marca"
+      ],
+      "resposta": "Para patrocinar a IA sem complicação, conte a sua marca e o que vocês buscam, e o pedido vai para o Serufo."
+    },
+    {
+      "assunto": "outro",
+      "palavras": [
+        "email",
+        "e-mail",
+        "contato",
+        "linkedin"
+      ],
+      "resposta": "O e-mail do Serufo é serufo@ufmg.br. Se preferir, eu monto a mensagem para o WhatsApp."
+    }
+  ]
+}

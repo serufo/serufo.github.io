@@ -565,6 +565,12 @@ function renderCertificados() {
     if (b === 'Sem data') return -1;
     return b.localeCompare(a);
   });
+  // Dentro de cada ano, o mais recente primeiro (o nome começa pela data).
+  for (const ano of anos) {
+    porAno[ano].sort((a, b) => ano === 'Sem data'
+      ? String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))
+      : String(b.name || '').localeCompare(String(a.name || ''), 'pt-BR', { numeric: true }));
+  }
   if (status) status.textContent = certFiles.length === 1 ? '1 certificado' : `${certFiles.length} certificados`;
   tree.innerHTML = anos.map(ano => `
       <h2 class="cert-ano">${escapeHtml(ano)}</h2>

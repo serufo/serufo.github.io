@@ -22,7 +22,7 @@ if PREVIA:
     AULAS_URL = "https://serufo.github.io/aulas/"
     SITE = "https://serufo.github.io/"
 else:
-    CSS = ["../styles.css?v=conceitos1", "conceitos.css?v=2"]
+    CSS = ["../styles.css?v=menu1", "conceitos.css?v=2"]
     AULAS_URL = "../"
     SITE = "../../"
 SERIE_URL = SITE + "series/revisao-completa-em-ia.html"

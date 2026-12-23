@@ -3,6 +3,23 @@
   "canal": "https://www.youtube.com/@serufoia/shorts",
   "series": [
     {
+      "id": "video-diario",
+      "nome": "Vídeo diário de IA",
+      "icone": "fa-calendar-day",
+      "descricao": "Um vídeo curto por dia sobre IA na saúde e no trabalho.",
+      "pagina": "../novidades/video-diario.html",
+      "videos": [
+        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
+        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
+        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
+        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
+        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"},
+        {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real"},
+        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
+        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
+      ]
+    },
+    {
       "id": "ia-sem-complicacao",
       "nome": "IA sem complicação",
       "icone": "fa-lightbulb",
@@ -83,23 +100,6 @@
         {"id": "fIn5o-PNpaM", "titulo": "7 benefícios da IA empresarial"},
         {"id": "-mWFpXfp1Xc", "titulo": "O que é IA empresarial"},
         {"id": "kuVmYUcU830", "titulo": "Por que a IA empresarial importa agora"}
-      ]
-    },
-    {
-      "id": "video-diario",
-      "nome": "Vídeo diário de IA",
-      "icone": "fa-calendar-day",
-      "descricao": "Um vídeo curto por dia sobre IA na saúde e no trabalho.",
-      "pagina": "../novidades/video-diario.html",
-      "videos": [
-        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
-        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
-        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
-        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
-        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"},
-        {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real"},
-        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
-        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
       ]
     },
     {

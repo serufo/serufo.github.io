@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 14: Linguagem natural: embeddings, BERT e BLEU | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 14 de Conceitos de IA, do Prof. Serufo: Do TF-IDF ao BERT, e como medir tradução automática." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-14.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 14: Linguagem natural: embeddings, BERT e BLEU | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 14 de Conceitos de IA, do Prof. Serufo: Do TF-IDF ao BERT, e como medir tradução automática." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 14 · Módulo 6</p>
+        <h1 class="hero-title hero-title-sm">Linguagem natural: embeddings, BERT e BLEU</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Tópicos avançados · leitura de cerca de 8 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 14</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Listar as tarefas e o pré-processamento típicos de PLN.</li><li>Comparar contagem de palavras, embeddings e o BERT.</li><li>Entender como a pontuação BLEU avalia tradução e onde ela falha.</li></ul></div>
+        
+<h2>Tarefas e pré-processamento</h2>
+<p>O processamento de linguagem natural (PLN) faz o computador entender e gerar linguagem humana. Entre as tarefas de compreensão estão classificar textos, analisar sentimento, reconhecer entidades nomeadas (pessoas, lugares, remédios) e extrair informações. Antes, o texto costuma passar por:</p>
+<ul>
+  <li><strong>Tokenização:</strong> dividir o texto em unidades, como palavras.</li>
+  <li><strong>Remoção de stop words:</strong> tirar palavras muito comuns, como "o", "e", "um".</li>
+  <li><strong>Lematização ou stemming:</strong> reduzir a palavra à forma base, como "correndo" para "correr".</li>
+</ul>
+
+<h2>De contagens a embeddings</h2>
+<ul>
+  <li><strong>Bag-of-words e TF-IDF:</strong> representam cada documento por contagens de palavras; o TF-IDF dá mais peso às palavras frequentes no documento e raras no conjunto. Geram vetores enormes e esparsos e perdem a ordem e o sentido.</li>
+  <li><strong>Embeddings de palavras:</strong> vetores densos e menores em que palavras de sentido parecido ficam próximas, como "rei" e "rainha". O <strong>Word2Vec</strong> aprende com uma rede rasa, prevendo a palavra pelo contexto (CBOW) ou o contexto pela palavra (skip-gram). O <strong>GloVe</strong> aprende fatorando uma matriz de coocorrência de palavras.</li>
+</ul>
+
+<h2>BERT e o aprendizado por transferência</h2>
+<p>O BERT usa o codificador do Transformer e popularizou uma ideia: pré-treinar um modelo grande uma vez, num corpus enorme, e depois <strong>ajustá-lo</strong> (fine-tuning) para cada tarefa com poucos dados rotulados. Ele lê a frase inteira de uma vez, nos dois sentidos, e por isso entende cada palavra pelo contexto completo.</p>
+<p>O pré-treino tem duas tarefas. No <strong>modelo de linguagem mascarado</strong>, 15% dos tokens são escolhidos e, em geral, trocados por um marcador [MASK]; o modelo tem de adivinhar o original. Na <strong>previsão da próxima frase</strong>, ele recebe duas frases e diz se a segunda vem mesmo depois da primeira. Para classificar textos, acrescenta-se uma camada simples no topo e o conjunto todo é ajustado.</p>
+
+<h2>Como validar</h2>
+<p>Classificação de texto usa as métricas da aula 7. Para tradução automática, o padrão é a pontuação <strong>BLEU</strong>: ela mede quantos trechos de 1 a 4 palavras (n-gramas) da tradução da máquina aparecem em traduções de referência feitas por pessoas. A precisão é "modificada" para não premiar repetições, e uma <strong>penalidade de brevidade</strong> pune traduções curtas demais. O valor vai de 0 a 1.</p>
+<p>O BLEU é barato e acompanha razoavelmente o julgamento humano, mas não olha sentido nem gramática, só sobreposição de palavras, e muda conforme a tokenização.</p>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Boa parte da informação clínica está em texto livre: evoluções, laudos e sumários de alta. Reconhecer entidades como medicamentos, doses e diagnósticos é uma tarefa típica de PLN em saúde. E o limite do BLEU tem consequência prática: uma tradução de orientação ao paciente pode ter nota alta e trocar uma palavra que muda a dose. Texto para paciente precisa de revisão humana.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Embeddings dão sentido às palavras, o BERT dá contexto, e o BLEU mede palavras em comum, não significado.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>Qual a principal limitação do TF-IDF?</summary><p>Gera vetores grandes e esparsos e perde a ordem e o sentido das palavras.</p></details><details><summary>O que é fine-tuning no BERT?</summary><p>Ajustar o modelo já pré-treinado a uma tarefa específica com um conjunto rotulado pequeno.</p></details><details><summary>O que o BLEU não avalia?</summary><p>O significado e a gramática; ele mede só a sobreposição de n-gramas com as traduções de referência.</p></details></section>
+        
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-13.html"><small>← Aula anterior</small>RNNs, LSTMs e Transformers</a><a class="prox" href="aula-15.html"><small>Próxima aula →</small>Visão computacional: U-Net, IoU, Dice e mAP</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

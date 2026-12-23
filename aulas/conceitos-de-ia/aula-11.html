@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 11: Como uma rede neural aprende | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 11 de Conceitos de IA, do Prof. Serufo: Neurônios, camadas, função de perda, retropropagação e gradiente." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-11.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 11: Como uma rede neural aprende | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 11 de Conceitos de IA, do Prof. Serufo: Neurônios, camadas, função de perda, retropropagação e gradiente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 11 · Módulo 5</p>
+        <h1 class="hero-title hero-title-sm">Como uma rede neural aprende</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Deep learning · leitura de cerca de 7 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 11</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Descrever um neurônio artificial e as camadas de uma rede.</li><li>Entender o papel da função de ativação.</li><li>Seguir o ciclo de treino: propagação, perda, retropropagação e atualização.</li></ul></div>
+        
+<h2>O que é deep learning</h2>
+<p>Deep learning é o aprendizado de máquina com <strong>redes neurais artificiais</strong> de várias camadas. A profundidade permite aprender, de forma automática, uma hierarquia de características: das mais simples às mais abstratas.</p>
+
+<h2>Neurônios e camadas</h2>
+<p>O <strong>neurônio</strong> artificial recebe entradas, multiplica cada uma por um <strong>peso</strong>, soma tudo, acrescenta um <strong>viés</strong> (bias) e passa o resultado por uma <strong>função de ativação</strong> não linear, como ReLU, sigmoide ou tangente hiperbólica. Sem essa não linearidade, uma rede de muitas camadas equivaleria a uma única conta linear.</p>
+<ul>
+  <li><strong>Camada de entrada:</strong> recebe os dados brutos, como os pixels de uma imagem.</li>
+  <li><strong>Camadas ocultas:</strong> fazem a maior parte do cálculo. Ter várias delas é o que torna a rede "profunda".</li>
+  <li><strong>Camada de saída:</strong> dá o resultado, como a probabilidade de a imagem conter um gato.</li>
+</ul>
+
+<h2>Como a rede aprende</h2>
+<ol>
+  <li><strong>Propagação direta:</strong> os dados atravessam a rede, camada por camada, e geram uma previsão.</li>
+  <li><strong>Cálculo da perda:</strong> uma <strong>função de perda</strong> mede a distância entre a previsão e o rótulo.</li>
+  <li><strong>Retropropagação:</strong> calcula-se quanto cada peso e cada viés contribuíram para a perda (o gradiente), levando o erro da saída para a entrada.</li>
+  <li><strong>Atualização:</strong> pela <strong>descida do gradiente</strong>, os pesos são ajustados um pouco no sentido que reduz a perda.</li>
+</ol>
+<p>O ciclo se repete por muitas passagens pelos dados (épocas) até o modelo convergir. A validação segue as aulas 7 e 8: as mesmas métricas, medidas em dados que a rede não viu.</p>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Uma rede neural tem milhões de pesos e aprende qualquer padrão que ajude a reduzir a perda, inclusive atalhos indesejados, como a marca do equipamento numa imagem ou o hospital de origem do exame. Por isso, em saúde, é preciso testar a rede em dados de outros lugares e conferir em que ela está se apoiando, assunto da aula 18.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>A rede aprende ajustando pesos para reduzir a perda, um pequeno passo de gradiente de cada vez.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>Para que serve a função de ativação?</summary><p>Para introduzir não linearidade, permitindo à rede aprender padrões complexos.</p></details><details><summary>O que mede a função de perda?</summary><p>A diferença entre a previsão da rede e o valor real.</p></details><details><summary>O que a retropropagação calcula?</summary><p>O gradiente da perda em relação a cada peso e viés, propagando o erro da saída para a entrada.</p></details></section>
+        
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-10.html"><small>← Aula anterior</small>PCA e como validar agrupamentos</a><a class="prox" href="aula-12.html"><small>Próxima aula →</small>CNNs: redes que enxergam</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

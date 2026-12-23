@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 16: IA generativa: GANs, difusão e LLMs | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 16 de Conceitos de IA, do Prof. Serufo: Como modelos criam conteúdo e como avaliar com IS e FID." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-16.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 16: IA generativa: GANs, difusão e LLMs | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 16 de Conceitos de IA, do Prof. Serufo: Como modelos criam conteúdo e como avaliar com IS e FID." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 16 · Módulo 6</p>
+        <h1 class="hero-title hero-title-sm">IA generativa: GANs, difusão e LLMs</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Tópicos avançados · leitura de cerca de 8 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 16</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Explicar o jogo entre gerador e discriminador numa GAN.</li><li>Descrever os dois processos de um modelo de difusão.</li><li>Saber o que IS e FID medem, e o que não medem.</li></ul></div>
+        
+<h2>De classificar a criar</h2>
+<p>A IA generativa cria conteúdo novo, como texto, imagens, música e código, parecido com os dados de treino. É uma mudança em relação aos modelos discriminativos, que classificam ou preveem.</p>
+
+<h2>GANs: um falsificador contra um perito</h2>
+<p>As redes adversariais generativas (GANs), propostas por Ian Goodfellow em 2014, colocam duas redes para competir:</p>
+<ul>
+  <li><strong>Gerador:</strong> transforma ruído aleatório em dados sintéticos e tenta enganar o discriminador.</li>
+  <li><strong>Discriminador:</strong> um classificador que tenta distinguir dados reais de falsos.</li>
+</ul>
+<p>O erro do discriminador ensina o gerador a produzir amostras cada vez mais plausíveis. O equilíbrio chega quando o discriminador acerta só cerca de metade das vezes, como num chute.</p>
+
+<h2>Modelos de difusão</h2>
+<p>São hoje o estado da arte em imagens de alta qualidade e estão por trás de sistemas como DALL-E 2, Midjourney e Stable Diffusion.</p>
+<ol>
+  <li><strong>Processo direto:</strong> adiciona-se ruído a uma imagem real, aos poucos, até ela virar ruído puro.</li>
+  <li><strong>Processo reverso:</strong> uma rede, muitas vezes uma U-Net, aprende a prever e remover o ruído passo a passo. Para gerar, parte-se de ruído puro e "limpa-se" até surgir uma imagem coerente.</li>
+</ol>
+
+<h2>Grandes modelos de linguagem</h2>
+<p>Os LLMs são modelos generativos baseados no Transformer e pré-treinados em enormes volumes de texto. Eles movem os assistentes de conversa e escrevem de e-mails a código.</p>
+
+<h2>Como validar</h2>
+<p>Medir a qualidade do que é gerado é difícil, porque "bom" tem algo de subjetivo. Para imagens, duas métricas viraram padrão, ambas usando uma rede de classificação pré-treinada, em geral a InceptionV3:</p>
+<ul>
+  <li><strong>Inception Score (IS):</strong> mede qualidade (cada imagem é claramente algum objeto) e diversidade (o conjunto cobre muitas classes). Quanto maior, melhor.</li>
+  <li><strong>FID (distância de Fréchet):</strong> compara a distribuição estatística das características de imagens reais e geradas. Quanto <strong>menor</strong>, mais parecidas. É considerada mais robusta que o IS, porque compara diretamente com dados reais.</li>
+</ul>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Na saúde, a IA generativa aparece em dados sintéticos para pesquisa e em rascunhos de texto, como sumários de alta. As métricas desta aula medem realismo, não correção: uma imagem sintética de exame pode ter FID ótimo e mostrar uma anatomia impossível, e um texto fluente pode conter um erro de dose. A validação clínica continua sendo de especialistas, com critérios definidos antes.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Modelos generativos aprendem a imitar os dados, e as métricas de realismo não dizem se o conteúdo está certo.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>Quais são as duas redes de uma GAN?</summary><p>O gerador, que cria dados sintéticos, e o discriminador, que tenta distinguir reais de falsos.</p></details><details><summary>Como um modelo de difusão gera uma imagem?</summary><p>Começa de ruído puro e remove o ruído passo a passo com a rede treinada no processo reverso.</p></details><details><summary>No FID, um valor menor é melhor ou pior?</summary><p>Melhor: indica imagens geradas estatisticamente mais parecidas com as reais.</p></details></section>
+        <div class="caixa"><h2>Na série de carrosséis</h2><p>Este tema também está no Episódio 8: IA Generativa da série Revisão Completa em IA, com estreia em 03/01/2027.</p><div class="action-buttons"><a class="btn btn-secondary" href="../../series/revisao-completa-em-ia.html">Ver a série</a></div></div>
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-15.html"><small>← Aula anterior</small>Visão computacional: U-Net, IoU, Dice e mAP</a><a class="prox" href="aula-17.html"><small>Próxima aula →</small>Aprendizagem federada</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

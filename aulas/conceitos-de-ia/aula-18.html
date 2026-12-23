@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 18: IA explicável: LIME e SHAP | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 18 de Conceitos de IA, do Prof. Serufo: Explicar uma previsão e julgar se a explicação é fiel." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-18.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 18: IA explicável: LIME e SHAP | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 18 de Conceitos de IA, do Prof. Serufo: Explicar uma previsão e julgar se a explicação é fiel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 18 · Módulo 6</p>
+        <h1 class="hero-title hero-title-sm">IA explicável: LIME e SHAP</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Tópicos avançados · leitura de cerca de 7 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 18</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Entender o problema da caixa-preta e por que ele importa.</li><li>Explicar como funcionam o LIME e o SHAP.</li><li>Avaliar uma explicação por fidelidade, estabilidade e esparsidade.</li></ul></div>
+        
+<h2>O problema da caixa-preta</h2>
+<p>Quanto mais complexos os modelos, mais difícil entender por que tomaram uma decisão, até para especialistas. A IA explicável (XAI) desenvolve métodos para tornar essas decisões compreensíveis. Isso é crítico para confiança, depuração, justiça e conformidade com regras em áreas de alto risco, como saúde e finanças.</p>
+
+<h2>LIME: um modelo simples ao redor de um caso</h2>
+<p>O LIME é <strong>agnóstico de modelo</strong>: funciona com qualquer caixa-preta. Ele explica <strong>uma previsão de cada vez</strong>:</p>
+<ol>
+  <li>Toma o caso a explicar.</li>
+  <li>Cria variações dele, alterando um pouco suas características.</li>
+  <li>Pede à caixa-preta a previsão de cada variação.</li>
+  <li>Treina um modelo simples, como uma regressão linear, nessas variações, dando mais peso às mais parecidas com o caso original.</li>
+  <li>Lê a explicação no modelo simples: os maiores coeficientes indicam as características que mais pesaram.</li>
+</ol>
+
+<h2>SHAP: a contribuição justa de cada variável</h2>
+<p>O SHAP também é agnóstico de modelo, mas parte de uma base teórica mais sólida: os <strong>valores de Shapley</strong>, da teoria dos jogos cooperativos. O valor de uma característica é sua contribuição média para a previsão, considerando todas as combinações possíveis com as outras características. Além de explicar casos individuais, os valores podem ser somados para mostrar a importância geral de cada variável no modelo.</p>
+
+<h2>Como validar uma explicação</h2>
+<ul>
+  <li><strong>Fidelidade:</strong> a explicação reflete de fato o comportamento do modelo?</li>
+  <li><strong>Estabilidade:</strong> casos quase iguais recebem explicações parecidas?</li>
+  <li><strong>Esparsidade:</strong> a explicação destaca o essencial, sem afogar o leitor em detalhes?</li>
+</ul>
+<div class="tabela-wrap">
+<table>
+  <thead><tr><th></th><th>LIME</th><th>SHAP</th></tr></thead>
+  <tbody>
+    <tr><td>Custo</td><td>Mais rápido</td><td>Mais caro de calcular</td></tr>
+    <tr><td>Alcance</td><td>Explicações locais</td><td>Locais e globais</td></tr>
+    <tr><td>Ponto fraco</td><td>Fidelidade cai em modelos muito não lineares</td><td>Tempo de cálculo</td></tr>
+  </tbody>
+</table>
+</div>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Uma explicação pode mostrar, por exemplo, que um modelo de risco se apoia no tipo de equipamento do exame e não no achado clínico, e isso é motivo para não usar o modelo. Ao mesmo tempo, uma explicação diz em que o modelo se apoiou, e não o que causa a doença. Ela ajuda a auditar e a conversar com a equipe, mas não substitui a validação do desempenho.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Explicar um modelo é mostrar em que ele se apoia, e uma boa explicação é fiel, estável e enxuta.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>O que significa dizer que o LIME é agnóstico de modelo?</summary><p>Que ele funciona com qualquer modelo, tratando-o como caixa-preta.</p></details><details><summary>De onde vêm os valores de Shapley usados pelo SHAP?</summary><p>Da teoria dos jogos cooperativos: medem a contribuição média de cada característica em todas as combinações.</p></details><details><summary>O que é a fidelidade de uma explicação?</summary><p>O quanto a explicação corresponde ao comportamento real do modelo explicado.</p></details></section>
+        <div class="caixa"><h2>Na série de carrosséis</h2><p>Este tema também está no Episódio 9: IA Explicável (XAI) da série Revisão Completa em IA, com estreia em 04/01/2027.</p><div class="action-buttons"><a class="btn btn-secondary" href="../../series/revisao-completa-em-ia.html">Ver a série</a></div></div>
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-17.html"><small>← Aula anterior</small>Aprendizagem federada</a><a class="prox" href="index.html"><small>Ver o plano →</small>Todas as aulas</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

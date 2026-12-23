@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 2: Máquinas pensam? Turing, Searle e a IA forte | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 2 de Conceitos de IA, do Prof. Serufo: O jogo da imitação, o quarto chinês e por que o debate voltou com os LLMs." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-02.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 2: Máquinas pensam? Turing, Searle e a IA forte | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 2 de Conceitos de IA, do Prof. Serufo: O jogo da imitação, o quarto chinês e por que o debate voltou com os LLMs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 2 · Módulo 1</p>
+        <h1 class="hero-title hero-title-sm">Máquinas pensam? Turing, Searle e a IA forte</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Fundamentos · leitura de cerca de 7 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 2</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Explicar o Teste de Turing e o que ele mede.</li><li>Contar o argumento do quarto chinês e sua conclusão.</li><li>Diferenciar IA forte de IA fraca.</li></ul></div>
+        
+<h2>O jogo da imitação</h2>
+<p>Em 1950, no artigo "Computing Machinery and Intelligence", Alan Turing achou a pergunta "as máquinas podem pensar?" vaga demais para ser útil, porque nem "máquina" nem "pensar" tinham definição clara. Ele propôs trocar a pergunta por um teste.</p>
+<p>No <strong>jogo da imitação</strong>, hoje chamado de <strong>Teste de Turing</strong>, um juiz humano conversa por texto com dois interlocutores, uma pessoa e uma máquina, sem saber quem é quem. Se o juiz não consegue distinguir a máquina de forma confiável, ela passa no teste.</p>
+<p>Turing não dizia que uma máquina aprovada pensa como nós. Ele oferecia um critério prático, baseado no comportamento que podemos observar, e não em estados internos que não conseguimos ver.</p>
+<p>O teste recebe duas críticas principais. Ele premia a imitação, e uma máquina poderia enganar o juiz sem entender o que diz. E ele olha só para texto, deixando de fora percepção, movimento e outras formas de inteligência.</p>
+
+<h2>O quarto chinês</h2>
+<p>Em 1980, o filósofo John Searle propôs a crítica mais conhecida. Imagine uma pessoa que só fala inglês, trancada numa sala. Pela fresta da porta, ela recebe papéis com símbolos chineses, que para ela são rabiscos. Ela também tem um livro de regras, em inglês, que diz quais símbolos devolver para cada combinação recebida.</p>
+<p>Seguindo as regras, ela devolve respostas que um falante nativo aceitaria. Quem está do lado de fora acha que ali dentro alguém entende chinês. Mas a pessoa não entende uma palavra: só manipula símbolos.</p>
+<p>A conclusão de Searle é que um programa também só manipula símbolos. A <strong>sintaxe</strong>, as regras de manipulação, não basta para produzir <strong>semântica</strong>, o significado.</p>
+
+<h2>IA forte e IA fraca</h2>
+<ul>
+  <li><strong>IA forte:</strong> um computador com o programa certo não apenas simula uma mente, ele <em>é</em> uma mente, com compreensão real.</li>
+  <li><strong>IA fraca:</strong> o computador simula o pensamento. A compreensão é "como se", mas a simulação continua sendo uma ferramenta poderosa para estudar a mente e resolver problemas.</li>
+</ul>
+<p>Searle aceita a IA fraca e rejeita a forte. Para ele, o significado depende de processos biológicos que um programa puramente sintático não reproduz. Houve réplicas famosas. A <strong>resposta dos sistemas</strong> diz que a pessoa não entende, mas a sala inteira, com o livro e os papéis, entende. A <strong>resposta do robô</strong> diz que a compreensão surgiria se o sistema tivesse sensores e agisse no mundo.</p>
+<p>O debate voltou com força. Os grandes modelos de linguagem conversam com uma fluência que passa em variantes do Teste de Turing, e a pergunta de Searle continua aberta: isso é compreensão ou uma simulação sintática muito sofisticada?</p>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Fluência não é prova de acerto. Um resumo clínico bem escrito por um modelo de linguagem pode conter um erro dito com toda a confiança. Por isso, em saúde, o que conta é o desempenho medido na tarefa, com casos reais e conferência por especialistas, e não a impressão que a conversa deixa.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Parecer que entende não é o mesmo que entender, e em saúde o que vale é o desempenho medido.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>O que o Teste de Turing avalia, segundo o próprio Turing?</summary><p>O comportamento observável: se a máquina consegue se passar por humana numa conversa por texto, sem afirmar nada sobre o que se passa dentro dela.</p></details><details><summary>Qual é a conclusão do quarto chinês?</summary><p>Que manipular símbolos por regras (sintaxe) não é suficiente para entender o significado (semântica).</p></details><details><summary>Qual a diferença entre IA forte e IA fraca?</summary><p>A forte afirma que o programa certo é uma mente de verdade; a fraca diz que ele apenas simula o pensamento, o que já é muito útil.</p></details></section>
+        
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-01.html"><small>← Aula anterior</small>De Dartmouth ao verão da IA</a><a class="prox" href="aula-03.html"><small>Próxima aula →</small>Tipos de IA e o caminho para a AGI</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

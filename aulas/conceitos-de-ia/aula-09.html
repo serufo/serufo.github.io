@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 9: Agrupamento: K-Means e DBSCAN | Conceitos de IA | Serufo</title>
+  
+  
+  <meta name="description" content="Aula 9 de Conceitos de IA, do Prof. Serufo: Grupos por centro ou por densidade, e o método do cotovelo." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/conceitos-de-ia/aula-09.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 9: Agrupamento: K-Means e DBSCAN | Conceitos de IA | Serufo" />
+  <meta property="og:description" content="Aula 9 de Conceitos de IA, do Prof. Serufo: Grupos por centro ou por densidade, e o método do cotovelo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=conceitos1" />
+  <link rel="stylesheet" href="conceitos.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Conceitos de IA</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 9 · Módulo 4</p>
+        <h1 class="hero-title hero-title-sm">Agrupamento: K-Means e DBSCAN</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Aprendizado não supervisionado · leitura de cerca de 7 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Conceitos de IA</a> › Aula 9</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Explicar o objetivo do agrupamento em dados sem rótulo.</li><li>Seguir os passos do K-Means e escolher k pelo método do cotovelo.</li><li>Saber quando o DBSCAN funciona melhor que o K-Means.</li></ul></div>
+        
+<h2>Descobrir estrutura sem rótulos</h2>
+<p>No aprendizado não supervisionado, os dados não trazem a resposta certa. O objetivo é descobrir padrões. No <strong>agrupamento</strong> (clustering), queremos grupos em que os pontos de dentro sejam parecidos entre si e diferentes dos pontos de outros grupos.</p>
+
+<h2>K-Means: grupos em torno de centros</h2>
+<ol>
+  <li>Escolha o número de grupos, <em>k</em>.</li>
+  <li>Sorteie <em>k</em> pontos para serem os centros iniciais (centroides).</li>
+  <li>Atribua cada ponto ao centro mais próximo, em geral pela distância euclidiana.</li>
+  <li>Recalcule cada centro como a média dos pontos do seu grupo.</li>
+  <li>Repita os passos 3 e 4 até os grupos pararem de mudar.</li>
+</ol>
+<h3>Como escolher k</h3>
+<p>O <strong>método do cotovelo</strong> roda o K-Means para vários valores de <em>k</em>, por exemplo de 1 a 10, e calcula para cada um a soma dos quadrados das distâncias de cada ponto ao seu centro (WCSS). No gráfico de WCSS contra <em>k</em>, o ponto onde a queda desacelera, formando um "cotovelo", é a escolha usual.</p>
+<p>O K-Means é rápido, mas supõe grupos redondos, de tamanho e densidade parecidos. Também depende do sorteio inicial e sofre com valores extremos.</p>
+
+<h2>DBSCAN: grupos por densidade</h2>
+<p>O DBSCAN não pede o número de grupos. Ele usa dois parâmetros: <strong>ε (epsilon)</strong>, o raio da vizinhança, e <strong>MinPts</strong>, o mínimo de pontos nesse raio para a região contar como densa. Cada ponto vira:</p>
+<ul>
+  <li><strong>Ponto central:</strong> tem pelo menos MinPts vizinhos, contando ele mesmo, dentro do raio.</li>
+  <li><strong>Ponto de fronteira:</strong> está perto de um ponto central, mas não tem vizinhos suficientes.</li>
+  <li><strong>Ruído:</strong> não é nem um nem outro.</li>
+</ul>
+<p>A partir de um ponto central, o algoritmo expande o grupo com todos os pontos densamente conectados. Por isso ele encontra grupos de formatos irregulares e separa o ruído explicitamente, o que o torna melhor para muitos dados reais.</p>
+
+        <div class="caixa saude"><h2>Na saúde</h2><p>Agrupar pacientes por exames, sinais e evolução pode revelar perfis que ninguém tinha nomeado, os chamados fenótipos. O DBSCAN tem uma vantagem extra: os pontos marcados como ruído são candidatos a casos atípicos que merecem um olhar clínico. Em ambos, o grupo só vale se fizer sentido para quem conhece os pacientes.</p></div>
+        <div class="caixa frase"><h2>Em uma frase</h2><p>O K-Means acha grupos redondos em torno de centros; o DBSCAN acha grupos de qualquer forma e separa o que é ruído.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p><details><summary>Qual parâmetro o K-Means exige que o DBSCAN não exige?</summary><p>O número de grupos, k.</p></details><details><summary>Como o método do cotovelo ajuda a escolher k?</summary><p>Mostrando o ponto em que aumentar k deixa de reduzir muito a soma das distâncias ao centro (WCSS).</p></details><details><summary>O que o DBSCAN faz com pontos isolados?</summary><p>Classifica como ruído, em vez de forçá-los para dentro de um grupo.</p></details></section>
+        <div class="caixa"><h2>Na série de carrosséis</h2><p>Este tema também está no Episódio 4: Não Supervisionado da série Revisão Completa em IA, com estreia em 30/12/2026.</p><div class="action-buttons"><a class="btn btn-secondary" href="../../series/revisao-completa-em-ia.html">Ver a série</a></div></div>
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="aula-08.html"><small>← Aula anterior</small>Métricas de regressão e validação cruzada</a><a class="prox" href="aula-10.html"><small>Próxima aula →</small>PCA e como validar agrupamentos</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

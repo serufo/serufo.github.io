@@ -1022,3 +1022,68 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(15, 23, 42, 0.98); }
   .nav-links { height: calc(100vh - var(--navbar-h)); height: calc(100dvh - var(--navbar-h)); }
 }
+
+/* ===== Disciplinas de computação: cards explicativos e voltar ===== */
+.disc-intro { max-width: 720px; margin: 0 auto 2rem; text-align: center; color: var(--text-muted); }
+.disc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.disc-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.disc-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+.disc-card-topo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 1.35rem;
+  overflow: hidden;
+}
+.disc-icone { position: relative; z-index: 1; font-size: 2rem; line-height: 1; }
+.disc-card-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 1.2rem 1.35rem 1.4rem;
+}
+.disc-card h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+.disc-card h3 a { color: inherit; text-decoration: none; }
+.disc-card h3 a:hover, .disc-card h3 a:focus-visible { color: var(--primary-light); }
+.disc-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; }
+.disc-card .disc-rotulo {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.disc-itens { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+.disc-itens a {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.disc-itens a:hover, .disc-itens a:focus-visible { border-color: var(--primary); color: var(--primary-light); }
+.disc-card .btn { align-self: flex-start; margin-top: auto; }
+.disc-card-corpo > .btn { margin-top: 0.6rem; }
+.voltar-wrap { max-width: 800px; margin: 0 auto 1.1rem; }
+.voltar-link { display: inline-block; padding: 0.35rem 0; font-size: 0.92rem; font-weight: 500; color: var(--primary-light); text-decoration: none; }
+.voltar-link:hover, .voltar-link:focus-visible { text-decoration: underline; }
+/* .section zerava o recuo lateral do .container: no celular os cards colavam na borda */
+.container.section { padding-left: 1.25rem; padding-right: 1.25rem; }

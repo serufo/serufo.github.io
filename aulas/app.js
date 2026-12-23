@@ -64,7 +64,8 @@ function showPage(rawPageId) {
 
   // Destaca o botão dropdown pai quando uma subpágina está ativa
   document.querySelectorAll('.dropdown').forEach(dropdown => {
-    const hasActiveChild = dropdown.querySelector(`.dropdown-content a[data-page="${pageId}"]`);
+    const hasActiveChild = [...dropdown.querySelectorAll('.dropdown-content a[data-page]')]
+      .some(a => pageId === a.dataset.page || pageId.startsWith(`${a.dataset.page}-`));
     if (hasActiveChild) {
       dropdown.querySelector('.dropdown-btn')?.classList.add('active');
     }

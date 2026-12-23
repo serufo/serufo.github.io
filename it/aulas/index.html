@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<link href="/aulas/styles.css?v=menu1" rel="stylesheet"/>
+<link href="/aulas/styles.css?v=disc1" rel="stylesheet"/>
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/aulas/">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/aulas/">
@@ -63,7 +63,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="dropdown">
 <button aria-expanded="false" aria-haspopup="true" class="nav-link dropdown-btn" type="button">Corsi (2017–2020) <span aria-hidden="true" class="chevron">▾</span></button>
 <div class="dropdown-content">
-<a data-page="algoritmos" href="#algoritmos">Algoritmi e Strutture Dati</a> <a data-page="so" href="#so">Sistemi Operativi</a> <a data-page="jogos" href="#jogos">Sviluppo di Videogiochi</a> <a data-page="intro-jogos" href="#intro-jogos">Introduzione a Videogiochi e Mobile</a> <a data-page="mobile" href="#mobile">Dispositivi Mobili</a>
+<a data-page="disciplinas" href="#disciplinas">Panoramica dei corsi</a> <a data-page="algoritmos" href="#algoritmos">Algoritmi e Strutture Dati</a> <a data-page="so" href="#so">Sistemi Operativi</a> <a data-page="jogos" href="#jogos">Sviluppo di Videogiochi</a> <a data-page="intro-jogos" href="#intro-jogos">Introduzione a Videogiochi e Mobile</a> <a data-page="mobile" href="#mobile">Dispositivi Mobili</a>
 </div>
 </div>
 <a class="nav-link" data-page="outros" href="#outros">Tutti i materiali</a>
@@ -93,6 +93,11 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 <div class="container section">
 <div class="intro-grid">
+<a class="intro-card" href="/aulas/conceitos-de-ia/">
+<div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"></path><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg></div>
+<h3>Concetti di IA in 18 lezioni</h3>
+<p>Corso aperto in lezioni brevi, dalla storia dell’IA all’IA spiegabile, con esempi in sanità e un quiz rapido.</p>
+</a>
 <a class="intro-card" data-page="ia-saude" href="#ia-saude">
 <div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"></path><path d="M8 12h2l1-2 2 4 1-2h2"></path></svg></div>
 <h3>IA in sanità</h3>
@@ -103,7 +108,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <h3>Informatica biomedica</h3>
 <p>Lezioni di bioinformatica: dati biomedici, cartella clinica, LIMS e sicurezza.</p>
 </a>
-<a class="intro-card" data-page="algoritmos" href="#algoritmos">
+<a class="intro-card" data-page="disciplinas" href="#disciplinas">
 <div aria-hidden="true" class="card-icon"><svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="30"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
 <h3>Corsi di informatica</h3>
 <p>Archivio dei corsi dal 2017 al 2020: algoritmi, sistemi operativi, videogiochi e mobile.</p>
@@ -121,51 +126,127 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="courses-preview">
 <h2 class="section-title">Archivio: corsi di informatica (dal 2017 al 2020)</h2>
 <p class="arquivo-nota">Materiale dei corsi che ho tenuto alla Faculdade de Ciências Sociais Aplicadas de Belo Horizonte.</p>
-<div class="course-grid">
-<a class="course-card" data-page="algoritmos" href="#algoritmos">
-<div class="course-card-bg algo"></div>
-<div class="course-card-content">
-<h3>Algoritmi e Strutture Dati</h3>
-<span class="course-link">Vedi il materiale →</span>
+<div class="disc-grid">
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="algoritmos" href="#algoritmos" tabindex="-1"><span class="course-card-bg algo"></span><span class="disc-icone">📊</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="algoritmos" href="#algoritmos">Algoritmi e Strutture Dati</a></h3>
+<p>Come organizzare i dati e scrivere programmi efficienti: liste, pile, code, alberi e grafi, ordinamento e ricerca, e come misurare il costo di un algoritmo.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="algoritmos-material" href="#algoritmos-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="algoritmos" href="#algoritmos">Apri il corso</a>
 </div>
-</a>
-<a class="course-card" data-page="so" href="#so">
-<div class="course-card-bg so"></div>
-<div class="course-card-content">
-<h3>Sistemi Operativi</h3>
-<span class="course-link">Vedi il materiale →</span>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="so" href="#so" tabindex="-1"><span class="course-card-bg so"></span><span class="disc-icone">💻</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="so" href="#so">Sistemi Operativi</a></h3>
+<p>Cosa succede sotto i programmi: processi e thread, memoria, file system, scheduling e sincronizzazione.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="so-programa" href="#so-programa">Programma</a></li><li><a data-page="so-material" href="#so-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="so" href="#so">Apri il corso</a>
 </div>
-</a>
-<a class="course-card" data-page="jogos" href="#jogos">
-<div class="course-card-bg jogos"></div>
-<div class="course-card-content">
-<h3>Sviluppo di Videogiochi</h3>
-<span class="course-link">Vedi il materiale →</span>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="jogos" href="#jogos" tabindex="-1"><span class="course-card-bg jogos"></span><span class="disc-icone">🎮</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="jogos" href="#jogos">Sviluppo di Videogiochi</a></h3>
+<p>Come si crea un videogioco: game design, motori, fisica e collisioni, sprite, audio e pubblicazione.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="jogos-programa" href="#jogos-programa">Programma</a></li><li><a data-page="jogos-material" href="#jogos-material">Slide</a></li><li><a data-page="jogos-aulas" href="#jogos-aulas">Lezioni</a></li></ul>
+<a class="btn btn-primary" data-page="jogos" href="#jogos">Apri il corso</a>
 </div>
-</a>
-<a class="course-card" data-page="intro-jogos" href="#intro-jogos">
-<div class="course-card-bg intro"></div>
-<div class="course-card-content">
-<h3>Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</h3>
-<span class="course-link">Vedi il materiale →</span>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="intro-jogos" href="#intro-jogos" tabindex="-1"><span class="course-card-bg intro"></span><span class="disc-icone">📱</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="intro-jogos" href="#intro-jogos">Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</a></h3>
+<p>Primi passi nella programmazione applicata a giochi e app: interfacce interattive e sviluppo multipiattaforma.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="intro-jogos-programa" href="#intro-jogos-programa">Programma</a></li><li><a data-page="intro-jogos-material" href="#intro-jogos-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="intro-jogos" href="#intro-jogos">Apri il corso</a>
 </div>
-</a>
-<a class="course-card" data-page="mobile" href="#mobile">
-<div class="course-card-bg mobile"></div>
-<div class="course-card-content">
-<h3>Programmazione di Dispositivi Mobili</h3>
-<span class="course-link">Vedi il materiale →</span>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="mobile" href="#mobile" tabindex="-1"><span class="course-card-bg mobile"></span><span class="disc-icone">📲</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="mobile" href="#mobile">Programmazione di Dispositivi Mobili</a></h3>
+<p>Come creare app per smartphone: interfaccia ed esperienza d’uso, framework, archiviazione locale, sensori e pubblicazione negli store.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="mobile-material" href="#mobile-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="mobile" href="#mobile">Apri il corso</a>
 </div>
-</a>
-<a class="course-card" data-page="outros" href="#outros">
-<div class="course-card-bg outros"></div>
-<div class="course-card-content">
-<h3>Tutti i materiali</h3>
-<span class="course-link">Cerca →</span>
+</article>
 </div>
-</a>
+<p class="recentes-mais"><a data-page="outros" href="#outros">Cerca in tutti i materiali →</a></p>
 </div>
 </div>
+</section>
+<!-- DISCIPLINAS: visão geral -->
+<section class="page" id="disciplinas">
+<div class="hero hero-material">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="hero-title">CORSI DI<br/>INFORMATICA</h1>
+<div class="hero-line"></div>
+<p class="hero-subtitle">Dal 2017 al 2020</p>
+</div>
+</div>
+<div class="container section">
+<p class="disc-intro">Materiale dei corsi che ho tenuto alla Faculdade de Ciências Sociais Aplicadas de Belo Horizonte. Guarda di cosa tratta ciascuno e apri ciò che ti serve.</p>
+<div class="disc-grid">
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="algoritmos" href="#algoritmos" tabindex="-1"><span class="course-card-bg algo"></span><span class="disc-icone">📊</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="algoritmos" href="#algoritmos">Algoritmi e Strutture Dati</a></h3>
+<p>Come organizzare i dati e scrivere programmi efficienti: liste, pile, code, alberi e grafi, ordinamento e ricerca, e come misurare il costo di un algoritmo.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="algoritmos-material" href="#algoritmos-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="algoritmos" href="#algoritmos">Apri il corso</a>
+</div>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="so" href="#so" tabindex="-1"><span class="course-card-bg so"></span><span class="disc-icone">💻</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="so" href="#so">Sistemi Operativi</a></h3>
+<p>Cosa succede sotto i programmi: processi e thread, memoria, file system, scheduling e sincronizzazione.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="so-programa" href="#so-programa">Programma</a></li><li><a data-page="so-material" href="#so-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="so" href="#so">Apri il corso</a>
+</div>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="jogos" href="#jogos" tabindex="-1"><span class="course-card-bg jogos"></span><span class="disc-icone">🎮</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="jogos" href="#jogos">Sviluppo di Videogiochi</a></h3>
+<p>Come si crea un videogioco: game design, motori, fisica e collisioni, sprite, audio e pubblicazione.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="jogos-programa" href="#jogos-programa">Programma</a></li><li><a data-page="jogos-material" href="#jogos-material">Slide</a></li><li><a data-page="jogos-aulas" href="#jogos-aulas">Lezioni</a></li></ul>
+<a class="btn btn-primary" data-page="jogos" href="#jogos">Apri il corso</a>
+</div>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="intro-jogos" href="#intro-jogos" tabindex="-1"><span class="course-card-bg intro"></span><span class="disc-icone">📱</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="intro-jogos" href="#intro-jogos">Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</a></h3>
+<p>Primi passi nella programmazione applicata a giochi e app: interfacce interattive e sviluppo multipiattaforma.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="intro-jogos-programa" href="#intro-jogos-programa">Programma</a></li><li><a data-page="intro-jogos-material" href="#intro-jogos-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="intro-jogos" href="#intro-jogos">Apri il corso</a>
+</div>
+</article>
+<article class="disc-card">
+<a aria-hidden="true" class="disc-card-topo" data-page="mobile" href="#mobile" tabindex="-1"><span class="course-card-bg mobile"></span><span class="disc-icone">📲</span></a>
+<div class="disc-card-corpo">
+<h3><a data-page="mobile" href="#mobile">Programmazione di Dispositivi Mobili</a></h3>
+<p>Come creare app per smartphone: interfaccia ed esperienza d’uso, framework, archiviazione locale, sensori e pubblicazione negli store.</p>
+<p class="disc-rotulo">Cosa trovi</p>
+<ul class="disc-itens"><li><a data-page="mobile-material" href="#mobile-material">Slide</a></li></ul>
+<a class="btn btn-primary" data-page="mobile" href="#mobile">Apri il corso</a>
+</div>
+</article>
+</div>
+<p class="recentes-mais"><a data-page="outros" href="#outros">Cerca in tutti i materiali →</a></p>
 </div>
 </section>
 <!-- ALGORITMOS -->
@@ -178,6 +259,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="disciplinas" href="#disciplinas">← Tutti i corsi</a></div>
 <div class="content-box">
 <h2>Il corso</h2>
 <p>Studio dei principali algoritmi e strutture dati usati per costruire software efficiente. Comprende analisi della complessità, liste, pile, code, alberi, grafi e tecniche di ordinamento e ricerca.</p>
@@ -197,6 +279,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="algoritmos" href="#algoritmos">← Algoritmi e Strutture Dati</a></div>
 <div class="material-card">
 <div class="slides-embed">
 <div class="slides-placeholder">
@@ -221,6 +304,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="disciplinas" href="#disciplinas">← Tutti i corsi</a></div>
 <div class="content-box">
 <h2>Il corso</h2>
 <p>Concetti fondamentali dei sistemi operativi: processi, thread, gestione della memoria, file system, scheduling, sincronizzazione e comunicazione tra processi.</p>
@@ -240,6 +324,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="so" href="#so">← Sistemi Operativi</a></div>
 <div class="content-box">
 <h2>Programma del corso</h2>
 <p>Contenuti del corso di Sistemi Operativi.</p>
@@ -259,6 +344,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="so" href="#so">← Sistemi Operativi</a></div>
 <div class="material-card">
 <div class="slides-embed">
 <div class="slides-placeholder">
@@ -283,6 +369,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="disciplinas" href="#disciplinas">← Tutti i corsi</a></div>
 <div class="content-box">
 <h2>Il corso</h2>
 <p>Introduzione allo sviluppo di videogiochi. Concetti di game design, engine, fisica, collisioni, sprite, audio e pubblicazione dei giochi.</p>
@@ -302,6 +389,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="jogos" href="#jogos">← Sviluppo di Videogiochi</a></div>
 <div class="content-box">
 <h2>Programma del corso</h2>
 <p>Contenuti del corso di Sviluppo di Videogiochi.</p>
@@ -321,6 +409,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="jogos" href="#jogos">← Sviluppo di Videogiochi</a></div>
 <div class="material-card">
 <div class="slides-embed">
 <div class="slides-placeholder">
@@ -345,6 +434,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="jogos" href="#jogos">← Sviluppo di Videogiochi</a></div>
 <div class="content-box">
 <h2>Materiale delle lezioni</h2>
 <p>Lezioni e contenuti integrativi del corso.</p>
@@ -364,6 +454,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="disciplinas" href="#disciplinas">← Tutti i corsi</a></div>
 <div class="content-box">
 <h2>Il corso</h2>
 <p>Introduzione ai concetti di programmazione applicati a videogiochi e dispositivi mobili. Fondamenti di sviluppo multipiattaforma e interfacce interattive.</p>
@@ -383,6 +474,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="intro-jogos" href="#intro-jogos">← Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</a></div>
 <div class="content-box">
 <h2>Programma del corso</h2>
 <a class="btn btn-primary" href="https://sites.google.com/view/serufo/introdu%C3%A7%C3%A3o-programa%C3%A7%C3%A3o-de-jogos-e-dispositivos-m%C3%B3veis/programa" rel="noopener" target="_blank">
@@ -401,6 +493,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="intro-jogos" href="#intro-jogos">← Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</a></div>
 <div class="material-card">
 <div class="slides-embed">
 <div class="slides-placeholder">
@@ -425,6 +518,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="disciplinas" href="#disciplinas">← Tutti i corsi</a></div>
 <div class="content-box">
 <h2>Il corso</h2>
 <p>Sviluppo di applicazioni per dispositivi mobili. Concetti di UI/UX mobile, framework, archiviazione locale, sensori e pubblicazione negli store.</p>
@@ -444,6 +538,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </div>
 </div>
 <div class="container section">
+<div class="voltar-wrap"><a class="voltar-link" data-page="mobile" href="#mobile">← Programmazione di Dispositivi Mobili</a></div>
 <div class="material-card">
 <div class="slides-embed">
 <div class="slides-placeholder">

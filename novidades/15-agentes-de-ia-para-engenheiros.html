@@ -355,6 +355,9 @@
     .agente h3{font-size:1.25rem;padding-right:48px}
   }
   @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
@@ -370,19 +373,16 @@
 
             <nav id="nav" aria-label="Navegação principal">
                 <ul>
-                    <li><a href="../#home">Início</a></li>
-                    <li><a href="../#about">Sobre</a></li>
-                    <li><a href="../#skills">Habilidades</a></li>
-                    <li><a href="../#experience">Experiência</a></li>
-                    <li><a href="../#education">Formação</a></li>
-                    <li><a href="../#projects">Projetos</a></li>
-                    <li><a href="../#publications">Publicações</a></li>
-                    <li><a href="../#aulas">Aulas</a></li>
-                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
                     <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
                     <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li>
                     <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
                     <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
                 </ul>
             </nav>
 

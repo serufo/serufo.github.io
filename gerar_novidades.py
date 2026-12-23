@@ -208,6 +208,8 @@ GUIAS = [
 ]
 
 CSS_EXTRA = """
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
   .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
     border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
   .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
@@ -232,17 +234,19 @@ CSS_EXTRA = """
 """
 
 
+# Menu das páginas de Novidades: o mesmo da página inicial e da consultoria
+# (troca de 23/12/2026; antes vinha do HEADER antigo de gerar_series.py).
+MENU_NOVIDADES = [('../series/', 'Séries'), ('../ia-sem-complicacao/', 'IA sem complicação'), ('../videos/', 'Vídeos'), ('../novidades/', 'Novidades'), ('../aulas/', 'Aulas'), ('../consultoria/', 'Consultoria'), ('../portfolio/', 'Portfólio'), ('../certificados/', 'Certificados'), ('../#contact', 'Contato'), ('../#captura', 'Resumo semanal')]
+
+
 def header_novidades():
-    h = gs.HEADER.replace('<li><a href="../series/" class="active">Séries</a></li>',
-                          '<li><a href="../series/">Séries</a></li>')
-    if '../novidades/' in h:
-        h = h.replace('<li><a href="../novidades/">Novidades</a></li>',
-                      '<li><a href="../novidades/" class="active">Novidades</a></li>')
-    else:  # menu enxuto do HEADER não traz Novidades: insere após Séries
-        h = h.replace('<li><a href="../series/">Séries</a></li>',
-                      '<li><a href="../series/">Séries</a></li>\n'
-                      '                    <li><a href="../novidades/" class="active">Novidades</a></li>')
-    assert 'class="active">Novidades' in h, "HEADER de gerar_series.py sem o link Novidades"
+    h = gs.HEADER
+    ini = h.index("<ul>"); fim = h.index("</ul>") + len("</ul>")
+    itens = "\n".join(
+        '                    <li><a href="%s"%s>%s</a></li>' % (href, ' class="active"' if href == "../novidades/" else "", nome)
+        for href, nome in MENU_NOVIDADES)
+    h = h[:ini] + "<ul>\n" + itens + "\n                </ul>" + h[fim:]
+    assert 'class="active">Novidades' in h
     return h
 
 

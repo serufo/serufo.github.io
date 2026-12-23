@@ -943,8 +943,13 @@ img {
 @media (max-width: 700px) {
   .pdf-toolbar {
     flex-direction: column;
+    flex-wrap: nowrap; /* com wrap, a coluna toma a largura do campo de busca e passa da borda */
     align-items: stretch;
+    padding: 1.1rem 1rem;
   }
+
+  .search-box { min-width: 0; }
+  .search-box input { min-width: 0; }
 
   .filter-group select {
     min-width: 100%;

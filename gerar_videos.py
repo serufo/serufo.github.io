@@ -55,6 +55,7 @@ CSS = CSS_COMUM + r"""
 .vd-secao{padding-top:8px}
 .vd-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
 [data-theme="terminal"] .vd-quadro{border-radius:6px}
+[data-theme="terminal"] .vd-nome{font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace}
 @media (max-width:560px){.vd-serie>summary{padding:14px;gap:12px}.vd-ic{flex-basis:38px;height:38px;font-size:1rem}.vd-desc{display:none}.vd-corpo{padding:4px 14px 18px}.vd-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vd-item h3{font-size:.85rem}}
 """
 
@@ -71,7 +72,7 @@ JS = r"""
       var q=b.parentNode, id=b.dataset.id;
       if(atual&&atual!==q) restaurar(atual);
       var f=document.createElement('iframe');
-      f.src=NOCOOKIE+id+'?autoplay=1&playsinline=1&rel=0';
+      f.src=NOCOOKIE+id+'?playsinline=1&rel=0';
       f.title=b.getAttribute('aria-label');
       f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.setAttribute('allowfullscreen','');
@@ -130,7 +131,7 @@ def pagina():
   <div class="container">
     <span class="badge"><i class="fas fa-play-circle" aria-hidden="true"></i>Vídeos</span>
     <h1>Vídeos curtos de <span>IA na saúde e no trabalho</span></h1>
-    <p class="lead">{total} vídeos de até um minuto, separados por série. Toque numa série para ver os episódios e toque na capa para assistir aqui mesmo.</p>
+    <p class="lead">{total} vídeos de até um minuto, separados por série. Toque numa série para ver os episódios e toque na capa para abrir o vídeo aqui mesmo.</p>
     <div class="pg-acoes">
       <a class="btn btn-primary" href="{e(dados["canal"])}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>Inscreva-se no YouTube</span></a>
       <a class="btn btn-outline" href="../series/"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Ver os carrosséis das séries</span></a>

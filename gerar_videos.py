@@ -168,8 +168,7 @@ def pagina():
             selo = ""
             if v.get("data"):
                 iso = data_iso(v["data"])
-                selo = (f'<time class="vd-data" datetime="{iso}"><i class="fas fa-calendar-day" aria-hidden="true"></i>{e(v["data"])}</time>')
-                num_html = f'<span class="vd-num">Publicado em {e(v["data"])}</span>'
+                selo = (f'<time class="vd-data" datetime="{iso}" aria-label="Publicado em {e(v["data"])}"><i class="fas fa-calendar-day" aria-hidden="true"></i>{e(v["data"])}</time>')
             itens.append(
                 f'<li class="vd-item"><div class="vd-quadro">'
                 f'<button type="button" class="vd-play" data-id="{e(v["id"])}" data-titulo="{t}" aria-label="Assistir em tela cheia: {t}">'

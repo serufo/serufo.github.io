@@ -75,6 +75,22 @@ function medir(doc, win) {
         await espera(1200);
         const sel = q.get('clique');
         if (sel) { try { const alvo = f.contentDocument.querySelector(sel); if (alvo) { alvo.click(); await espera(2500); } else out.textContent += 'sem ' + sel + ' em ' + p + '\n'; } catch (e) {} }
+        if (q.get('menu')) {
+          const d = f.contentDocument, wn = f.contentWindow;
+          const vis = e => { if (!e) return false; const c = wn.getComputedStyle(e), b = e.getBoundingClientRect(); return c.display !== 'none' && c.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+          const bot = [...d.querySelectorAll('#menuToggle, .menu-toggle, .mobile-toggle, #mobileToggle, .nav-toggle, button[aria-controls]')].find(vis);
+          if (!bot) { out.textContent += 'MENU ' + p + ' ' + w + ' ' + t + ': sem botão visível\n'; continue; }
+          bot.click(); await espera(700);
+          const links = [...d.querySelectorAll('header a, nav a, .nav-links a, #navLinks a, #nav a')].filter(a => vis(a) && a.getBoundingClientRect().top > 70);
+          if (!links.length) { out.textContent += 'MENU ' + p + ' ' + w + ' ' + t + ': nenhum link do menu abaixo da barra\n'; continue; }
+          let ruim = 0, ex = '';
+          for (const a of links.slice(0, 6)) { const b = a.getBoundingClientRect(); const x = Math.min(b.left + 10, b.right - 2), y = b.top + b.height / 2; const el = d.elementFromPoint(x, y); if (!el || !(a === el || a.contains(el))) { ruim++; ex = a.textContent.trim().slice(0, 20) + ' coberto por ' + (el ? el.tagName.toLowerCase() + '.' + (el.className||'') : 'nada'); } }
+          const pn = links[0].closest('nav, .nav-links, ul'); const pb = pn ? pn.getBoundingClientRect() : null;
+          const bg = pn ? wn.getComputedStyle(pn).backgroundColor : '';
+          if (ruim || (pb && pb.height < 100)) out.textContent += 'MENU X ' + p + ' ' + w + ' ' + t + ': ' + ruim + '/' + Math.min(6, links.length) + ' links cobertos; painel h=' + (pb ? Math.round(pb.height) : '?') + ' ' + ex + '\n';
+          else out.textContent += 'menu ok ' + p + ' ' + w + ' ' + t + ' (painel h=' + Math.round(pb.height) + ', ' + links.length + ' links)\n';
+          continue;
+        }
         let m;
         try { m = medir(f.contentDocument, f.contentWindow); } catch (e) { out.textContent += 'ERRO medir ' + p + ' ' + e + '\n'; continue; }
         if (m.res.length || m.sw > m.W + 1) { ruins++; out.textContent += 'X ' + p + ' ' + w + ' ' + t + ' W=' + m.W + ' sw=' + m.sw + '\n   ' + m.res.slice(0, 6).join('\n   ') + '\n'; }

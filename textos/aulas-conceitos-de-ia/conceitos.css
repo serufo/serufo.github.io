@@ -84,3 +84,7 @@
 .tempo { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
 .em-breve strong { color: #cbd5e1 !important; }
 @media (max-width: 520px) { .modulo li a, .modulo li .em-breve { grid-template-columns: 2.4rem 1fr; } .tempo { grid-column: 2; } }
+
+/* .section zera o recuo lateral de .container; aqui ele volta */
+.estatica .container.section { padding-left: 1.5rem; padding-right: 1.5rem; }
+@media (max-width: 480px) { .estatica .container.section { padding-left: 1rem; padding-right: 1rem; } }

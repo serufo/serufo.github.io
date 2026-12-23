@@ -31,9 +31,10 @@ CSS = CSS_COMUM + r"""
 .vd-serie>summary:hover{background:rgba(var(--tint),.05)}
 .vd-ic{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.1rem;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
 .vd-txt{flex:1;min-width:0}
-.vd-nome{display:block;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.3;color:var(--text)}
+.vd-nome{display:block;overflow-wrap:break-word;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;line-height:1.3;color:var(--text)}
 .vd-desc{display:block;margin-top:2px;font-size:.9rem;color:var(--text-muted)}
 .vd-qt{flex:0 0 auto;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.vd-qt-linha{display:none}
 .vd-seta{flex:0 0 auto;color:var(--text-muted);transition:transform .2s ease}
 .vd-serie[open] .vd-seta{transform:rotate(180deg)}
 .vd-corpo{padding:4px 20px 22px;border-top:1px solid var(--border)}
@@ -68,7 +69,7 @@ html.vd-aberto .at-lancador{visibility:hidden}
 .vd-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
 [data-theme="terminal"] .vd-quadro{border-radius:6px}
 [data-theme="terminal"] .vd-nome{font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace}
-@media (max-width:560px){.vd-serie>summary{padding:14px;gap:12px}.vd-ic{flex-basis:38px;height:38px;font-size:1rem}.vd-desc{display:none}.vd-corpo{padding:4px 14px 18px}.vd-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vd-item h3{font-size:.85rem}}
+@media (max-width:560px){.vd-serie>summary{padding:14px;gap:12px}.vd-qt{display:none}.vd-qt-linha{display:block;margin-top:2px;font-size:.82rem;font-weight:600;color:var(--badge-text)}.vd-nome{font-size:1.05rem}.vd-ic{flex-basis:38px;height:38px;font-size:1rem}.vd-desc{display:none}.vd-corpo{padding:4px 14px 18px}.vd-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vd-item h3{font-size:.85rem}}
 """
 
 JS = r"""
@@ -156,8 +157,9 @@ def pagina():
         blocos.append(
             f'<details class="vd-serie" id="{e(s["id"])}">'
             f'<summary><span class="vd-ic" aria-hidden="true"><i class="fas {e(s["icone"])}"></i></span>'
-            f'<span class="vd-txt"><span class="vd-nome" role="heading" aria-level="2">{e(s["nome"])}</span><span class="vd-desc">{e(s["descricao"])}</span></span>'
-            f'<span class="vd-qt">{n} {"vídeo" if n == 1 else "vídeos"}</span>'
+            f'<span class="vd-txt"><span class="vd-nome" role="heading" aria-level="2">{e(s["nome"])}</span><span class="vd-desc">{e(s["descricao"])}</span>'
+            f'<span class="vd-qt-linha">{n} {"vídeo" if n == 1 else "vídeos"}</span></span>'
+            f'<span class="vd-qt" aria-hidden="true">{n} {"vídeo" if n == 1 else "vídeos"}</span>'
             f'<i class="fas fa-chevron-down vd-seta" aria-hidden="true"></i></summary>'
             f'<div class="vd-corpo"><div class="vd-mais">{mais}</div>'
             f'<ul class="vd-grade">{"".join(itens)}</ul></div></details>')

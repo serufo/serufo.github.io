@@ -307,6 +307,16 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "23/12/2026",
+        "titulo": "Sua empresa não precisa de mais uma ferramenta de IA — precisa de um processo",
+        "resumo": "Sem método claro, a plataforma é esquecida em três meses: problema claro, "
+                  "dono, rotina e medição vêm antes da ferramenta.",
+        "youtube": "7kgLmnLF4n4",
+        "fonte": "Relatório da RAND (2024), com 65 entrevistas, sobre as causas-raiz de "
+                 "fracasso de projetos de IA: focar na tecnologia mais nova em vez do problema "
+                 "real e modelos que não se encaixam no fluxo de trabalho.",
+    },
+    {
         "data": "22/12/2026",
         "titulo": "Como a IA reduz faltas de pacientes numa clínica real",
         "resumo": "Confirmação automática de consultas no WhatsApp: a clínica reduz ausências "

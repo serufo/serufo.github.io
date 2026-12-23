@@ -68,7 +68,8 @@ SERIES = [
       (4, "MCP: documentos e design", "serie-engenharia-profundidade/episodio-04", "dez/2026"),
       (5, "MCP: produção e dados", "serie-engenharia-profundidade/episodio-05", "dez/2026"),
       (6, "Blue-Green: deploy sem downtime", "serie-engenharia-profundidade/episodio-06", "dez/2026"),
-      (7, "Canary: testar em produção, com rede", "serie-engenharia-profundidade/episodio-07", "dez/2026")]),
+      (7, "Canary: testar em produção, com rede", "serie-engenharia-profundidade/episodio-07", "dez/2026"),
+      (8, "Rolling: trocar o avião em voo", "serie-engenharia-profundidade/episodio-08", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -102,7 +103,8 @@ SERIES = [
       (3, "IA de escala empresarial: 6 características", "serie-ia-que-da-resultado/episodio-03-identidade2", "dez/2026"),
       (4, "Tutorial: 14 casos de uso de IA nos negócios", "serie-ia-que-da-resultado/episodio-04-identidade3", "dez/2026"),
       (5, "Tutorial: 7 benefícios da IA empresarial", "serie-ia-que-da-resultado/episodio-beneficios-ia-empresarial", "dez/2026"),
-      (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026")]),
+      (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026"),
+      (7, "Por que a IA empresarial importa agora", "serie-ia-que-da-resultado/episodio-ibm-02-por-que-importa", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -111,7 +113,8 @@ SERIES = [
      [(1, "A IA não enxerga o paciente", "serie-ia-dados/carrossel-1", "dez/2026"),
       (2, "Padrão não é causa", "serie-ia-dados/carrossel-2", "dez/2026"),
       (3, "O mesmo sintoma, outro país", "serie-ia-dados/carrossel-3", "dez/2026"),
-      (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026")]),
+      (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026"),
+      (5, "Dataset shift", "serie-ia-dados/carrossel-5", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -138,7 +141,6 @@ SERIES = [
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-que-da-resultado": [
-        (7, "Por que a IA empresarial importa agora (IBM Think)", "23/12/2026"),
         (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "24/12/2026"),
         (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "25/12/2026"),
         (10, "Desafios da IA empresarial (IBM Think)", "26/12/2026"),
@@ -167,7 +169,6 @@ PROXIMOS = {
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "o-que-a-ia-aprende-com-os-dados": [
-        (5, "Dataset shift", "23/12/2026"),
         (6, "Testar só \u201cem casa\u201d", "24/12/2026"),
         (7, "O silêncio dos dados faltantes", "25/12/2026"),
         (8, "Imputar sem pensar", "26/12/2026"),
@@ -175,7 +176,6 @@ PROXIMOS = {
         (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
-        (8, "Rolling: trocar o avião em voo", "23/12/2026"),
         (9, "Blue-green, canary ou rolling?", "24/12/2026"),
         (10, "Replicação e sharding", "25/12/2026"),
         (11, "Hash consistente", "26/12/2026"),

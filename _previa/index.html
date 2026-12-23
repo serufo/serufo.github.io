@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Medir prévia</title>
+<style>body{font:14px system-ui;margin:10px}iframe{border:1px solid #999;margin:4px;vertical-align:top;background:#fff}#r{white-space:pre-wrap;font:12px monospace}</style></head><body>
+<div id="r">medindo…</div><div id="q"></div>
+<script>
+var P=new URLSearchParams(location.search);
+var paginas=(P.get('p')||'portfolio/index.html,certificados/index.html').split(',');
+var larg=(P.get('w')||'360,390,412').split(',').map(Number);
+var temas=(P.get('t')||'light,dark,terminal').split(',');
+var alt=Number(P.get('h')||700), mostrar=P.get('ver');
+var out=[],fila=[];
+paginas.forEach(function(p){temas.forEach(function(t){larg.forEach(function(w){fila.push([p,t,w]);});});});
+if(mostrar){ // só mostra: p=..., t=um tema, w=larguras
+  try{localStorage.setItem('theme',temas[0]);}catch(e){}
+  document.getElementById('r').textContent=temas[0];
+  paginas.forEach(function(p){larg.forEach(function(w){var f=document.createElement('iframe');f.width=w;f.height=alt;f.src='../'+p+(P.get('hash')||'');document.getElementById('q').appendChild(f);});});
+} else { prox(); }
+function prox(){
+  if(!fila.length){document.getElementById('r').textContent=out.join('\n')+'\nFIM';return;}
+  var it=fila.shift();try{localStorage.setItem('theme',it[1]);}catch(e){}
+  var f=document.createElement('iframe');f.width=it[2];f.height=600;f.src='../'+it[0]+'?x='+Math.random();
+  document.getElementById('q').innerHTML='';document.getElementById('q').appendChild(f);
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument,W=d.documentElement.clientWidth,ruins=[];
+    d.querySelectorAll('body *').forEach(function(el){var r=el.getBoundingClientRect();
+      if(r.width&&r.right>W+1&&getComputedStyle(el).position!=='fixed'){var c=el.closest('[hidden],details:not([open])');if(!c)ruins.push(el.tagName+'.'+(el.className||'').toString().slice(0,30)+' '+Math.round(r.right));}});
+    var tema=d.documentElement.getAttribute('data-theme')||'light';
+    out.push(it[0]+' '+it[1]+'('+tema+') '+it[2]+'px: scrollW='+d.documentElement.scrollWidth+' '+(ruins.length?'ESTOURO '+ruins.slice(0,6).join(' | '):'ok'));
+    prox();},900);};
+}
+</script></body></html>

@@ -528,7 +528,15 @@
   "Certificado Fiocruz — Introdução à Inteligência Artificial aplicada à saúde, 45h, desempenho de 100% (dez/2026). Número do documento mascarado.": "Fiocruz certificate — Introduction to Artificial Intelligence applied to health, 45h, 100% score (Dec/2026). Document number masked.",
   "Certificado Fiocruz: Introdução à IA aplicada à saúde, 45h, desempenho de 100% (2026)": "Fiocruz certificate: Introduction to AI applied to health, 45h, 100% score (2026)",
   "<1></1>Certificado Fiocruz: Introdução à IA aplicada à saúde (45h, desempenho de 100%)": "<1></1>Fiocruz certificate: Introduction to AI applied to health (45h, 100% score)",
-  "Certificado Fiocruz de Introdução à IA aplicada à saúde, 45 horas, desempenho de 100% (número do documento mascarado)": "Fiocruz certificate in Introduction to AI applied to health, 45 hours, 100% score (document number masked)"
+  "Certificado Fiocruz de Introdução à IA aplicada à saúde, 45 horas, desempenho de 100% (número do documento mascarado)": "Fiocruz certificate in Introduction to AI applied to health, 45 hours, 100% score (document number masked)",
+  "<1>Portfólio</1>": "<1>Portfolio</1>",
+  "<1>Certificados</1>": "<1>Certificates</1>",
+  "<1><2></2><3>Ver portfólio completo</3></1><4><5></5><6>Certificados</6></4><7><8></8><9>Lattes</9></7>": "<1><2></2><3>See full portfolio</3></1><4><5></5><6>Certificates</6></4><7><8></8><9>Lattes</9></7>",
+  "Os certificados agora têm uma página própria, com filtros por tipo, busca e carga horária.": "Certificates now have their own page (in Portuguese), with filters by type, search and course hours.",
+  "<1>Abrir a página de certificados</1>": "<1>Open the certificates page</1>",
+  "<1>Séries</1><2>IA sem complicação</2><3>Novidades</3><4>Aulas</4><5>Consultoria</5><6>Portfólio</6><7>Certificados</7><8>Contato</8>": "<1>Series</1><2>IA sem complicação</2><3>News</3><4>Classes</4><5>Consulting</5><6>Portfolio</6><7>Certificates</7><8>Contact</8>",
+  "Os conceitos essenciais de IA em aulas curtas, da história do campo à IA explicável, com exemplos de saúde e teste rápido em cada aula.": "The essential AI concepts in short lessons, from the history of the field to explainable AI, with health examples and a quick quiz in each lesson.",
+  "<1>Fazer as aulas</1> <2>Abrir o documento</2> <3>Ver a série em carrosséis</3>": "<1>Take the lessons</1> <2>Open the document</2> <3>See the carousel series</3>"
  },
  "js": {
   "'Link copiado!'": "'Link copied!'",

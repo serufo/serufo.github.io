@@ -528,7 +528,15 @@
   "Certificado Fiocruz — Introdução à Inteligência Artificial aplicada à saúde, 45h, desempenho de 100% (dez/2026). Número do documento mascarado.": "Certificado Fiocruz — Introducción a la Inteligencia Artificial aplicada a la salud, 45h, rendimiento del 100% (dic/2026). Número de documento enmascarado.",
   "Certificado Fiocruz: Introdução à IA aplicada à saúde, 45h, desempenho de 100% (2026)": "Certificado Fiocruz: Introducción a la IA aplicada a la salud, 45h, rendimiento del 100% (2026)",
   "<1></1>Certificado Fiocruz: Introdução à IA aplicada à saúde (45h, desempenho de 100%)": "<1></1>Certificado Fiocruz: Introducción a la IA aplicada a la salud (45h, rendimiento del 100%)",
-  "Certificado Fiocruz de Introdução à IA aplicada à saúde, 45 horas, desempenho de 100% (número do documento mascarado)": "Certificado Fiocruz de Introducción a la IA aplicada a la salud, 45 horas, rendimiento del 100% (número de documento enmascarado)"
+  "Certificado Fiocruz de Introdução à IA aplicada à saúde, 45 horas, desempenho de 100% (número do documento mascarado)": "Certificado Fiocruz de Introducción a la IA aplicada a la salud, 45 horas, rendimiento del 100% (número de documento enmascarado)",
+  "<1>Portfólio</1>": "<1>Portafolio</1>",
+  "<1>Certificados</1>": "<1>Certificados</1>",
+  "<1><2></2><3>Ver portfólio completo</3></1><4><5></5><6>Certificados</6></4><7><8></8><9>Lattes</9></7>": "<1><2></2><3>Ver portafolio completo</3></1><4><5></5><6>Certificados</6></4><7><8></8><9>Lattes</9></7>",
+  "Os certificados agora têm uma página própria, com filtros por tipo, busca e carga horária.": "Los certificados ahora tienen su propia página (en portugués), con filtros por tipo, búsqueda y carga horaria.",
+  "<1>Abrir a página de certificados</1>": "<1>Abrir la página de certificados</1>",
+  "<1>Séries</1><2>IA sem complicação</2><3>Novidades</3><4>Aulas</4><5>Consultoria</5><6>Portfólio</6><7>Certificados</7><8>Contato</8>": "<1>Series</1><2>IA sem complicação</2><3>Novedades</3><4>Clases</4><5>Consultoría</5><6>Portafolio</6><7>Certificados</7><8>Contacto</8>",
+  "Os conceitos essenciais de IA em aulas curtas, da história do campo à IA explicável, com exemplos de saúde e teste rápido em cada aula.": "Los conceptos esenciales de IA en clases cortas, de la historia del área a la IA explicable, con ejemplos de salud y un test rápido en cada clase.",
+  "<1>Fazer as aulas</1> <2>Abrir o documento</2> <3>Ver a série em carrosséis</3>": "<1>Hacer las clases</1> <2>Abrir el documento</2> <3>Ver la serie en carruseles</3>"
  },
  "js": {
   "'Link copiado!'": "'¡Enlace copiado!'",

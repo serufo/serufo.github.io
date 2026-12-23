@@ -1,19 +1,19 @@
 {
   "analises_detalhadas": {
-    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 22/12/2026 ~17:00",
+    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 23/12/2026 ~17:00",
     "formato_livre": {
       "eventos": [
         {
           "evento": "clique_secao",
-          "total": 93
+          "total": 110
         },
         {
           "evento": "clique_rede_social",
-          "total": 15
+          "total": 18
         },
         {
           "evento": "clique_consultoria",
-          "total": 19
+          "total": 20
         },
         {
           "evento": "clique_compartilhar",
@@ -27,105 +27,105 @@
       "origens": [
         {
           "origem": "Direto (direct)",
-          "sessoes": 175,
-          "visualizacoes": 412
+          "sessoes": 186,
+          "visualizacoes": 600
         },
         {
           "origem": "m.facebook.com",
           "sessoes": 18,
-          "visualizacoes": 42
+          "visualizacoes": 18
         },
         {
           "origem": "l.threads.com",
-          "sessoes": 17,
-          "visualizacoes": 34
+          "sessoes": 18,
+          "visualizacoes": 22
         },
         {
           "origem": "ig / social",
-          "sessoes": 8,
-          "visualizacoes": 21
+          "sessoes": 9,
+          "visualizacoes": 12
+        },
+        {
+          "origem": "facebook.com",
+          "sessoes": 9,
+          "visualizacoes": 9
         },
         {
           "origem": "l.instagram.com",
           "sessoes": 5,
-          "visualizacoes": 9
-        },
-        {
-          "origem": "facebook.com",
-          "sessoes": 4,
-          "visualizacoes": 11
+          "visualizacoes": 10
         },
         {
           "origem": "(not set)",
           "sessoes": 3,
-          "visualizacoes": 10
+          "visualizacoes": 33
         }
       ],
       "paginas": [
         {
           "caminho": "/",
-          "visualizacoes": 202
+          "visualizacoes": 241
         },
         {
           "caminho": "/series/",
-          "visualizacoes": 75
+          "visualizacoes": 88
         },
         {
           "caminho": "/ia-sem-complicacao/",
-          "visualizacoes": 61
+          "visualizacoes": 65
         },
         {
-          "caminho": "/novidades/",
-          "visualizacoes": 49
-        },
-        {
-          "caminho": "/consultoria/",
+          "caminho": "/dashboard/",
           "visualizacoes": 36
         },
         {
-          "caminho": "/series/ia-de-confianca.html",
-          "visualizacoes": 20
+          "caminho": "/novidades/",
+          "visualizacoes": 31
         },
         {
-          "caminho": "/novidades/ia-dados-e-confianca.html",
-          "visualizacoes": 18
+          "caminho": "/consultoria/",
+          "visualizacoes": 28
         },
         {
-          "caminho": "/en/",
-          "visualizacoes": 15
+          "caminho": "/series/engenharia-de-contexto.html",
+          "visualizacoes": 16
+        },
+        {
+          "caminho": "/videos/",
+          "visualizacoes": 16
         }
       ],
-      "paginas_nota": "Demais páginas: até 11 visualizações cada.",
+      "paginas_nota": "Demais páginas: até 15 visualizações cada.",
       "totais": {
-        "sessoes": 227,
-        "usuarios": 142,
-        "visualizacoes": 539
+        "sessoes": 245,
+        "usuarios": 151,
+        "visualizacoes": 704
       }
     },
     "funil": {
       "etapas": [
         {
-          "detalhe": "celular 84 · computador 37",
+          "detalhe": "celular 85 · computador 40",
           "pct": 100,
           "rotulo": "Visualizou página (início/séries)",
-          "usuarios": 121
+          "usuarios": 125
         },
         {
           "detalhe": "celular 8 · computador 6",
-          "pct": 11.57,
+          "pct": 11.2,
           "rotulo": "Clicou em seção, rede social ou compartilhar",
           "usuarios": 14
         },
         {
           "detalhe": "celular 2 · computador 3",
-          "pct": 4.13,
+          "pct": 4.0,
           "rotulo": "Clicou em consultoria ou e-mail",
           "usuarios": 5
         }
       ],
       "titulo": "Início/séries → clique em seção/rede/compartilhar → consultoria/e-mail"
     },
-    "periodo": "12–22/12/2026",
+    "periodo": "12–23/12/2026",
     "sobreposicao": {
       "conjuntos": [
         {
@@ -162,27 +162,27 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 11.63,
-    "desempenho": 89,
-    "paginas_por_sessao": 2.23,
-    "rolagem_media_pct": 43.91,
-    "sessoes": 43,
-    "tempo_ativo_medio_seg": 37,
-    "usuarios_unicos": 27
+    "cliques_mortos_pct": 14.0,
+    "desempenho": 90,
+    "paginas_por_sessao": 3.2,
+    "rolagem_media_pct": 47.04,
+    "sessoes": 50,
+    "tempo_ativo_medio_seg": 56,
+    "usuarios_unicos": 28
   },
-  "coletado_em": "2026-12-23T10:57:01-03:00",
-  "fonte": "Microsoft Clarity atualizado + Google Analytics 4 da coleta anterior de 22/12/2026 ~17:00 (painel bloqueado nesta coleta: permissões ausentes), coleta automática do Muse",
+  "coletado_em": "2026-12-23T17:02:29-03:00",
+  "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse",
   "ga4": {
     "cliques": [
       {
         "evento": "clique_secao",
         "rotulo": "Seções do menu",
-        "total": 93
+        "total": 110
       },
       {
         "evento": "clique_rede_social",
         "rotulo": "Redes sociais",
-        "total": 15
+        "total": 18
       },
       {
         "evento": "clique_compartilhar",
@@ -192,7 +192,7 @@
       {
         "evento": "clique_consultoria",
         "rotulo": "Consultoria",
-        "total": 19
+        "total": 20
       },
       {
         "evento": "clique_email",
@@ -203,27 +203,27 @@
     "origens": [
       {
         "origem": "Direto",
-        "sessoes": 175
+        "sessoes": 186
+      },
+      {
+        "origem": "Threads (l.threads.com)",
+        "sessoes": 18
       },
       {
         "origem": "Facebook (m.facebook.com)",
         "sessoes": 18
       },
       {
-        "origem": "Threads (l.threads.com)",
-        "sessoes": 17
+        "origem": "Facebook (facebook.com)",
+        "sessoes": 9
       },
       {
         "origem": "Instagram (ig/social)",
-        "sessoes": 8
+        "sessoes": 9
       },
       {
         "origem": "Instagram (l.instagram.com)",
         "sessoes": 5
-      },
-      {
-        "origem": "Facebook (facebook.com)",
-        "sessoes": 4
       },
       {
         "origem": "(not set)",
@@ -234,57 +234,57 @@
       {
         "caminho": "/",
         "rotulo": "Página inicial",
-        "visualizacoes": 202
+        "visualizacoes": 241
       },
       {
         "caminho": "/series/",
         "rotulo": "Séries",
-        "visualizacoes": 75
+        "visualizacoes": 88
       },
       {
         "caminho": "/ia-sem-complicacao/",
         "rotulo": "IA sem complicação",
-        "visualizacoes": 61
-      },
-      {
-        "caminho": "/novidades/",
-        "rotulo": "Novidades",
-        "visualizacoes": 49
-      },
-      {
-        "caminho": "/consultoria/",
-        "rotulo": "Consultoria",
-        "visualizacoes": 36
-      },
-      {
-        "caminho": "/series/ia-de-confianca.html",
-        "rotulo": "IA de confiança",
-        "visualizacoes": 20
-      },
-      {
-        "caminho": "/novidades/ia-dados-e-confianca.html",
-        "rotulo": "Novidades — IA, dados e confiança",
-        "visualizacoes": 18
-      },
-      {
-        "caminho": "/en/",
-        "rotulo": "Página inicial (EN)",
-        "visualizacoes": 15
-      },
-      {
-        "caminho": "/novidades/15-agentes-de-ia-para-engenheiros.html",
-        "rotulo": "Novidades — 15 agentes de IA para engenheiros",
-        "visualizacoes": 11
+        "visualizacoes": 65
       },
       {
         "caminho": "/dashboard/",
         "rotulo": "Dashboard",
-        "visualizacoes": 10
+        "visualizacoes": 36
+      },
+      {
+        "caminho": "/novidades/",
+        "rotulo": "Novidades",
+        "visualizacoes": 31
+      },
+      {
+        "caminho": "/consultoria/",
+        "rotulo": "Consultoria",
+        "visualizacoes": 28
+      },
+      {
+        "caminho": "/series/engenharia-de-contexto.html",
+        "rotulo": "Engenharia de contexto",
+        "visualizacoes": 16
+      },
+      {
+        "caminho": "/videos/",
+        "rotulo": "Vídeos",
+        "visualizacoes": 16
+      },
+      {
+        "caminho": "/series/antes-de-assinar.html",
+        "rotulo": "Antes de assinar",
+        "visualizacoes": 15
+      },
+      {
+        "caminho": "/serufo/serufo.github.io/a6a7fac437742ab0c1cdf4a23632bb9bef7ab5a3/certificados/index.html",
+        "rotulo": "Certificados",
+        "visualizacoes": 12
       }
     ],
-    "sessoes": 227,
-    "usuarios": 142,
-    "visualizacoes": 539
+    "sessoes": 245,
+    "usuarios": 151,
+    "visualizacoes": 704
   },
-  "periodo": "GA4: acumulado 12–22/12/2026; Clarity: últimos 3 dias"
+  "periodo": "GA4: acumulado 12–23/12/2026; Clarity: últimos 3 dias"
 }

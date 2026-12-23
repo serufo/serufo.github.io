@@ -83,7 +83,8 @@
         {"id": "pYoi28LX2LM", "titulo": "O modelo operacional vai mudar"},
         {"id": "o3KpiLAJmN0", "titulo": "Descentralizar a IA: gerentes de linha"},
         {"id": "NWDcCYe1Bqk", "titulo": "Engenheiro de Prompt: do pedido ao workflow"},
-        {"id": "75KWf_zoFzI", "titulo": "Guardrails: limites da IA"}
+        {"id": "75KWf_zoFzI", "titulo": "Guardrails: limites da IA"},
+        {"id": "4ASeW7wYMLg", "titulo": "Engenharia de Contexto"}
       ]
     },
     {
@@ -103,6 +104,16 @@
       ]
     },
     {
+      "id": "ia-agentica-na-empresa",
+      "nome": "IA Agêntica na Empresa",
+      "icone": "fa-briefcase",
+      "descricao": "Para executivos e gestores: agentes de IA na operação da empresa, com método e governança.",
+      "pagina": "../series/ia-agentica-na-empresa.html",
+      "videos": [
+        {"id": "dR2i8n_Gvyw", "titulo": "IA generativa × agêntica: o que muda"}
+      ]
+    },
+    {
       "id": "avulsos",
       "nome": "Avulsos",
       "icone": "fa-shapes",
@@ -111,7 +122,8 @@
       "videos": [
         {"id": "TrE_Z8AUpN8", "titulo": "IA na pós-graduação agora tem regra: Portaria CAPES 494/2026"},
         {"id": "yh6VFn6jwco", "titulo": "Por dentro de um LLM: como a IA completa uma frase"},
-        {"id": "JBKlXpgsiwg", "titulo": "Pare de digitar papel na mão"}
+        {"id": "JBKlXpgsiwg", "titulo": "Pare de digitar papel na mão"},
+        {"id": "cd3JZPrWJJ4", "titulo": "Foto de laudo no chat? Antes, 30 segundos"}
       ]
     }
   ]

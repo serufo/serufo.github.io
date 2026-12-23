@@ -24,7 +24,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
+HORARIOS = {"ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -136,11 +136,33 @@ SERIES = [
       (8, 'O plano brasileiro e o Centro de Transparência Algorítmica', "serie-ia-de-confianca/episodio-08", "jan/2027"),
       (9, 'LGPD e segurança no dia a dia', "serie-ia-de-confianca/episodio-09", "jan/2027"),
       (10, 'Quem responde?', "serie-ia-de-confianca/episodio-10", "jan/2027")]),
+    ("ia-agentica-na-empresa", "IA Agêntica na Empresa", "#d4a437",
+     "Inteligência artificial agêntica aplicada à transformação empresarial, para executivos "
+     "e gestores: fundamentos da IA generativa e agêntica, arquiteturas e casos de uso, "
+     "resultados em fluxos de trabalho e engajamento de clientes, integração com nuvem, APIs "
+     "e plataformas, avaliação de fornecedores, agentes em etapas, governança e um roteiro "
+     "estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.",
+     [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
+    "ia-agentica-na-empresa": [
+        (2, "Arquiteturas de agentes e casos de uso", "24/12/2026"),
+        (3, "IA nos fluxos de trabalho: onde o resultado aparece", "25/12/2026"),
+        (4, "Engajamento de clientes com agentes", "26/12/2026"),
+        (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
+        (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
+        (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),
+        (8, "Capacidades e risco: como comparar fornecedores", "30/12/2026"),
+        (9, "Agentes em etapas: desenhar o fluxo", "31/12/2026"),
+        (10, "Automação com supervisão humana", "01/01/2027"),
+        (11, "Governança e conformidade", "02/01/2027"),
+        (12, "Implantação ética na prática", "03/01/2027"),
+        (13, "Roteiro estratégico de IA", "04/01/2027"),
+        (14, "Plano acionável: apresentação executiva", "05/01/2027"),
+    ],
     "ia-que-da-resultado": [
         (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "24/12/2026"),
         (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "25/12/2026"),
@@ -252,22 +274,6 @@ CAPA_FUTURA = {
 # episódios publicados e deixe os restantes em PROXIMOS.
 # (slug, nome, cor, proposta, estreia, [títulos dos episódios em ordem], horário)
 FUTURAS = [
-    ("ia-agentica-na-empresa", "IA Agêntica na Empresa", "#d4a437",
-     "Inteligência artificial agêntica aplicada à transformação empresarial, para executivos "
-     "e gestores: fundamentos da IA generativa e agêntica, arquiteturas e casos de uso, "
-     "resultados em fluxos de trabalho e engajamento de clientes, integração com nuvem, APIs "
-     "e plataformas, avaliação de fornecedores, agentes em etapas, governança e um roteiro "
-     "estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.",
-     date(2026, 12, 23),
-     ["IA generativa × agêntica: o que muda", "Arquiteturas de agentes e casos de uso",
-      "IA nos fluxos de trabalho: onde o resultado aparece", "Engajamento de clientes com agentes",
-      "Integração: nuvem, APIs e plataformas empresariais",
-      "Dados e sistemas legados no ecossistema digital", "Avaliar plataformas: ajuste estratégico",
-      "Capacidades e risco: como comparar fornecedores", "Agentes em etapas: desenhar o fluxo",
-      "Automação com supervisão humana", "Governança e conformidade",
-      "Implantação ética na prática", "Roteiro estratégico de IA",
-      "Plano acionável: apresentação executiva"],
-     "17h"),
     ("tfm-gradient-boosting", "TFM × Gradient Boosting", "#a8e63c",
      "Tabular Foundation Models (TabPFN, TabICL) já substituem o gradient boosting "
      "(XGBoost, CatBoost)? A série técnica compara os dois regimes: dados pequenos e "

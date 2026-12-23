@@ -567,7 +567,9 @@
   "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Consultoria</6><7>Portfólio</7><8>Certificados</8><9>Contato</9>": "<1>Series</1><2>IA sem complicação</2><3>Videos</3><4>News</4><5>Classes</5><6>Consulting</6><7>Portfolio</7><8>Certificates</8><9>Contact</9>",
   "<1>Vídeos</1>": "<1>Videos</1>",
   "Plataforma corporativa de agentes de IA": "Enterprise AI agent platform",
-  "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Open guide: architecture, environments, identity, SAP, costs and LGPD, with a study plan (in Portuguese)."
+  "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Open guide: architecture, environments, identity, SAP, costs and LGPD, with a study plan (in Portuguese).",
+  "Da especificação à investigação de incidentes": "From specification to incident investigation",
+  "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Open guide: the 8 stages to take an AI agent's code to production, from Docker and CI/CD to human approval and incidents (in Portuguese)."
  },
  "js": {
   "'Link copiado!'": "'Link copied!'",

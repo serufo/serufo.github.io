@@ -565,7 +565,9 @@
   "<1>← Introdução à Programação de Jogos e Dispositivos Móveis</1>": "<1>← Introduction to Game and Mobile Programming</1>",
   "<1>← Programação de Dispositivos Móveis</1>": "<1>← Mobile Device Programming</1>",
   "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Consultoria</6><7>Portfólio</7><8>Certificados</8><9>Contato</9>": "<1>Series</1><2>IA sem complicação</2><3>Videos</3><4>News</4><5>Classes</5><6>Consulting</6><7>Portfolio</7><8>Certificates</8><9>Contact</9>",
-  "<1>Vídeos</1>": "<1>Videos</1>"
+  "<1>Vídeos</1>": "<1>Videos</1>",
+  "Plataforma corporativa de agentes de IA": "Enterprise AI agent platform",
+  "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Open guide: architecture, environments, identity, SAP, costs and LGPD, with a study plan (in Portuguese)."
  },
  "js": {
   "'Link copiado!'": "'Link copied!'",

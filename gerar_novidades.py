@@ -294,7 +294,7 @@ ARTIGOS = [
     {
         "slug": "video-diario",
         "titulo": "Vídeo diário de IA: arquivo",
-        "publicada": "desde 21/12/2026",
+        "publicada": "desde 20/12/2026",
         "resumo": "Um vídeo curto por dia sobre IA na saúde e no trabalho, com a fonte conferida "
                   "fora da ferramenta que gerou o vídeo.",
     },
@@ -306,6 +306,14 @@ ARTIGOS = [
 # conferida) e rode `python3 gerar_novidades.py` + `python3 gerar_sitemap.py`.
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
+    {
+        "data": "23/12/2026",
+        "titulo": "Papai Noel acertou: um mini agente de IA",
+        "resumo": "Uma brincadeira de Natal: o presente é um mini agente de IA. E os votos de "
+                  "feliz Natal e próspero ano novo, com saúde, paz e boas conversas.",
+        "youtube": "WGwz2Mn6V20",
+        "fonte": "",
+    },
     {
         "data": "23/12/2026",
         "titulo": "Sua empresa não precisa de mais uma ferramenta de IA — precisa de um processo",
@@ -332,6 +340,34 @@ VIDEOS_DIARIOS = [
         "resumo": "Com MCP, agentes de IA leem e editam arquivos direto no projeto. A regra: "
                   "sandbox para isolar, testes para validar e revisão humana antes do merge.",
         "youtube": "r8yOW9_SIhw",
+        "fonte": "",
+    },
+    {
+        "data": "20/12/2026",
+        "titulo": "3 regras antes de usar IA na sua empresa",
+        "resumo": "Proteja dados sensíveis, valide cada resposta e mantenha a decisão final humana.",
+        "youtube": "4IfgWZptVWE",
+        "fonte": "",
+    },
+    {
+        "data": "20/12/2026",
+        "titulo": "Na urgência, IA sem supervisão humana é risco",
+        "resumo": "Em urgência, cada segundo conta e cada decisão também: IA exige rigor, validação e supervisão humana o tempo todo.",
+        "youtube": "ef5IP7J0t7E",
+        "fonte": "",
+    },
+    {
+        "data": "20/12/2026",
+        "titulo": "IA na empresa: reunião resumida, decisão acelerada",
+        "resumo": "Resumo de reuniões, análise de dados e automação de tarefas repetitivas: o ganho real é a decisão estratégica mais rápida.",
+        "youtube": "ei4zW3ZIHzs",
+        "fonte": "",
+    },
+    {
+        "data": "20/12/2026",
+        "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente",
+        "resumo": "A IA não substitui o médico: diagnóstico apoiado por dados e menos burocracia devolvem tempo para olhar para o paciente.",
+        "youtube": "0lbTEG-rOdE",
         "fonte": "",
     },
 ]

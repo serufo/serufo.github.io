@@ -1161,6 +1161,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
 @media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
 @media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
 /* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
 @media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
 .nowrap{white-space:nowrap}

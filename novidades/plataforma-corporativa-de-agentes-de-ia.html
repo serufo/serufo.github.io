@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Como desenhar e construir, com o time interno, uma plataforma de agentes de IA sem depender de um único fornecedor: arquitetura, ambientes, templates, identidade, SAP, custos, aprovação, LGPD e plano de estudo.">
+<link rel="canonical" href="https://serufo.github.io/novidades/plataforma-corporativa-de-agentes-de-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/plataforma-corporativa-de-agentes-de-ia.html">
+<meta property="og:title" content="Guia da plataforma corporativa de agentes de IA | Serufo">
+<meta property="og:description" content="Como desenhar e construir, com o time interno, uma plataforma de agentes de IA sem depender de um único fornecedor: arquitetura, ambientes, templates, identidade, SAP, custos, aprovação, LGPD e plano de estudo.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-plataforma-agentes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guia da plataforma corporativa de agentes de IA, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guia da plataforma corporativa de agentes de IA | Serufo">
+<meta name="twitter:description" content="Como desenhar e construir, com o time interno, uma plataforma de agentes de IA sem depender de um único fornecedor: arquitetura, ambientes, templates, identidade, SAP, custos, aprovação, LGPD e plano de estudo.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-plataforma-agentes.jpg">
+<meta name="twitter:image:alt" content="Guia da plataforma corporativa de agentes de IA, guia do Serufo">
+<title>Guia da plataforma corporativa de agentes de IA | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+  main a,main code{overflow-wrap:anywhere}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+
+  .harness .destaque{fill:rgb(59 130 246/.12);stroke:#3b82f6;stroke-width:2}
+  .harness .transv{fill:rgb(139 92 246/.07);stroke:var(--border);stroke-width:1.5}
+  .harness .item{font-size:12.5px;fill:var(--ink)}
+  .harness .lig{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .harness .meio{text-anchor:middle}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/">Novidades</a></li>
+                    <li><a href="../aulas/" class="active">Aulas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#3b82f6">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-building" aria-hidden="true"></i> Guia · Aulas</span>
+    <h1>Plataforma corporativa de <span class="grad">agentes de IA</span>, sem depender de um fornecedor</h1>
+    <p class="sub">Como desenhar e construir, junto com o time interno, uma base comum para criar e publicar agentes:
+    arquitetura de referência, ambientes, templates, identidade, SAP, custos, aprovação e LGPD. Termina com um
+    exercício por requisito e um plano de estudo de 8 semanas.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 10 partes</span>
+      <span class="chip"><i class="fas fa-diagram-project" aria-hidden="true"></i> 2 diagramas</span>
+      <span class="chip"><i class="fas fa-dumbbell" aria-hidden="true"></i> 16 exercícios práticos</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 30 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 23/12/2026</span>
+    </div>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> Texto próprio. Nomes de serviços, versões e datas foram conferidos nas
+    páginas oficiais em 23/12/2026 e estão reunidos na última parte. A Agro Vale e o Assistente de Manutenção são
+    exemplos fictícios.</p>
+  </div>
+
+  <section id="sumario">
+    <div class="sec-titulo"><span class="tag">Sumário</span></div>
+    <h2>O caminho do guia</h2>
+    <div class="sumario">
+    <a href="#parte-1"><i class="fas fa-route" aria-hidden="true"></i>
+      <span><span>Parte 1</span><strong>Visão geral e roteiro em fases</strong></span></a>
+    <a href="#parte-2"><i class="fas fa-sitemap" aria-hidden="true"></i>
+      <span><span>Parte 2</span><strong>Arquitetura de referência</strong></span></a>
+    <a href="#parte-3"><i class="fas fa-server" aria-hidden="true"></i>
+      <span><span>Parte 3</span><strong>Ambientes, infraestrutura como código e CI/CD</strong></span></a>
+    <a href="#parte-4"><i class="fas fa-cubes" aria-hidden="true"></i>
+      <span><span>Parte 4</span><strong>Templates e aceleradores reutilizáveis</strong></span></a>
+    <a href="#parte-5"><i class="fas fa-plug" aria-hidden="true"></i>
+      <span><span>Parte 5</span><strong>Integrações: identidade, dados, APIs e SAP</strong></span></a>
+    <a href="#parte-6"><i class="fas fa-chart-line" aria-hidden="true"></i>
+      <span><span>Parte 6</span><strong>Custos, limites, auditoria, acesso e observabilidade</strong></span></a>
+    <a href="#parte-7"><i class="fas fa-clipboard-check" aria-hidden="true"></i>
+      <span><span>Parte 7</span><strong>Aprovação, publicação, LGPD, guardrails e avaliação</strong></span></a>
+    <a href="#parte-8"><i class="fas fa-chalkboard-user" aria-hidden="true"></i>
+      <span><span>Parte 8</span><strong>Documentação, capacitação e comunicação com gestores</strong></span></a>
+    <a href="#parte-9"><i class="fas fa-list-check" aria-hidden="true"></i>
+      <span><span>Parte 9</span><strong>Mapa de requisitos, exercícios e plano de estudo</strong></span></a>
+    <a href="#parte-10"><i class="fas fa-link" aria-hidden="true"></i>
+      <span><span>Parte 10</span><strong>Fontes</strong></span></a>
+    </div>
+  </section>
+
+  <section class="parte" id="parte-1">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="rot">Parte 1</div>
+    <h2>Visão geral e roteiro em fases</h2>
+<p>A plataforma é uma base comum, construída com o time interno, para que qualquer equipe crie e publique agentes de IA com os mesmos padrões de segurança, custo e governança, trocando de modelo ou de fornecedor sem reescrever as aplicações. O guia segue a ordem do trabalho: primeiro a arquitetura de referência, depois os ambientes e o primeiro template, por fim o fluxo de aprovação e o primeiro agente publicado.</p>
+<p>O exemplo usado ao longo do texto é uma empresa fictícia, a <strong>Agro Vale</strong>, com 12 unidades industriais e de armazenagem em quatro estados, ERP SAP ECC em migração para S/4HANA, Microsoft 365 com Entra ID e nuvem principal na AWS. O primeiro agente que ela quer publicar é o <strong>Assistente de Manutenção</strong>: responde a técnicos de campo sobre manuais de equipamentos e consulta ordens de manutenção no SAP, sempre com o acesso do próprio técnico.</p>
+<h3>Princípios que guiam todas as decisões</h3>
+<ol>
+<li><strong>Independência de fornecedor:</strong> as aplicações falam com um gateway e com interfaces internas, nunca direto com a API de um provedor de modelo.</li>
+<li><strong>Segurança por padrão:</strong> o caminho mais fácil (o template) já vem com identidade, segredos, logs e limites configurados.</li>
+<li><strong>Tudo como código:</strong> infraestrutura, políticas, prompts e avaliações vivem em repositórios versionados e passam por revisão.</li>
+<li><strong>Custo visível:</strong> cada chamada de modelo carrega o time, a solução e o ambiente de origem.</li>
+<li><strong>Publicação com evidência:</strong> nada vai para produção sem avaliação registrada e aprovação das áreas responsáveis.</li>
+<li><strong>Time autônomo:</strong> a equipe interna precisa conseguir operar e evoluir a plataforma sem a consultoria.</li>
+</ol>
+<h3>Roteiro em fases</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Período sugerido</th>
+<th>Entregas</th>
+<th>Critério de saída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Descoberta</td>
+<td>Semanas 1 a 3</td>
+<td>Inventário de casos de uso, fontes de dados, sistemas de identidade e restrições de LGPD; política de uso de IA lida com o jurídico</td>
+<td>Lista priorizada de 3 casos de uso e riscos conhecidos</td>
+</tr>
+<tr>
+<td>1. Arquitetura de referência</td>
+<td>Semanas 3 a 6</td>
+<td>Documento de arquitetura, registros de decisão (ADRs), escolha do gateway e do vector store</td>
+<td>Arquitetura aprovada por TI, segurança e negócio</td>
+</tr>
+<tr>
+<td>2. Ambientes e primeiro template</td>
+<td>Semanas 6 a 12</td>
+<td>Contas dev, homologação e produção com Terraform ou CDK, pipeline de CI/CD, gateway em funcionamento, template de agente com RAG</td>
+<td>Um agente de exemplo roda em dev e homologação criado só a partir do template</td>
+</tr>
+<tr>
+<td>3. Aprovação e primeiro agente</td>
+<td>Semanas 12 a 18</td>
+<td>Fluxo de aprovação, avaliação automatizada, guardrails, painel de custos, Assistente de Manutenção em produção para uma unidade-piloto</td>
+<td>Agente publicado pelo fluxo, com relatório de avaliação e aceite do dono do negócio</td>
+</tr>
+<tr>
+<td>4. Escala e transferência</td>
+<td>Semanas 18 a 26</td>
+<td>Catálogo de agentes, integração SAP ampliada, trilhas de capacitação, rotação do time interno nas tarefas</td>
+<td>Time interno publica o segundo agente sem ajuda externa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os períodos são uma referência para um time de 4 a 6 pessoas e mudam com o tamanho da empresa e com o estado da migração para o S/4HANA.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-2">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="rot">Parte 2</div>
+    <h2>Arquitetura de referência</h2>
+<p>A arquitetura separa quem usa (canais), quem decide (agentes e orquestração), quem executa (ferramentas e dados) e quem fornece inteligência (modelos), com um gateway de modelos e um gateway de ferramentas no meio. É essa separação que permite trocar um fornecedor mexendo em um ponto só.</p>
+<svg class="harness" viewBox="0 0 760 488" role="img" aria-labelledby="arqTit">
+      <title id="arqTit">Arquitetura de referência: canais, borda e identidade, agentes, gateway de modelos e gateway de ferramentas, provedores de modelos e ferramentas de dados, com uma plataforma transversal de segurança, observabilidade, custos e aprovação</title>
+      <defs><marker id="arqSeta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker></defs>
+      <text class="titulo-h" x="24" y="30">Agentes só falam com dois gateways, e é aí que se troca fornecedor</text>
+      <path class="seta" d="M288 112V136" marker-end="url(#arqSeta)"/><path class="seta" d="M288 192V216" marker-end="url(#arqSeta)"/><path class="seta" d="M150 272V296" marker-end="url(#arqSeta)"/><path class="seta" d="M426 272V296" marker-end="url(#arqSeta)"/><path class="seta" d="M150 352V376" marker-end="url(#arqSeta)"/><path class="seta" d="M426 352V376" marker-end="url(#arqSeta)"/><line class="lig" x1="552" y1="84" x2="576" y2="84"/><line class="lig" x1="552" y1="164" x2="576" y2="164"/><line class="lig" x1="552" y1="244" x2="576" y2="244"/><line class="lig" x1="552" y1="324" x2="576" y2="324"/><line class="lig" x1="552" y1="420" x2="576" y2="420"/><rect class="caixa-h" x="24" y="56" width="528" height="56" rx="10"/><text class="nome meio" x="288.0" y="80">Canais</text><text class="desc meio" x="288.0" y="98">Teams · portal · app de campo · Copilot Studio</text><rect class="caixa-h" x="24" y="136" width="528" height="56" rx="10"/><text class="nome meio" x="288.0" y="160">Borda e identidade</text><text class="desc meio" x="288.0" y="178">API Gateway com autorizador JWT do Entra ID</text><rect class="destaque" x="24" y="216" width="528" height="56" rx="10"/><text class="nome meio" x="288.0" y="240">Agentes e orquestração</text><text class="desc meio" x="288.0" y="258">Python (LangGraph ou Strands) em ECS ou AgentCore Runtime</text><rect class="caixa-h" x="24" y="296" width="252" height="56" rx="10"/><text class="nome meio" x="150.0" y="320">Gateway de modelos</text><text class="desc meio" x="150.0" y="338">nomes lógicos, cotas e fallback</text><rect class="caixa-h" x="300" y="296" width="252" height="56" rx="10"/><text class="nome meio" x="426.0" y="320">Gateway de ferramentas</text><text class="desc meio" x="426.0" y="338">MCP com o token do usuário</text><rect class="caixa-h" x="24" y="376" width="252" height="88" rx="10"/><text class="nome meio" x="150.0" y="400">Provedores de modelos</text><text class="desc meio" x="150.0" y="418">Amazon Bedrock</text><text class="desc meio" x="150.0" y="434">Azure OpenAI (Foundry)</text><text class="desc meio" x="150.0" y="450">Modelos abertos em EKS</text><rect class="caixa-h" x="300" y="376" width="252" height="88" rx="10"/><text class="nome meio" x="426.0" y="400">Ferramentas e dados</text><text class="desc meio" x="426.0" y="418">Busca RAG (OpenSearch)</text><text class="desc meio" x="426.0" y="434">mcp-manutencao-sap → SAP</text><text class="desc meio" x="426.0" y="450">Consultas ao data lake</text><rect class="transv" x="576" y="56" width="160" height="408" rx="10"/><text class="nome meio" x="656" y="80">Plataforma</text><text class="nome meio" x="656" y="98">transversal</text><text class="desc meio" x="656" y="116">para todas as camadas</text><text class="item" x="592" y="148">Entra ID</text><text class="item" x="592" y="172">Segredos e KMS</text><text class="item" x="592" y="196">Guardrails</text><text class="item" x="592" y="220">OpenTelemetry</text><text class="item" x="592" y="244">Langfuse e painéis</text><text class="item" x="592" y="268">Trilha de auditoria</text><text class="item" x="592" y="292">Cotas e custos</text><text class="item" x="592" y="316">Catálogo de agentes</text><text class="item" x="592" y="340">Fluxo de aprovação</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. A Agro Vale é uma empresa fictícia usada como exemplo ao longo do guia.</p>
+<p>Todo pedido desce dos canais até o agente, e o agente só alcança modelos e sistemas pelos dois gateways; trocar o Bedrock pelo Azure OpenAI, ou o ECC pelo S/4HANA, muda uma caixa da última linha e nada acima dela.</p>
+<h3>Camadas</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>O que faz</th>
+<th>Exemplos na Agro Vale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canais</td>
+<td>Onde o usuário conversa com o agente</td>
+<td>Microsoft Teams, portal interno, app de campo, Copilot Studio</td>
+</tr>
+<tr>
+<td>Borda e identidade</td>
+<td>Autentica o usuário, aplica limites de taxa, encaminha a requisição</td>
+<td>Amazon API Gateway com autorizador JWT do Entra ID</td>
+</tr>
+<tr>
+<td>Agentes e orquestração</td>
+<td>Ciclo de raciocínio, memória de curto prazo, fluxos de várias etapas, aprovação humana</td>
+<td>Agente em Python (LangGraph ou Strands Agents) em ECS Fargate ou Bedrock AgentCore Runtime</td>
+</tr>
+<tr>
+<td>Gateway de modelos (LLM gateway)</td>
+<td>API única para todos os modelos, roteamento, fallback, cotas, cache, registro de custo</td>
+<td>LiteLLM Proxy próprio, ou camada interna sobre Bedrock e Azure OpenAI</td>
+</tr>
+<tr>
+<td>Gateway de ferramentas</td>
+<td>Expõe APIs internas como ferramentas (MCP), com autorização por usuário</td>
+<td>Bedrock AgentCore Gateway ou servidores MCP próprios atrás do API Gateway</td>
+</tr>
+<tr>
+<td>Conhecimento (RAG)</td>
+<td>Ingestão, divisão em trechos, embeddings, busca híbrida, filtro por permissão</td>
+<td>OpenSearch Serverless ou PostgreSQL com pgvector; manuais em S3</td>
+</tr>
+<tr>
+<td>Dados e sistemas</td>
+<td>Fontes autorizadas</td>
+<td>SAP S/4HANA via OData, data lake, SharePoint</td>
+</tr>
+<tr>
+<td>Plataforma transversal</td>
+<td>Segredos, logs, rastreamento, avaliação, guardrails, catálogo</td>
+<td>Secrets Manager, OpenTelemetry, Langfuse, Bedrock Guardrails</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Gateway de modelos e troca de fornecedor</h3>
+<p>O gateway é a peça central da independência. As aplicações chamam um endpoint interno com um nome lógico de modelo (por exemplo <code>chat-padrao</code>, <code>chat-raciocinio</code>, <code>embeddings-pt</code>), e o gateway traduz para o modelo e o provedor configurados naquele ambiente.</p>
+<ul>
+<li><strong>Interface estável:</strong> adote um formato de requisição comum (o formato de Chat Completions compatível com OpenAI é o mais aceito por bibliotecas) e encapsule diferenças de tool calling e de streaming no gateway.</li>
+<li><strong>Roteamento e fallback:</strong> se o provedor principal falhar ou estourar cota, o gateway tenta o secundário, registrando a troca.</li>
+<li><strong>Política por nome lógico:</strong> a lista de modelos permitidos para dados confidenciais é diferente da lista para dados públicos; o gateway recusa a combinação errada.</li>
+<li><strong>Contabilidade:</strong> cada chamada recebe cabeçalhos ou metadados com time, solução, ambiente e usuário, e o gateway grava tokens e custo estimado.</li>
+<li><strong>Opções:</strong> LiteLLM Proxy (código aberto, hospedado na conta da empresa) cobre a maior parte disso; serviços gerenciados como o Bedrock reduzem operação, mas prendem o gateway a uma nuvem. Uma decisão comum é gateway próprio e leve na frente de Bedrock e Azure OpenAI. Como o gateway guarda chaves de todos os provedores, trate-o como sistema crítico: em março de 2026 uma versão publicada do pacote LiteLLM no PyPI (1.82.8) trazia código que roubava credenciais. Fixe versões e hashes, use um espelho interno de pacotes e imagens assinadas.</li>
+</ul>
+<h3>Modelos</h3>
+<p>Mantenha um <strong>catálogo de modelos aprovados</strong> com finalidade, região de processamento, classificação de dados permitida, custo por milhão de tokens e resultado nas avaliações internas. Na AWS, o Amazon Bedrock dá acesso a modelos de vários fornecedores com IAM e VPC endpoints; na Microsoft, o Azure OpenAI hoje faz parte do Microsoft Foundry. Modelos abertos podem rodar em EKS com GPU quando o volume ou a sensibilidade justificar. A região de processamento importa para a LGPD, porque uso fora do Brasil é transferência internacional de dados.</p>
+<h3>RAG (geração aumentada por recuperação)</h3>
+<ol>
+<li><strong>Ingestão:</strong> um pipeline por fonte lê documentos (manuais em PDF, procedimentos no SharePoint), extrai texto, divide em trechos de 300 a 800 tokens e guarda metadados: unidade, equipamento, classificação e grupos com acesso.</li>
+<li><strong>Indexação:</strong> gera embeddings pelo gateway (nome lógico <code>embeddings-pt</code>) e grava no vector store junto com o texto para busca híbrida (vetorial mais palavra-chave).</li>
+<li><strong>Recuperação:</strong> a consulta filtra pelos grupos do usuário antes da busca, nunca depois; o filtro vem do token do Entra ID, não do que o modelo pede.</li>
+<li><strong>Resposta:</strong> o agente cita a fonte de cada trecho usado, e a avaliação mede se a resposta se apoia nos trechos.</li>
+</ol>
+<p>Para trocar o vector store sem reescrever agentes, exponha a busca como uma ferramenta interna (<code>buscar_documentos</code>) e não como chamada direta ao banco.</p>
+<h3>Tool calling e MCP</h3>
+<p>O modelo não executa nada: ele propõe uma chamada de ferramenta com argumentos estruturados, e o código do agente valida e executa. O <strong>Model Context Protocol (MCP)</strong> padroniza como as ferramentas são descritas e chamadas, de modo que a mesma ferramenta serve a um agente em Python, ao Copilot Studio ou a outro cliente compatível. A versão da especificação de 28/07/2026 tornou o protocolo sem estado, acrescentou cabeçalhos que deixam gateways rotearem sem ler o corpo da mensagem e endureceu a autorização OAuth.</p>
+<p>Regras práticas para a plataforma:</p>
+<ul>
+<li>Cada sistema de negócio ganha um servidor MCP próprio, mantido pelo time dono do sistema (ex.: <code>mcp-manutencao-sap</code>).</li>
+<li>Ferramentas de leitura e de escrita ficam separadas; escrita exige confirmação humana ou um fluxo aprovado.</li>
+<li>O servidor MCP age com o token do usuário (delegação), nunca com uma credencial de serviço com acesso amplo.</li>
+<li>Todo servidor MCP é registrado no catálogo e só é alcançável pelo gateway de ferramentas.</li>
+</ul>
+<h3>Orquestração</h3>
+<p>Use o padrão mais simples que resolve. Um agente único com 5 a 10 ferramentas atende a maioria dos casos. Um <strong>fluxo determinístico</strong> (passos fixos com o modelo em pontos específicos) é melhor quando o processo é conhecido, como triagem de chamados. <strong>Vários agentes</strong> com um coordenador só se justificam quando as tarefas têm ferramentas, permissões ou modelos diferentes. Em todos os casos, o estado do fluxo fica persistido (DynamoDB ou PostgreSQL) para permitir retomada e auditoria, e passos de risco param para aprovação humana.</p>
+<h3>Registros de decisão</h3>
+<p>Cada escolha relevante vira um ADR curto: contexto, opções, decisão, consequências e como reverter. Exemplos de ADRs iniciais: gateway de modelos próprio ou gerenciado; vector store; framework de agentes; servidor MCP por sistema; região de processamento por classe de dado.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-3">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="rot">Parte 3</div>
+    <h2>Ambientes, infraestrutura como código e CI/CD</h2>
+<p>Cada ambiente fica em uma conta AWS separada, criada e configurada só por código, e só o pipeline publica em homologação e produção. Essa separação impede que um teste em desenvolvimento leia dados reais ou gaste a cota de produção.</p>
+<h3>Organização das contas</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Conta (AWS Organizations)</th>
+<th>Para que serve</th>
+<th>Dados</th>
+<th>Quem acessa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plataforma-compartilhada</code></td>
+<td>Pipelines, registro de imagens (ECR), módulos Terraform, catálogo</td>
+<td>Nenhum dado de negócio</td>
+<td>Time da plataforma</td>
+</tr>
+<tr>
+<td><code>ia-dev</code></td>
+<td>Experimentos e desenvolvimento de agentes</td>
+<td>Sintéticos ou anonimizados</td>
+<td>Desenvolvedores, via SSO</td>
+</tr>
+<tr>
+<td><code>ia-hml</code></td>
+<td>Testes integrados e avaliação antes da publicação</td>
+<td>Cópia mascarada ou amostra autorizada; SAP de qualidade</td>
+<td>Pipeline; pessoas só com leitura</td>
+</tr>
+<tr>
+<td><code>ia-prd</code></td>
+<td>Agentes publicados</td>
+<td>Reais, conforme a classificação aprovada</td>
+<td>Pipeline; acesso humano por quebra-vidro registrado</td>
+</tr>
+<tr>
+<td><code>seguranca-logs</code></td>
+<td>Logs centralizados, CloudTrail, trilhas de auditoria</td>
+<td>Logs</td>
+<td>Segurança da informação</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use IAM Identity Center ligado ao Entra ID para acesso humano, Service Control Policies para proibir ações fora das regiões aprovadas e um VPC por ambiente, com acesso ao Bedrock e aos demais serviços por VPC endpoints.</p>
+<h3>Infraestrutura como código</h3>
+<ul>
+<li><strong>Ferramenta:</strong> Terraform (ou OpenTofu) é a escolha mais neutra quando há AWS e Azure ao mesmo tempo; o AWS CDK em Python é produtivo se a empresa ficar só na AWS. Escolha uma e registre em ADR.</li>
+<li><strong>Módulos:</strong> <code>rede-base</code>, <code>gateway-modelos</code>, <code>vector-store</code>, <code>agente-servico</code> (ECS ou AgentCore), <code>servidor-mcp</code>, <code>observabilidade</code>. Cada módulo tem versão semântica e exemplos.</li>
+<li><strong>Estado:</strong> estado remoto por conta (S3 com bloqueio), nunca compartilhado entre ambientes.</li>
+<li><strong>Variáveis por ambiente:</strong> só o que muda entre ambientes (tamanho, modelos permitidos, limites) vai para arquivos <code>dev.tfvars</code>, <code>hml.tfvars</code>, <code>prd.tfvars</code>.</li>
+<li><strong>Política como código:</strong> Checkov ou OPA verificam no pipeline regras como “nenhum bucket público” e “todo recurso com as tags <code>time</code>, <code>solucao</code> e <code>ambiente</code>”.</li>
+</ul>
+<h3>Pipeline de CI/CD</h3>
+<ol>
+<li><strong>A cada pull request:</strong> testes unitários, análise estática, varredura de dependências e de segredos, <code>terraform plan</code> comentado no PR e uma avaliação rápida do agente com 20 a 50 casos.</li>
+<li><strong>Na mesclagem para a branch principal:</strong> imagem construída e assinada, implantação automática em dev.</li>
+<li><strong>Promoção para homologação:</strong> implantação da mesma imagem, avaliação completa e testes de integração com SAP de qualidade.</li>
+<li><strong>Promoção para produção:</strong> só com o pedido de publicação aprovado (seção de aprovação), implantação gradual (canário de 10%) e reversão automática se erros ou custo por requisição saírem do limite.</li>
+</ol>
+<p>Use GitHub Actions ou GitLab CI com federação OIDC para a AWS: o pipeline assume um papel IAM por ambiente e não guarda chaves de acesso.</p>
+<h3>Separação de dados e credenciais</h3>
+<ul>
+<li>Segredos (chaves de provedores, credenciais técnicas do SAP) ficam no AWS Secrets Manager de cada conta, com rotação, e são lidos em tempo de execução pelo papel IAM do serviço.</li>
+<li>Nenhuma credencial de produção existe em dev ou homologação, e nenhum agente de dev alcança a rede de produção.</li>
+<li>Chaves de criptografia (KMS) separadas por ambiente e por classe de dado.</li>
+<li>Os índices de RAG são reconstruídos em cada ambiente a partir das fontes daquele ambiente, nunca copiados de produção.</li>
+<li>Prompts e configurações de agentes são versionados no repositório, mas valores sensíveis entram só por referência ao cofre.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-4">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="rot">Parte 4</div>
+    <h2>Templates e aceleradores reutilizáveis</h2>
+<p>O template é o produto da plataforma: um time cria um agente novo com um comando e recebe, prontos, o esqueleto do código, a infraestrutura, o pipeline, a observabilidade e o conjunto inicial de avaliações. Se o caminho padrão for mais fácil que o caminho por fora, os times seguem o padrão sem precisar de fiscalização.</p>
+<h3>Catálogo inicial de templates</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Quando usar</th>
+<th>O que já vem pronto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agente conversacional com RAG</td>
+<td>Perguntas sobre documentos internos</td>
+<td>Ingestão, índice, ferramenta <code>buscar_documentos</code>, citação de fontes, avaliação de fidelidade</td>
+</tr>
+<tr>
+<td>Agente com ferramentas de negócio</td>
+<td>Consultar ou agir em sistemas (SAP, CRM)</td>
+<td>Cliente MCP, delegação do token do usuário, confirmação antes de escrita</td>
+</tr>
+<tr>
+<td>Fluxo de documentos</td>
+<td>Extrair dados de notas fiscais, laudos, contratos</td>
+<td>Fila (SQS), processamento em lote, validação por esquema, revisão humana por amostragem</td>
+</tr>
+<tr>
+<td>Servidor MCP</td>
+<td>Expor uma API interna como ferramenta</td>
+<td>Esqueleto em Python (SDK oficial do MCP), autorização OAuth, testes de contrato, registro no catálogo</td>
+</tr>
+<tr>
+<td>Avaliação</td>
+<td>Medir qualidade de qualquer agente</td>
+<td>Conjunto de casos, métricas, execução no CI, relatório para o pedido de publicação</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Estrutura de um repositório gerado</h3>
+<pre><code class="language-text">assistente-manutencao/
+  agente/            # código Python: ferramentas, prompts, fluxo
+  prompts/           # prompts versionados, um arquivo por função
+  avaliacoes/        # casos de teste (JSONL) e limiares de aprovação
+  infra/             # chamada aos módulos Terraform da plataforma
+  .github/workflows/ # pipeline padrão (não editar; atualizado pela plataforma)
+  agente.yaml        # ficha do agente: dono, dados, modelos, ferramentas, riscos
+  README.md
+</code></pre>
+<p>A ficha <code>agente.yaml</code> é a mesma informação que o fluxo de aprovação pede, o catálogo exibe e o gateway usa para aplicar cotas. Um exemplo resumido:</p>
+<pre><code class="language-yaml">nome: assistente-manutencao
+dono: gerencia-manutencao-industrial
+time_tecnico: squad-operacoes
+classificacao_dados: interno-confidencial
+dados_pessoais: sim   # nome e matrícula de técnicos
+modelos: [chat-padrao, embeddings-pt]
+ferramentas: [buscar_documentos, consultar_ordem_manutencao]
+escrita_em_sistemas: nao
+cota_mensal_usd: 400
+unidades_piloto: [unidade-rio-verde]
+</code></pre>
+<h3>Aceleradores além dos templates</h3>
+<ul>
+<li><strong>Biblioteca Python interna</strong> (<code>plataforma-ia</code>): cliente do gateway, registro de telemetria, leitura de segredos, utilitários de mascaramento de dados pessoais. Os templates dependem dela, e a versão é atualizada por pull requests automáticos.</li>
+<li><strong>Portal do desenvolvedor:</strong> Backstage ou equivalente, com o comando “criar agente”, o catálogo de agentes e servidores MCP e a documentação.</li>
+<li><strong>Biblioteca de prompts e ferramentas:</strong> prompts de sistema revisados (tom, recusa, citação) e ferramentas comuns (consultar cadastro de colaborador, abrir chamado).</li>
+<li><strong>Ambiente de experimentação:</strong> notebooks em dev com acesso ao gateway e a dados sintéticos, para provas de conceito sem atalhos de segurança.</li>
+</ul>
+<h3>Como manter os templates vivos</h3>
+<p>Trate cada template como produto: tem dono, versão, notas de mudança e métricas (quantos agentes usam, quanto tempo leva do zero ao primeiro deploy). A meta da fase 2 é um time sair do zero para um agente rodando em dev no mesmo dia.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-5">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="rot">Parte 5</div>
+    <h2>Integrações: identidade, dados, APIs e SAP</h2>
+<p>O agente sempre age em nome de uma pessoa identificada, com as permissões dela, e só alcança dados e APIs registrados no catálogo. Isso vale para documentos, para o data lake e para o SAP, antes e depois da migração para o S/4HANA.</p>
+<h3>Identidade corporativa com Microsoft Entra ID</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Para que serve na plataforma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OIDC</td>
+<td>Login do usuário no portal e nos canais; o ID token diz quem é a pessoa</td>
+</tr>
+<tr>
+<td>OAuth 2.0 (código de autorização com PKCE)</td>
+<td>Obter o access token que o canal envia ao API Gateway</td>
+</tr>
+<tr>
+<td>OAuth 2.0 on-behalf-of</td>
+<td>O agente troca o token do usuário por outro token, com escopo menor, para chamar um servidor MCP ou uma API em nome da pessoa</td>
+</tr>
+<tr>
+<td>OAuth 2.0 client credentials</td>
+<td>Processos sem usuário (ingestão noturna), com permissões mínimas e revisão periódica</td>
+</tr>
+<tr>
+<td>SAML 2.0</td>
+<td>Federação com sistemas mais antigos e com o IAM Identity Center da AWS para acesso humano aos consoles</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pontos de desenho:</p>
+<ul>
+<li><strong>Registro de aplicações:</strong> um registro no Entra ID por agente, com <em>app roles</em> (ex.: <code>Manutencao.Leitor</code>) atribuídas a grupos. O gateway e os servidores MCP checam a role no token.</li>
+<li><strong>Grupos para RAG:</strong> os grupos do usuário (ou um identificador que permita consultá-los) filtram os documentos que o agente pode recuperar.</li>
+<li><strong>Sem segredo de cliente quando possível:</strong> use credenciais federadas e identidades gerenciadas; para a AWS, o pipeline e os serviços usam papéis IAM, não chaves.</li>
+<li><strong>AWS:</strong> o Bedrock AgentCore Identity gerencia identidades de agentes e a troca de tokens de entrada e saída, o que evita escrever essa lógica do zero; o API Gateway valida o JWT do Entra ID com um autorizador.</li>
+<li><strong>Copilot Studio:</strong> consegue chamar um servidor MCP próprio como ferramenta, autenticando com OAuth 2.0 e Entra ID. Assim o mesmo servidor MCP atende os agentes em Python e os agentes de baixo código.</li>
+</ul>
+<h3>Fontes de dados e APIs autorizadas</h3>
+<p>Crie um <strong>catálogo de fontes</strong> com dono, classificação, base legal na LGPD, frequência de atualização e forma de acesso. Na Agro Vale, as primeiras fontes são:</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Fonte</th>
+<th>Classificação</th>
+<th>Acesso pelo agente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manuais de equipamentos (PDF em S3)</td>
+<td>Interno</td>
+<td>RAG, sem dados pessoais</td>
+</tr>
+<tr>
+<td>Procedimentos operacionais (SharePoint)</td>
+<td>Interno</td>
+<td>RAG, filtro por grupo do Entra ID</td>
+</tr>
+<tr>
+<td>Ordens de manutenção (SAP PM)</td>
+<td>Confidencial</td>
+<td>Servidor MCP <code>mcp-manutencao-sap</code>, só leitura</td>
+</tr>
+<tr>
+<td>Indicadores de produção (data lake)</td>
+<td>Confidencial</td>
+<td>Ferramenta SQL com consultas pré-aprovadas, nunca SQL livre</td>
+</tr>
+<tr>
+<td>Cadastro de colaboradores</td>
+<td>Pessoal</td>
+<td>Fora do escopo inicial</td>
+</tr>
+</tbody>
+</table></div>
+<p>Toda API nova passa pelo API Gateway (ou por um gateway de ferramentas), com autenticação, limite de taxa e log, e ganha uma ferramenta descrita com esquema JSON de entrada e saída.</p>
+<h3>SAP: do ECC ao S/4HANA</h3>
+<p>A migração é o motivo mais forte para não ligar agentes direto ao ERP. Os agentes chamam ferramentas de negócio estáveis (<code>consultar_ordem_manutencao</code>), e só a implementação do servidor MCP muda quando a unidade migra.</p>
+<ul>
+<li><strong>Use APIs publicadas.</strong> A política de APIs da SAP, publicada em 27/04/2026, aceita APIs listadas no SAP Business Accelerator Hub e na documentação oficial, dentro dos limites declarados. Extração em larga escala e integração com agentes autônomos só por arquiteturas endossadas pela SAP, que incluem MCP e A2A; plataformas de IA de terceiros são permitidas por esses protocolos.</li>
+<li><strong>No S/4HANA:</strong> prefira as APIs OData e de eventos do Business Accelerator Hub (por exemplo, as de ordens de manutenção) e mantenha o núcleo limpo (<em>clean core</em>), sem código customizado para servir o agente.</li>
+<li><strong>No ECC, durante a transição:</strong> exponha só o necessário por serviços OData do Gateway da SAP ou pela SAP Integration Suite, e marque essas ferramentas no catálogo como temporárias.</li>
+<li><strong>Rede e identidade:</strong> o SAP Cloud Connector ou conectividade privada liga a nuvem ao ERP; use propagação de identidade (<em>principal propagation</em>) para que o SAP veja o usuário real e aplique as autorizações dele.</li>
+<li><strong>Ofertas SAP:</strong> a SAP BTP traz Joule Studio, o generative AI hub e suporte a MCP e A2A. Vale avaliar se parte dos agentes de ERP deve nascer lá, desde que publicada no mesmo catálogo e sob o mesmo fluxo de aprovação.</li>
+<li><strong>RISE with SAP:</strong> se a migração for por RISE, confirme com a SAP e o parceiro quais APIs, conectividade e limites o contrato inclui antes de desenhar as integrações.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-6">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="rot">Parte 6</div>
+    <h2>Custos, limites, auditoria, acesso e observabilidade</h2>
+<p>Toda chamada de modelo ou de ferramenta gera um registro que responde a quatro perguntas: quem pediu, para qual solução, quanto custou e o que aconteceu. Com isso a plataforma cobra cada time pelo que usa, corta excessos antes da fatura e reconstrói qualquer resposta em uma auditoria.</p>
+<h3>Gestão de custos por time e solução</h3>
+<ul>
+<li><strong>Etiquetas obrigatórias:</strong> <code>time</code>, <code>solucao</code>, <code>ambiente</code> e <code>centro_de_custo</code> em todo recurso de nuvem (verificado no pipeline) e em toda chamada ao gateway.</li>
+<li><strong>Atribuição na AWS:</strong> o Bedrock permite atribuir custo por perfis de inferência de aplicação com etiquetas, por <em>projects</em> (lançados em abril de 2026, com suporte às APIs compatíveis com OpenAI) e por papel IAM de quem chamou. Combine com o Cost Explorer e o relatório CUR 2.0.</li>
+<li><strong>Atribuição no gateway:</strong> como nem todo custo passa pela fatura da AWS (Azure OpenAI, outros provedores), o gateway grava tokens de entrada, de saída e de cache por chamada, multiplica pela tabela de preços vigente e publica no painel interno.</li>
+<li><strong>Showback antes de chargeback:</strong> nos primeiros meses, mostre o custo a cada time sem cobrar; cobre quando os números estiverem estáveis e aceitos pela controladoria.</li>
+</ul>
+<h3>Limites de consumo</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Limite</th>
+<th>O que acontece ao atingir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuário</td>
+<td>Requisições por minuto e tokens por dia</td>
+<td>Mensagem amigável e espera</td>
+</tr>
+<tr>
+<td>Solução</td>
+<td>Orçamento mensal da ficha <code>agente.yaml</code></td>
+<td>Alerta em 80%; em 100%, troca para modelo mais barato ou bloqueio, conforme a ficha</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Soma das soluções</td>
+<td>Alerta ao gestor e à plataforma</td>
+</tr>
+<tr>
+<td>Ambiente dev</td>
+<td>Teto baixo por desenvolvedor</td>
+<td>Bloqueio até o dia seguinte</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os limites ficam no gateway, porque é o único ponto que vê todas as chamadas a tempo de agir. Gateways como o LiteLLM Proxy já trazem orçamento por time, com renovação periódica, e chaves associadas a cada time; os AWS Budgets servem como segunda linha de alerta. Reduza custo também na origem: cache de prompt, modelo menor para tarefas simples, resumo do histórico e limite de passos por execução do agente.</p>
+<h3>Logs e trilhas de auditoria</h3>
+<ul>
+<li><strong>Logs de aplicação:</strong> estruturados em JSON, com o identificador do rastreamento, sem dados pessoais em texto aberto.</li>
+<li><strong>Trilha de auditoria:</strong> registro imutável (S3 com Object Lock na conta <code>seguranca-logs</code>) de cada execução: usuário, agente e versão, prompt de sistema usado, ferramentas chamadas com argumentos, documentos recuperados, resposta, guardrails acionados.</li>
+<li><strong>Infraestrutura:</strong> CloudTrail em todas as contas e invocações do Bedrock registradas.</li>
+<li><strong>Retenção:</strong> defina com o jurídico e o encarregado de dados (DPO); conteúdo de conversas com dados pessoais deve ter prazo curto e mascaramento, enquanto metadados de auditoria podem durar mais.</li>
+</ul>
+<h3>Controle de acesso</h3>
+<ul>
+<li>Quem usa o agente: app roles e grupos do Entra ID.</li>
+<li>O que o agente pode fazer: lista fechada de ferramentas na ficha, aplicada pelo gateway de ferramentas.</li>
+<li>O que cada ferramenta pode ler: permissão do próprio usuário (delegação), nunca a soma de permissões de uma conta técnica.</li>
+<li>Quem administra: papéis separados para quem desenvolve, quem aprova e quem opera, revisados a cada trimestre.</li>
+</ul>
+<h3>Observabilidade</h3>
+<p>Instrumente com <strong>OpenTelemetry</strong>, que tem convenções semânticas para IA generativa (atributos <code>gen_ai.*</code> para modelo, tokens e operação, e spans para agentes e ferramentas). O rastreamento é neutro: os mesmos dados podem ir para mais de um destino.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Melhor uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Langfuse</td>
+<td>Rastreio de cada conversa, custo por chamada, gestão de prompts e avaliações; código aberto, pode ser hospedado na conta da empresa</td>
+</tr>
+<tr>
+<td>Datadog</td>
+<td>Visão única de aplicação, infraestrutura e LLM quando a empresa já usa Datadog</td>
+</tr>
+<tr>
+<td>Grafana (com Prometheus, Loki, Tempo)</td>
+<td>Painéis e alertas de baixo custo, sob controle do time</td>
+</tr>
+<tr>
+<td>CloudWatch e AgentCore Observability</td>
+<td>Alternativa gerenciada dentro da AWS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Painéis mínimos por agente: requisições, latência p50 e p95, taxa de erro, custo por dia e por requisição, passos por execução, guardrails acionados e nota das avaliações online. Alertas: erro acima de 2%, custo diário acima de 150% da média e queda da nota de fidelidade.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-7">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="rot">Parte 7</div>
+    <h2>Aprovação, publicação, LGPD, guardrails e avaliação</h2>
+<p>Um agente só chega à produção por um único caminho: pedido de publicação com a ficha preenchida, avaliação automatizada aprovada, revisão das áreas de risco e implantação pelo pipeline. O mesmo caminho vale para mudanças relevantes depois da publicação, como trocar o modelo, acrescentar uma ferramenta de escrita ou incluir uma nova fonte de dados.</p>
+<h3>Classificação de risco</h3>
+<p>A intensidade da revisão depende do risco, para não travar agentes simples.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Exemplo</th>
+<th>Revisões exigidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baixo</td>
+<td>Busca em manuais sem dados pessoais</td>
+<td>Dono do negócio e plataforma</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>Consulta ao SAP com dados pessoais de colaboradores</td>
+<td>+ Segurança da informação e encarregado de dados (DPO)</td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>Agente que grava no SAP, decide sobre pessoas ou atende público externo</td>
+<td>+ Jurídico e comitê de IA; piloto limitado e revisão humana das ações</td>
+</tr>
+</tbody>
+</table></div>
+<p>A classificação parte da política de uso de IA da empresa. Se ela ainda não existir, a plataforma ajuda a escrevê-la na fase 0, com usos permitidos, proibidos e que exigem aprovação.</p>
+<h3>Fluxo de aprovação</h3>
+<svg class="harness" viewBox="0 0 760 340" role="img" aria-labelledby="aprTit">
+      <title id="aprTit">Fluxo de aprovação: pedido, checagens automáticas, revisões por nível de risco e decisão; aprovado vai para publicação com canário e entra no catálogo; reprovado volta ao time</title>
+      <defs><marker id="aprSeta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker></defs>
+      <text class="titulo-h" x="24" y="30">Só chega à produção o agente aprovado em todas as revisões</text>
+      <path class="seta" d="M180 140H204" marker-end="url(#aprSeta)"/><path class="seta" d="M360 140H384" marker-end="url(#aprSeta)"/><path class="seta" d="M540 140H580" marker-end="url(#aprSeta)"/><path class="seta" d="M644 180V244" marker-end="url(#aprSeta)"/><path class="seta" d="M566 280H540" marker-end="url(#aprSeta)"/><path class="seta" d="M644 100V76H102V104" marker-end="url(#aprSeta)"/><rect class="caixa-h" x="24.0" y="104.0" width="156" height="72" rx="10"/><text class="nome meio" x="102" y="130">Pedido</text><text class="desc meio" x="102" y="148">PR com a ficha</text><text class="desc meio" x="102" y="164">agente.yaml</text><rect class="caixa-h" x="204.0" y="104.0" width="156" height="72" rx="10"/><text class="nome meio" x="282" y="130">Checagens</text><text class="desc meio" x="282" y="148">avaliação, segurança,</text><text class="desc meio" x="282" y="164">modelos e orçamento</text><rect class="caixa-h" x="384.0" y="104.0" width="156" height="72" rx="10"/><text class="nome meio" x="462" y="130">Revisões</text><text class="desc meio" x="462" y="148">por nível de risco:</text><text class="desc meio" x="462" y="164">negócio, SI, DPO</text><rect class="destaque" x="566.0" y="244.0" width="156" height="72" rx="10"/><text class="nome meio" x="644" y="270">Publicação</text><text class="desc meio" x="644" y="288">canário de 10%</text><text class="desc meio" x="644" y="304">pelo pipeline</text><rect class="caixa-h" x="384.0" y="244.0" width="156" height="72" rx="10"/><text class="nome meio" x="462" y="270">Catálogo</text><text class="desc meio" x="462" y="288">versão e dono</text><text class="desc meio" x="462" y="304">revisão semestral</text>
+      <polygon class="caixa-h" points="580,140 644,100 708,140 644,180"/>
+      <text class="nome meio" x="644" y="145" style="font-weight:600">Aprovado?</text>
+      <text class="rotulo-h meio" x="373" y="68">não: o time corrige e reenvia</text>
+      <text class="rotulo-h" x="654" y="216">sim</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. A intensidade das revisões depende do nível de risco do agente.</p>
+<p>Qualquer reprovação, automática ou humana, devolve o pedido ao time; só o pipeline publica, e todo agente publicado entra no catálogo com data de revisão.</p>
+<ol>
+<li><strong>Pedido:</strong> o time abre um pull request que muda a ficha <code>agente.yaml</code> para <code>status: publicar</code>. O pipeline gera o relatório de avaliação e o anexa ao pedido.</li>
+<li><strong>Checagens automáticas:</strong> avaliação acima dos limiares, varredura de segurança sem achados críticos, guardrails configurados, modelos e ferramentas dentro do catálogo, orçamento definido.</li>
+<li><strong>Revisões humanas:</strong> conforme o nível de risco, cada área aprova no próprio pull request (regras de revisores obrigatórios) ou numa ferramenta de chamados ligada a ele.</li>
+<li><strong>Publicação:</strong> com as aprovações, o pipeline implanta em produção (canário primeiro) e registra o agente no catálogo com versão, dono e data.</li>
+<li><strong>Revisão periódica:</strong> a cada 6 meses, ou quando o modelo mudar, o dono confirma que o agente ainda é necessário e reexecuta a avaliação.</li>
+</ol>
+<h3>LGPD na prática</h3>
+<ul>
+<li><strong>Base legal e finalidade</strong> de cada fonte com dados pessoais registradas na ficha e no catálogo.</li>
+<li><strong>Minimização:</strong> a ferramenta devolve só os campos que o agente precisa; nome e matrícula, não CPF.</li>
+<li><strong>Relatório de impacto (RIPD)</strong> para agentes de risco médio e alto que tratam dados pessoais.</li>
+<li><strong>Transferência internacional:</strong> processar dados pessoais em modelo hospedado fora do Brasil é transferência internacional. Desde 23/08/2025 vale o prazo de adequação da Resolução CD/ANPD nº 19/2024, que exige cláusulas-padrão contratuais ou outro mecanismo aceito. Prefira regiões no Brasil quando disponíveis e confira os contratos com cada provedor.</li>
+<li><strong>Direitos dos titulares e incidentes:</strong> saiba localizar e apagar dados de uma pessoa nos logs e índices, e inclua agentes no plano de resposta a incidentes.</li>
+<li><strong>Regulação de IA:</strong> o PL 2338/2023 (marco legal da IA) foi aprovado no Senado, e a Câmara adiou a votação para fevereiro de 2027, segundo notícias de 21/12/2026. Acompanhe, porque ele pode criar obrigações por nível de risco.</li>
+</ul>
+<h3>Guardrails</h3>
+<p>Guardrails são controles fora do modelo que barram entradas e saídas indevidas.</p>
+<ul>
+<li><strong>Na entrada:</strong> detecção de injeção de prompt (inclusive em documentos recuperados e respostas de ferramentas), tópicos proibidos, mascaramento de dados pessoais.</li>
+<li><strong>Na saída:</strong> filtro de conteúdo, checagem de fundamentação nas fontes (para RAG), bloqueio de dados sensíveis.</li>
+<li><strong>Nas ações:</strong> lista fechada de ferramentas, validação de argumentos por esquema, confirmação humana antes de escrita e limite de passos.</li>
+</ul>
+<p>O Amazon Bedrock Guardrails oferece filtros de conteúdo, ataques de prompt, tópicos negados, filtros de dados sensíveis, checagem de fundamentação e checagens por raciocínio automatizado. Para manter a independência, chame os guardrails pelo gateway, como uma etapa que pode ser trocada por outra solução.</p>
+<h3>Avaliação de modelos e agentes</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que mede</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conjunto de referência</td>
+<td>Acerto nas perguntas reais do negócio</td>
+<td>100 a 300 casos escritos com os usuários, com resposta esperada e fontes</td>
+</tr>
+<tr>
+<td>Fidelidade (RAG)</td>
+<td>Se a resposta se apoia nos trechos recuperados</td>
+<td>Modelo avaliador com rubrica, calibrado contra notas humanas</td>
+</tr>
+<tr>
+<td>Uso de ferramentas</td>
+<td>Ferramenta certa, argumentos certos, sem chamadas desnecessárias</td>
+<td>Casos com trajetória esperada</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Resistência a injeção de prompt, vazamento e pedidos proibidos</td>
+<td>Conjunto adversarial mantido pela segurança</td>
+</tr>
+<tr>
+<td>Regressão</td>
+<td>Se a nova versão piorou algo</td>
+<td>Mesmo conjunto rodado a cada PR e a cada troca de modelo</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>Qualidade em produção</td>
+<td>Amostra de conversas avaliada por modelo e por pessoas, mais o retorno dos usuários</td>
+</tr>
+</tbody>
+</table></div>
+<p>A troca de fornecedor só é segura porque existe esse conjunto: antes de mudar <code>chat-padrao</code> de um modelo para outro, rode a avaliação completa nos dois e compare qualidade, latência e custo. Ferramentas úteis: Langfuse (datasets e avaliações), Ragas e DeepEval (métricas de RAG e agentes), Promptfoo (testes adversariais e regressão), AgentCore Evaluations e as avaliações do Microsoft Foundry.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-8">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="rot">Parte 8</div>
+    <h2>Documentação, capacitação e comunicação com gestores</h2>
+<p>O trabalho termina quando o time interno publica e opera agentes sozinho. Por isso a documentação, o treinamento e a passagem de responsabilidades começam na fase 1, e não no fim do projeto.</p>
+<h3>O que documentar</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Público</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visão da plataforma</td>
+<td>Gestores e áreas de negócio</td>
+<td>O que a plataforma oferece, como pedir um agente, custos e prazos</td>
+</tr>
+<tr>
+<td>Arquitetura e ADRs</td>
+<td>Arquitetos e segurança</td>
+<td>Desenho atual e por que cada escolha foi feita</td>
+</tr>
+<tr>
+<td>Guia do desenvolvedor</td>
+<td>Times que criam agentes</td>
+<td>Do template ao primeiro deploy, passo a passo</td>
+</tr>
+<tr>
+<td>Manual de operação</td>
+<td>Time da plataforma</td>
+<td>Painéis, alertas, procedimentos para incidentes e para troca de modelo</td>
+</tr>
+<tr>
+<td>Política e fluxo de aprovação</td>
+<td>Todos</td>
+<td>Níveis de risco, quem aprova e o que levar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mantenha tudo junto do código (Markdown no repositório, publicado no portal do desenvolvedor) para que a documentação mude no mesmo pull request que a plataforma.</p>
+<h3>Plano de capacitação</h3>
+<ol>
+<li><strong>Trilha de fundamentos (todos os desenvolvedores, 8 horas):</strong> como funcionam LLMs, prompts, RAG e tool calling; limites e riscos; política de uso de IA.</li>
+<li><strong>Trilha da plataforma (times que criam agentes, 16 horas):</strong> criar um agente pelo template, escrever avaliações, ler rastros no Langfuse, pedir publicação.</li>
+<li><strong>Trilha de operação (time da plataforma):</strong> Terraform dos módulos, gateway, resposta a incidentes, troca de fornecedor em homologação.</li>
+<li><strong>Pareamento:</strong> cada agente das fases 3 e 4 é construído por uma pessoa da consultoria e uma do time interno; no segundo agente os papéis se invertem.</li>
+<li><strong>Comunidade de prática:</strong> encontro quinzenal para mostrar agentes, problemas e novidades de modelos.</li>
+</ol>
+<h3>Explicar decisões a gestores</h3>
+<p>Gestores decidem com três informações: o que muda para o negócio, quanto custa e qual o risco. Um formato que funciona para cada decisão:</p>
+<ul>
+<li><strong>Decisão em uma frase:</strong> “Vamos usar um gateway de modelos próprio.”</li>
+<li><strong>Por que importa:</strong> “Permite trocar de fornecedor em dias e controlar o gasto por área.”</li>
+<li><strong>Opções consideradas e custo de cada uma</strong>, em reais por mês e em horas do time.</li>
+<li><strong>Risco e como é tratado:</strong> “Se o fornecedor principal subir preços, migramos o agente sem reescrevê-lo.”</li>
+<li><strong>O que precisamos do gestor:</strong> aprovação, orçamento ou uma pessoa da área para testar.</li>
+</ul>
+<p>Use analogias do próprio negócio: o gateway é como a central de compras, que negocia com vários fornecedores e controla quanto cada unidade gasta. Mostre um painel com custo por área e uso real dos agentes em vez de slides com promessas, e leve sempre a avaliação com exemplos de respostas certas e erradas.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-9">
+    <span class="marca" aria-hidden="true">09</span>
+    <div class="rot">Parte 9</div>
+    <h2>Mapa de requisitos, exercícios e plano de estudo</h2>
+<p>Cada requisito e diferencial abaixo tem o que estudar e um exercício que vira evidência num portfólio. Juntos, os exercícios montam uma versão pequena da plataforma da Agro Vale num repositório público, sem dados reais.</p>
+<h3>Requisitos</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>O que estudar</th>
+<th>Exercício prático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engenharia de software ou plataforma, com 2 anos de LLMs em produção</td>
+<td>Platform engineering, SLOs, versionamento de prompts, incidentes com LLM</td>
+<td>Escrever um relato de um sistema com LLM que você operou: métricas, falhas e correções</td>
+</tr>
+<tr>
+<td>Arquitetura de agentes: tool calling, RAG, MCP, orquestração</td>
+<td>Especificação MCP (versão 2026-07-28), padrões de agentes, LangGraph ou Strands</td>
+<td>Servidor MCP <code>consultar_ordem_manutencao</code> com dados falsos e um agente que o usa junto com RAG</td>
+</tr>
+<tr>
+<td>Domínio de Python</td>
+<td>Tipagem, asyncio, Pydantic, FastAPI, testes com pytest</td>
+<td>Biblioteca <code>plataforma-ia</code> com cliente do gateway, testes e publicação interna</td>
+</tr>
+<tr>
+<td>Cloud, preferencialmente AWS</td>
+<td>Bedrock, Lambda, ECS ou EKS, IAM, API Gateway, AgentCore</td>
+<td>Implantar o agente em ECS Fargate atrás do API Gateway, chamando o Bedrock por VPC endpoint</td>
+</tr>
+<tr>
+<td>Infraestrutura como código e CI/CD</td>
+<td>Terraform (módulos, estado remoto), CDK, GitHub Actions com OIDC</td>
+<td>Módulos Terraform para dev e hml e pipeline com plan no PR e avaliação automática</td>
+</tr>
+<tr>
+<td>Identidade: Entra ID, OAuth 2.0, OIDC, SAML</td>
+<td>Fluxos de código com PKCE, on-behalf-of, client credentials, app roles, federação SAML</td>
+<td>Login com Entra ID num tenant de desenvolvedor e repasse do token do usuário até o servidor MCP</td>
+</tr>
+<tr>
+<td>Observabilidade e custo de modelos</td>
+<td>OpenTelemetry e convenções <code>gen_ai</code>, Langfuse, Grafana, atribuição de custos no Bedrock</td>
+<td>Painel com custo por time e alerta de orçamento acionado por um teste de carga</td>
+</tr>
+<tr>
+<td>Segurança e governança: segredos, dados sensíveis, LGPD, controles de IA</td>
+<td>Secrets Manager, KMS, OWASP Top 10 para aplicações com LLM (edição 2026, com injeção de prompt, agência excessiva e consumo sem limite), LGPD, Resolução CD/ANPD nº 19/2024</td>
+<td>Modelo de ameaças do Assistente de Manutenção e um RIPD simplificado</td>
+</tr>
+<tr>
+<td>Explicar decisões a gestores</td>
+<td>Registros de decisão (ADR), comunicação de custo e risco</td>
+<td>Uma página e 5 slides defendendo o gateway próprio para um diretor industrial</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Diferenciais</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Diferencial</th>
+<th>O que estudar</th>
+<th>Exercício prático</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plataforma interna de IA, LLM gateway ou catálogo de agentes</td>
+<td>LiteLLM Proxy, Backstage, padrões de plataforma interna</td>
+<td>Gateway com dois provedores, fallback e cota por time; catálogo lendo as fichas <code>agente.yaml</code></td>
+</tr>
+<tr>
+<td>Microsoft 365, Copilot Studio ou Azure OpenAI</td>
+<td>Copilot Studio com ferramentas MCP, Azure OpenAI no Microsoft Foundry</td>
+<td>Ligar o mesmo servidor MCP a um agente do Copilot Studio</td>
+</tr>
+<tr>
+<td>Dados SAP, S/4HANA, RISE ou integração de ERP</td>
+<td>Business Accelerator Hub, OData, política de APIs da SAP, BTP, Cloud Connector</td>
+<td>Ferramenta MCP contra a API sandbox de ordens de manutenção do Business Accelerator Hub</td>
+</tr>
+<tr>
+<td>Avaliação, guardrails e qualidade de resposta</td>
+<td>Ragas, DeepEval, Promptfoo, Bedrock Guardrails, modelos avaliadores</td>
+<td>Conjunto de 100 casos, métricas no CI e teste adversarial de injeção via documento</td>
+</tr>
+<tr>
+<td>RPA ou automação em Python</td>
+<td>Automação de processos, filas, idempotência; quando um agente substitui um robô e quando não</td>
+<td>Fluxo de leitura de notas fiscais com extração por LLM e revisão humana</td>
+</tr>
+<tr>
+<td>Indústria, agronegócio ou várias unidades</td>
+<td>Processos de manutenção, safra e logística; dados por unidade</td>
+<td>Desenhar como o filtro por unidade entra no RAG e nas cotas</td>
+</tr>
+<tr>
+<td>Certificações AWS ou Azure</td>
+<td>Trilhas oficiais de IA e de arquitetura da AWS e da Microsoft</td>
+<td>Escolher uma certificação de IA e uma de arquitetura e marcar datas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os nomes e o conteúdo das certificações mudam com frequência; confira as páginas oficiais da AWS e da Microsoft antes de se inscrever.</p>
+<h3>Plano de estudo em 8 semanas</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Foco</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fundamentos de agentes, MCP e RAG</td>
+<td>Agente local com uma ferramenta e RAG sobre 10 manuais públicos</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gateway de modelos</td>
+<td>LiteLLM com dois provedores, nomes lógicos e fallback</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AWS e infraestrutura como código</td>
+<td>Terraform de dev: rede, ECS, API Gateway, Secrets Manager</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Identidade</td>
+<td>Entra ID com OIDC no canal e on-behalf-of até o servidor MCP</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CI/CD e avaliação</td>
+<td>Pipeline com testes, plan, avaliação de 100 casos e implantação em hml</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Observabilidade e custos</td>
+<td>OpenTelemetry, Langfuse, painel de custo por time e alertas</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Governança</td>
+<td>Guardrails, fluxo de aprovação no PR, modelo de ameaças, RIPD</td>
+</tr>
+<tr>
+<td>8</td>
+<td>SAP, Copilot Studio e comunicação</td>
+<td>Ferramenta SAP de sandbox, agente no Copilot Studio, ADRs e apresentação para gestores</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com 8 a 10 horas por semana, o plano produz um repositório demonstrável e um roteiro para conversar sobre cada item da vaga com exemplos próprios.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="parte-10">
+    <span class="marca" aria-hidden="true">10</span>
+    <div class="rot">Parte 10</div>
+    <h2>Fontes</h2>
+<p>Páginas consultadas em 23/12/2026. Nomes de serviços e versões mudam com frequência; confira a página antes de decidir.</p>
+<ul>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">Especificação MCP 2026-07-28: o que mudou</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock-agentcore/" target="_blank" rel="noopener">Documentação do Amazon Bedrock AgentCore</a></li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html" target="_blank" rel="noopener">Componentes do Amazon Bedrock Guardrails</a></li>
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/04/bedrock-iam-cost-allocation" target="_blank" rel="noopener">Atribuição de custo do Bedrock por usuário e papel IAM (abril de 2026)</a></li>
+<li><a href="https://aws.amazon.com/jp/blogs/machine-learning/manage-ai-costs-with-amazon-bedrock-projects/" target="_blank" rel="noopener">Amazon Bedrock Projects para gestão de custos (abril de 2026)</a></li>
+<li><a href="https://learn.microsoft.com/azure/ai-foundry/openai/overview" target="_blank" rel="noopener">Azure OpenAI no Microsoft Foundry</a></li>
+<li><a href="https://learn.microsoft.com/graph/mcp-server/use-enterprise-mcp-server-copilot-studio" target="_blank" rel="noopener">Copilot Studio com servidor MCP e Entra ID</a></li>
+<li><a href="https://assets.dm.ux.sap.com/sap-user-groups/pdfs/260530_sap_api_policy_overview.pdf" target="_blank" rel="noopener">Política de APIs da SAP, visão geral (abril de 2026)</a></li>
+<li><a href="https://news.sap.com/2025/11/new-agentic-capabilities-sap-btp-supercharge-developers/" target="_blank" rel="noopener">Novas capacidades agênticas na SAP BTP</a></li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-agent-spans/index.md" target="_blank" rel="noopener">Convenções semânticas de IA generativa do OpenTelemetry</a></li>
+<li><a href="https://docs.litellm.ai/docs/proxy/team_budgets" target="_blank" rel="noopener">Orçamentos por time no LiteLLM Proxy</a></li>
+<li><a href="https://infoq.com/news/2026/03/litellm-supply-chain-attack/" target="_blank" rel="noopener">Ataque à cadeia de suprimentos do LiteLLM (InfoQ, março de 2026)</a></li>
+<li><a href="https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" target="_blank" rel="noopener">OWASP Top 10 para aplicações com LLM 2026 (CSA)</a></li>
+<li><a href="https://www.mayerbrown.com/pt/insights/publications/2025/08/end-of-grace-period-implementation-of-brazils-standard-contractual-clauses-in-international-transfers-of-personal-data" target="_blank" rel="noopener">Fim do período de adequação às cláusulas-padrão da ANPD (Mayer Brown)</a></li>
+<li><a href="https://olhardigital.com.br/2026/12/21/inteligencia-artificial/camara-adia-para-2027-votacao-do-pl-da-ia-apos-pressao-de-empresas/" target="_blank" rel="noopener">Câmara adia para 2027 a votação do PL da IA (Olhar Digital, 21/12/2026)</a></li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+
+  <a class="voltar" href="../aulas/">← Voltar para Aulas</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Guia%20da%20plataforma%20corporativa%20de%20agentes%20de%20IA%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/plataforma-corporativa-de-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fplataforma-corporativa-de-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Guia%20da%20plataforma%20corporativa%20de%20agentes%20de%20IA%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fplataforma-corporativa-de-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fplataforma-corporativa-de-agentes-de-ia.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

@@ -48,6 +48,12 @@ CSS = CSS_COMUM + r"""
 .vd-play .vd-bt{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .vd-play .vd-bt i{margin-left:4px}
 .vd-play:focus-visible{outline:3px solid #f59e0b;outline-offset:-3px}
+.vd-data{position:absolute;top:8px;left:8px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:.72rem;font-weight:600;line-height:1.4;pointer-events:none;white-space:nowrap}
+.vd-data i{font-size:.68rem}
+.vd-quadro-prox{background:transparent;border:2px dashed rgba(var(--tint),.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+.vd-prox-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--secondary);background:rgba(var(--tint),.1);font-size:1.1rem}
+.vd-prox-tit{font-weight:700;font-size:.95rem;color:var(--text);line-height:1.3}
+.vd-prox-txt{font-size:.82rem;color:var(--text-muted);line-height:1.45;overflow-wrap:anywhere}
 .vd-quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vd-item h3{font-size:.92rem;line-height:1.35;margin:0;color:var(--text);overflow-wrap:anywhere}
 .vd-item .vd-num{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
@@ -134,6 +140,15 @@ JS = r"""
 """
 
 
+def data_iso(d):
+    """dd/mm/aaaa -> aaaa-mm-dd (vazio se não houver data)."""
+    try:
+        dia, mes, ano = d.split("/")
+        return f"{ano}-{mes}-{dia}"
+    except ValueError:
+        return ""
+
+
 def pagina():
     dados = carregar()
     series = dados["series"]
@@ -142,17 +157,33 @@ def pagina():
     for s in series:
         n = len(s["videos"])
         itens = []
-        for i, v in enumerate(s["videos"], 1):
+        lista = list(enumerate(s["videos"], 1))
+        if s.get("ordem") == "decrescente":
+            # mais novo primeiro: pela data e, na mesma data, pela ordem do arquivo
+            lista.sort(key=lambda iv: (data_iso(iv[1].get("data", "")), iv[0]), reverse=True)
+        for i, v in lista:
             t = e(v["titulo"])
             num = f"Episódio {i}" if s["id"] not in ("avulsos", "video-diario") else ""
             num_html = f'<span class="vd-num">{num}</span>' if num else ""
+            selo = ""
+            if v.get("data"):
+                iso = data_iso(v["data"])
+                selo = (f'<time class="vd-data" datetime="{iso}" aria-label="Publicado em {e(v["data"])}"><i class="fas fa-calendar-day" aria-hidden="true"></i>{e(v["data"])}</time>')
             itens.append(
                 f'<li class="vd-item"><div class="vd-quadro">'
                 f'<button type="button" class="vd-play" data-id="{e(v["id"])}" data-titulo="{t}" aria-label="Assistir em tela cheia: {t}">'
                 f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">'
-                f'<span class="vd-bt" aria-hidden="true"><i class="fas fa-play"></i></span></button></div>'
+                f'<span class="vd-bt" aria-hidden="true"><i class="fas fa-play"></i></span></button>{selo}</div>'
                 f'<h3>{num_html}{t}</h3>'
                 f'<a class="vd-yt" href="https://www.youtube.com/shorts/{e(v["id"])}" target="_blank" rel="noopener">Ver no YouTube <i class="fas fa-external-link-alt" aria-hidden="true"></i></a></li>')
+        if s["id"] not in ("avulsos", "video-diario"):
+            onde = (f'<a class="link" href="{e(s["pagina"])}">página da série</a>' if s.get("pagina") else "site")
+            itens.append(
+                f'<li class="vd-item vd-proximo"><div class="vd-quadro vd-quadro-prox">'
+                f'<span class="vd-prox-ic" aria-hidden="true"><i class="fas fa-hourglass-half"></i></span>'
+                f'<span class="vd-prox-tit">Próximo episódio em breve</span>'
+                f'<span class="vd-prox-txt">Novos vídeos entram aqui conforme os episódios saem na {onde}.</span>'
+                f'</div></li>')
         mais = f'<a class="link" href="{e(s["pagina"])}">Página da série →</a>' if s.get("pagina") else ""
         blocos.append(
             f'<details class="vd-serie" id="{e(s["id"])}">'

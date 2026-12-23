@@ -1,5 +1,5 @@
 {
-  "_leia": "Lista dos vídeos da aba Vídeos. Para pôr um vídeo novo: copie uma linha de 'videos' da série certa, troque o id (o código depois de /shorts/ no link do YouTube) e o título, e rode python3 gerar_videos.py na raiz do site. Série nova: acrescente um bloco em 'series'.",
+  "_leia": "Lista dos vídeos da aba Vídeos. Para pôr um vídeo novo: copie uma linha de 'videos' da série certa, ponha no fim da lista, troque o id (o código depois de /shorts/ no link do YouTube) e o título, e rode python3 gerar_videos.py na raiz do site. Série nova: acrescente um bloco em 'series'. No Vídeo diário cada linha tem também a data (dd/mm/aaaa); a página mostra o mais novo primeiro, com a data na capa.",
   "canal": "https://www.youtube.com/@serufoia/shorts",
   "series": [
     {
@@ -8,15 +8,16 @@
       "icone": "fa-calendar-day",
       "descricao": "Um vídeo curto por dia sobre IA na saúde e no trabalho.",
       "pagina": "../novidades/video-diario.html",
+      "ordem": "decrescente",
       "videos": [
-        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
-        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
-        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
-        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
-        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"},
-        {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real"},
-        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
-        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
+        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente", "data": "20/12/2026"},
+        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada", "data": "20/12/2026"},
+        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco", "data": "20/12/2026"},
+        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa", "data": "20/12/2026"},
+        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?", "data": "21/12/2026"},
+        {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real", "data": "22/12/2026"},
+        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA", "data": "23/12/2026"},
+        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA", "data": "23/12/2026"}
       ]
     },
     {

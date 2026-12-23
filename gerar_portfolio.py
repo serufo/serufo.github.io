@@ -200,7 +200,7 @@ def pagina_certificados():
       <label class="busca"><i class="fas fa-search" aria-hidden="true"></i><span class="sr">Buscar certificado</span>
         <input type="search" id="certBusca" placeholder="Buscar por tema ou instituição" autocomplete="off"></label>
     </div>
-    <nav class="anos-nav" aria-label="Ir para o ano">{anos_nav}</nav>
+    <div class="anos-nav" role="navigation" aria-label="Ir para o ano">{anos_nav}</div>
     <p class="cert-contagem" id="certContagem" role="status" aria-live="polite">{len(itens)} registros</p>
     {''.join(blocos)}
     <p class="cert-vazio" id="certVazio" hidden>Nenhum registro com esse filtro. <button type="button" class="link-btn" id="certLimpar">Ver todos</button></p>

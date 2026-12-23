@@ -166,7 +166,7 @@ LINHA_DO_TEMPO = [
     dict(ano="2026", cat="pesquisa", titulo="Palestra no XI Encontro de Pesquisa do PPG em Infectologia",
          texto="O que a IA aprende com os dados, e o que ela aprende errado?"),
     dict(ano="2026", cat="pesquisa", titulo="Bancas de doutorado e de TCC",
-         texto="Bioinformática (UFMG) e Farmácia (UFMG), ambas sobre dados e IA."),
+         texto="Doutorado em Bioinformática e TCC de Farmácia, ambos na UFMG."),
     dict(ano="2026", cat="conteudo", titulo="Séries diárias, guias e site em quatro idiomas",
          texto="{series} séries e {guias} guias abertos sobre IA responsável, com aulas e materiais livres."),
     dict(ano="2026", cat="formacao", titulo="IA aplicada à saúde (Fiocruz) e IA em vigilância (Ministério da Saúde)",
@@ -204,7 +204,7 @@ LINHA_DO_TEMPO = [
     dict(ano="2007", cat="carreira", titulo="Diretor-presidente da Incubadora de Empresas Tecnológicas da UFMG",
          texto="2007–2008."),
     dict(ano="2003", cat="carreira", titulo="Presidente da UFMG Informática Júnior",
-         texto="Primeira experiência de gestão, de 2003 a 2007."),
+         texto="De 2003 a 2007."),
 ]
 
 CATEGORIAS = {

@@ -12,7 +12,7 @@ paginas.forEach(function(p){temas.forEach(function(t){larg.forEach(function(w){f
 if(mostrar){ // só mostra: p=..., t=um tema, w=larguras
   try{localStorage.setItem('theme',temas[0]);}catch(e){}
   document.getElementById('r').textContent=temas[0];
-  paginas.forEach(function(p){larg.forEach(function(w){var f=document.createElement('iframe');f.width=w;f.height=alt;f.src='../'+p+(P.get('hash')||'');document.getElementById('q').appendChild(f);});});
+  paginas.forEach(function(p){larg.forEach(function(w){var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.width=w;f.height=alt;f.src='../'+p+(P.get('hash')||'');document.getElementById('q').appendChild(f);});});
 } else { prox(); }
 function prox(){
   if(!fila.length){document.getElementById('r').textContent=out.join('\n')+'\nFIM';return;}

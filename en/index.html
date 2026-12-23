@@ -1160,6 +1160,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
 @media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
 @media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
 .nowrap{white-space:nowrap}
 .nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
 @media (max-width:1200px){
@@ -1287,7 +1289,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><a href="/novidades/">News</a></li>
 <li><a href="/en/aulas/">Classes</a></li>
 <li><a href="/en/consultoria/">Consulting</a></li>
-<li><a href="#about">About</a></li>
+<li><a href="/portfolio/">Portfolio</a></li>
+<li><a href="/certificados/">Certificates</a></li>
 <li><a href="#contact">Contact</a></li>
 <li><a class="nav-cta" href="#captura">Weekly digest</a></li>
 </ul>
@@ -1379,7 +1382,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <p>Archive of the 2017–2020 courses: algorithms, operating systems, games and mobile apps.</p>
 <a class="btn btn-primary" href="/en/aulas/"><i aria-hidden="true" class="fas fa-arrow-right"></i><span>See courses</span></a></div>
 </div>
-<p style="text-align:center;margin-top:24px"><a href="/en/aulas/#outros" style="color:var(--secondary);font-weight:600">Search all materials →</a> · <a href="/en/aulas/#certificados" style="color:var(--secondary);font-weight:600">Certificates →</a></p>
+<p style="text-align:center;margin-top:24px"><a href="/en/aulas/#outros" style="color:var(--secondary);font-weight:600">Search all materials →</a> · <a href="/certificados/" style="color:var(--secondary);font-weight:600">Certificates →</a></p>
 </div>
 </section>
 <section id="about">
@@ -1401,7 +1404,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><b>Everyday tools:</b> Python, SQL, PyTorch, TensorFlow, scikit-learn, Power BI</li>
 <li><b>Areas:</b> AI and machine learning, data products, hospital management, teaching</li>
 </ul>
-<a class="btn btn-primary" href="http://lattes.cnpq.br/6493186083666611" rel="noopener" target="_blank"><i aria-hidden="true" class="fas fa-external-link-alt"></i><span>See Lattes CV</span></a>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-primary" href="/portfolio/"><i aria-hidden="true" class="fas fa-route"></i><span>See full portfolio</span></a><a class="btn btn-outline" href="/certificados/"><i aria-hidden="true" class="fas fa-award"></i><span>Certificates</span></a><a class="btn btn-outline" href="http://lattes.cnpq.br/6493186083666611" rel="noopener" target="_blank"><i aria-hidden="true" class="fas fa-external-link-alt"></i><span>Lattes</span></a></div>
 </div>
 </div>
 </div>
@@ -1548,7 +1551,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="container footer-inner">
 <div class="footer-logo"><i aria-hidden="true" class="fas fa-brain"></i><span>Serufo</span></div>
 <div class="footer-links">
-<a href="/series/">Series</a><a href="/ia-sem-complicacao/">IA sem complicação</a><a href="/novidades/">News</a><a href="/en/aulas/">Classes</a><a href="/en/consultoria/">Consulting</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="/series/">Series</a><a href="/ia-sem-complicacao/">IA sem complicação</a><a href="/novidades/">News</a><a href="/en/aulas/">Classes</a><a href="/en/consultoria/">Consulting</a><a href="/portfolio/">Portfolio</a><a href="/certificados/">Certificates</a><a href="#contact">Contact</a>
 </div>
 <div class="copyright"><p>© <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. All rights reserved.</p></div>
 <div style="font-size:.85rem;opacity:.8;margin-top:6px">This site uses Google Analytics and Microsoft Clarity for visitor statistics.</div>

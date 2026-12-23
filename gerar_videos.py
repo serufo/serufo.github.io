@@ -74,6 +74,7 @@ html.vd-aberto .at-lancador{visibility:hidden}
 JS = r"""
 (function(){
   var NOCOOKIE='https://www.youtube-nocookie.com/embed/';
+  try{ history.scrollRestoration='manual'; }catch(e){}
   var modal=document.getElementById('vdModal'), palco=document.getElementById('vdPalco'),
       titulo=document.getElementById('vdTitulo'), fechar=document.getElementById('vdFechar'),
       ytLink=document.getElementById('vdYt'), origem=null, comHistorico=false;
@@ -107,7 +108,8 @@ JS = r"""
     palco.innerHTML=''; modal.hidden=true; document.documentElement.classList.remove('vd-aberto');
     if(comHistorico&&!deHistorico){ comHistorico=false; try{ history.back(); }catch(e){} }
     comHistorico=false;
-    if(origem){ origem.focus({preventScroll:true}); origem=null; }
+    if(origem){ var o=origem; origem=null; o.focus({preventScroll:true});
+      setTimeout(function(){ var r=o.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) o.scrollIntoView({block:'center'}); },350); }
   }
   document.querySelectorAll('.vd-play').forEach(function(b){
     b.addEventListener('click',function(){ abrir(b); });

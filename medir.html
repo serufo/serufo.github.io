@@ -21,6 +21,15 @@ function medir(doc, win) {
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const b = el.getBoundingClientRect();
     if (b.width === 0 || b.height === 0) continue;
+    if (q.get('filhos')) {
+      const pai = el.parentElement; if (!pai || pai === doc.body) continue;
+      if (/absolute|fixed/.test(cs.position)) continue;
+      const pc = win.getComputedStyle(pai); if (pc.overflowX !== 'visible' || pc.display === 'inline' || pc.display === 'contents') continue;
+      if (/^(SPAN|A|STRONG|EM|B|I|SMALL|CODE|SVG|PATH|IMG)$/i.test(el.tagName) && cs.display.startsWith('inline')) continue;
+      const pr = pai.getBoundingClientRect();
+      if (b.right > pr.right + 1 || b.left < pr.left - 1) { const cls2 = (typeof el.className === 'string' && el.className.trim()) ? '.' + el.className.trim().split(/\s+/).slice(0,2).join('.') : ''; res.push('FILHO ' + el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls2 + ' [' + Math.round(b.left) + '..' + Math.round(b.right) + '] pai [' + Math.round(pr.left) + '..' + Math.round(pr.right) + ']'); }
+      continue;
+    }
     if (b.right <= W + 1 && b.left >= -1) continue;
     // ignora se um ancestral (abaixo do body) recorta ou rola e cabe na tela
     let a = el.parentElement, cortado = false, paiEstoura = false;

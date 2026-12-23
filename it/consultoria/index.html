@@ -70,6 +70,8 @@
   .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
   main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
   footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  /* 10 itens no menu (aba Vídeos): mais justo entre 1321 e 1560 px */
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
   @media(max-width:1320px){
     nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
       background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
@@ -177,6 +179,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <ul>
 <li><a href="/series/">Serie</a></li>
 <li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
+<li><a href="/videos/">Video</a></li>
 <li><a href="/novidades/">Novità</a></li>
 <li><a href="/it/aulas/">Lezioni</a></li>
 <li><a class="active" href="/it/consultoria/">Consulenza</a></li>

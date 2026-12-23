@@ -563,7 +563,9 @@
   "<1>← Sistemas Operacionais</1>": "<1>← Sistemi Operativi</1>",
   "<1>← Desenvolvimento de Jogos</1>": "<1>← Sviluppo di Videogiochi</1>",
   "<1>← Introdução à Programação de Jogos e Dispositivos Móveis</1>": "<1>← Introduzione alla Programmazione di Videogiochi e Dispositivi Mobili</1>",
-  "<1>← Programação de Dispositivos Móveis</1>": "<1>← Programmazione di Dispositivi Mobili</1>"
+  "<1>← Programação de Dispositivos Móveis</1>": "<1>← Programmazione di Dispositivi Mobili</1>",
+  "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Consultoria</6><7>Portfólio</7><8>Certificados</8><9>Contato</9>": "<1>Serie</1><2>IA sem complicação</2><3>Video</3><4>Novità</4><5>Lezioni</5><6>Consulenza</6><7>Portfolio</7><8>Certificati</8><9>Contatti</9>",
+  "<1>Vídeos</1>": "<1>Video</1>"
  },
  "js": {
   "'Link copiado!'": "'Link copiato!'",

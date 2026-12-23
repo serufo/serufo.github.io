@@ -1,0 +1,116 @@
+{
+  "_leia": "Lista dos vídeos da aba Vídeos. Para pôr um vídeo novo: copie uma linha de 'videos' da série certa, troque o id (o código depois de /shorts/ no link do YouTube) e o título, e rode python3 gerar_videos.py na raiz do site. Série nova: acrescente um bloco em 'series'.",
+  "canal": "https://www.youtube.com/@serufoia/shorts",
+  "series": [
+    {
+      "id": "ia-sem-complicacao",
+      "nome": "IA sem complicação",
+      "icone": "fa-lightbulb",
+      "descricao": "Dicas práticas de IA para o dia a dia de trabalho, em menos de um minuto.",
+      "pagina": "../ia-sem-complicacao/",
+      "videos": [
+        {"id": "itkCmgTff88", "titulo": "O erro que faz a IA entregar texto genérico"},
+        {"id": "YVYk27aa0OE", "titulo": "Aja como especialista"},
+        {"id": "nOPcOylXDik", "titulo": "Resuma qualquer documento em segundos"},
+        {"id": "G6ljiwNiA6E", "titulo": "A IA inventa coisas: confira em 1 minuto"},
+        {"id": "rvnrIs52mpQ", "titulo": "Foto de documento vira texto editável"},
+        {"id": "gGFxoq7TKB4", "titulo": "Peça 3 versões e escolha"},
+        {"id": "CUyb6FrYvbo", "titulo": "O e-mail difícil, sem perder a calma"},
+        {"id": "cOl6hTFq4yg", "titulo": "Aprenda qualquer assunto rápido"},
+        {"id": "W1hmYKH5WoE", "titulo": "O que nunca colar numa IA"},
+        {"id": "z753KiX9dZ0", "titulo": "Roteiro e plano em 1 minuto"}
+      ]
+    },
+    {
+      "id": "antes-de-assinar",
+      "nome": "Antes de assinar",
+      "icone": "fa-stethoscope",
+      "descricao": "IA na clínica com checklist: o que conferir antes de usar e assinar.",
+      "pagina": "../series/antes-de-assinar.html",
+      "videos": [
+        {"id": "okTfs5p-R94", "titulo": "Passo zero eliminatório: o que nunca colar no chat"},
+        {"id": "Q4gqzsu0M1g", "titulo": "Identificação indireta: idade, zona e condição rara"},
+        {"id": "ThNql_GfxjI", "titulo": "Foto de laudo: tarja não basta"},
+        {"id": "E-xcnx2HVHE", "titulo": "Por onde começar a conferência: o maior dano primeiro"},
+        {"id": "R6eA36KVdfk", "titulo": "Transcrição de exames: item a item contra o laudo"},
+        {"id": "6ed0GbphJTo", "titulo": "Documento clínico: o que faltou importa mais"}
+      ]
+    },
+    {
+      "id": "engenharia-em-profundidade",
+      "nome": "Engenharia em profundidade",
+      "icone": "fa-code-branch",
+      "descricao": "A série técnica: MCP, ferramentas dos agentes e estratégias de implantação.",
+      "pagina": "../series/engenharia-em-profundidade.html",
+      "videos": [
+        {"id": "0D6wQv-Nleo", "titulo": "MCP: ferramentas para agentes"},
+        {"id": "Zt9guwXVgOQ", "titulo": "MCP: navegador e web"},
+        {"id": "XM2SzsrGs7A", "titulo": "MCP: código e arquivos"},
+        {"id": "QeJ83cZMRvA", "titulo": "MCP: documentos e design"},
+        {"id": "Qu-r7zl3qR4", "titulo": "MCP: produção e dados"},
+        {"id": "Zvrvtfkfae4", "titulo": "Blue-Green: deploy sem downtime"},
+        {"id": "evBOck2_qd0", "titulo": "Canary: testar em produção, com rede"},
+        {"id": "XBhfubSZHeY", "titulo": "Rolling: trocar o avião em voo"}
+      ]
+    },
+    {
+      "id": "novos-cargos-da-ia",
+      "nome": "Novos cargos da IA",
+      "icone": "fa-user-tie",
+      "descricao": "Os cargos que a IA está criando: quem são e o que fazem.",
+      "pagina": "../series/novos-cargos-da-ia.html",
+      "videos": [
+        {"id": "4K8dsJX4TOM", "titulo": "Cargos nascem, não só somem"},
+        {"id": "YhP8YZ0XXOc", "titulo": "Chief AI Officer: 76% já têm"},
+        {"id": "PhsrIrZUdN4", "titulo": "CAIO, CIO, CTO ou Head of AI?"},
+        {"id": "pYoi28LX2LM", "titulo": "O modelo operacional vai mudar"},
+        {"id": "o3KpiLAJmN0", "titulo": "Descentralizar a IA: gerentes de linha"},
+        {"id": "NWDcCYe1Bqk", "titulo": "Engenheiro de Prompt: do pedido ao workflow"},
+        {"id": "75KWf_zoFzI", "titulo": "Guardrails: limites da IA"}
+      ]
+    },
+    {
+      "id": "ia-que-da-resultado",
+      "nome": "IA que dá resultado",
+      "icone": "fa-chart-line",
+      "descricao": "Para gestores e empresários: como transformar IA em resultado, começando pela dor.",
+      "pagina": "../series/ia-que-da-resultado.html",
+      "videos": [
+        {"id": "sHTLbJLgmyo", "titulo": "Processo para gerar resultado"},
+        {"id": "MoJ8goDBhXY", "titulo": "Tutorial: o processo numa clínica real"},
+        {"id": "QZrtrBNy20k", "titulo": "IA de escala empresarial: 6 características"},
+        {"id": "3wLQtPkLELw", "titulo": "14 casos de uso de IA nos negócios"},
+        {"id": "fIn5o-PNpaM", "titulo": "7 benefícios da IA empresarial"}
+      ]
+    },
+    {
+      "id": "video-diario",
+      "nome": "Vídeo diário de IA",
+      "icone": "fa-calendar-day",
+      "descricao": "Um vídeo curto por dia sobre IA na saúde e no trabalho.",
+      "pagina": "../novidades/video-diario.html",
+      "videos": [
+        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
+        {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real"},
+        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"}
+      ]
+    },
+    {
+      "id": "avulsos",
+      "nome": "Avulsos",
+      "icone": "fa-shapes",
+      "descricao": "Vídeos únicos, fora das séries.",
+      "pagina": "../series/avulsos.html",
+      "videos": [
+        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
+        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
+        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
+        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
+        {"id": "TrE_Z8AUpN8", "titulo": "IA na pós-graduação agora tem regra: Portaria CAPES 494/2026"},
+        {"id": "yh6VFn6jwco", "titulo": "Por dentro de um LLM: como a IA completa uma frase"},
+        {"id": "JBKlXpgsiwg", "titulo": "Pare de digitar papel na mão"},
+        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
+      ]
+    }
+  ]
+}

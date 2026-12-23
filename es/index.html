@@ -1160,6 +1160,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
 @media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
 @media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
 /* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
 @media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
 .nowrap{white-space:nowrap}
@@ -1286,6 +1288,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <ul>
 <li><a href="/series/">Series</a></li>
 <li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
+<li><a href="/videos/">Vídeos</a></li>
 <li><a href="/novidades/">Novedades</a></li>
 <li><a href="/es/aulas/">Clases</a></li>
 <li><a href="/es/consultoria/">Consultoría</a></li>
@@ -1551,7 +1554,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="container footer-inner">
 <div class="footer-logo"><i aria-hidden="true" class="fas fa-brain"></i><span>Serufo</span></div>
 <div class="footer-links">
-<a href="/series/">Series</a><a href="/ia-sem-complicacao/">IA sem complicação</a><a href="/novidades/">Novedades</a><a href="/es/aulas/">Clases</a><a href="/es/consultoria/">Consultoría</a><a href="/portfolio/">Portafolio</a><a href="/certificados/">Certificados</a><a href="#contact">Contacto</a>
+<a href="/series/">Series</a><a href="/ia-sem-complicacao/">IA sem complicação</a><a href="/videos/">Vídeos</a><a href="/novidades/">Novedades</a><a href="/es/aulas/">Clases</a><a href="/es/consultoria/">Consultoría</a><a href="/portfolio/">Portafolio</a><a href="/certificados/">Certificados</a><a href="#contact">Contacto</a>
 </div>
 <div class="copyright"><p>© <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos los derechos reservados.</p></div>
 <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este sitio usa Google Analytics y Microsoft Clarity para estadísticas de acceso.</div>

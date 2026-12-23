@@ -94,7 +94,8 @@ SERIES = [
       (3, "Foto de laudo: tarja não basta", "serie-antes-de-assinar/episodio-03", "dez/2026"),
       (4, "Por onde começar a conferência: o maior dano primeiro", "serie-antes-de-assinar/episodio-04", "dez/2026"),
       (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026"),
-      (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026")]),
+      (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
+      (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -173,7 +174,6 @@ PROXIMOS = {
         (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
     ],
     "antes-de-assinar": [
-        (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "23/12/2026"),
         (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [

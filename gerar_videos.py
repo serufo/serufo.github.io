@@ -53,6 +53,18 @@ CSS = CSS_COMUM + r"""
 .vd-item .vd-yt{font-size:.8rem;color:var(--text-muted)}
 .vd-item .vd-yt:hover{color:var(--secondary)}
 .vd-secao{padding-top:8px}
+.vd-modal{position:fixed;inset:0;z-index:2000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 8px 12px}
+.vd-modal[hidden]{display:none!important}
+.vd-palco{height:100%;max-height:calc(100dvh - 64px);aspect-ratio:9/16;max-width:100%;position:relative}
+.vd-palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vd-topo{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;color:#fff}
+.vd-topo b{flex:1;min-width:0;font-size:.92rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vd-topo a{color:#cbd5e1;font-size:.82rem;white-space:nowrap}
+.vd-fechar{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;font-size:1.25rem;background:rgba(255,255,255,.12)}
+.vd-fechar:hover{background:rgba(255,255,255,.22)}
+.vd-fechar:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+html.vd-aberto,html.vd-aberto body{overflow:hidden}
+html.vd-aberto .at-lancador{visibility:hidden}
 .vd-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
 [data-theme="terminal"] .vd-quadro{border-radius:6px}
 [data-theme="terminal"] .vd-nome{font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace}
@@ -62,29 +74,53 @@ CSS = CSS_COMUM + r"""
 JS = r"""
 (function(){
   var NOCOOKIE='https://www.youtube-nocookie.com/embed/';
-  function restaurar(q){
-    if(!q||!q._capa) return;
-    q.innerHTML=''; q.appendChild(q._capa); q._capa=null;
+  try{ history.scrollRestoration='manual'; }catch(e){}
+  var modal=document.getElementById('vdModal'), palco=document.getElementById('vdPalco'),
+      titulo=document.getElementById('vdTitulo'), fechar=document.getElementById('vdFechar'),
+      ytLink=document.getElementById('vdYt'), origem=null, comHistorico=false;
+  function telaCheia(el){
+    var f=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(f){ try{ var r=f.call(el); if(r&&r.catch) r.catch(function(){}); }catch(e){} }
   }
-  var atual=null;
+  function emTelaCheia(){ return document.fullscreenElement||document.webkitFullscreenElement; }
+  function sairTelaCheia(){
+    var f=document.exitFullscreen||document.webkitExitFullscreen;
+    if(emTelaCheia()&&f){ try{ var r=f.call(document); if(r&&r.catch) r.catch(function(){}); }catch(e){} }
+  }
+  function abrir(b){
+    var id=b.dataset.id, nome=b.dataset.titulo||'';
+    var f=document.createElement('iframe');
+    f.src=NOCOOKIE+id+'?playsinline=1&rel=0';
+    f.title=nome;
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.setAttribute('allowfullscreen','');
+    palco.innerHTML=''; palco.appendChild(f);
+    titulo.textContent=nome; ytLink.href='https://www.youtube.com/shorts/'+id;
+    origem=b; modal.hidden=false; document.documentElement.classList.add('vd-aberto');
+    telaCheia(modal);
+    try{ history.pushState({vd:1},''); comHistorico=true; }catch(e){ comHistorico=false; }
+    fechar.focus({preventScroll:true});
+    try{ if(window.gtag) gtag('event','video_play',{video_id:id,serie:b.closest('details').id}); }catch(e){}
+  }
+  function fecharModal(deHistorico){
+    if(modal.hidden) return;
+    sairTelaCheia();
+    palco.innerHTML=''; modal.hidden=true; document.documentElement.classList.remove('vd-aberto');
+    if(comHistorico&&!deHistorico){ comHistorico=false; try{ history.back(); }catch(e){} }
+    comHistorico=false;
+    if(origem){ var o=origem; origem=null; o.focus({preventScroll:true});
+      setTimeout(function(){ var r=o.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) o.scrollIntoView({block:'center'}); },350); }
+  }
   document.querySelectorAll('.vd-play').forEach(function(b){
-    b.addEventListener('click',function(){
-      var q=b.parentNode, id=b.dataset.id;
-      if(atual&&atual!==q) restaurar(atual);
-      var f=document.createElement('iframe');
-      f.src=NOCOOKIE+id+'?playsinline=1&rel=0';
-      f.title=b.getAttribute('aria-label');
-      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.setAttribute('allowfullscreen','');
-      q._capa=b; q.innerHTML=''; q.appendChild(f); atual=q;
-      try{ if(window.gtag) gtag('event','video_play',{video_id:id,serie:q.closest('details').id}); }catch(e){}
-    });
+    b.addEventListener('click',function(){ abrir(b); });
   });
-  // ao fechar uma série, o vídeo que estava tocando para
-  document.querySelectorAll('.vd-serie').forEach(function(d){
-    d.addEventListener('toggle',function(){
-      if(!d.open&&atual&&d.contains(atual)){ restaurar(atual); atual=null; }
-    });
+  fechar.addEventListener('click',function(){ fecharModal(false); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) fecharModal(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') fecharModal(false); });
+  window.addEventListener('popstate',function(){ if(!modal.hidden) fecharModal(true); });
+  // saiu da tela cheia pelo botão do aparelho: fecha o vídeo também
+  ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
+    document.addEventListener(ev,function(){ if(!emTelaCheia()&&!modal.hidden) fecharModal(false); });
   });
   // link direto para uma série: /videos/#antes-de-assinar abre a seção
   function abrirHash(){
@@ -111,7 +147,7 @@ def pagina():
             num_html = f'<span class="vd-num">{num}</span>' if num else ""
             itens.append(
                 f'<li class="vd-item"><div class="vd-quadro">'
-                f'<button type="button" class="vd-play" data-id="{e(v["id"])}" aria-label="Assistir: {t}">'
+                f'<button type="button" class="vd-play" data-id="{e(v["id"])}" data-titulo="{t}" aria-label="Assistir em tela cheia: {t}">'
                 f'<img src="https://i.ytimg.com/vi/{e(v["id"])}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">'
                 f'<span class="vd-bt" aria-hidden="true"><i class="fas fa-play"></i></span></button></div>'
                 f'<h3>{num_html}{t}</h3>'
@@ -131,7 +167,7 @@ def pagina():
   <div class="container">
     <span class="badge"><i class="fas fa-play-circle" aria-hidden="true"></i>Vídeos</span>
     <h1>Vídeos curtos de <span>IA na saúde e no trabalho</span></h1>
-    <p class="lead">{total} vídeos de até um minuto, separados por série. Toque numa série para ver os episódios e toque na capa para abrir o vídeo aqui mesmo.</p>
+    <p class="lead">{total} vídeos de até um minuto, separados por série. Toque numa série para ver os episódios e toque na capa para assistir em tela cheia.</p>
     <div class="pg-acoes">
       <a class="btn btn-primary" href="{e(dados["canal"])}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>Inscreva-se no YouTube</span></a>
       <a class="btn btn-outline" href="../series/"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Ver os carrosséis das séries</span></a>
@@ -146,6 +182,10 @@ def pagina():
     <p class="vd-aviso"><i class="fas fa-shield-alt" aria-hidden="true"></i> O vídeo só carrega quando você toca na capa, pelo modo de privacidade do YouTube. Os vídeos são em português.</p>
   </div>
 </section>
+<div class="vd-modal" id="vdModal" role="dialog" aria-modal="true" aria-labelledby="vdTitulo" hidden>
+  <div class="vd-topo"><b id="vdTitulo"></b><a id="vdYt" href="#" target="_blank" rel="noopener">Abrir no YouTube</a><button type="button" class="vd-fechar" id="vdFechar" aria-label="Fechar vídeo"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+  <div class="vd-palco" id="vdPalco"></div>
+</div>
 """
     html_pg = moldura("Vídeos | Serufo",
                       f"{total} vídeos curtos de IA para saúde e trabalho, organizados por série: IA sem complicação, Antes de assinar, Engenharia em profundidade e outras.",

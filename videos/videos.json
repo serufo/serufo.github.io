@@ -90,9 +90,14 @@
       "descricao": "Um vídeo curto por dia sobre IA na saúde e no trabalho.",
       "pagina": "../novidades/video-diario.html",
       "videos": [
-        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
+        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
+        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
+        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
+        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
+        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"},
         {"id": "taCnc1deH8Q", "titulo": "Como a IA reduz faltas de pacientes numa clínica real"},
-        {"id": "r8yOW9_SIhw", "titulo": "Você deixaria a IA mexer no seu código sozinha?"}
+        {"id": "7kgLmnLF4n4", "titulo": "Sua empresa não precisa de mais uma ferramenta de IA"},
+        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
       ]
     },
     {
@@ -102,14 +107,9 @@
       "descricao": "Vídeos únicos, fora das séries.",
       "pagina": "../series/avulsos.html",
       "videos": [
-        {"id": "0lbTEG-rOdE", "titulo": "IA na saúde: diagnóstico mais preciso, médico mais presente"},
-        {"id": "ei4zW3ZIHzs", "titulo": "IA na empresa: reunião resumida, decisão acelerada"},
-        {"id": "ef5IP7J0t7E", "titulo": "Na urgência, IA sem supervisão humana é risco"},
-        {"id": "4IfgWZptVWE", "titulo": "3 regras antes de usar IA na sua empresa"},
         {"id": "TrE_Z8AUpN8", "titulo": "IA na pós-graduação agora tem regra: Portaria CAPES 494/2026"},
         {"id": "yh6VFn6jwco", "titulo": "Por dentro de um LLM: como a IA completa uma frase"},
-        {"id": "JBKlXpgsiwg", "titulo": "Pare de digitar papel na mão"},
-        {"id": "WGwz2Mn6V20", "titulo": "Papai Noel acertou: um mini agente de IA"}
+        {"id": "JBKlXpgsiwg", "titulo": "Pare de digitar papel na mão"}
       ]
     }
   ]

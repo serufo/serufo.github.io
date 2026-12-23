@@ -24,6 +24,7 @@ def carregar():
 
 CSS = CSS_COMUM + r"""
 .vd-lista{display:grid;gap:14px}
+.vd-hero{padding-bottom:36px}
 .vd-serie{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .vd-serie>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;min-height:64px}
 .vd-serie>summary::-webkit-details-marker{display:none}
@@ -51,6 +52,7 @@ CSS = CSS_COMUM + r"""
 .vd-item .vd-num{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
 .vd-item .vd-yt{font-size:.8rem;color:var(--text-muted)}
 .vd-item .vd-yt:hover{color:var(--secondary)}
+.vd-secao{padding-top:8px}
 .vd-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
 [data-theme="terminal"] .vd-quadro{border-radius:6px}
 @media (max-width:560px){.vd-serie>summary{padding:14px;gap:12px}.vd-ic{flex-basis:38px;height:38px;font-size:1rem}.vd-desc{display:none}.vd-corpo{padding:4px 14px 18px}.vd-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vd-item h3{font-size:.85rem}}
@@ -124,22 +126,18 @@ def pagina():
             f'<ul class="vd-grade">{"".join(itens)}</ul></div></details>')
 
     corpo = f"""
-<section class="pg-hero">
+<section class="pg-hero vd-hero">
   <div class="container">
     <span class="badge"><i class="fas fa-play-circle" aria-hidden="true"></i>Vídeos</span>
-    <h1>Vídeos curtos de <span>IA sem complicação</span></h1>
-    <p class="lead">Os vídeos das séries, em menos de um minuto cada. Toque numa série para ver os episódios e toque na capa para assistir aqui mesmo.</p>
-    <div class="numeros">
-      <div class="numero"><b>{total}</b><span>vídeos curtos</span></div>
-      <div class="numero"><b>{len([s for s in series if s["id"] != "avulsos"])}</b><span>séries, mais os avulsos</span></div>
-    </div>
+    <h1>Vídeos curtos de <span>IA na saúde e no trabalho</span></h1>
+    <p class="lead">{total} vídeos de até um minuto, separados por série. Toque numa série para ver os episódios e toque na capa para assistir aqui mesmo.</p>
     <div class="pg-acoes">
       <a class="btn btn-primary" href="{e(dados["canal"])}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>Inscreva-se no YouTube</span></a>
       <a class="btn btn-outline" href="../series/"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Ver os carrosséis das séries</span></a>
     </div>
   </div>
 </section>
-<section class="pg-secao">
+<section class="pg-secao vd-secao">
   <div class="container">
     <div class="vd-lista">
       {''.join(blocos)}

@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="As 8 etapas para levar o código de um agente de IA à produção com segurança: especificação, Docker, Kubernetes, CI/CD, aprovação humana, deploy e investigação de incidentes com IA.">
+<link rel="canonical" href="https://serufo.github.io/novidades/da-especificacao-a-investigacao-de-incidentes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/da-especificacao-a-investigacao-de-incidentes.html">
+<meta property="og:title" content="Da especificação à investigação de incidentes: agentes de IA do código à produção | Serufo">
+<meta property="og:description" content="As 8 etapas para levar o código de um agente de IA à produção com segurança: especificação, Docker, Kubernetes, CI/CD, aprovação humana, deploy e investigação de incidentes com IA.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/guia-especificacao-incidentes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Da especificação à investigação de incidentes: agentes de IA do código à produção, guia do Serufo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Da especificação à investigação de incidentes: agentes de IA do código à produção | Serufo">
+<meta name="twitter:description" content="As 8 etapas para levar o código de um agente de IA à produção com segurança: especificação, Docker, Kubernetes, CI/CD, aprovação humana, deploy e investigação de incidentes com IA.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/guia-especificacao-incidentes.jpg">
+<meta name="twitter:image:alt" content="Da especificação à investigação de incidentes: agentes de IA do código à produção, guia do Serufo">
+<title>Da especificação à investigação de incidentes: agentes de IA do código à produção | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+  main a,main code{overflow-wrap:anywhere}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+
+  .harness .destaque{fill:rgb(59 130 246/.12);stroke:#3b82f6;stroke-width:2}
+  .harness .transv{fill:rgb(139 92 246/.07);stroke:var(--border);stroke-width:1.5}
+  .harness .item{font-size:12.5px;fill:var(--ink)}
+  .harness .lig{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .harness .meio{text-anchor:middle}
+
+  .parte blockquote{margin:18px 0 0;padding:16px 20px;border-radius:16px;border-left:4px solid var(--g2);
+    background:rgb(16 185 129/.07)}
+  .parte blockquote p{margin-top:0}
+  .parte li.tarefa{list-style:none;margin-left:-22px}
+  .parte .caixa-check{display:inline-block;width:14px;height:14px;border:2px solid var(--g2);border-radius:4px;
+    margin-right:10px;vertical-align:-2px}
+</style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Alternar tema claro e escuro">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<div class="barra-leitura" aria-hidden="true"></div>
+<main class="guia" style="--cor:#10b981">
+  <div class="guia-hero">
+    <span class="kicker"><i class="fas fa-route" aria-hidden="true"></i> Guia · Novidades</span>
+    <h1>Da especificação à <span class="grad">investigação de incidentes</span></h1>
+    <p class="sub">As 8 etapas para levar o código escrito por um agente de IA até a produção com segurança, e para
+    investigar com ajuda da IA quando algo dá errado. Um exemplo de clínica atravessa todas as etapas, do primeiro
+    critério de aceite ao incidente de uma segunda-feira de manhã.</p>
+    <div class="chips">
+      <span class="chip"><i class="fas fa-layer-group" aria-hidden="true"></i> 8 etapas</span>
+      <span class="chip"><i class="fas fa-diagram-project" aria-hidden="true"></i> 1 diagrama</span>
+      <span class="chip"><i class="fas fa-hospital" aria-hidden="true"></i> Exemplo de ponta a ponta</span>
+      <span class="chip"><i class="fas fa-clock" aria-hidden="true"></i> Leitura de 30 minutos</span>
+      <span class="chip"><i class="fas fa-calendar" aria-hidden="true"></i> Publicado em 23/12/2026</span>
+    </div>
+  </div>
+
+  <div class="aviso-fontes">
+    <i class="fas fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Sobre as fontes.</strong> Texto próprio, escrito a partir de documentação oficial e relatórios citados
+    ao longo do guia e reunidos no fim, todos consultados em 23/12/2026. A Clínica Horizonte, seus números e seu
+    incidente são fictícios, criados para ilustrar o fluxo.</p>
+  </div>
+
+  <section id="sumario">
+    <div class="sec-titulo"><span class="tag">Sumário</span></div>
+    <h2>O caminho do guia</h2>
+    <div class="sumario">
+    <a href="#visao-geral"><i class="fas fa-compass" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Visão geral</strong></span></a>
+    <a href="#etapa-1"><i class="fas fa-file-signature" aria-hidden="true"></i>
+      <span><span>Etapa 01</span><strong>Especificação técnica e arquitetura</strong></span></a>
+    <a href="#etapa-2"><i class="fas fa-robot" aria-hidden="true"></i>
+      <span><span>Etapa 02</span><strong>Agente de IA</strong></span></a>
+    <a href="#etapa-3"><i class="fas fa-box" aria-hidden="true"></i>
+      <span><span>Etapa 03</span><strong>Docker e Docker Hub</strong></span></a>
+    <a href="#etapa-4"><i class="fas fa-cloud" aria-hidden="true"></i>
+      <span><span>Etapa 04</span><strong>Cloud, Kubernetes e banco de dados</strong></span></a>
+    <a href="#etapa-5"><i class="fas fa-gears" aria-hidden="true"></i>
+      <span><span>Etapa 05</span><strong>GitHub Actions e CI/CD</strong></span></a>
+    <a href="#etapa-6"><i class="fas fa-user-check" aria-hidden="true"></i>
+      <span><span>Etapa 06</span><strong>Revisão e aprovação humana</strong></span></a>
+    <a href="#etapa-7"><i class="fas fa-rocket" aria-hidden="true"></i>
+      <span><span>Etapa 07</span><strong>Deploy em produção</strong></span></a>
+    <a href="#etapa-8"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i>
+      <span><span>Etapa 08</span><strong>Investigação de incidentes com IA</strong></span></a>
+    <a href="#checklist"><i class="fas fa-list-check" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Checklist de ponta a ponta</strong></span></a>
+    <a href="#fontes"><i class="fas fa-link" aria-hidden="true"></i>
+      <span><span>Guia</span><strong>Fontes</strong></span></a>
+    </div>
+  </section>
+
+  <section class="parte" id="visao-geral">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Visão geral</h2>
+<p>Um agente de IA consegue escrever código em minutos, mas só chega com segurança à produção quem prepara o caminho inteiro: uma especificação clara antes, verificações automáticas no meio, uma pessoa que aprova e um jeito rápido de investigar quando algo dá errado. Este documento percorre esse caminho em 8 etapas, cada uma com o que fazer, as ferramentas atuais e os cuidados que mais importam.</p>
+<p>A ideia central é simples: <strong>o agente acelera, mas a especificação, os testes e a aprovação humana continuam sendo as travas</strong>. Cada etapa produz um artefato que alimenta a próxima, e a etapa 8 devolve o aprendizado para a etapa 1.</p>
+<svg class="harness" viewBox="0 0 760 340" role="img" aria-labelledby="fluxoTit">
+      <title id="fluxoTit">Fluxo de ponta a ponta em 8 etapas: especificação, agente de IA, Docker, cloud e banco, CI/CD, revisão e aprovação humana, deploy e investigação de incidentes, com as lições voltando para a especificação</title>
+      <defs><marker id="fluxoSeta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10b981"/></marker></defs>
+      <text class="titulo-h" x="24" y="32">O agente acelera, mas só uma pessoa libera a produção</text>
+      <path class="seta" d="M190 110H222" marker-end="url(#fluxoSeta)"/><path class="seta" d="M372 110H404" marker-end="url(#fluxoSeta)"/><path class="seta" d="M554 110H586" marker-end="url(#fluxoSeta)"/><path class="seta" d="M661 148V212" marker-end="url(#fluxoSeta)"/><path class="seta" d="M586 250H554" marker-end="url(#fluxoSeta)"/><path class="seta" d="M404 250H372" marker-end="url(#fluxoSeta)"/><path class="seta" d="M222 250H190" marker-end="url(#fluxoSeta)"/><path class="seta" d="M115 288V320H20V110H40" marker-end="url(#fluxoSeta)"/><rect class="caixa-h" x="40" y="72" width="150" height="76" rx="10"/><text class="nome meio" x="115.0" y="96">01 Especificação</text><text class="nome meio" x="115.0" y="113">e arquitetura</text><text class="desc meio" x="115.0" y="133">Critérios e ADRs</text><rect class="caixa-h" x="222" y="72" width="150" height="76" rx="10"/><text class="nome meio" x="297.0" y="96">02 Agente de IA</text><text class="nome meio" x="297.0" y="113"></text><text class="desc meio" x="297.0" y="133">Código, testes e PR</text><rect class="caixa-h" x="404" y="72" width="150" height="76" rx="10"/><text class="nome meio" x="479.0" y="96">03 Docker e</text><text class="nome meio" x="479.0" y="113">Docker Hub</text><text class="desc meio" x="479.0" y="133">Imagem verificada</text><rect class="caixa-h" x="586" y="72" width="150" height="76" rx="10"/><text class="nome meio" x="661.0" y="96">04 Cloud, K8s</text><text class="nome meio" x="661.0" y="113">e banco</text><text class="desc meio" x="661.0" y="133">Infra em código</text><rect class="caixa-h" x="586" y="212" width="150" height="76" rx="10"/><text class="nome meio" x="661.0" y="236">05 GitHub</text><text class="nome meio" x="661.0" y="253">Actions e CI/CD</text><text class="desc meio" x="661.0" y="273">Testes e varreduras</text><rect class="destaque" x="404" y="212" width="150" height="76" rx="10"/><text class="nome meio" x="479.0" y="236">06 Revisão e</text><text class="nome meio" x="479.0" y="253">aprovação humana</text><text class="desc meio" x="479.0" y="273">Duas pessoas aprovam</text><rect class="caixa-h" x="222" y="212" width="150" height="76" rx="10"/><text class="nome meio" x="297.0" y="236">07 Deploy em</text><text class="nome meio" x="297.0" y="253">produção</text><text class="desc meio" x="297.0" y="273">Canário e chave</text><rect class="caixa-h" x="40" y="212" width="150" height="76" rx="10"/><text class="nome meio" x="115.0" y="236">08 Investigação</text><text class="nome meio" x="115.0" y="253">de incidentes</text><text class="desc meio" x="115.0" y="273">Hipóteses e lições</text>
+      <text class="rotulo-h meio" x="570" y="204">tudo verde</text>
+      <text class="rotulo-h meio" x="388" y="204">aprovado</text>
+      <text class="rotulo-h" x="127" y="312">as lições do pós-incidente voltam para a etapa 01</text>
+    </svg>
+    <p class="legenda-fig">Desenho próprio. Nada chega à produção sem a aprovação da etapa 06.</p>
+<p>O caminho segue a seta: o agente só entra na etapa 02, o pipeline verifica sem exceções, e nada chega à produção sem a aprovação da etapa 06.</p>
+<h3>O exemplo que atravessa as 8 etapas</h3>
+<p>Uma clínica fictícia, a <strong>Clínica Horizonte</strong>, quer reaproveitar horários cancelados. Hoje, quando um paciente desmarca, o horário fica vazio. A nova função, chamada <strong>Lista de espera</strong>, oferece a vaga ao próximo paciente da fila por mensagem, e ele tem 30 minutos para aceitar.</p>
+<p>A função parece pequena, mas toca em tudo o que importa num sistema de saúde: dados pessoais sensíveis (LGPD), uma fila que não pode furar, um banco de dados com milhares de agendamentos e um pico de uso toda segunda-feira às 7h, quando a recepção abre. Em cada etapa, um quadro “Na Clínica Horizonte” mostra como o exemplo avança.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>O que entrega</th>
+<th>Quem decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 Especificação e arquitetura</td>
+<td>Especificação, critérios de aceite, decisões registradas</td>
+<td>Equipe e dona do produto</td>
+</tr>
+<tr>
+<td>02 Agente de IA</td>
+<td>Código, testes e um pull request</td>
+<td>Agente executa, pessoa orienta</td>
+</tr>
+<tr>
+<td>03 Docker e Docker Hub</td>
+<td>Imagem versionada, assinada e verificada</td>
+<td>Pipeline</td>
+</tr>
+<tr>
+<td>04 Cloud, Kubernetes e banco</td>
+<td>Ambiente declarado em código e migração de dados</td>
+<td>Equipe de plataforma</td>
+</tr>
+<tr>
+<td>05 GitHub Actions e CI/CD</td>
+<td>Testes, varreduras e build automáticos a cada mudança</td>
+<td>Pipeline</td>
+</tr>
+<tr>
+<td>06 Revisão e aprovação humana</td>
+<td>Revisão do código e liberação para produção</td>
+<td>Pessoas responsáveis</td>
+</tr>
+<tr>
+<td>07 Deploy em produção</td>
+<td>Liberação gradual com volta automática</td>
+<td>Métricas e pessoa de plantão</td>
+</tr>
+<tr>
+<td>08 Investigação de incidentes</td>
+<td>Diagnóstico, correção e lições aprendidas</td>
+<td>Pessoa de plantão, com a IA ajudando</td>
+</tr>
+</tbody>
+</table></div>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-1">
+    <span class="marca" aria-hidden="true">01</span>
+    <div class="rot">Etapa 01</div>
+    <h2>Especificação técnica e arquitetura</h2>
+<p>A especificação é o contrato que o agente vai cumprir: quanto mais clara ela for, menos o agente precisa adivinhar. Esse é o princípio do <strong>desenvolvimento orientado por especificação</strong> (<em>spec-driven development</em>), em que a especificação passa a ser a fonte da verdade e o código é derivado dela ou verificado contra ela (<a href="https://arxiv.org/html/2602.00180" target="_blank" rel="noopener">Piskala, 2026</a>).</p>
+<p>O mesmo relatório descreve três níveis de rigor. Para sistemas que vão durar, o ponto de equilíbrio é o nível em que a especificação é mantida junto com o código e os testes garantem que os dois não se afastem.</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Como funciona</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Especificação primeiro</td>
+<td>Guia a primeira versão e pode ficar desatualizada depois</td>
+<td>Protótipos</td>
+</tr>
+<tr>
+<td>Especificação ancorada</td>
+<td>Mantida junto do código; testes impedem que se afastem</td>
+<td>A maioria dos sistemas em produção</td>
+</tr>
+<tr>
+<td>Especificação como fonte</td>
+<td>Só a especificação é editada; o código é regenerado</td>
+<td>Raro, só com geração muito confiável</td>
+</tr>
+</tbody>
+</table></div>
+<h3>O que uma boa especificação contém</h3>
+<ol>
+<li><strong>O quê e por quê:</strong> o problema, quem usa e o resultado esperado, sem detalhes de implementação.</li>
+<li><strong>Critérios de aceite:</strong> frases verificáveis, de preferência no formato “Dado / Quando / Então”, que viram testes.</li>
+<li><strong>Casos de borda:</strong> o que acontece quando algo falha, demora ou chega duplicado.</li>
+<li><strong>Requisitos não funcionais:</strong> tempo de resposta, disponibilidade, privacidade, auditoria.</li>
+<li><strong>Contratos de interface:</strong> a API descrita em OpenAPI, os eventos e o modelo de dados.</li>
+<li><strong>Plano técnico:</strong> a arquitetura, as dependências e as restrições (“não usar serviço X”, “dados ficam no Brasil”).</li>
+</ol>
+<h3>Arquitetura em quatro níveis de zoom</h3>
+<p>O <strong>modelo C4</strong>, criado por Simon Brown, organiza os diagramas em quatro níveis: contexto do sistema, contêineres, componentes e código (<a href="https://c4model.com/" target="_blank" rel="noopener">c4model.com</a>). Para orientar um agente, os dois primeiros níveis costumam bastar: quem conversa com o sistema e quais peças executáveis existem (API, banco, fila, serviço de mensagens).</p>
+<p>As decisões importantes vão para <strong>registros de decisão de arquitetura</strong> (ADRs): documentos curtos, numerados, com contexto, alternativas e consequências. Uma decisão aceita não é editada; se mudar, um novo ADR substitui o anterior (<a href="https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html" target="_blank" rel="noopener">Martin Fowler</a>). Para o agente, os ADRs explicam por que o sistema é como é, e evitam que ele “conserte” algo que foi decidido de propósito.</p>
+<h3>Cuidados na saúde</h3>
+<ul>
+<li><strong>LGPD:</strong> dados de saúde são dados pessoais sensíveis. A especificação deve dizer quais dados entram, quem pode vê-los, por quanto tempo ficam guardados e o que vai para os registros (logs).</li>
+<li><strong>Regulação:</strong> se o software tiver finalidade clínica, como apoio a diagnóstico ou tratamento, ele pode ser um software como dispositivo médico pela RDC Anvisa 657/2022. Softwares usados só para gestão administrativa e financeira ficam fora dessa definição (<a href="https://www.mattosfilho.com.br/unico/marco-regulatorio-softwares/" target="_blank" rel="noopener">Mattos Filho</a>). Vale registrar essa análise num ADR logo no início.</li>
+</ul>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> A especificação da Lista de espera tem 12 critérios de aceite. Exemplo: “Dado que um horário foi cancelado com mais de 2 horas de antecedência, quando houver pacientes na fila daquela especialidade, então o primeiro da fila recebe a oferta e tem 30 minutos para aceitar; sem resposta, a oferta passa ao próximo.” Os requisitos não funcionais incluem resposta da API em até 300 ms no pico de segunda-feira e nenhum dado clínico nas mensagens (só data, hora e especialidade). O ADR-007 registra que a função é administrativa, sem finalidade clínica, e o ADR-008 escolhe PostgreSQL gerenciado com a fila guardada numa tabela própria.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-2">
+    <span class="marca" aria-hidden="true">02</span>
+    <div class="rot">Etapa 02</div>
+    <h2>Agente de IA</h2>
+<p>O agente de codificação transforma a especificação em código, testes e um pull request, mas só entrega bem quando tem três coisas: o contexto que não está no código, um teste para rodar e regras que ele não consegue quebrar. A documentação do Claude Code resume isso como “conte ao agente o que ele não vê, dê a ele uma verificação para rodar e imponha as regras que não podem ter exceção” (<a href="https://code.claude.com/docs/en/best-practices.md" target="_blank" rel="noopener">Anthropic</a>).</p>
+<h3>1. Contexto: o AGENTS.md</h3>
+<p>O <strong>AGENTS.md</strong> é um formato aberto, um “README para agentes”, com o que você diria a um colega novo: como rodar o projeto, como testar, convenções de código e cuidados de segurança. Mais de 60 mil projetos abertos usam o formato, hoje mantido pela Agentic AI Foundation, da Linux Foundation, e lido por ferramentas como Codex, Cursor, Gemini CLI e o agente do GitHub Copilot (<a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a>). O Claude Code lê o seu próprio CLAUDE.md e também consegue importar o AGENTS.md.</p>
+<p>A regra de ouro é escrever só o que o agente não descobriria lendo o código: o comando exato dos testes, a variável de ambiente que os testes de integração pedem, o arquivo que nunca deve ser lido. Um arquivo longo dilui a atenção em toda tarefa.</p>
+<h3>2. Verificação: o agente precisa de um teste</h3>
+<p>Sem um teste para rodar, o agente para quando o trabalho <em>parece</em> pronto, e você vira o conjunto de testes. Por isso, os critérios de aceite da etapa 01 devem virar testes antes ou junto com o código. Peça evidências: o comando que ele rodou e a saída, não só “todos os testes passaram” (<a href="https://code.claude.com/docs/en/best-practices.md" target="_blank" rel="noopener">Anthropic</a>).</p>
+<p>Uma boa prática é pedir a um segundo agente que revise a mudança <strong>contra a especificação</strong>, conferindo se cada requisito foi feito e se cada caso de borda tem teste, ignorando questões de estilo.</p>
+<h3>3. Regras que não dependem da boa vontade do modelo</h3>
+<p>Uma instrução no AGENTS.md é seguida quase sempre, mas “quase” não basta para o que nunca pode acontecer. Para isso existem controles <strong>determinísticos</strong>, que a ferramenta aplica independentemente do que o modelo decidir: ganchos (<em>hooks</em>) que bloqueiam o fim da tarefa enquanto os testes falham, regras de negação, ambiente isolado (<em>sandbox</em>) e o próprio CI.</p>
+<p>O agente de nuvem do GitHub Copilot mostra como isso fica na prática (<a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs</a>):</p>
+<ul>
+<li>só escreve num único ramo (<code>copilot/...</code>) e respeita as proteções de ramo;</li>
+<li>não pode aprovar nem fazer merge do próprio pull request, e quem pediu o trabalho não pode ser quem aprova;</li>
+<li>tem acesso à internet restrito por um firewall;</li>
+<li>os workflows do GitHub Actions só rodam depois que uma pessoa com permissão de escrita clica em “Approve and run workflows”.</li>
+</ul>
+<h3>4. Segurança de agentes</h3>
+<p>O OWASP publicou em dezembro de 2025 um Top 10 de riscos específicos para aplicações com agentes (<a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener">OWASP GenAI</a>). Na prática, para um agente de codificação, os cuidados mais importantes são:</p>
+<ul>
+<li>tratar como suspeito todo texto que o agente lê (issues, páginas, logs), porque ele pode trazer instruções escondidas;</li>
+<li>dar ao agente o mínimo de permissões e nenhuma credencial de produção;</li>
+<li>não deixar o agente instalar dependências sem revisão;</li>
+<li>nunca usar dados reais de pacientes no ambiente do agente: use dados sintéticos.</li>
+</ul>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> A equipe abre uma issue com o link da especificação e atribui ao agente. O AGENTS.md do repositório diz como subir o PostgreSQL local com dados sintéticos, qual comando roda os testes e que nenhum log pode conter nome ou telefone de paciente. O agente gera a tabela <code>fila_espera</code>, o endpoint <code>POST /cancelamentos</code>, o processo que envia as ofertas e 38 testes, sendo um para cada critério de aceite. Um gancho impede que ele encerre a tarefa enquanto algum teste falhar. Ao final, ele abre um pull request em rascunho com o resumo do que fez e a saída dos testes. O agente não tem acesso à nuvem nem aos dados reais.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-3">
+    <span class="marca" aria-hidden="true">03</span>
+    <div class="rot">Etapa 03</div>
+    <h2>Docker e Docker Hub</h2>
+<p>O Docker empacota o código do agente com tudo o que ele precisa para rodar numa <strong>imagem</strong>, e essa mesma imagem passa por teste, homologação e produção sem ser reconstruída. É isso que acaba com o “na minha máquina funciona” e dá a todas as etapas seguintes um artefato único para testar, aprovar e, se preciso, voltar atrás.</p>
+<h3>Boas práticas para o Dockerfile</h3>
+<p>A documentação do Docker destaca estas práticas (<a href="https://docs.docker.com/build/building/best-practices.md" target="_blank" rel="noopener">Docker Docs</a>):</p>
+<ol>
+<li><strong>Build em vários estágios</strong> (<em>multi-stage</em>): um estágio compila e roda os testes; o estágio final leva só o necessário para executar. A imagem fica menor e com menos peças vulneráveis.</li>
+<li><strong>Imagem base mínima e confiável</strong>, fixada pelo <em>digest</em> (o identificador único da imagem), porque uma etiqueta como <code>:latest</code> pode mudar sem aviso.</li>
+<li><strong>Reconstruir com frequência</strong> para receber correções de segurança da imagem base.</li>
+<li><strong>Usar <code>.dockerignore</code></strong> para deixar fora do build arquivos irrelevantes ou sensíveis, como <code>.env</code>.</li>
+<li><strong>Não instalar pacotes desnecessários</strong> e <strong>rodar como usuário sem privilégios</strong> (instrução <code>USER</code>).</li>
+<li><strong>Contêineres descartáveis</strong>: qualquer contêiner pode ser destruído e recriado sem perda, porque o estado fica no banco de dados.</li>
+</ol>
+<h3>Imagens reforçadas e varredura de vulnerabilidades</h3>
+<p>Desde 17 de dezembro de 2025, o catálogo de <strong>Docker Hardened Images</strong> é gratuito e aberto (licença Apache 2.0): mais de 1.000 imagens base mínimas, cada uma com lista de componentes (SBOM) e prova de origem no nível 3 do SLSA (<a href="https://www.docker.com/press-release/docker-makes-hardened-images-free-open-and-transparent-for-everyone/" target="_blank" rel="noopener">Docker</a>). Para um sistema de saúde, começar de uma base dessas reduz o trabalho de corrigir vulnerabilidades herdadas.</p>
+<p>O <strong>Docker Scout</strong> analisa a imagem, lista os pacotes e as vulnerabilidades conhecidas (CVEs), sugere correções, como atualizar a imagem base, e avalia políticas da organização, por exemplo “nada roda como root” (<a href="https://docs.docker.com/scout/quickstart.md" target="_blank" rel="noopener">Docker Docs</a>). O comando <code>docker scout cves</code> pode rodar no pipeline e barrar a imagem se houver falha crítica.</p>
+<h3>Docker Hub como registro</h3>
+<p>O Docker Hub guarda e distribui as imagens. Três cuidados práticos:</p>
+<ul>
+<li><strong>Repositório privado</strong> para imagens de sistemas internos, mesmo que não contenham dados.</li>
+<li><strong>Autenticação no CI:</strong> sem login, o limite é de 100 downloads a cada 6 horas por endereço IP; com uma conta pessoal gratuita, 200. Como os servidores de CI compartilham IPs, a própria Docker recomenda autenticar com um token de acesso (<a href="https://docs.docker.com/docker-hub/usage/pulls.md" target="_blank" rel="noopener">Docker Docs</a>).</li>
+<li><strong>Etiquetas imutáveis:</strong> marque cada imagem com o identificador do commit (por exemplo <code>agenda-api:3f9c2a1</code>), nunca só com <code>latest</code>. Assim, a etapa 08 sabe exatamente qual código estava rodando.</li>
+</ul>
+<p>Outros registros, como GitHub Container Registry, Amazon ECR ou Google Artifact Registry, seguem os mesmos princípios.</p>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> O Dockerfile tem dois estágios: o primeiro instala as dependências e roda os 38 testes; o segundo parte de uma imagem Python reforçada, copia só o código e roda como usuário <code>app</code>. A imagem final cai de 1,1 GB para 140 MB. O Docker Scout aponta uma biblioteca de leitura de datas com vulnerabilidade alta; o agente atualiza a versão no mesmo pull request. A imagem vai para o repositório privado <code>horizonte/agenda-api</code> com a etiqueta do commit.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-4">
+    <span class="marca" aria-hidden="true">04</span>
+    <div class="rot">Etapa 04</div>
+    <h2>Cloud, Kubernetes e banco de dados</h2>
+<p>A imagem precisa de um lugar para rodar, e esse lugar deve ser descrito em código, não montado à mão. Na nuvem, o Kubernetes mantém o número certo de cópias da aplicação no ar, troca versões sem desligar o serviço e reinicia o que travar. O banco de dados, por outro lado, guarda o estado e é a parte mais difícil de mudar com segurança.</p>
+<h3>Infraestrutura como código</h3>
+<p>Rede, cluster, banco e permissões ficam em arquivos versionados (Terraform, OpenTofu, Pulumi ou o equivalente do provedor). Isso tem três vantagens: cada mudança passa pela mesma revisão que o código, os ambientes de homologação e produção ficam iguais, e o agente pode propor mudanças de infraestrutura sem nunca ter acesso direto à nuvem.</p>
+<h3>Kubernetes: o que precisa estar no manifesto</h3>
+<ul>
+<li><strong>Réplicas e recursos:</strong> pelo menos duas cópias, com limites de memória e CPU declarados.</li>
+<li><strong>Sondas de saúde:</strong> a sonda de <em>inicialização</em> dá tempo para a aplicação subir; a de <em>prontidão</em> só envia tráfego quando ela está pronta e a retira de circulação sem reiniciá-la; a de <em>vivacidade</em> reinicia um processo travado. A documentação alerta que sondas de vivacidade mal configuradas podem causar falhas em cascata, como reinícios em série sob carga alta. Por isso, a vivacidade deve olhar só a própria aplicação, e a prontidão pode olhar também o banco (<a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/" target="_blank" rel="noopener">Kubernetes</a>).</li>
+<li><strong>Segredos:</strong> por padrão, os Secrets do Kubernetes ficam sem criptografia no etcd, e base64 é só codificação, não criptografia. As boas práticas oficiais pedem criptografia em repouso, acesso mínimo por papéis (RBAC) e, de preferência, um cofre externo de segredos (<a href="https://www.kubernetes.io/docs/concepts/security/secrets-good-practices/" target="_blank" rel="noopener">Kubernetes</a>). A aplicação nunca deve registrar segredos nos logs.</li>
+<li><strong>Observabilidade desde o primeiro dia:</strong> métricas, logs estruturados e rastros (<em>traces</em>), todos marcados com a versão da imagem. Sem isso, a etapa 08 não tem o que investigar.</li>
+</ul>
+<h3>Banco de dados: mudanças sem derrubar o sistema</h3>
+<p>Prefira um banco <strong>gerenciado</strong> (o provedor cuida de cópias de segurança, réplicas e atualizações) com recuperação para um ponto no tempo ativada. O cuidado maior está nas <strong>migrações</strong>, porque durante o deploy a versão antiga e a nova da aplicação usam o mesmo banco ao mesmo tempo.</p>
+<p>O padrão <strong>expandir e contrair</strong> (<em>parallel change</em>) resolve isso em três fases (<a href="https://www.martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Danilo Sato, martinfowler.com</a>):</p>
+<ol>
+<li><strong>Expandir:</strong> acrescentar o novo (coluna, tabela, índice) sem remover o antigo, de modo que as duas versões funcionem.</li>
+<li><strong>Migrar:</strong> mover os dados e os usos aos poucos para o novo formato.</li>
+<li><strong>Contrair:</strong> remover o antigo só depois que nada mais o usa, num deploy separado.</li>
+</ol>
+<p>No PostgreSQL, um <code>CREATE INDEX</code> comum bloqueia escritas na tabela enquanto o índice é criado. Com <code>CREATE INDEX CONCURRENTLY</code>, leituras e escritas continuam, mas o comando demora mais, não pode rodar dentro de uma transação e, se falhar, deixa um índice inválido que precisa ser removido à mão (<a href="https://www.bytebase.com/blog/postgres-create-index-concurrently/" target="_blank" rel="noopener">Bytebase</a>). Esse é o tipo de detalhe que o agente erra se ninguém pedir, e que vale incluir no AGENTS.md.</p>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> O cluster e o PostgreSQL gerenciado estão descritos em OpenTofu. A API roda com 3 réplicas, sonda de prontidão em <code>/readyz</code> (que testa o banco) e de vivacidade em <code>/healthz</code> (que não testa). A senha do banco vem de um cofre externo. A migração da Lista de espera é só de expansão: cria a tabela <code>fila_espera</code> e um índice por especialidade e data, sem mexer na tabela <code>agendamentos</code>. Guarde este detalhe: o índice composto que a consulta de ofertas vai precisar ficou de fora, e isso volta na etapa 08.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-5">
+    <span class="marca" aria-hidden="true">05</span>
+    <div class="rot">Etapa 05</div>
+    <h2>GitHub Actions e CI/CD</h2>
+<p>O pipeline de integração e entrega contínuas (CI/CD) é o juiz imparcial do processo: ele roda as mesmas verificações para o código de uma pessoa e para o código do agente, a cada mudança, e nada segue adiante sem passar. Quando o agente escreve muito código rápido, o CI é o que impede que a velocidade vire risco.</p>
+<h3>O que o pipeline verifica, em ordem</h3>
+<ol>
+<li><strong>Qualidade básica:</strong> formatação, análise estática e checagem de tipos.</li>
+<li><strong>Testes:</strong> unitários, de integração com um banco temporário e os testes que vieram dos critérios de aceite.</li>
+<li><strong>Segurança:</strong> varredura de dependências, de segredos esquecidos no código e da imagem (Docker Scout ou similar).</li>
+<li><strong>Migração:</strong> aplicar a migração numa cópia do banco e medir quanto tempo leva e que bloqueios causa.</li>
+<li><strong>Build e assinatura:</strong> construir a imagem, publicar com a etiqueta do commit e gerar a atestação de origem.</li>
+<li><strong>Homologação:</strong> subir a imagem num ambiente igual ao de produção e rodar testes de fumaça e de carga.</li>
+</ol>
+<h3>Cinco regras de segurança para o GitHub Actions</h3>
+<p>A referência de uso seguro do GitHub recomenda (<a href="https://docs.github.com/en/actions/reference/security/secure-use.md" target="_blank" rel="noopener">GitHub Docs</a>):</p>
+<ul>
+<li><strong>Fixar ações de terceiros pelo SHA completo do commit</strong>, não pela etiqueta, porque uma etiqueta pode ser movida por quem invadir o repositório da ação.</li>
+<li><strong>Dar ao <code>GITHUB_TOKEN</code> o mínimo de permissões</strong>, com leitura por padrão e escrita só no job que precisa.</li>
+<li><strong>Evitar injeção de comandos:</strong> nunca colocar diretamente num script valores que vêm de fora, como o título de um pull request. Isso vale em dobro quando quem escreve o título é um agente que leu uma issue.</li>
+<li><strong>Cuidado com <code>pull_request_target</code> e <code>workflow_run</code></strong>, que rodam com permissões elevadas e acesso a segredos.</li>
+<li><strong>Proteger segredos com ambientes</strong> que exigem aprovação (voltamos a isso na etapa 06).</li>
+</ul>
+<p>Para chegar à nuvem, use <strong>OpenID Connect (OIDC)</strong> em vez de chaves guardadas no GitHub. A nuvem emite um token válido só para aquele job e confere de qual repositório, ramo e ambiente ele veio (<a href="https://docs.github.com/en/actions/concepts/security/openid-connect" target="_blank" rel="noopener">GitHub Docs</a>). Se o repositório for comprometido, não há chave permanente para roubar.</p>
+<p>Por fim, as <strong>atestações de artefato</strong> do GitHub assinam criptograficamente a origem da imagem: qual workflow, repositório, commit e evento a produziram. Sozinhas, elas atingem o nível 2 do SLSA; com o build num workflow reutilizável isolado, o nível 3. O cluster pode verificar com <code>gh attestation verify</code> antes de aceitar a imagem (<a href="https://docs.github.com/en/actions/concepts/security/artifact-attestations.md" target="_blank" rel="noopener">GitHub Docs</a>).</p>
+<h3>Um esqueleto de workflow</h3>
+<pre><code class="language-yaml">name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+    steps:
+      - uses: actions/checkout@&lt;sha-completo&gt;
+      - run: make lint typecheck test
+      - run: make migrar-copia-e-medir
+  imagem:
+    needs: testes
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write        # OIDC e atestação
+      attestations: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@&lt;sha-completo&gt;
+      - run: docker build -t horizonte/agenda-api:${{ github.sha }} .
+      - run: docker scout cves --exit-code --only-severity critical,high horizonte/agenda-api:${{ github.sha }}
+      # push para o Docker Hub e geração da atestação de origem
+</code></pre>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> O pull request do agente dispara o pipeline: os 38 testes passam, a varredura não acha segredos e a migração roda na cópia do banco em 4 segundos, sem bloquear escritas. Na homologação, o teste de carga simula 50 cancelamentos por minuto e a API responde em 180 ms. Tudo verde. O detalhe: a cópia do banco usada na homologação tem 5 mil agendamentos, e a produção tem 2,4 milhões.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-6">
+    <span class="marca" aria-hidden="true">06</span>
+    <div class="rot">Etapa 06</div>
+    <h2>Revisão e aprovação humana</h2>
+<p>A aprovação humana é a trava que não pode ser burlada: o agente propõe, o pipeline verifica e uma pessoa responsável decide. Ela existe porque testes só provam que o código cumpre a especificação, não que a especificação está certa, e porque alguém precisa responder pela mudança.</p>
+<p>O relatório DORA 2025, com quase 5 mil profissionais, mostra por que isso importa: 90% já usam IA no desenvolvimento, mas só 24% confiam muito nela, e a IA funciona como um multiplicador, que amplia tanto a eficiência de equipes organizadas quanto as fraquezas das desorganizadas (<a href="https://blog.google/technology/developers/dora-report-2025/" target="_blank" rel="noopener">Google, DORA 2025</a>).</p>
+<h3>Duas aprovações diferentes</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>O que a pessoa aprova</th>
+<th>Como o GitHub garante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisão do pull request</td>
+<td>O código entra no ramo principal</td>
+<td>Regras de proteção ou <em>rulesets</em> com aprovação obrigatória e revisão dos donos do código (CODEOWNERS)</td>
+</tr>
+<tr>
+<td>Liberação para produção</td>
+<td>A imagem já testada vai para os pacientes</td>
+<td>Ambiente <code>producao</code> com revisores obrigatórios e bloqueio de autoaprovação</td>
+</tr>
+</tbody>
+</table></div>
+<p>No GitHub, o arquivo <strong>CODEOWNERS</strong> liga pastas e arquivos aos responsáveis, que são chamados automaticamente para revisar, e a regra “Require review from Code Owners” impede o merge sem eles. Convém proteger o próprio CODEOWNERS com um dono (<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">GitHub Docs</a>).</p>
+<p>Os <strong>ambientes</strong> de deploy aceitam até seis revisores obrigatórios, podem impedir que quem iniciou o deploy o aprove e só entregam os segredos do ambiente depois da aprovação (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">GitHub Docs</a>). Somado às regras do agente do Copilot (etapa 02), isso garante que o agente nunca aprova o que ele mesmo escreveu.</p>
+<h3>O que a pessoa deve olhar</h3>
+<p>Revisar código de agente pede um olhar diferente: o código costuma estar limpo e bem testado, e por isso é fácil aprovar sem pensar. O risco está no que ninguém pediu ou no que ninguém testou.</p>
+<ul>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>Cada critério de aceite tem um teste, e os testes verificam o comportamento, não só que o código roda.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>O agente não mudou nada fora do escopo (dependências, permissões, configuração de CI).</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>Nenhum dado pessoal ou de saúde aparece em logs, mensagens ou respostas de erro.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>A migração é só de expansão e foi medida num volume parecido com o de produção.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>Existe plano de volta: a versão anterior funciona com o banco novo, e há uma chave para desligar a função.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span>As métricas e alertas da nova função existem antes do deploy.</li>
+</ul>
+<p>O revisor não precisa ler cada linha com a mesma atenção. Vale pedir ao agente um resumo das decisões que ele tomou e das partes de maior risco, e concentrar a leitura ali.</p>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> O pull request recebe duas aprovações: da desenvolvedora responsável pela agenda (dona do código) e do encarregado de dados, que confere se as mensagens não levam informação clínica. A revisora pede uma mudança: a função deve nascer desligada, atrás de uma chave (<em>feature flag</em>). O agente faz o ajuste em minutos. Na liberação, o coordenador de TI aprova o ambiente <code>producao</code>. O item “migração medida num volume parecido com o de produção” é marcado com base no teste de homologação, que tinha 5 mil agendamentos. Ninguém percebe a diferença de escala.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-7">
+    <span class="marca" aria-hidden="true">07</span>
+    <div class="rot">Etapa 07</div>
+    <h2>Deploy em produção</h2>
+<p>Um bom deploy não é um momento de coragem, é uma sequência de passos pequenos em que cada um pode ser desfeito. Três ideias fazem isso funcionar: separar <strong>implantar</strong> (o código está no ar) de <strong>liberar</strong> (as pessoas usam a função), expor a mudança aos poucos e deixar que as métricas decidam se ela avança.</p>
+<h3>Liberação canário</h3>
+<p>O livro de SRE do Google define o canário como “uma implantação parcial e por tempo limitado de uma mudança, seguida de avaliação”. As recomendações principais (<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE Workbook</a>):</p>
+<ul>
+<li><strong>Comece pequeno:</strong> o estrago é proporcional ao tráfego exposto. Uma taxa de erro de 20% num canário de 5% acrescenta só cerca de 1% ao total.</li>
+<li><strong>Compare canário e controle separadamente</strong>, porque a média geral pode esconder um canário com problema.</li>
+<li><strong>Use poucas métricas e que reflitam o usuário</strong>, como taxa de erro e latência (no máximo uma dúzia).</li>
+<li><strong>Rode tempo suficiente</strong> para uma amostra representativa, e um canário de cada vez.</li>
+</ul>
+<p>No Kubernetes, o <strong>Argo Rollouts</strong> automatiza isso: move o tráfego em degraus (5%, 25%, 50%, 100%), consulta métricas no Prometheus ou em outras fontes a cada degrau e promove ou desfaz a versão automaticamente, com opção de exigir decisão humana (<a href="https://argoproj.github.io/rollouts" target="_blank" rel="noopener">Argo Rollouts</a>). Flagger e os recursos nativos dos provedores de nuvem fazem o mesmo papel.</p>
+<h3>Chaves de funcionalidade</h3>
+<p>Com uma <strong>chave de funcionalidade</strong> (<em>feature flag</em>), o código novo vai para produção desligado e é ligado depois, para um grupo pequeno e, se tudo correr bem, para todos. Desligar a chave é mais rápido do que qualquer rollback. O <strong>OpenFeature</strong>, projeto em incubação na CNCF desde dezembro de 2023, oferece uma interface padrão para usar chaves com qualquer ferramenta, sem ficar preso a um fornecedor (<a href="https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/" target="_blank" rel="noopener">CNCF</a>).</p>
+<h3>Lista do dia do deploy</h3>
+<ol>
+<li>Deploy em horário de baixo movimento e com alguém de plantão, nunca na sexta à tarde.</li>
+<li>Migração de expansão primeiro, em passo separado, conferindo bloqueios e duração.</li>
+<li>Canário com análise automática; função nova ainda desligada.</li>
+<li>Ligação gradual da chave: equipe interna, depois uma unidade, depois todos.</li>
+<li>Painel com as métricas da função e alertas que apontam para o manual de resposta (<em>runbook</em>).</li>
+<li>Registro do deploy no sistema de observabilidade, com a versão e o commit, para correlacionar depois.</li>
+</ol>
+<blockquote>
+<p><strong>Na Clínica Horizonte.</strong> O deploy acontece numa quinta-feira às 14h. A migração roda em 6 segundos. O canário passa pelos degraus de 5% a 100% em 40 minutos, sem aumento de erros ou latência, porque a Lista de espera ainda está desligada. Na sexta, a chave é ligada para a recepção de uma unidade, com poucos cancelamentos e nenhum problema. Na sexta à tarde, a coordenação pede para ligar para todas as unidades a tempo da segunda-feira. A chave é ligada para 100%.</p>
+</blockquote>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="etapa-8">
+    <span class="marca" aria-hidden="true">08</span>
+    <div class="rot">Etapa 08</div>
+    <h2>Investigação de incidentes com IA</h2>
+<p>Quando algo quebra em produção, a IA é mais útil como investigadora do que como executora: ela cruza em minutos métricas, logs, rastros e o histórico de deploys, levanta hipóteses com evidências e propõe a mitigação, enquanto a pessoa de plantão decide o que fazer. Essa divisão reduz o tempo de diagnóstico sem entregar o controle da produção a um modelo que pode errar.</p>
+<h3>Como os agentes de investigação trabalham</h3>
+<p>As ferramentas chegaram à produção entre o fim de 2025 e 2026. O <strong>AWS DevOps Agent</strong>, disponível para todos desde 31 de março de 2026, investiga incidentes cruzando telemetria, código e dados de deploy, inclusive em Azure e servidores próprios (<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-devops-agent-generally-available" target="_blank" rel="noopener">AWS</a>). O <strong>Bits AI SRE</strong>, da Datadog, trabalha como uma equipe de SREs: forma hipóteses, testa cada uma com consultas específicas aos logs, rastros e métricas, descarta as que não se sustentam e aprofunda as que se sustentam (<a href="https://www.datadoghq.com/blog/building-bits-ai-sre.md" target="_blank" rel="noopener">Datadog</a>).</p>
+<p>Os engenheiros da Datadog relatam duas lições que valem para qualquer equipe, com ou sem ferramenta comercial:</p>
+<ul>
+<li><strong>Mais dados podem atrapalhar.</strong> Uma versão inicial lia tudo e resumia, e sinais suspeitos mas irrelevantes a levaram à causa errada. A versão nova raciocina sobre relações de causa e efeito.</li>
+<li><strong>Não parar na primeira resposta plausível.</strong> Num caso de contêineres reiniciando, a primeira resposta foi “falta de memória”; a causa real eram requisições anormalmente grandes que causavam a falta de memória.</li>
+</ul>
+<h3>Pré-requisitos: sem dados, a IA chuta</h3>
+<ul>
+<li><strong>Telemetria correlacionável:</strong> o OpenTelemetry padroniza rastros, métricas e logs (<a href="https://opentelemetry.io/docs/concepts/signals/index.md" target="_blank" rel="noopener">OpenTelemetry</a>). Cada sinal deve carregar a versão da imagem e o identificador da requisição.</li>
+<li><strong>Marcadores de mudança:</strong> todo deploy, migração e mudança de chave registrada com horário. A maioria dos incidentes começa com uma mudança.</li>
+<li><strong>Manuais de resposta escritos</strong>, que o agente pode ler e seguir como roteiro.</li>
+<li><strong>Logs sem dados de pacientes.</strong> O agente de investigação lê os logs; se eles tiverem dados sensíveis, a investigação vira um vazamento.</li>
+</ul>
+<h3>Regras para usar IA na investigação</h3>
+<ol>
+<li><strong>Acesso só de leitura</strong> por padrão. Ações como desligar uma chave ou desfazer um deploy são propostas pela IA e executadas pela pessoa de plantão.</li>
+<li><strong>Toda hipótese vem com evidência:</strong> o gráfico, a consulta ou o trecho de log que a sustenta, e o que a contradiria.</li>
+<li><strong>Logs são texto não confiável.</strong> Uma mensagem de erro pode conter instruções escritas por um atacante; o agente não deve obedecê-las.</li>
+<li><strong>Mitigar antes de entender tudo.</strong> Primeiro estancar o impacto (desligar a chave, voltar a versão), depois investigar com calma.</li>
+</ol>
+<h3>Do incidente ao aprendizado</h3>
+<p>O livro de SRE do Google recomenda definir antes quais eventos exigem um <strong>pós-incidente sem culpados</strong> (<em>blameless postmortem</em>): degradação visível ao usuário acima de um limite, perda de dados, intervenção de plantão como um rollback, tempo de resolução alto ou falha do monitoramento. O documento traz linha do tempo, impacto, ações tomadas, causas e ações de prevenção, e parte do princípio de que todos agiram de boa-fé com a informação que tinham. “Escrever um pós-incidente não é punição, é uma oportunidade de aprendizado para toda a empresa” (<a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE</a>). A IA ajuda a montar o rascunho da linha do tempo; as conclusões e as ações são da equipe.</p>
+<h3>Na Clínica Horizonte: a segunda-feira</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>O que aconteceu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sex 17h05</td>
+<td>A chave da Lista de espera é ligada para 100% das unidades</td>
+</tr>
+<tr>
+<td>Seg 7h00</td>
+<td>A recepção abre; cancelamentos sobem para 40 por minuto, como em toda segunda</td>
+</tr>
+<tr>
+<td>Seg 7h12</td>
+<td>Alerta: latência da API de agenda em 4,8 s (normal: 220 ms); agendamentos novos também ficam lentos</td>
+</tr>
+<tr>
+<td>Seg 7h14</td>
+<td>O agente de investigação recebe o alerta e começa a análise, com acesso só de leitura</td>
+</tr>
+<tr>
+<td>Seg 7h22</td>
+<td>O agente entrega três hipóteses com evidências e recomenda desligar a chave</td>
+</tr>
+<tr>
+<td>Seg 7h31</td>
+<td>A pessoa de plantão confere as evidências e desliga a chave</td>
+</tr>
+<tr>
+<td>Seg 7h34</td>
+<td>Latência volta a 230 ms; a recepção é avisada</td>
+</tr>
+<tr>
+<td>Seg 10h00</td>
+<td>Índice criado com <code>CREATE INDEX CONCURRENTLY</code>, em 12 minutos, sem bloquear a agenda</td>
+</tr>
+<tr>
+<td>Ter 9h00</td>
+<td>A chave é religada aos poucos; latência estável em 210 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>As três hipóteses do agente, como ele as apresentou:</p>
+<ol>
+<li><strong>Pico normal de segunda-feira (descartada).</strong> Na segunda anterior, o mesmo volume de cancelamentos deu latência de 220 ms.</li>
+<li><strong>Código novo do deploy de quinta (descartada).</strong> O canário de quinta não mostrou degradação, e a latência só subiu com a chave ligada e o volume alto.</li>
+<li><strong>Consulta da Lista de espera sem índice (sustentada).</strong> Os rastros mostram que 71% do tempo do banco vem de uma consulta do processo de ofertas que busca horários livres na tabela <code>agendamentos</code> por especialidade, data e situação. O plano de execução indica leitura completa dos 2,4 milhões de linhas a cada cancelamento, o que esgota as conexões do banco e deixa a agenda inteira lenta. Na homologação, com 5 mil linhas, a mesma consulta levava 3 ms.</li>
+</ol>
+<p>O pós-incidente, sem culpados, registra que nenhuma etapa falhou sozinha: a especificação não pedia teste em volume real, a homologação tinha dados demais de pequenos, e a revisão confiou no teste de carga. As ações voltam para o início do ciclo:</p>
+<ul>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>Etapa 01:</strong> acrescentar à especificação o volume de dados esperado e um requisito de desempenho com esse volume.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>Etapa 02:</strong> incluir no AGENTS.md a regra “toda consulta nova em tabela grande precisa de plano de execução revisado”.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>Etapa 05:</strong> homologação com volume realista de dados sintéticos e verificação automática de leituras completas em tabelas grandes.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>Etapa 06:</strong> mudar o item da lista de revisão para “migração e consultas medidas com volume de produção”.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>Etapa 07:</strong> ligar chaves em degraus também no tempo, passando por um pico de uso real antes de chegar a 100%.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="checklist">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Checklist de ponta a ponta</h2>
+<p>Uma linha por etapa, para usar como lista de verificação antes de cada entrega com agente de IA.</p>
+<ul>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>01</strong> A especificação tem critérios de aceite verificáveis, requisitos não funcionais com o volume real de dados e ADRs para as decisões importantes, incluindo LGPD e regulação.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>02</strong> O agente tem AGENTS.md, testes para rodar, regras impostas pela ferramenta e nenhum acesso a produção ou a dados reais.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>03</strong> A imagem é mínima, roda sem privilégios, passou pela varredura e tem a etiqueta do commit.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>04</strong> A infraestrutura está em código, as sondas estão certas, os segredos estão num cofre e a migração é só de expansão.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>05</strong> O pipeline usa ações fixadas por SHA, OIDC, permissões mínimas e atestação de origem.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>06</strong> Duas pessoas diferentes do autor aprovam: uma o código, outra a liberação.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>07</strong> O deploy é canário com análise automática, e a função nasce desligada atrás de uma chave.</li>
+<li class="tarefa"><span class="caixa-check" aria-hidden="true"></span><strong>08</strong> A telemetria está correlacionada, a IA investiga só com leitura, e cada incidente gera um pós-incidente que volta para a etapa 01.</li>
+</ul>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+  <section class="parte" id="fontes">
+    <span class="marca" aria-hidden="true"></span>
+    <div class="rot">Guia</div>
+    <h2>Fontes</h2>
+<p>Páginas consultadas em 23 de dezembro de 2026.</p>
+<ul>
+<li>Piskala, D. B. <a href="https://arxiv.org/html/2602.00180" target="_blank" rel="noopener">Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants</a>. arXiv, jan. 2026.</li>
+<li>Brown, S. <a href="https://c4model.com/" target="_blank" rel="noopener">The C4 model for visualising software architecture</a>.</li>
+<li>Fowler, M. <a href="https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html" target="_blank" rel="noopener">Architecture Decision Record</a>.</li>
+<li>Mattos Filho. <a href="https://www.mattosfilho.com.br/unico/marco-regulatorio-softwares/" target="_blank" rel="noopener">Marco regulatório de softwares médicos entra em vigor</a> (RDC Anvisa 657/2022).</li>
+<li>Anthropic. <a href="https://code.claude.com/docs/en/best-practices.md" target="_blank" rel="noopener">Best practices for Claude Code</a>.</li>
+<li><a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>, formato aberto para instruções de agentes.</li>
+<li>GitHub. <a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">Risks and mitigations for GitHub Copilot cloud agent</a>.</li>
+<li>OWASP GenAI Security Project. <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener">OWASP Top 10 for Agentic Applications for 2026</a>. Dez. 2025.</li>
+<li>Docker. <a href="https://docs.docker.com/build/building/best-practices.md" target="_blank" rel="noopener">Building best practices</a>.</li>
+<li>Docker. <a href="https://www.docker.com/press-release/docker-makes-hardened-images-free-open-and-transparent-for-everyone/" target="_blank" rel="noopener">Docker makes hardened images free, open and transparent for everyone</a>. Dez. 2025.</li>
+<li>Docker. <a href="https://docs.docker.com/scout/quickstart.md" target="_blank" rel="noopener">Docker Scout quickstart</a>.</li>
+<li>Docker. <a href="https://docs.docker.com/docker-hub/usage/pulls.md" target="_blank" rel="noopener">Docker Hub pull usage and limits</a>.</li>
+<li>Kubernetes. <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/" target="_blank" rel="noopener">Liveness, Readiness, and Startup Probes</a>.</li>
+<li>Kubernetes. <a href="https://www.kubernetes.io/docs/concepts/security/secrets-good-practices/" target="_blank" rel="noopener">Good practices for Kubernetes Secrets</a>.</li>
+<li>Sato, D. <a href="https://www.martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Parallel Change</a>. martinfowler.com.</li>
+<li>Bytebase. <a href="https://www.bytebase.com/blog/postgres-create-index-concurrently/" target="_blank" rel="noopener">How to use Postgres CREATE INDEX CONCURRENTLY</a>.</li>
+<li>GitHub. <a href="https://docs.github.com/en/actions/reference/security/secure-use.md" target="_blank" rel="noopener">Secure use reference</a>.</li>
+<li>GitHub. <a href="https://docs.github.com/en/actions/concepts/security/openid-connect" target="_blank" rel="noopener">OpenID Connect</a>.</li>
+<li>GitHub. <a href="https://docs.github.com/en/actions/concepts/security/artifact-attestations.md" target="_blank" rel="noopener">Artifact attestations</a>.</li>
+<li>Google. <a href="https://blog.google/technology/developers/dora-report-2025/" target="_blank" rel="noopener">How are developers using AI? Inside our 2025 DORA report</a>.</li>
+<li>GitHub. <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">About code owners</a>.</li>
+<li>GitHub. <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments" target="_blank" rel="noopener">Deployments and environments</a>.</li>
+<li>Google. <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Canarying Releases</a>. The Site Reliability Workbook, cap. 16.</li>
+<li><a href="https://argoproj.github.io/rollouts" target="_blank" rel="noopener">Argo Rollouts</a>.</li>
+<li>CNCF. <a href="https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/" target="_blank" rel="noopener">OpenFeature becomes a CNCF incubating project</a>. Dez. 2023.</li>
+<li>AWS. <a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-devops-agent-generally-available" target="_blank" rel="noopener">AWS DevOps Agent is now generally available</a>. Mar. 2026.</li>
+<li>Datadog. <a href="https://www.datadoghq.com/blog/building-bits-ai-sre.md" target="_blank" rel="noopener">Building Bits AI SRE</a>. Jan. 2026.</li>
+<li>OpenTelemetry. <a href="https://opentelemetry.io/docs/concepts/signals/index.md" target="_blank" rel="noopener">Signals</a>.</li>
+<li>Google. <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Postmortem Culture: Learning from Failure</a>. Site Reliability Engineering, cap. 15.</li>
+</ul>
+<p>A Clínica Horizonte, seus números e seu incidente são fictícios, criados para ilustrar o fluxo.</p>
+    <a class="topo-link" href="#sumario">↑ Voltar ao sumário</a>
+  </section>
+
+  <a class="voltar" href="./">← Voltar para Novidades</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Da%20especifica%C3%A7%C3%A3o%20%C3%A0%20investiga%C3%A7%C3%A3o%20de%20incidentes%3A%20agentes%20de%20IA%20do%20c%C3%B3digo%20%C3%A0%20produ%C3%A7%C3%A3o%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/da-especificacao-a-investigacao-de-incidentes.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fda-especificacao-a-investigacao-de-incidentes.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Da%20especifica%C3%A7%C3%A3o%20%C3%A0%20investiga%C3%A7%C3%A3o%20de%20incidentes%3A%20agentes%20de%20IA%20do%20c%C3%B3digo%20%C3%A0%20produ%C3%A7%C3%A3o%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fda-especificacao-a-investigacao-de-incidentes.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2Fda-especificacao-a-investigacao-de-incidentes.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon" aria-hidden="true"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun" aria-hidden="true"></i>';
+            }
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

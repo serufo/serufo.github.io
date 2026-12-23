@@ -567,7 +567,9 @@
   "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Consultoria</6><7>Portfólio</7><8>Certificados</8><9>Contato</9>": "<1>Series</1><2>IA sem complicação</2><3>Vídeos</3><4>Novedades</4><5>Clases</5><6>Consultoría</6><7>Portafolio</7><8>Certificados</8><9>Contacto</9>",
   "<1>Vídeos</1>": "<1>Vídeos</1>",
   "Plataforma corporativa de agentes de IA": "Plataforma corporativa de agentes de IA",
-  "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Guía abierta: arquitectura, entornos, identidad, SAP, costos y LGPD, con plan de estudio (en portugués)."
+  "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Guía abierta: arquitectura, entornos, identidad, SAP, costos y LGPD, con plan de estudio (en portugués).",
+  "Da especificação à investigação de incidentes": "De la especificación a la investigación de incidentes",
+  "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Guía abierta: las 8 etapas para llevar el código de un agente de IA a producción, de Docker y CI/CD a la aprobación humana y los incidentes (en portugués)."
  },
  "js": {
   "'Link copiado!'": "'¡Enlace copiado!'",

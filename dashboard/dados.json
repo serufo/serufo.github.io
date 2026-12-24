@@ -162,16 +162,16 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 15.52,
+    "cliques_mortos_pct": 19.44,
     "desempenho": 90,
-    "paginas_por_sessao": 3.12,
-    "rolagem_media_pct": 47.01,
-    "sessoes": 58,
-    "tempo_ativo_medio_seg": 56,
-    "usuarios_unicos": 33
+    "paginas_por_sessao": 4.19,
+    "rolagem_media_pct": 51.07,
+    "sessoes": 36,
+    "tempo_ativo_medio_seg": 78,
+    "usuarios_unicos": 12
   },
-  "coletado_em": "2026-12-23T22:57:35-03:00",
-  "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse",
+  "coletado_em": "2026-12-24T04:57:29-03:00",
+  "fonte": "Google Analytics 4 (números anteriores mantidos — permissões ausentes nesta coleta) + Microsoft Clarity, coleta automática do Muse",
   "ga4": {
     "cliques": [
       {
@@ -286,5 +286,5 @@
     "usuarios": 151,
     "visualizacoes": 704
   },
-  "periodo": "GA4: acumulado 12–23/12/2026; Clarity: últimos 3 dias"
+  "periodo": "GA4: acumulado 12–23/12/2026 (mantido, acesso bloqueado em 24/12); Clarity: últimos 3 dias"
 }

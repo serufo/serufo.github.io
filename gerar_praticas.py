@@ -891,7 +891,7 @@ CSS_IAZ = CSS_CURSO + r"""
 .iaz-fase summary p{margin:2px 0 0;font-size:.88rem;color:var(--text-muted)}
 .iaz-fase summary .cont{margin-left:auto;font-size:.8rem;color:var(--text-muted);white-space:nowrap}
 .iaz-fase .cd-lista{margin:0 18px 16px}
-.iaz-fase summary>div{min-width:0;flex:1 1 auto}
+.iaz-fase summary>div{min-width:0;flex:1 1 0}
 .cd-tit{overflow-wrap:anywhere}
 @media (max-width:560px){.iaz-fase summary{flex-wrap:wrap;padding:14px}.iaz-fase summary .cont{margin-left:0;flex:1 0 100%;padding-left:58px}.iaz-fase .cd-lista{margin:0 14px 14px}.cd-links{white-space:normal;flex-wrap:wrap}}
 .cd-tipo.pt{border-color:rgba(var(--tint),.45);color:var(--secondary)}

@@ -318,6 +318,17 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "24/12/2026",
+        "titulo": "Prompt bom não salva agente sem contexto",
+        "resumo": "Um prompt caprichado não compensa contexto errado, incompleto ou "
+                  "desatualizado: o agente decide com o que recebe. Antes de refinar a "
+                  "pergunta, confira os dados, as instruções e o histórico que entram nela.",
+        "youtube": "6JTXxT6-wSw",
+        "fonte": "Anthropic, guia de engenharia de contexto para agentes de IA: o "
+                 "desempenho do agente depende de selecionar e manter o conjunto certo "
+                 "de informações no contexto, não só de escrever um bom prompt.",
+    },
+    {
         "data": "23/12/2026",
         "titulo": "Papai Noel acertou: um mini agente de IA",
         "resumo": "Uma brincadeira de Natal: o presente é um mini agente de IA. E os votos de "

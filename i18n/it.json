@@ -571,7 +571,9 @@
   "Da especificação à investigação de incidentes": "Dalla specifica all'indagine sugli incidenti",
   "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Guida aperta: le 8 fasi per portare in produzione il codice di un agente di IA, da Docker e CI/CD all'approvazione umana e agli incidenti (in portoghese).",
   "<1>Práticas</1>": "<1>Pratiche</1>",
-  "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Práticas</6><7>Consultoria</7><8>Portfólio</8><9>Certificados</9><10>Contato</10>": "<1>Serie</1><2>IA sem complicação</2><3>Video</3><4>Novità</4><5>Lezioni</5><6>Pratiche</6><7>Consulenza</7><8>Portfolio</8><9>Certificati</9><10>Contatti</10>"
+  "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Práticas</6><7>Consultoria</7><8>Portfólio</8><9>Certificados</9><10>Contato</10>": "<1>Serie</1><2>IA sem complicação</2><3>Video</3><4>Novità</4><5>Lezioni</5><6>Pratiche</6><7>Consulenza</7><8>Portfolio</8><9>Certificati</9><10>Contatti</10>",
+  "Curso de ciência de dados": "Corso di data science",
+  "114 notebooks no Google Colab, de Python e estatística a machine learning, séries temporais e visualização, ligados às Práticas.": "114 notebook di Google Colab, da Python e statistica al machine learning, serie temporali e visualizzazione, collegati alle Pratiche (in portoghese)."
  },
  "js": {
   "'Link copiado!'": "'Link copiato!'",

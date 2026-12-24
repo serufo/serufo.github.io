@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso de ciência de dados em 114 notebooks do Google Colab: Python, estatística, machine learning, séries temporais, visualização e dados.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/curso-ciencia-de-dados.html">
+    <meta property="og:title" content="Curso de ciência de dados em notebooks | Práticas | Serufo">
+    <meta property="og:description" content="Curso de ciência de dados em 114 notebooks do Google Colab: Python, estatística, machine learning, séries temporais, visualização e dados.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Curso de ciência de dados em notebooks | Práticas | Serufo">
+    <meta name="twitter:description" content="Curso de ciência de dados em 114 notebooks do Google Colab: Python, estatística, machine learning, séries temporais, visualização e dados.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/curso-ciencia-de-dados.html">
+    <title>Curso de ciência de dados em notebooks | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.pr-hero{padding-bottom:40px}
+.pr-como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.pr-passo{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.pr-passo i{font-size:1.3rem;color:var(--secondary)}
+.pr-passo h3{font-size:1.05rem;margin:10px 0 6px;color:var(--text)}
+.pr-passo p{font-size:.92rem;color:var(--text-muted);margin:0}
+.pr-ir{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pr-ir a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.9rem;font-weight:600}
+.pr-ir a:hover{border-color:var(--secondary);color:var(--secondary)}
+.pr-nivel{display:flex;align-items:center;gap:10px;margin:34px 0 14px;font-size:1.05rem;color:var(--text)}
+.pr-nivel:first-of-type{margin-top:8px}
+.pr-nivel span{font-size:.8rem;color:var(--text-muted);font-weight:500}
+.pr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.pr-card{display:flex;flex-direction:column;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:var(--transition);min-width:0}
+.pg-secao.alt .pr-card{background:var(--bg)}
+.pr-card:hover{border-color:rgba(var(--tint),.45);transform:translateY(-2px)}
+.pr-topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--secondary);min-width:2.2ch}
+.pr-tempo{margin-left:auto;font-size:.8rem;color:var(--text-muted);white-space:nowrap}
+.pr-card h3{font-size:1.08rem;line-height:1.35;margin:0}
+.pr-card h3 a{color:var(--text)}
+.pr-card h3 a:hover{color:var(--secondary)}
+.pr-card p{font-size:.92rem;color:var(--text-muted);margin:0}
+.pr-topicos{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.pr-topicos li{font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted)}
+.pr-acoes{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:.9rem;font-weight:600}
+.pr-acoes a:not(.btn){color:var(--secondary)}
+.pr-acoes a.colab{color:var(--text-muted)}
+.pr-acoes a.colab:hover{color:var(--secondary)}
+.pr-trilha-cab{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.pr-trilha-cab .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
+.pr-trilha-cab h2{margin:0 0 4px}
+.pr-trilha-cab .sub{margin-bottom:0}
+.pr-app .pr-num{font-size:1.1rem}
+.pr-app .pr-acoes a.btn{font-size:.88rem;color:#fff}
+[data-theme="terminal"] .pr-app .pr-acoes a.btn{color:#031a07}
+.pr-nota{font-size:.82rem!important}
+.pr-explica{margin-top:22px;padding:16px 18px;border:1px dashed rgba(var(--tint),.4);border-radius:var(--radius);font-size:.92rem;color:var(--text-muted)}
+.pr-explica b{color:var(--text)}
+@media (max-width:560px){.pr-trilha-cab .ic{flex-basis:42px;height:42px;font-size:1.1rem}}
+
+.cd-mod{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+.pg-secao.alt .cd-mod{background:var(--bg)}
+.cd-mod-cab{display:flex;gap:14px;align-items:flex-start}
+.cd-mod-cab .ic{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.2rem;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
+.cd-mod-cab h2{font-size:1.3rem;margin:0 0 4px}
+.cd-mod-cab h2 span{font-family:'Space Grotesk',sans-serif;color:var(--secondary);margin-right:8px}
+.cd-mod-cab p{margin:0;color:var(--text-muted);font-size:.95rem}
+.cd-grupo{margin-top:18px}
+.cd-grupo h3{font-size:.95rem;margin:0 0 8px;color:var(--text);text-transform:none}
+.cd-lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.cd-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cd-tit{flex:1 1 260px;min-width:0;color:var(--text);font-size:.95rem}
+.cd-tipo{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);white-space:nowrap}
+.cd-tipo.exercicio{border-color:rgba(var(--tint),.45);color:var(--secondary)}
+.cd-dados{font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+.cd-links{display:flex;gap:14px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.cd-links a{color:var(--secondary)}
+.cd-links a.gh{color:var(--text-muted)}
+.cd-links a.gh:hover{color:var(--secondary)}
+.cd-pratique{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(var(--tint),.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+.cd-pratique b{color:var(--text);margin-right:4px}
+.cd-pratique a{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.85rem;font-weight:600}
+.cd-pratique a:hover{border-color:var(--secondary);color:var(--secondary)}
+.cd-credito{font-size:.88rem;color:var(--text-muted)}
+@media (max-width:560px){.cd-mod{padding:16px}.cd-links{gap:12px}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero pr-hero">
+  <div class="container">
+    <span class="badge"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Aula · Práticas</span>
+    <h1>Curso de ciência de dados <span>em notebooks</span></h1>
+    <p class="lead">Um curso completo em 114 notebooks, dos pré-requisitos de Python e matemática à estatística, ao machine learning, às séries temporais, à visualização e à engenharia de dados. Cada notebook abre no Google Colab com um clique.</p>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="#pre-requisitos"><i class="fas fa-flag-checkered" aria-hidden="true"></i><span>Começar pelos pré-requisitos</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/datascience_course" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Repositório no GitHub</span></a>
+    </div>
+    <div class="numeros">
+      <div class="numero"><b>10</b><span>módulos</span></div>
+      <div class="numero"><b>114</b><span>notebooks</span></div>
+      <div class="numero"><b>28</b><span>notebooks atuais em Práticas</span></div>
+    </div>
+    <nav class="pr-ir" aria-label="Módulos do curso"><a href="#pre-requisitos"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>00 · Pré-requisitos</a><a href="#eda-estatistica"><i class="fas fa-chart-simple" aria-hidden="true"></i>01 · Estatística univariada</a><a href="#estatistica-multivariada"><i class="fas fa-chart-line" aria-hidden="true"></i>02 · Regressão</a><a href="#ml-tabular"><i class="fas fa-table" aria-hidden="true"></i>03 · ML tabular</a><a href="#series-temporais"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i>04 · Séries temporais</a><a href="#ml-nao-tabular"><i class="fas fa-image" aria-hidden="true"></i>05 · Imagens e texto</a><a href="#derivando-modelos"><i class="fas fa-square-root-variable" aria-hidden="true"></i>06 · Modelos por dentro</a><a href="#recomendacao"><i class="fas fa-thumbs-up" aria-hidden="true"></i>07 · Recomendação</a><a href="#visualizacao"><i class="fas fa-chart-pie" aria-hidden="true"></i>09 · Visualização</a><a href="#dados"><i class="fas fa-database" aria-hidden="true"></i>98 · Engenharia de dados</a></nav>
+  </div>
+</section>
+<section class="pg-secao" id="como">
+  <div class="container">
+    <h2>Como usar</h2>
+    <p class="sub">O curso é a base teórica e os notebooks de Práticas são a versão atual, com explicação passo a passo.</p>
+    <div class="pr-como">
+      <div class="pr-passo"><i class="fas fa-list-ol" aria-hidden="true"></i><h3>Siga os módulos</h3><p>A ordem vai do 00 ao 98. Em cada módulo, comece pelas aulas e depois faça os exercícios. As soluções vêm logo abaixo.</p></div>
+      <div class="pr-passo"><i class="fas fa-play" aria-hidden="true"></i><h3>Rode no Colab</h3><p>Abrir no Colab carrega o notebook direto do GitHub. Os marcados com “usa arquivos da pasta” leem dados que estão junto do notebook: baixe a pasta no GitHub e envie os arquivos no painel Arquivos do Colab antes de rodar.</p></div>
+      <div class="pr-passo"><i class="fas fa-laptop-code" aria-hidden="true"></i><h3>Pratique a versão atual</h3><p>O material é de 2018 a 2020 e algumas bibliotecas mudaram desde então. No fim de cada módulo há os notebooks de Práticas sobre o mesmo tema, já atualizados e executados.</p></div>
+    </div>
+  </div>
+</section>
+<section class="pg-secao alt" id="pre-requisitos"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-screwdriver-wrench"></i></span><div><h2><span>00</span>Pré-requisitos</h2><p>Python do zero, a matemática que aparece nos modelos (álgebra linear, cálculo numérico e otimização) e a ligação do Python com bancos SQL. 11 notebooks.</p></div></div><div class="cd-grupo"><h3>Python</h3><ul class="cd-lista"><li><span class="cd-tit">Aula 1: tipos de dados em Python</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/1-python/Aula_01.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/1-python/Aula_01.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Aula 2: fluxo do programa e estruturas de controle</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/1-python/Aula_02.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/1-python/Aula_02.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Matemática</h3><ul class="cd-lista"><li><span class="cd-tit">Álgebra linear com NumPy</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/algebra_linear_com_numpy.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/algebra_linear_com_numpy.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Álgebra linear: conceitos</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/linear_algebra.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/linear_algebra.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Projeções ortogonais e aplicações</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/orth_proj.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/orth_proj.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Cálculo numérico: raízes e integrais</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/calculo_num%C3%A9rico.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/calculo_num%C3%A9rico.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Otimização I</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-I.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-I.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Otimização II: com restrições de igualdade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-II.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-II.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Otimização III: otimização dinâmica</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-III.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-III.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Otimização IV: otimização dinâmica com incerteza</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-IV.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/2-math/otimiza%C3%A7%C3%A3o-IV.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>SQL</h3><ul class="cd-lista"><li><span class="cd-tit">Conectando o Python a um banco SQL</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/00-pre-requisitos/3-sql" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/00-pre-requisitos/3-sql/0_conectando_python_em_db_sql.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/00-pre-requisitos/3-sql/0_conectando_python_em_db_sql.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="01-python-para-dados.html">01 · Python para dados</a><a href="02-numpy-e-pandas.html">02 · NumPy e pandas</a></div></article></div></section><section class="pg-secao" id="eda-estatistica"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-chart-simple"></i></span><div><h2><span>01</span>Python, análise exploratória e estatística univariada</h2><p>Medidas de centralidade e dispersão, pandas, probabilidade, distribuições, inferência, testes A/B e ANOVA, e SQL integrado ao pandas. 29 notebooks.</p></div></div><div class="cd-grupo"><h3>Descrever os dados</h3><ul class="cd-lista"><li><span class="cd-tit">Introdução à ciência de dados e medidas de centralidade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/01%20Centralidade/aula_centralidade.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/01%20Centralidade/aula_centralidade.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de Python: dicionários</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/01%20Centralidade/exercicios_dicionarios.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/01%20Centralidade/exercicios_dicionarios.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Dispersão e associação</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/02%20Dispers%C3%A3o%20Associa%C3%A7%C3%A3o/aula_dispersao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/02%20Dispers%C3%A3o%20Associa%C3%A7%C3%A3o/aula_dispersao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Correlação zero não quer dizer sem relação</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/02%20Dispers%C3%A3o%20Associa%C3%A7%C3%A3o/correla%C3%A7%C3%B5es_deepdive.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/02%20Dispers%C3%A3o%20Associa%C3%A7%C3%A3o/correla%C3%A7%C3%B5es_deepdive.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Pandas</h3><ul class="cd-lista"><li><span class="cd-tit">Pandas 1: trabalhando com DataFrames</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/03%20Pandas" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/pandas101.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/pandas101.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Pandas 2: modelagem de dados</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/pandas102.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/pandas102.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Laboratório de pandas</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/03%20Pandas" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/Pandas%20Handson.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/Pandas%20Handson.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Laboratório de pandas: solução</span><span class="cd-tipo exercicio">Solução</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/03%20Pandas" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/Pandas%20Handson%20Solu%C3%A7%C3%A3o.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/03%20Pandas/Pandas%20Handson%20Solu%C3%A7%C3%A3o.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Probabilidade e distribuições</h3><ul class="cd-lista"><li><span class="cd-tit">Probabilidade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/04%20Probabilidades/Probabilidades.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/04%20Probabilidades/Probabilidades.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Distribuições de probabilidade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/aula_distribuicoes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/aula_distribuicoes.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de distribuições</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/exercicios_distribuicoes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/exercicios_distribuicoes.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de distribuições: solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/exercicios_distribuicoes_solucao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/05%20Distribui%C3%A7%C3%B5es/exercicios_distribuicoes_solucao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Lei dos grandes números e teorema central do limite</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/Teorema_limite_central_e_lei_grandes_numeros.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/Teorema_limite_central_e_lei_grandes_numeros.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Paradoxo de Simpson</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/paradoxo_de_simpson.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/paradoxo_de_simpson.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Simulando o problema de Monty Hall</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/simulando_montyhall.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/miscel%C3%A2nia/simulando_montyhall.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Inferência</h3><ul class="cd-lista"><li><span class="cd-tit">Introdução à inferência estatística</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/aula_inferencia_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/aula_inferencia_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: dados da NBA</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/NBA.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/NBA.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: dados da NBA, solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/NBA_solucao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/NBA_solucao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: salários de São Francisco</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/San_Francisco_Salary.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/San_Francisco_Salary.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: salários de São Francisco, solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/San_Francisco_Salary_solucao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/San_Francisco_Salary_solucao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: preços de casas</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/kc_house_data.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/kc_house_data.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: preços de casas, solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/kc_house_data%20Solu%C3%A7%C3%A3o.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/06%20Infer%C3%AAncia%201/kc_house_data%20Solu%C3%A7%C3%A3o.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Inferência 2: testes de hipótese</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/aula_inferencia_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/aula_inferencia_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Erro tipo I e erro tipo II</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/erro%20tipo%20I%20e%20erro%20tipo%20II.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/erro%20tipo%20I%20e%20erro%20tipo%20II.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Comparando médias com ANOVA</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/inferencia_2_anova.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/inferencia_2_anova.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Teste A/B bayesiano: botão azul ou verde</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/Inferencia_2_AB_example-blue_green_button.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/07%20Infer%C3%AAncia%202/Inferencia_2_AB_example-blue_green_button.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>SQL com pandas</h3><ul class="cd-lista"><li><span class="cd-tit">Bancos de dados e a comparação entre SQL e pandas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/08%20SQL1" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/Teoria%20de%20SGBDs%20e%20compara%C3%A7%C3%A3o%20entre%20SQL%20e%20Pandas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/Teoria%20de%20SGBDs%20e%20compara%C3%A7%C3%A3o%20entre%20SQL%20e%20Pandas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Consultas SQL integradas ao Python e ao pandas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/08%20SQL1" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/SQL%2C%20aula%20de%20queries.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/SQL%2C%20aula%20de%20queries.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de SQL</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/01-python-EDA-stat-univariada/08%20SQL1" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/SQL%2C%20exerc%C3%ADcios.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/01-python-EDA-stat-univariada/08%20SQL1/SQL%2C%20exerc%C3%ADcios.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="02-numpy-e-pandas.html">02 · NumPy e pandas</a><a href="03-visualizacao-de-dados.html">03 · Visualização de dados</a><a href="05-estatistica-para-dados.html">05 · Estatística para ciência de dados</a><a href="r1-analise-exploratoria-em-r.html">R1 · Análise exploratória de dados em R</a></div></article></div></section><section class="pg-secao alt" id="estatistica-multivariada"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-chart-line"></i></span><div><h2><span>02</span>Estatística multivariada e regressão</h2><p>Da correlação à regressão múltipla, não linearidades, interações, regressão logística e os sete pecados da regressão. 12 notebooks.</p></div></div><div class="cd-grupo"><h3>Regressão linear</h3><ul class="cd-lista"><li><span class="cd-tit">Da correlação à regressão linear simples</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/01%20De%20Correla%C3%A7%C3%A3o%20para%20Regress%C3%A3o/regressao_simples.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/01%20De%20Correla%C3%A7%C3%A3o%20para%20Regress%C3%A3o/regressao_simples.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Regressão linear múltipla</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/reg_mult.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/reg_mult.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de regressão múltipla</span><span class="cd-tipo exercicio">Exercício</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicios.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicios.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de regressão múltipla: solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicios_possivel_solucao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicios_possivel_solucao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: títulos fazem diferença?</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicio_titulos_fazem_diferenca.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicio_titulos_fazem_diferenca.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercício: títulos fazem diferença? Solução</span><span class="cd-tipo exercicio">Solução</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicio_titulos_fazem_diferenca_possivel_solucao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/02%20Regress%C3%A3o%20Linear%20Multipla/exercicio_titulos_fazem_diferenca_possivel_solucao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Modelagem</h3><ul class="cd-lista"><li><span class="cd-tit">Capturando não linearidades</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/02-stat-multivariada/03%20Modelagem%20-%20Capturando%20n%C3%A3o%20lineariedades" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/03%20Modelagem%20-%20Capturando%20n%C3%A3o%20lineariedades/aula-modelagem1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/03%20Modelagem%20-%20Capturando%20n%C3%A3o%20lineariedades/aula-modelagem1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Endogeneidade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/03%20Modelagem%20-%20Capturando%20n%C3%A3o%20lineariedades/endogeneidade.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/03%20Modelagem%20-%20Capturando%20n%C3%A3o%20lineariedades/endogeneidade.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Capturando interações: tarifas de táxi em Nova York</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/02-stat-multivariada/04%20Modelagem%20-%20Capturando%20Intera%C3%A7%C3%B5es" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/04%20Modelagem%20-%20Capturando%20Intera%C3%A7%C3%B5es/aula_modelagem2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/04%20Modelagem%20-%20Capturando%20Intera%C3%A7%C3%B5es/aula_modelagem2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Os sete pecados da regressão</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/08%20Requisitos%20Regressao-%20Os%20sete%20pecados/7pecados_regrossoes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/08%20Requisitos%20Regressao-%20Os%20sete%20pecados/7pecados_regrossoes.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Variável resposta binária</h3><ul class="cd-lista"><li><span class="cd-tit">Regressão logística</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/02-stat-multivariada/05%20Variavel%20Dependente%20Binaria%201" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/05%20Variavel%20Dependente%20Binaria%201/aula_logit.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/05%20Variavel%20Dependente%20Binaria%201/aula_logit.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">A função sigmoide na regressão logística</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/02-stat-multivariada/06%20Variavel%20Dependente%20Binaria%202" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/02-stat-multivariada/06%20Variavel%20Dependente%20Binaria%202/aula_logit2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/02-stat-multivariada/06%20Variavel%20Dependente%20Binaria%202/aula_logit2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="06-regressao.html">06 · Seu primeiro modelo</a><a href="07-classificacao-e-metricas.html">07 · Classificação e métricas de avaliação</a><a href="s4-progressao-do-diabetes.html">S4 · Progressão do diabetes</a></div></article></div></section><section class="pg-secao" id="ml-tabular"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-table"></i></span><div><h2><span>03</span>Machine learning com dados tabulares</h2><p>Gradiente descendente, validação, regularização, compressão e agrupamento, classificação e métricas, balanceamento, busca de hiperparâmetros, árvores e conjuntos, pipelines, explicabilidade e seleção de variáveis. 27 notebooks.</p></div></div><div class="cd-grupo"><h3>Fundamentos</h3><ul class="cd-lista"><li><span class="cd-tit">Introdução ao machine learning</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/01%20-Introdu%C3%A7%C3%A3o%20ao%20Machine%20Learning/machine_learning_intro.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/01%20-Introdu%C3%A7%C3%A3o%20ao%20Machine%20Learning/machine_learning_intro.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Gradiente descendente no aprendizado supervisionado</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/02%20-%20Gradient_Descent/gradient_descent_supervised.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/02%20-%20Gradient_Descent/gradient_descent_supervised.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Gradiente descendente no aprendizado não supervisionado</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/02%20-%20Gradient_Descent/gradient_descent_unsupervised.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/02%20-%20Gradient_Descent/gradient_descent_unsupervised.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Validação de modelos com validação cruzada</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/pratica_guiada_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/pratica_guiada_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Prática guiada: dígitos escritos à mão</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/pratica_guiada_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/pratica_guiada_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Exercícios de validação</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/exercicio.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/03%20-%20Validating_Models/exercicio.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Regularização</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/04%20-%20Regularization" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/04%20-%20Regularization/regularizacao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/04%20-%20Regularization/regularizacao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Maldição da dimensionalidade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/Miscel%C3%A2nia/Dimensionalidade/maldicao_da_dimensionalidade.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/Miscel%C3%A2nia/Dimensionalidade/maldicao_da_dimensionalidade.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Não supervisionado</h3><ul class="cd-lista"><li><span class="cd-tit">Compressão de dados e redução de dimensionalidade</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/05%20-%20Data_Compression" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/05%20-%20Data_Compression/data_compression_theory.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/05%20-%20Data_Compression/data_compression_theory.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Agrupamento 1</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/01" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/01/clustering_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/01/clustering_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Agrupamento 2</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/02" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/02/clustering_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/06%20-%20Clustering/02/clustering_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Classificação</h3><ul class="cd-lista"><li><span class="cd-tit">Classificação: o que muda em relação à regressão</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente/classification_1_binary_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente/classification_1_binary_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Classificação com o Titanic</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente/titanic.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/07%20-%20Classification_1%20-%20O%20que%20%C3%A9%20Diferente/titanic.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Métricas de avaliação dos modelos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/08%20-%20Classification_2%20-%20M%C3%A9tricas" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/08%20-%20Classification_2%20-%20M%C3%A9tricas/m%C3%A9tricas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/08%20-%20Classification_2%20-%20M%C3%A9tricas/m%C3%A9tricas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Classes desbalanceadas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/09%20-%20Balanceamento" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/09%20-%20Balanceamento/classification_2_binary_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/09%20-%20Balanceamento/classification_2_binary_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Ajuste e conjuntos</h3><ul class="cd-lista"><li><span class="cd-tit">Busca de hiperparâmetros com GridSearchCV</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/10%20-%20Parametriza%C3%A7%C3%A3o/GridSearch.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/10%20-%20Parametriza%C3%A7%C3%A3o/GridSearch.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Otimização bayesiana no lugar da busca em grade</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/10%20-%20Parametriza%C3%A7%C3%A3o/optimizer.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/10%20-%20Parametriza%C3%A7%C3%A3o/optimizer.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Árvores de decisão</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/11%20-%20Decision%20Tree" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/11%20-%20Decision%20Tree/decision_tree.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/11%20-%20Decision%20Tree/decision_tree.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Teoria dos conjuntos de modelos (ensembles)</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/11%20-%20Decision%20Tree/intro_ensemble.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/11%20-%20Decision%20Tree/intro_ensemble.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Conjuntos de modelos: bagging, florestas e boosting</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/12%20-%20Ensambles%201" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/12%20-%20Ensambles%201/ensambles1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/12%20-%20Ensambles%201/ensambles1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Pipelines, explicação e seleção</h3><ul class="cd-lista"><li><span class="cd-tit">Pipelines na prática</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/pipelines.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/pipelines.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Salvando o modelo com pickle</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/pickle.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/pickle.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Carregando um modelo salvo</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/carregando_modelo_salvo.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/14%20-%20Pipelines/2018/carregando_modelo_salvo.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Abrindo a caixa-preta dos modelos</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/open_the_black_box.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/open_the_black_box.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Laboratório: comparando modelos</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other/comparando_diferentes_modelos_metricas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other/comparando_diferentes_modelos_metricas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Importância das variáveis em conjuntos de modelos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other/comparando_diferentes_modelos_feat_importance.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/15%20-%20Explaining%20Black%20Box%20Models/other/comparando_diferentes_modelos_feat_importance.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Seleção de variáveis</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/03-machine-learning-tabular-crossection/16%20-%20Feature%20Selection" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/16%20-%20Feature%20Selection/feature_selection.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/03-machine-learning-tabular-crossection/16%20-%20Feature%20Selection/feature_selection.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="07-classificacao-e-metricas.html">07 · Classificação e métricas de avaliação</a><a href="08-validacao-e-pipelines.html">08 · Validação cruzada, pipelines e vazamento de dados</a><a href="09-arvores-e-conjuntos.html">09 · Árvores de decisão, florestas e boosting</a><a href="10-nao-supervisionado.html">10 · Agrupamento e redução de dimensionalidade</a><a href="13-explicabilidade-e-equidade.html">13 · Explicabilidade e equidade de modelos</a><a href="s2-imputacao-selecao-e-kfold.html">S2 · Imputação, seleção de variáveis e k-fold sem vazamento</a><a href="s5-busca-de-algoritmos-e-hiperparametros.html">S5 · Busca de algoritmos e hiperparâmetros com dados desbalanceados</a></div></article></div></section><section class="pg-secao alt" id="series-temporais"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-clock-rotate-left"></i></span><div><h2><span>04</span>Séries temporais</h2><p>Dados autocorrelacionados, decomposição, modelos ARIMA e SARIMAX com variáveis externas. 4 notebooks.</p></div></div><div class="cd-grupo"><h3>Séries temporais</h3><ul class="cd-lista"><li><span class="cd-tit">Séries temporais 1: introdução e primeiros modelos</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/02%20-%20Auto%20Correlated%20Variables/time_series_theory.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/02%20-%20Auto%20Correlated%20Variables/time_series_theory.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Séries temporais na prática</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables/time_series.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables/time_series.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Prática de séries temporais</span><span class="cd-tipo exercicio">Exercício</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/04-machine-learning-tabular-panel-timeseries/02%20-%20Auto%20Correlated%20Variables" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/02%20-%20Auto%20Correlated%20Variables/time_series_practice.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/02%20-%20Auto%20Correlated%20Variables/time_series_practice.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">SARIMAX com variáveis externas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables/kaggle_with_sarimax.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/04-machine-learning-tabular-panel-timeseries/01%20-%20Auto%20Correlated%20Variables/kaggle_with_sarimax.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="s7-sindrome-gripal-serie-temporal.html">S7 · Síndrome gripal</a><a href="e6-previsao-de-demanda.html">E6 · Previsão de demanda e detecção de anomalias</a></div></article></div></section><section class="pg-secao" id="ml-nao-tabular"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-image"></i></span><div><h2><span>05</span>Machine learning com imagens, texto e sequências</h2><p>Redes recorrentes para sequências, redes convolucionais para imagens e processamento de linguagem natural. 4 notebooks.</p></div></div><div class="cd-grupo"><h3>Dados não tabulares</h3><ul class="cd-lista"><li><span class="cd-tit">Redes neurais recorrentes</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/05-machine-learning-nao-tabular/00-tabular-auto-correlacionado" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/00-tabular-auto-correlacionado/rnns.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/00-tabular-auto-correlacionado/rnns.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Visão computacional: rede convolucional com dígitos</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/01-imagem/compviz_01.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/01-imagem/compviz_01.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Linguagem natural 1</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/02-texto/01_NLP_01/class_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/02-texto/01_NLP_01/class_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Linguagem natural 2: pré-processamento e modelos modernos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/05-machine-learning-nao-tabular/02-texto/02_NLP_02" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/02-texto/02_NLP_02/nlp_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/05-machine-learning-nao-tabular/02-texto/02_NLP_02/nlp_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="11-redes-neurais.html">11 · Redes neurais do zero ao scikit-learn</a><a href="12-texto-e-busca.html">12 · Texto, PLN e busca</a><a href="e2-atendimento-ao-cliente.html">E2 · Atendimento ao cliente</a></div></article></div></section><section class="pg-secao alt" id="derivando-modelos"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-square-root-variable"></i></span><div><h2><span>06</span>Derivando os modelos</h2><p>Os modelos por dentro: regressão linear, árvores de decisão, Naive Bayes e redes neurais construídos passo a passo. 4 notebooks.</p></div></div><div class="cd-grupo"><h3>Modelos por dentro</h3><ul class="cd-lista"><li><span class="cd-tit">Regressão linear por dentro</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/06-derivando-modelos/01_regressoes_lineares" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/06-derivando-modelos/01_regressoes_lineares/regressao_simples.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/06-derivando-modelos/01_regressoes_lineares/regressao_simples.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Árvores de decisão por dentro</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/06-derivando-modelos/02_arvores_decisao" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/06-derivando-modelos/02_arvores_decisao/decision_tree.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/06-derivando-modelos/02_arvores_decisao/decision_tree.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Naive Bayes</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/06-derivando-modelos/04_bayes/Naive_Bayes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/06-derivando-modelos/04_bayes/Naive_Bayes.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Redes neurais 1</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/06-derivando-modelos/05_redes_neurais/redes_neurais_01.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/06-derivando-modelos/05_redes_neurais/redes_neurais_01.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="06-regressao.html">06 · Seu primeiro modelo</a><a href="09-arvores-e-conjuntos.html">09 · Árvores de decisão, florestas e boosting</a><a href="11-redes-neurais.html">11 · Redes neurais do zero ao scikit-learn</a></div></article></div></section><section class="pg-secao" id="recomendacao"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-thumbs-up"></i></span><div><h2><span>07</span>Sistemas de recomendação</h2><p>Sistemas que preveem o que cada cliente quer: filtragem colaborativa, conteúdo e avaliação. 2 notebooks.</p></div></div><div class="cd-grupo"><h3>Recomendação</h3><ul class="cd-lista"><li><span class="cd-tit">Sistemas de recomendação 1</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/07-sistemas-recomenda%C3%A7%C3%A3o/01_Recommendation_Systems" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/07-sistemas-recomenda%C3%A7%C3%A3o/01_Recommendation_Systems/recomendacao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/07-sistemas-recomenda%C3%A7%C3%A3o/01_Recommendation_Systems/recomendacao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Sistemas de recomendação 2</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/07-sistemas-recomenda%C3%A7%C3%A3o/02_Recommendation_Systems" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/07-sistemas-recomenda%C3%A7%C3%A3o/02_Recommendation_Systems/recomendacao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/07-sistemas-recomenda%C3%A7%C3%A3o/02_Recommendation_Systems/recomendacao.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="e5-sistema-de-recomendacao.html">E5 · Sistema de recomendação de produtos</a></div></article></div></section><section class="pg-secao alt" id="visualizacao"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-chart-pie"></i></span><div><h2><span>09</span>Visualização de dados</h2><p>Matplotlib, seaborn, Bokeh, GeoPandas, HoloViews, Kepler e Folium, de gráficos estáticos a mapas interativos. 10 notebooks.</p></div></div><div class="cd-grupo"><h3>Gráficos</h3><ul class="cd-lista"><li><span class="cd-tit">Matplotlib: visão geral</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/01_matplotlib/0_matplotlib_overview.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/01_matplotlib/0_matplotlib_overview.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Seaborn 1</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/02_seaborn" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_1.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_1.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Seaborn 2</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_2.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_2.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Seaborn 3: anotações e textos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/02_seaborn" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_3.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/02_seaborn/viz_seaborn_3.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Bokeh: gráficos interativos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/03_bokeh" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/03_bokeh/01_bokeh.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/03_bokeh/01_bokeh.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">HoloViews com pandas</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/08_holoviews/01_holoviews_apply_to_pandas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/08_holoviews/01_holoviews_apply_to_pandas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Mapas</h3><ul class="cd-lista"><li><span class="cd-tit">Análises espaciais com GeoPandas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/06_geopandas" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/06_geopandas/00_geopandas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/06_geopandas/00_geopandas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Mapas com Kepler</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/09_kepler" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/09_kepler/00_kepler.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/09_kepler/00_kepler.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Mapas com Folium</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/12_folium" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/12_folium/00_folium.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/12_folium/00_folium.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Folium: traçando rotas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/09-Viz/12_folium" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/09-Viz/12_folium/02_folium.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/09-Viz/12_folium/02_folium.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="03-visualizacao-de-dados.html">03 · Visualização de dados</a><a href="14-graficos-interativos-e-paineis.html">14 · Gráficos interativos e painéis</a><a href="e1-bi-painel-de-vendas.html">E1 · Business intelligence</a></div></article></div></section><section class="pg-secao" id="dados"><div class="container"><article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas fa-database"></i></span><div><h2><span>98</span>Fontes e engenharia de dados</h2><p>SQLite com pandas, consumo e criação de APIs, raspagem da web, grafos com NetworkX e processamento distribuído com Dask. 11 notebooks.</p></div></div><div class="cd-grupo"><h3>Obter dados</h3><ul class="cd-lista"><li><span class="cd-tit">SQLite com pandas</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/98-dados/Datasets" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/Datasets/SQLite%20e%20Pandas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/Datasets/SQLite%20e%20Pandas.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">O que é uma API e como consultar</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/98-dados/api/consultando%20APIs" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/api/consultando%20APIs/apis.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/api/consultando%20APIs/apis.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Criando um modelo para servir numa API</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/98-dados/api/criando%20APIs" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/api/criando%20APIs/criando_modelo_ml.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/api/criando%20APIs/criando_modelo_ml.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Criando um serviço web</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/api/criando%20APIs/webservice.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/api/criando%20APIs/webservice.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Raspagem da web com Requests e Beautiful Soup</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/scraping/bs4.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/scraping/bs4.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Grafos</h3><ul class="cd-lista"><li><span class="cd-tit">Grafos</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/98-dados/grafos" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/grafos/grafos.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/grafos/grafos.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Análise de redes: tutorial básico</span><span class="cd-tipo ">Aula</span><a class="cd-dados" href="https://github.com/serufo/datascience_course/tree/master/98-dados/grafos" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub"><i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/grafos/basic-network-analysis-tutorial.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/grafos/basic-network-analysis-tutorial.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-grupo"><h3>Dask</h3><ul class="cd-lista"><li><span class="cd-tit">Dask em português: material consolidado</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/Dask_consolidado_portugues.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/Dask_consolidado_portugues.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Dask: visão geral</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/00_overview.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/00_overview.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Dask DataFrame</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/04_dataframe.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/04_dataframe.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li><li><span class="cd-tit">Machine learning com Dask</span><span class="cd-tipo ">Aula</span><span class="cd-links"><a href="https://colab.research.google.com/github/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/08_machine_learning.ipynb" target="_blank" rel="noopener">Abrir no Colab</a><a class="gh" href="https://github.com/serufo/datascience_course/blob/master/98-dados/programacao_distribuida_com_DASK/08_machine_learning.ipynb" target="_blank" rel="noopener">Ver no GitHub</a></span></li></ul></div><div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b><a href="02-numpy-e-pandas.html">02 · NumPy e pandas</a></div></article></div></section>
+<section class="pg-secao" id="creditos">
+  <div class="container">
+    <h2>Créditos</h2>
+    <p class="cd-credito">Material do repositório <a href="https://github.com/serufo/datascience_course" target="_blank" rel="noopener">serufo/datascience_course</a>, baseado no curso de ciência de dados de Marcos Silva, publicado sob a licença MIT (Copyright © 2019 Marcos Silva). Os títulos em português e a organização desta página são da seção Práticas.</p>
+  </div>
+</section>
+<section class="cta-final">
+  <div class="container">
+    <h2>Continue praticando</h2>
+    <p>Os 28 notebooks de Práticas levam os mesmos temas para casos de saúde e de empresas, com apps em Streamlit.</p>
+    <div class="pg-acoes"><a class="btn btn-primary" href="index.html"><i class="fas fa-laptop-code" aria-hidden="true"></i><span>Ver as Práticas</span></a>
+    <a class="btn btn-outline" href="../aulas/"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Ver as aulas</span></a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

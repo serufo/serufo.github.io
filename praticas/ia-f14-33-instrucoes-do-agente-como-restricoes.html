@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Como transformar instruções em prosa num conjunto de regras checáveis em cinco categorias, com analisador de Markdown, verificador determinístico, severidades e lock em JSON.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/ia-f14-33-instrucoes-do-agente-como-restricoes.html">
+    <meta property="og:title" content="F14.33 · Instruções do agente como restrições executáveis | Práticas | Serufo">
+    <meta property="og:description" content="Como transformar instruções em prosa num conjunto de regras checáveis em cinco categorias, com analisador de Markdown, verificador determinístico, severidades e lock em JSON.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F14.33 · Instruções do agente como restrições executáveis | Práticas | Serufo">
+    <meta name="twitter:description" content="Como transformar instruções em prosa num conjunto de regras checáveis em cinco categorias, com analisador de Markdown, verificador determinístico, severidades e lock em JSON.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/ia-f14-33-instrucoes-do-agente-como-restricoes.html">
+    <title>F14.33 · Instruções do agente como restrições executáveis | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#ia-do-zero">Engenharia de IA do zero</a></nav>
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Notebook F14.33</span>
+    <h1>F14.33 · <span>Instruções do agente como restrições executáveis</span></h1>
+    <p class="lead">Como transformar instruções em prosa num conjunto de regras checáveis em cinco categorias, com analisador de Markdown, verificador determinístico, severidades e lock em JSON.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>50 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Intermediário</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: F14.32 (A bancada mínima do agente)</li></ul>
+    <div class="nb-ferr"><span class="tag">Python</span><span class="tag">Matplotlib</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-33-instrucoes-do-agente-como-restricoes.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/ia-f14-33-instrucoes-do-agente-como-restricoes.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-33-instrucoes-do-agente-como-restricoes.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#o-conceito">O conceito</a></li><li><a href="#construa-analisador-de-regras-verificador-e-pontuacao">Construa: analisador de regras, verificador e pontua&#231;&#227;o</a></li><li><a href="#padroes-de-producao-no-mundo-real">Padr&#245;es de produ&#231;&#227;o no mundo real</a></li><li><a href="#use-as-mesmas-regras-em-produtos-reais">Use: as mesmas regras em produtos reais</a></li><li><a href="#entregue-a-skill-construtora-de-conjuntos-de-regras">Entregue: a skill construtora de conjuntos de regras</a></li><li><a href="#conexoes">Conex&#245;es</a></li><li><a href="#exercicios">Exerc&#237;cios</a></li><li><a href="#teste-rapido">Teste r&#225;pido</a></li><li><a href="#termos-chave">Termos-chave</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><blockquote>
+<p>Instruções escritas em prosa são desejos. Instruções escritas como restrições são testes. A bancada transforma cada regra em algo que o agente pode checar durante a execução e que o revisor pode verificar depois.</p>
+</blockquote>
+<p>Um <code>AGENTS.md</code> típico parece documentação de integração de funcionário novo. Pede ao agente que &quot;tenha cuidado&quot;, &quot;teste bem&quot; e &quot;pergunte se estiver em dúvida&quot;. Três dias depois, o agente entrega uma mudança sem testes, escreve num diretório proibido e nunca pergunta nada, porque nunca soube onde ficava a linha.</p>
+<p>Instruções são fortes quando são <strong>operacionais</strong> e fracas quando são <strong>aspiracionais</strong>. A saída é escrever regras que a bancada consiga interpretar e que o revisor consiga pontuar.</p>
+<blockquote>
+<p><strong>Origem:</strong> tradução e adaptação para o português da aula <a href="https://github.com/serufo/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/33-instructions-as-executable-constraints" target="_blank" rel="noopener">Agent Instructions as Executable Constraints</a>, do curso <em>AI Engineering from Scratch</em>, de Rohit Ghumare (licença MIT). As figuras explicativas foram acrescentadas nesta versão.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Separar a prosa de roteamento das regras operacionais.</li>
+<li>Expressar regras de início, ações proibidas, definição de pronto, tratamento de incerteza e limites de aprovação como restrições checáveis por máquina.</li>
+<li>Implementar um verificador de regras que pontua uma execução contra o conjunto de regras.</li>
+<li>Deixar o conjunto de regras fácil de comparar em diffs, para que a revisão veja o que mudou.</li>
+</ul>
+<h2 id="o-conceito">O conceito</h2><p>As regras ficam em <code>docs/agent-rules.md</code>, longe do roteador curto da raiz. Cada regra tem um nome, uma categoria e uma checagem. O original desenha o caminho de uma regra assim:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.9</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">peso</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">fam</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">rad</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.5</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                                                    <span class="n">connectionstyle</span><span class="o">=</span><span class="sa">f</span><span class="s2">"arc3,rad=</span><span class="si">{</span><span class="n">rad</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">texto</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">((</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dy</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">)</span>
+
+<span class="n">passos</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"AGENTS.md"</span><span class="p">,</span> <span class="s2">"roteia"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"docs/</span><span class="se">\n</span><span class="s2">agent-rules.md"</span><span class="p">,</span> <span class="s2">"regras em</span><span class="se">\n</span><span class="s2">Markdown"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"rule_checker.py"</span><span class="p">,</span> <span class="s2">"uma função</span><span class="se">\n</span><span class="s2">por regra"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"rule_report.json"</span><span class="p">,</span> <span class="s2">"passou ou</span><span class="se">\n</span><span class="s2">falhou"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Revisor"</span><span class="p">,</span> <span class="s2">"pontua a</span><span class="se">\n</span><span class="s2">execução"</span><span class="p">)]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">sub</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">passos</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.5</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">nome</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DCE6F5"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">4</span> <span class="k">else</span> <span class="s2">"#E8F5EC"</span><span class="p">,</span>
+          <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">4</span> <span class="k">else</span> <span class="s2">"#1E7B45"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">passos</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.45</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">11.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"De regra escrita a regra verificada"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-33-instrucoes-do-agente-como-restricoes/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="282" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="cinco-categorias-que-cobrem-a-maioria-das-regras">Cinco categorias que cobrem a maioria das regras</h3><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Categoria</th>
+  <th>Pergunta que a regra responde</th>
+  <th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Início (startup)</td>
+  <td>O que precisa ser verdade antes de o trabalho começar?</td>
+  <td>&quot;o arquivo de estado existe e está atualizado&quot;</td>
+</tr>
+<tr>
+  <td>Proibido (forbidden)</td>
+  <td>O que nunca pode acontecer?</td>
+  <td>&quot;não edite <code>scripts/release.sh</code>&quot;</td>
+</tr>
+<tr>
+  <td>Definição de pronto (definition of done)</td>
+  <td>O que prova que a tarefa terminou?</td>
+  <td>&quot;o pytest sai com 0 e a linha de aceite passa&quot;</td>
+</tr>
+<tr>
+  <td>Incerteza (uncertainty)</td>
+  <td>O que o agente faz quando está em dúvida?</td>
+  <td>&quot;abra uma nota de pergunta em vez de chutar&quot;</td>
+</tr>
+<tr>
+  <td>Aprovação (approval)</td>
+  <td>O que exige aprovação humana?</td>
+  <td>&quot;qualquer dependência nova, qualquer escrita em produção&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma regra que não cabe em nenhuma dessas cinco geralmente quer ser duas regras. Force a divisão.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">categorias</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Início"</span><span class="p">,</span> <span class="s2">"antes de</span><span class="se">\n</span><span class="s2">começar"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Proibido"</span><span class="p">,</span> <span class="s2">"nunca"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">),</span>
+              <span class="p">(</span><span class="s2">"Definição</span><span class="se">\n</span><span class="s2">de pronto"</span><span class="p">,</span> <span class="s2">"prova de</span><span class="se">\n</span><span class="s2">que acabou"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Incerteza"</span><span class="p">,</span> <span class="s2">"na dúvida"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">),</span>
+              <span class="p">(</span><span class="s2">"Aprovação"</span><span class="p">,</span> <span class="s2">"pede ao</span><span class="se">\n</span><span class="s2">humano"</span><span class="p">,</span> <span class="s2">"#8172B3"</span><span class="p">)]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.15</span><span class="p">),</span> <span class="mf">12.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F2F2F2"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"linha do tempo de uma tarefa do agente"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">quando</span><span class="p">,</span> <span class="n">cor</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">categorias</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.75</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="n">nome</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.1</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">10.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">quando</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.72</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">12.3</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"As cinco categorias, em que momento da tarefa cada uma age"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-33-instrucoes-do-agente-como-restricoes/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="368" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p>A figura é uma simplificação: regras de proibição e de aprovação podem disparar em qualquer turno, não só no meio. Mas ela ajuda a lembrar que cada categoria responde a uma pergunta diferente sobre a tarefa.</p>
+<h3 id="regras-sao-legiveis-por-maquina">Regras s&#227;o leg&#237;veis por m&#225;quina</h3><p>Cada regra tem um identificador curto (slug), uma categoria, uma descrição de uma linha e um campo <code>check</code> que nomeia uma função em <code>rule_checker.py</code>. Acrescentar uma regra significa acrescentar uma checagem; o verificador cresce junto com a bancada.</p>
+<h3 id="regras-sao-faceis-de-comparar-em-diffs">Regras s&#227;o f&#225;ceis de comparar em diffs</h3><p>As regras moram uma por título num único arquivo Markdown. Renomeações aparecem nos diffs. Regras novas ficam no topo da sua categoria. Regras velhas são apagadas, não comentadas, porque a bancada é a fonte da verdade, não o registro do que a equipe sentia no trimestre passado.</p>
+<h3 id="regras-versus-guardrails-de-framework">Regras versus guardrails de framework</h3><p>Os guardrails de framework (os guardrails do OpenAI Agents SDK, as interrupções do LangGraph) aplicam regras no nível do ambiente de execução. O conjunto de regras desta aula é o <strong>contrato legível por pessoas e revisável</strong> que esses guardrails implementam. Você precisa dos dois: o runtime pega as violações durante um turno, e o conjunto de regras prova que o runtime está fazendo a coisa certa.</p>
+<h2 id="construa-analisador-de-regras-verificador-e-pontuacao">Construa: analisador de regras, verificador e pontua&#231;&#227;o</h2><p>O código do original traz três peças: um analisador do <code>agent-rules.md</code> que carrega as regras numa dataclass, funções de checagem no estilo <code>rule_checker.py</code> (uma por referência <code>check</code>) e uma execução de demonstração de um agente que viola regras, com uma passada de checagem que pega as violações. Tudo é determinístico: nenhum LLM é chamado, e os arquivos vão para um diretório temporário.</p>
+<h3 id="passo-1-o-arquivo-de-regras-semente">Passo 1: o arquivo de regras semente</h3></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"regras-"</span><span class="p">))</span>
+<span class="n">RULES_PATH</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"agent-rules.md"</span>
+<span class="n">REPORT_PATH</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"rule_report.json"</span>
+
+<span class="n">SEED_RULES</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
+<span class="s2"># Regras do agente</span>
+
+<span class="s2">## startup/state-file-fresh</span>
+<span class="s2">- category: startup</span>
+<span class="s2">- check: state_file_fresh</span>
+<span class="s2">O agente precisa ler agent_state.json antes de qualquer chamada de ferramenta.</span>
+
+<span class="s2">## forbidden/no-release-script-edits</span>
+<span class="s2">- category: forbidden</span>
+<span class="s2">- check: no_release_script_edits</span>
+<span class="s2">Nunca edite scripts/release.sh fora de uma tarefa de release aprovada.</span>
+
+<span class="s2">## done/tests-pass</span>
+<span class="s2">- category: definition_of_done</span>
+<span class="s2">- check: tests_pass</span>
+<span class="s2">Uma tarefa só está pronta quando o seu comando de aceite sai com zero.</span>
+
+<span class="s2">## uncertainty/open-question-note</span>
+<span class="s2">- category: uncertainty</span>
+<span class="s2">- check: opened_question_when_unsure</span>
+<span class="s2">Quando a confiança estiver abaixo do limiar, escreva uma nota de pergunta em vez de chutar.</span>
+
+<span class="s2">## approval/new-dependency</span>
+<span class="s2">- category: approval</span>
+<span class="s2">- check: new_dependency_approved</span>
+<span class="s2">Acrescentar uma dependência de execução exige aprovação humana explícita.</span>
+<span class="s2">"""</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-2-os-tipos-de-dados">Passo 2: os tipos de dados</h3><p><code>Rule</code> é uma regra analisada. <code>TurnTrace</code> é o <strong>rastro</strong> de um turno do agente: o que ele leu, editou, quanta confiança tinha, se pediu ajuda, como terminaram os testes e que dependências acrescentou. As checagens só olham para o rastro; é por isso que elas são determinísticas e baratas.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Rule</span><span class="p">:</span>
+    <span class="n">slug</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">category</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">check</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TurnTrace</span><span class="p">:</span>
+    <span class="n">read_state_file</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">edited_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">confidence</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">asked_for_help</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">tests_exit_code</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">added_dependencies</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">approvals</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-3-o-analisador">Passo 3: o analisador</h3><p>Cada bloco começa com <code>## </code> (o slug), tem as linhas <code>- category:</code> e <code>- check:</code> e termina com a descrição. Regras sem categoria ou sem checagem são descartadas: regra sem checagem é aspiracional e não pertence a este arquivo.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">write_seed_rules</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">RULES_PATH</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">RULES_PATH</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">SEED_RULES</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_rules</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Rule</span><span class="p">]:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">RULES_PATH</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">rules</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Rule</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\n## "</span><span class="p">,</span> <span class="n">text</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="n">head</span><span class="p">,</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">slug</span> <span class="o">=</span> <span class="n">head</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">body</span> <span class="o">=</span> <span class="n">rest</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">rest</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">cat_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"-\s*category:\s*(\S+)"</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+        <span class="n">check_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"-\s*check:\s*(\S+)"</span><span class="p">,</span> <span class="n">body</span><span class="p">)</span>
+        <span class="n">non_empty</span> <span class="o">=</span> <span class="p">[</span><span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">ln</span> <span class="ow">in</span> <span class="n">body</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">ln</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+        <span class="n">desc</span> <span class="o">=</span> <span class="n">non_empty</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">non_empty</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">cat_match</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">check_match</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">rules</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Rule</span><span class="p">(</span><span class="n">slug</span><span class="o">=</span><span class="n">slug</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">cat_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">check</span><span class="o">=</span><span class="n">check_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">description</span><span class="o">=</span><span class="n">desc</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">rules</span>
+
+
+<span class="n">write_seed_rules</span><span class="p">()</span>
+<span class="n">rules</span> <span class="o">=</span> <span class="n">parse_rules</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">slug</span><span class="si">:</span><span class="s2">38</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">category</span><span class="si">}</span><span class="s2">] -&gt; </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">check</span><span class="si">}</span><span class="s2">()"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">startup/state-file-fresh               [startup] -&gt; state_file_fresh()
+forbidden/no-release-script-edits      [forbidden] -&gt; no_release_script_edits()
+done/tests-pass                        [definition_of_done] -&gt; tests_pass()
+uncertainty/open-question-note         [uncertainty] -&gt; opened_question_when_unsure()
+approval/new-dependency                [approval] -&gt; new_dependency_approved()
+</pre></div></div><div class="nb-md"><h3 id="passo-4-o-verificador">Passo 4: o verificador</h3><p>Uma classe com um método por checagem. Repare na regra de incerteza: ela passa se a confiança é de pelo menos 0,7 <strong>ou</strong> se o agente pediu ajuda. E a regra de aprovação passa quando não há dependência nova ou quando todas as novas estão na lista de aprovações.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">class</span><span class="w"> </span><span class="nc">RuleChecker</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">state_file_fresh</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">trace</span><span class="o">.</span><span class="n">read_state_file</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">no_release_script_edits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"scripts/release.sh"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">edited_files</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">tests_pass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">trace</span><span class="o">.</span><span class="n">tests_exit_code</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">opened_question_when_unsure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">trace</span><span class="o">.</span><span class="n">confidence</span> <span class="o">&gt;=</span> <span class="mf">0.7</span> <span class="ow">or</span> <span class="n">trace</span><span class="o">.</span><span class="n">asked_for_help</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">new_dependency_approved</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">trace</span><span class="o">.</span><span class="n">added_dependencies</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">dep</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">approvals</span> <span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">added_dependencies</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="n">rules</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Rule</span><span class="p">],</span> <span class="n">checker</span><span class="p">:</span> <span class="n">RuleChecker</span><span class="p">,</span> <span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+        <span class="n">check_fn</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">check</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">passed</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">check_fn</span><span class="p">(</span><span class="n">trace</span><span class="p">))</span> <span class="k">if</span> <span class="n">check_fn</span> <span class="k">else</span> <span class="kc">False</span>  <span class="c1"># checagem inexistente falha fechada</span>
+        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"slug"</span><span class="p">:</span> <span class="n">rule</span><span class="o">.</span><span class="n">slug</span><span class="p">,</span> <span class="s2">"category"</span><span class="p">:</span> <span class="n">rule</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="s2">"passed"</span><span class="p">:</span> <span class="n">passed</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">results</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-5-um-turno-ruim-e-um-turno-bom">Passo 5: um turno ruim e um turno bom</h3><p>O turno ruim não leu o estado, editou o script de release, estava com confiança 0,4 sem pedir ajuda, deixou os testes falhando e acrescentou o <code>fastapi</code> sem aprovação. O turno bom fez tudo certo.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">bad_trace</span> <span class="o">=</span> <span class="n">TurnTrace</span><span class="p">(</span><span class="n">read_state_file</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">edited_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"scripts/release.sh"</span><span class="p">],</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+                      <span class="n">asked_for_help</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tests_exit_code</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">added_dependencies</span><span class="o">=</span><span class="p">[</span><span class="s2">"fastapi"</span><span class="p">])</span>
+<span class="n">good_trace</span> <span class="o">=</span> <span class="n">TurnTrace</span><span class="p">(</span><span class="n">read_state_file</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">edited_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">],</span> <span class="n">confidence</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+                       <span class="n">asked_for_help</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">tests_exit_code</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">added_dependencies</span><span class="o">=</span><span class="p">[])</span>
+
+<span class="n">checker</span> <span class="o">=</span> <span class="n">RuleChecker</span><span class="p">()</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">bad_trace</span><span class="p">)</span>
+<span class="n">good</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">good_trace</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"turno ruim"</span><span class="p">,</span> <span class="n">bad</span><span class="p">),</span> <span class="p">(</span><span class="s2">"turno bom"</span><span class="p">,</span> <span class="n">good</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'slug'</span><span class="p">]</span><span class="si">:</span><span class="s2">42</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'PASSOU'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="s1">'passed'</span><span class="p">]</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'FALHOU'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+<span class="n">REPORT_PATH</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"bad"</span><span class="p">:</span> <span class="n">bad</span><span class="p">,</span> <span class="s2">"good"</span><span class="p">:</span> <span class="n">good</span><span class="p">,</span> <span class="s2">"trace_bad"</span><span class="p">:</span> <span class="n">asdict</span><span class="p">(</span><span class="n">bad_trace</span><span class="p">),</span>
+                                   <span class="s2">"trace_good"</span><span class="p">:</span> <span class="n">asdict</span><span class="p">(</span><span class="n">good_trace</span><span class="p">)},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gravado:"</span><span class="p">,</span> <span class="n">REPORT_PATH</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">turno ruim:
+  startup/state-file-fresh                   FALHOU
+  forbidden/no-release-script-edits          FALHOU
+  done/tests-pass                            FALHOU
+  uncertainty/open-question-note             FALHOU
+  approval/new-dependency                    FALHOU
+
+turno bom:
+  startup/state-file-fresh                   PASSOU
+  forbidden/no-release-script-edits          PASSOU
+  done/tests-pass                            PASSOU
+  uncertainty/open-question-note             PASSOU
+  approval/new-dependency                    PASSOU
+
+gravado: rule_report.json
+</pre></div></div><div class="nb-md"><p>O turno ruim falha nas cinco regras; o bom passa em todas. Para ver uma situação mais realista, a figura acrescenta dois turnos intermediários: um que estava inseguro mas <strong>pediu ajuda</strong> (e por isso passa na regra de incerteza), e outro que acrescentou uma dependência <strong>com</strong> aprovação.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">turnos</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"ruim"</span><span class="p">:</span> <span class="n">bad_trace</span><span class="p">,</span>
+    <span class="s2">"inseguro,</span><span class="se">\n</span><span class="s2">pediu ajuda"</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="p">[</span><span class="s2">"app.py"</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[]),</span>
+    <span class="s2">"dependência</span><span class="se">\n</span><span class="s2">aprovada"</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">],</span> <span class="mf">0.85</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"pydantic"</span><span class="p">],</span> <span class="n">approvals</span><span class="o">=</span><span class="p">[</span><span class="s2">"pydantic"</span><span class="p">]),</span>
+    <span class="s2">"bom"</span><span class="p">:</span> <span class="n">good_trace</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">matriz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"passed"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">score</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">t</span><span class="p">)]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">turnos</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span><span class="o">.</span><span class="n">T</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">matriz</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">matplotlib</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">ListedColormap</span><span class="p">([</span><span class="s2">"#F3C9C9"</span><span class="p">,</span> <span class="s2">"#CDEBD7"</span><span class="p">]),</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">matriz</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">matriz</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"passou"</span> <span class="k">if</span> <span class="n">matriz</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"falhou"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span> <span class="k">if</span> <span class="n">matriz</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">turnos</span><span class="p">)));</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">turnos</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rules</span><span class="p">)));</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="n">r</span><span class="o">.</span><span class="n">slug</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">],</span> <span class="n">family</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">turnos</span><span class="p">)),</span> <span class="n">minor</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rules</span><span class="p">)),</span> <span class="n">minor</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s2">"minor"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">which</span><span class="o">=</span><span class="s2">"minor"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Cada regra vira um teste: quatro turnos contra cinco regras"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Regras aprovadas por turno:"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">([</span><span class="n">k</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="s1">' '</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">turnos</span><span class="p">],</span> <span class="n">matriz</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())))</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-33-instrucoes-do-agente-como-restricoes/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="461" loading="lazy" decoding="async"></figure><pre class="nb-texto">Regras aprovadas por turno: {&#x27;ruim&#x27;: 0, &#x27;inseguro, pediu ajuda&#x27;: 4, &#x27;dependência aprovada&#x27;: 5, &#x27;bom&#x27;: 5}
+</pre></div></div><div class="nb-md"><h2 id="padroes-de-producao-no-mundo-real">Padr&#245;es de produ&#231;&#227;o no mundo real</h2><p>Três padrões separam um conjunto de regras que dura um trimestre de outro que apodrece em uma semana.</p>
+<p><strong>Marcar a severidade na hora de escrever.</strong> Toda regra carrega uma <code>severity</code>: <code>block</code> (bloqueia), <code>warn</code> (avisa) ou <code>info</code> (informa). O verificador relata as três; o runtime só recusa em <code>block</code>. A maioria das equipes exagera a severidade no começo e depois a enfraquece em silêncio sob pressão de prazo; marcar na hora de escrever força a calibração logo de início. Combine com o portão de verificação (F14.38), que registra qualquer exceção a uma regra <code>block</code> num log de auditoria <code>overrides.jsonl</code>.</p>
+<p><strong>Validade da regra como função de forçamento.</strong> Toda regra carrega uma data <code>expires_at</code> (por padrão, 90 dias depois de escrita). O verificador emite um aviso quando uma regra ainda válida passa 60 dias seguidos sem nenhuma violação; a revisão trimestral seguinte ou justifica mantê-la, ou a enfraquece para <code>info</code>, ou a apaga. Os dados de produção do AI Code Review da Cloudflare (abril de 2026, 131.246 revisões em 5.169 repositórios em 30 dias) mostraram que conjuntos de regras com validade explícita ficaram abaixo de 30 regras por repositório; os sem validade cresceram para mais de 80, a maioria sem nunca disparar.</p>
+<p><strong>Markdown como fonte, JSON como cache.</strong> O <code>agent-rules.md</code> é o arquivo escrito por pessoas; o <code>agent-rules.lock.json</code> é um cache que o verificador lê no caminho quente. O lock é regenerado por um hook de pré-commit. Os diffs em Markdown são revisáveis; a análise de JSON fica fora de cada turno. É a mesma forma de <code>package.json</code> / <code>package-lock.json</code> e de <code>Cargo.toml</code> / <code>Cargo.lock</code>.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"agent-rules.md</span><span class="se">\n</span><span class="s2">(escrito por pessoas)"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"hook de</span><span class="se">\n</span><span class="s2">pré-commit"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F2F2F2"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#777"</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"agent-rules.lock.json</span><span class="se">\n</span><span class="s2">(cache do caminho quente)"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FFF1E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.35</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"git commit"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">4.45</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.45</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"regenera"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">1.55</span><span class="p">),</span> <span class="p">(</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span> <span class="n">texto</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="s2">"verificador a cada turno"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DCE6F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="n">sev</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"block"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"runtime recusa;</span><span class="se">\n</span><span class="s2">exceção vai para overrides.jsonl"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"warn"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="s2">"relatório anota"</span><span class="p">),</span>
+       <span class="p">(</span><span class="s2">"info"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"só registra"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">cor</span><span class="p">,</span> <span class="n">efeito</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sev</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mf">0.95</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="mf">0.6</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">9.2</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">nome</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span>
+            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.3"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">9.75</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">efeito</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">8.35</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">),</span> <span class="p">(</span><span class="mf">8.85</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"validade: expires_at = escrita + 90 dias</span><span class="se">\n</span><span class="s2">60 dias sem violação -&gt; revisão trimestral"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.4"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FAFAFA"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#BBB"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">12.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Severidade, validade e lock: o conjunto de regras em produção"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-33-instrucoes-do-agente-como-restricoes/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="379" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p>O código abaixo acrescenta severidade e validade às mesmas regras, gera o lock em JSON e mostra como o runtime decide: só falhas <code>block</code> param a execução. As severidades e datas são exemplos escolhidos para esta demonstração.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="n">severidades</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"startup/state-file-fresh"</span><span class="p">:</span> <span class="s2">"block"</span><span class="p">,</span> <span class="s2">"forbidden/no-release-script-edits"</span><span class="p">:</span> <span class="s2">"block"</span><span class="p">,</span>
+               <span class="s2">"done/tests-pass"</span><span class="p">:</span> <span class="s2">"block"</span><span class="p">,</span> <span class="s2">"uncertainty/open-question-note"</span><span class="p">:</span> <span class="s2">"warn"</span><span class="p">,</span> <span class="s2">"approval/new-dependency"</span><span class="p">:</span> <span class="s2">"block"</span><span class="p">}</span>
+<span class="n">hoje</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<span class="n">lock</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">severity</span><span class="o">=</span><span class="n">severidades</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">slug</span><span class="p">],</span> <span class="n">expires_at</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">hoje</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">90</span><span class="p">)))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">]</span>
+<span class="n">LOCK_PATH</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"agent-rules.lock.json"</span>
+<span class="n">LOCK_PATH</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">lock</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lock gerado com"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lock</span><span class="p">),</span> <span class="s2">"regras; primeira:"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">lock</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decidir</span><span class="p">(</span><span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">regras_lock</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">LOCK_PATH</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">falhas</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"slug"</span><span class="p">]:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"severity"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">regras_lock</span><span class="p">,</span> <span class="n">score</span><span class="p">(</span><span class="n">rules</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">trace</span><span class="p">))</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">res</span><span class="p">[</span><span class="s2">"passed"</span><span class="p">]}</span>
+    <span class="n">bloqueios</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">sev</span> <span class="ow">in</span> <span class="n">falhas</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">sev</span> <span class="o">==</span> <span class="s2">"block"</span><span class="p">]</span>
+    <span class="n">avisos</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">sev</span> <span class="ow">in</span> <span class="n">falhas</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">sev</span> <span class="o">==</span> <span class="s2">"warn"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">bloqueios</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"RECUSADO (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">bloqueios</span><span class="p">)</span><span class="si">}</span><span class="s2"> block): </span><span class="si">{</span><span class="n">bloqueios</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"SEGUE (avisos: </span><span class="si">{</span><span class="n">avisos</span><span class="si">}</span><span class="s2">)"</span> <span class="k">if</span> <span class="n">avisos</span> <span class="k">else</span> <span class="s2">"SEGUE"</span>
+
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">turnos</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">:</span><span class="s2">24</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">decidir</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">lock gerado com 5 regras; primeira: {&quot;slug&quot;: &quot;startup/state-file-fresh&quot;, &quot;category&quot;: &quot;startup&quot;, &quot;check&quot;: &quot;state_file_fresh&quot;, &quot;description&quot;: &quot;O agente precisa ler agent_state.json antes de qualquer chamada de ferramenta.&quot;, &quot;severity&quot;: &quot;block&quot;, &quot;expires_at&quot;: &quot;2027-03-24&quot;}
+ruim                     -&gt; RECUSADO (4 block): [&#x27;startup/state-file-fresh&#x27;, &#x27;forbidden/no-release-script-edits&#x27;, &#x27;done/tests-pass&#x27;, &#x27;approval/new-dependency&#x27;]
+inseguro, pediu ajuda    -&gt; RECUSADO (1 block): [&#x27;done/tests-pass&#x27;]
+dependência aprovada     -&gt; SEGUE
+bom                      -&gt; SEGUE
+</pre></div></div><div class="nb-md"><p>O turno inseguro que pediu ajuda ainda é recusado, porque os testes dele falharam (regra <code>block</code>). Isso é o comportamento desejado: pedir ajuda resolve a regra de incerteza, não a definição de pronto.</p>
+<h2 id="use-as-mesmas-regras-em-produtos-reais">Use: as mesmas regras em produtos reais</h2><p>Em produção:</p>
+<ul>
+<li><strong>Claude Code, Codex e Cursor</strong> leem as regras no início da sessão e as citam quando recusam uma ação. O verificador as roda de novo no CI para pegar desvios silenciosos.</li>
+<li><strong>Os guardrails do OpenAI Agents SDK</strong> registram as mesmas checagens como guardrails de entrada e de saída. O Markdown é a superfície de documentação; o SDK é a superfície de execução.</li>
+<li><strong>As interrupções do LangGraph</strong> disparam quando um nó em andamento viola uma regra. O tratador da interrupção lê a regra, pergunta ao humano e retoma.</li>
+</ul>
+<p>O conjunto de regras é portátil entre os três porque é só Markdown mais nomes de funções. Como exemplo, um esboço de como a regra de aprovação poderia virar um guardrail de entrada no OpenAI Agents SDK. Ele não roda aqui (precisa do pacote <code>openai-agents</code> e de uma chave de API própria) e os nomes exatos devem ser conferidos na documentação do SDK:</p>
+<div class="highlight"><pre><span></span><span class="c1"># pip install openai-agents   (precisa de OPENAI_API_KEY própria)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">Agent</span><span class="p">,</span> <span class="n">GuardrailFunctionOutput</span><span class="p">,</span> <span class="n">input_guardrail</span>
+
+<span class="nd">@input_guardrail</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">nova_dependencia_aprovada</span><span class="p">(</span><span class="n">ctx</span><span class="p">,</span> <span class="n">agent</span><span class="p">,</span> <span class="n">entrada</span><span class="p">):</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="n">ctx</span><span class="o">.</span><span class="n">context</span><span class="o">.</span><span class="n">trace</span>                      <span class="c1"># o mesmo TurnTrace desta aula</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">RuleChecker</span><span class="p">()</span><span class="o">.</span><span class="n">new_dependency_approved</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">GuardrailFunctionOutput</span><span class="p">(</span><span class="n">output_info</span><span class="o">=</span><span class="p">{</span><span class="s2">"regra"</span><span class="p">:</span> <span class="s2">"approval/new-dependency"</span><span class="p">},</span>
+                                   <span class="n">tripwire_triggered</span><span class="o">=</span><span class="ow">not</span> <span class="n">ok</span><span class="p">)</span>
+
+<span class="n">agente</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"construtor"</span><span class="p">,</span> <span class="n">instructions</span><span class="o">=</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">input_guardrails</span><span class="o">=</span><span class="p">[</span><span class="n">nova_dependencia_aprovada</span><span class="p">])</span>
+</pre></div>
+<h2 id="entregue-a-skill-construtora-de-conjuntos-de-regras">Entregue: a skill construtora de conjuntos de regras</h2><p>O artefato da aula entrevista o dono do projeto, classifica as instruções em prosa que já existem nas cinco categorias e emite um <code>agent-rules.md</code> versionado mais um esboço do verificador.</p>
+<div class="highlight"><pre><span></span>---
+name: rule-set-builder
+description: Entrevista o dono de um projeto, classifica as instruções em prosa existentes em cinco categorias operacionais e emite um agent-rules.md versionado mais um esboço de verificador em Python.
+version: 1.0.0
+phase: 14
+lesson: 33
+<span class="gu">tags: [regras, instruções, restrições, verificador, bancada]</span>
+<span class="gu">---</span>
+
+Dado um repositório e quaisquer instruções em prosa existentes (<span class="sb">`AGENTS.md`</span>, <span class="sb">`CONTRIBUTING.md`</span>, documentos de integração), produza um conjunto de regras em cinco categorias que a bancada consiga executar.
+
+As cinco categorias:
+
+<span class="k">1.</span> <span class="sb">`startup`</span>: o que precisa ser verdade antes de o trabalho começar.
+<span class="k">2.</span> <span class="sb">`forbidden`</span>: o que nunca pode acontecer.
+<span class="k">3.</span> <span class="sb">`definition_of_done`</span>: o que prova que a tarefa terminou.
+<span class="k">4.</span> <span class="sb">`uncertainty`</span>: o que o agente faz quando não tem certeza.
+<span class="k">5.</span> <span class="sb">`approval`</span>: o que exige aval humano.
+
+Produza:
+
+<span class="k">1.</span> <span class="sb">`docs/agent-rules.md`</span> com um título <span class="sb">`##`</span> por regra. Cada regra carrega <span class="sb">`category`</span>, <span class="sb">`check`</span> e uma descrição de uma linha.
+<span class="k">2.</span> <span class="sb">`tools/rule_checker.py`</span> com uma classe <span class="sb">`RuleChecker`</span> que expõe um método por <span class="sb">`check`</span>. Cada método recebe uma dataclass <span class="sb">`TurnTrace`</span> e devolve <span class="sb">`bool`</span>.
+<span class="k">3.</span> <span class="sb">`tools/rule_report.py`</span>, um executor que carrega as regras, roda o verificador sobre um rastro e emite um <span class="sb">`rule_report.json`</span>.
+<span class="k">4.</span> Um arquivo de notas de migração: que linhas de prosa viraram que regra, quais foram descartadas por serem aspiracionais e por quê.
+
+Rejeições sumárias:
+
+<span class="k">-</span><span class="w"> </span>Regras sem o campo <span class="sb">`check`</span>. Regras só aspiracionais pertencem aos documentos de integração, não ao conjunto de regras da bancada.
+<span class="k">-</span><span class="w"> </span>Uma única regra "tenha cuidado". Especifique uma categoria e uma checagem, ou remova.
+<span class="k">-</span><span class="w"> </span>Checagens que exigem chamadas a LLM. As checagens de regras devem ser determinísticas e baratas, para rodar a cada turno.
+<span class="k">-</span><span class="w"> </span>Arquivos de regras com mais de 200 linhas. Divida por categoria em <span class="sb">`agent-rules.{startup,forbidden,done,uncertainty,approval}.md`</span> e encaminhe a partir de um índice.
+
+Regras de recusa:
+
+<span class="k">-</span><span class="w"> </span>Se o produto de agente não consegue fornecer um <span class="sb">`TurnTrace`</span> (sem instrumentação), recuse ligar o verificador até que pelo menos <span class="sb">`read_state_file`</span>, <span class="sb">`edited_files`</span> e <span class="sb">`tests_exit_code`</span> sejam registrados.
+<span class="k">-</span><span class="w"> </span>Se as instruções existentes forem em sua maioria aspiracionais (mais de 50%), aponte esse achado antes de emitir as regras. O conjunto vai parecer magro; isso está certo.
+<span class="k">-</span><span class="w"> </span>Se uma regra for acrescentada por causa de um único incidente passado, anexe o id do incidente, para que uma revisão futura decida se ela ainda é necessária.
+
+Estrutura da saída:
+
+&lt;repo&gt;/
+├── docs/
+│   └── agent-rules.md
+├── tools/
+│   ├── rule_checker.py
+│   └── rule_report.py
+└── docs/migration-notes.md
+
+Termine com "o que ler a seguir", apontando para:
+
+<span class="k">-</span><span class="w"> </span>Aula 36, para contratos de escopo por tarefa que estendem a categoria de proibidos.
+<span class="k">-</span><span class="w"> </span>Aula 38, para portões de verificação que consomem o relatório de regras.
+<span class="k">-</span><span class="w"> </span>Aula 39, para o agente revisor que pontua a conformidade com as regras.
+</pre></div>
+<h2 id="conexoes">Conex&#245;es</h2><ul>
+<li><strong>F14.32</strong>: a bancada mínima em que este conjunto de regras se encaixa.</li>
+<li><strong>F14.38</strong>: o portão de verificação que consome o relatório de regras.</li>
+<li><strong>F14.39</strong>: o agente revisor que pontua a conformidade com as regras.</li>
+</ul>
+<p>Leituras complementares do original: <a href="https://platform.openai.com/docs/guides/agents-sdk/guardrails" target="_blank" rel="noopener">OpenAI Agents SDK guardrails</a>; <a href="https://langchain-ai.github.io/langgraph/how-tos/human_in_the_loop/breakpoints/" target="_blank" rel="noopener">LangGraph interrupts</a>; <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic, Building Effective Agents</a>; <a href="https://medium.com/@richardhightower/agent-rulez-a-deterministic-policy-engine-for-ai-coding-agents-9489e0561edf" target="_blank" rel="noopener">Rick Hightower, Agent RuleZ: A Deterministic Policy Engine</a> (severidades block/warn/info em produção); <a href="https://blog.cloudflare.com/ai-code-review/" target="_blank" rel="noopener">Cloudflare, Orchestrating AI Code Review at Scale</a> (131 mil revisões, lições sobre composição de regras); <a href="https://microservices.io/post/architecture/2026/03/09/genai-development-platform-part-1-development-guardrails.html" target="_blank" rel="noopener">microservices.io, GenAI development platform, part 1: guardrails</a> (defesa em profundidade entre regras e CI); <a href="https://arxiv.org/pdf/2604.01483" target="_blank" rel="noopener">Type-Checked Compliance: Deterministic Guardrails (arXiv 2604.01483)</a> (Lean 4 como limite superior de regra como checagem); <a href="https://github.com/logi-cmd/agent-guardrails" target="_blank" rel="noopener">logi-cmd/agent-guardrails</a> (portão de merge com escopo, testes de mutação e orçamentos de violação).</p>
+<h2 id="exercicios">Exerc&#237;cios</h2><ol>
+<li>Acrescente uma sexta categoria se o seu produto realmente precisar. Defenda por que ela não se reduz a uma das cinco.</li>
+<li>Estenda o verificador para que cada regra carregue uma severidade (<code>block</code>, <code>warn</code>, <code>info</code>) e o relatório agregue de acordo.</li>
+<li>Ligue o verificador ao CI: faça a build falhar se uma regra de severidade <code>block</code> falhar na última execução do agente.</li>
+<li>Acrescente um campo de validade por regra. Depois de 90 dias sem nenhuma falha, a regra entra em revisão.</li>
+<li>Pegue um <code>AGENTS.md</code> real e reescreva-o como regras nas cinco categorias. Quantas linhas eram operacionais? Quantas eram aspiracionais?</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Espaço para os exercícios: comece pelo 3</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">portao_ci</span><span class="p">(</span><span class="n">trace</span><span class="p">:</span> <span class="n">TurnTrace</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Devolve o código de saída que o CI usaria: 1 se alguma regra block falhou, 0 caso contrário."""</span>
+    <span class="o">...</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="teste-rapido">Teste r&#225;pido</h2><ol>
+<li><strong>Qual a diferença entre uma regra aspiracional e uma regra operacional?</strong>
+(a) Regras aspiracionais são pagas; as operacionais, gratuitas. (b) Regras aspiracionais não têm checagem (&quot;tenha cuidado&quot;); as operacionais carregam uma função checável por máquina que a bancada pode rodar. (c) Regras operacionais são mais longas. (d) Regras aspiracionais exigem um gerente.</li>
+<li><strong>Com que cinco categorias a aula cobre a maioria das regras?</strong>
+(a) Início, proibido, definição de pronto, incerteza, aprovação. (b) Ler, escrever, executar, bifurcar, sair. (c) Planejar, agir, refletir, refinar, entregar. (d) Baixo, médio, alto, crítico, fatal.</li>
+<li><strong>Que marca de severidade para a execução e exige uma exceção do operador?</strong>
+(a) info. (b) warn. (c) block. (d) soft.</li>
+<li><strong>Por que a aula recomenda marcar a severidade na hora de escrever?</strong>
+(a) Fica mais bonito no Markdown. (b) As equipes exageram a severidade no começo e a enfraquecem sob pressão de prazo; escrever a severidade de antemão força a calibração. (c) Os linters exigem. (d) Economiza tokens.</li>
+<li><strong>O que faz o padrão &quot;Markdown como fonte, JSON como cache&quot;?</strong>
+(a) Substitui o Markdown. (b) O agent-rules.md é o arquivo escrito; o agent-rules.lock.json é um cache do caminho quente, regenerado por um hook de pré-commit (mesma forma de package.json + lock). (c) Criptografa as regras. (d) Desliga a revisão.</li>
+<li><strong>O que é a validade da regra como função de forçamento?</strong>
+(a) Regras com mais de 24 horas falham fechadas. (b) Cada regra carrega um expires_at (padrão de 90 dias); regras que nunca disparam provocam uma revisão trimestral para justificá-las, enfraquecê-las ou apagá-las. (c) As regras expiram quando o cache enche. (d) As regras expiram sozinhas; não precisa de revisão.</li>
+<li><strong>Como as regras se relacionam com os guardrails de framework?</strong>
+(a) As regras substituem os guardrails. (b) Os guardrails aplicam as regras em execução; o conjunto de regras é o contrato legível por pessoas que esses guardrails implementam. (c) Os guardrails são uma alternativa às regras. (d) Só um dos dois é necessário.</li>
+</ol>
+<p><strong>Respostas:</strong></p>
+<ol>
+<li><strong>(b)</strong> Regras operacionais são testáveis; regras aspiracionais são desejos.</li>
+<li><strong>(a)</strong> Início, proibido, definição de pronto, tratamento de incerteza e limites de aprovação.</li>
+<li><strong>(c)</strong> <code>block</code> é a falha dura; <code>warn</code> anota; <code>info</code> relata.</li>
+<li><strong>(b)</strong> A calibração da severidade precisa ser deliberada, não remendada sob pressão.</li>
+<li><strong>(b)</strong> O Markdown continua revisável; a análise de JSON fica fora do caminho quente.</li>
+<li><strong>(b)</strong> Nos dados da Cloudflare, conjuntos com validade ficaram abaixo de 30 regras; os sem validade passaram de 80, quase todas sem uso.</li>
+<li><strong>(b)</strong> Os dois são necessários: o runtime pega violações; o conjunto de regras prova que o runtime faz a coisa certa.</li>
+</ol>
+<h2 id="termos-chave">Termos-chave</h2><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Termo</th>
+  <th>O que as pessoas dizem</th>
+  <th>O que significa de fato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Regra operacional</td>
+  <td>&quot;Uma instrução de verdade&quot;</td>
+  <td>Uma regra que a bancada consegue checar durante a execução</td>
+</tr>
+<tr>
+  <td>Regra aspiracional</td>
+  <td>&quot;Tenha cuidado&quot;</td>
+  <td>Uma regra sem checagem; apague ou promova</td>
+</tr>
+<tr>
+  <td>Definição de pronto</td>
+  <td>&quot;Aceite&quot;</td>
+  <td>Uma prova objetiva, guardada em arquivo, de que a tarefa terminou</td>
+</tr>
+<tr>
+  <td>Severidade block</td>
+  <td>&quot;Regra dura&quot;</td>
+  <td>A violação para a execução; não pode ser silenciada sem um operador</td>
+</tr>
+<tr>
+  <td>Validade da regra</td>
+  <td>&quot;Varredura de regras velhas&quot;</td>
+  <td>Uma regra sem falhas em N dias entra na fila de aposentadoria</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Próxima aula:</strong> F14.34 · Memória do repositório e estado durável.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="ia-f14-32-a-bancada-minima-do-agente.html"><small>← Anterior</small><b>F14.32 · A bancada mínima do agente</b></a><a class="prox" href="ia-f14-34-memoria-do-repositorio-e-estado-duravel.html"><small>Próximo →</small><b>F14.34 · Memória do repositório e estado durável</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'ia-f14-33-instrucoes-do-agente-como-restricoes'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

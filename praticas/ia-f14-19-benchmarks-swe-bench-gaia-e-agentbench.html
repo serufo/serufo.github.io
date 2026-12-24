@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Como funcionam o SWE-bench (com Verified e a auditoria SWE-bench+), o GAIA e o AgentBench, o que eles não medem e um avaliador de brinquedo com os portões FAIL_TO_PASS e PASS_TO_PASS.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench.html">
+    <meta property="og:title" content="F14.19 · Benchmarks: SWE-bench, GAIA e AgentBench | Práticas | Serufo">
+    <meta property="og:description" content="Como funcionam o SWE-bench (com Verified e a auditoria SWE-bench+), o GAIA e o AgentBench, o que eles não medem e um avaliador de brinquedo com os portões FAIL_TO_PASS e PASS_TO_PASS.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F14.19 · Benchmarks: SWE-bench, GAIA e AgentBench | Práticas | Serufo">
+    <meta name="twitter:description" content="Como funcionam o SWE-bench (com Verified e a auditoria SWE-bench+), o GAIA e o AgentBench, o que eles não medem e um avaliador de brinquedo com os portões FAIL_TO_PASS e PASS_TO_PASS.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench.html">
+    <title>F14.19 · Benchmarks: SWE-bench, GAIA e AgentBench | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#ia-do-zero">Engenharia de IA do zero</a></nav>
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Notebook F14.19</span>
+    <h1>F14.19 · <span>Benchmarks: SWE-bench, GAIA e AgentBench</span></h1>
+    <p class="lead">Como funcionam o SWE-bench (com Verified e a auditoria SWE-bench+), o GAIA e o AgentBench, o que eles não medem e um avaliador de brinquedo com os portões FAIL_TO_PASS e PASS_TO_PASS.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>60 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Intermediário</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: F14.06 · Uso de ferramentas e chamada de funções</li></ul>
+    <div class="nb-ferr"><span class="tag">Python</span><span class="tag">Matplotlib</span><span class="tag">NumPy</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#o-conceito">O conceito</a></li><li><a href="#construa-um-avaliador-de-brinquedo-no-estilo-swe-bench">Construa: um avaliador de brinquedo no estilo SWE-bench</a></li><li><a href="#use-os-benchmarks-de-verdade">Use: os benchmarks de verdade</a></li><li><a href="#entregue-uma-skill-de-avaliador-no-estilo-swe-bench">Entregue: uma skill de avaliador no estilo SWE-bench</a></li><li><a href="#exercicios">Exerc&#237;cios</a></li><li><a href="#teste-rapido">Teste r&#225;pido</a></li><li><a href="#termos-chave">Termos-chave</a></li><li><a href="#leituras-complementares">Leituras complementares</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><blockquote>
+<p>Três benchmarks ancoram a avaliação de agentes em 2026. O SWE-bench testa a correção de código por patch. O GAIA testa o uso generalista de ferramentas. O AgentBench testa o raciocínio em vários ambientes. Conheça a composição de cada um, a história de contaminação e o que eles não medem.</p>
+</blockquote>
+<p>Placares (leaderboards) dizem qual modelo vence num benchmark. Eles não dizem:</p>
+<ul>
+<li>se o benchmark está contaminado (soluções nos dados de treino, vazamento do teste);</li>
+<li>se o benchmark mede o que importa para você (código, navegação ou capacidade generalista);</li>
+<li>se o avaliador é robusto (comparação por AST, checagem de estado, revisão humana).</li>
+</ul>
+<p>Conheça os três benchmarks de referência e os seus modos de falha antes de citar um número.</p>
+<blockquote>
+<p><strong>Origem:</strong> tradução e adaptação para o português da aula <a href="https://github.com/serufo/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/19-benchmarks-swebench-gaia" target="_blank" rel="noopener">Benchmarks: SWE-bench, GAIA, AgentBench</a>, do curso <em>AI Engineering from Scratch</em>, de Rohit Ghumare (licença MIT). As figuras explicativas foram acrescentadas nesta versão.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Descrever o avaliador do SWE-bench (FAIL_TO_PASS) e explicar por que ele decide com testes de unidade.</li>
+<li>Explicar por que existe o SWE-bench Verified (OpenAI, 500 tarefas) e o que ele remove.</li>
+<li>Descrever o desenho do GAIA: simples para humanos, difícil para IA, em três níveis de dificuldade.</li>
+<li>Citar os oito ambientes do AgentBench e o principal obstáculo dos LLMs de código aberto nele.</li>
+<li>Resumir o achado de contaminação do SWE-bench+ e o que ele implica.</li>
+</ul>
+</div><div class="nb-md"><h2 id="o-conceito">O conceito</h2><p>A figura abaixo resume os três benchmarks lado a lado (redesenho da figura do original): o que cada um entrega ao agente, o que exige de volta e como decide se a tarefa foi resolvida.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span>
+
+<span class="n">colunas</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"SWE-bench · código"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"2.294 issues do GitHub,</span><span class="se">\n</span><span class="s2">12 repositórios Python"</span><span class="p">,</span>
+        <span class="s2">"o agente recebe:</span><span class="se">\n</span><span class="s2">repositório + texto da issue"</span><span class="p">,</span>
+        <span class="s2">"produz: um patch"</span><span class="p">,</span>
+        <span class="s2">"FAIL_TO_PASS: agora passa</span><span class="se">\n</span><span class="s2">PASS_TO_PASS: continua passando"</span><span class="p">,</span>
+        <span class="s2">"Verified (OpenAI): 500 tarefas</span><span class="se">\n</span><span class="s2">limpas, sem ambiguidade"</span><span class="p">,</span>
+        <span class="s2">"SWE-bench+: auditoria</span><span class="se">\n</span><span class="s2">32,67% vazamento; 31,08% testes fracos"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"GAIA · generalista"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"466 perguntas,</span><span class="se">\n</span><span class="s2">300 no placar privado"</span><span class="p">,</span>
+        <span class="s2">"simples para humanos (92%)</span><span class="se">\n</span><span class="s2">difícil para IA (GPT-4 + plugins: 15%)"</span><span class="p">,</span>
+        <span class="s2">"Nível 1: uma ferramenta,</span><span class="se">\n</span><span class="s2">consulta factual"</span><span class="p">,</span>
+        <span class="s2">"Nível 2: vários passos</span><span class="se">\n</span><span class="s2">buscar + extrair + calcular"</span><span class="p">,</span>
+        <span class="s2">"Nível 3: cadeia longa de</span><span class="se">\n</span><span class="s2">ferramentas + multimodal"</span><span class="p">,</span>
+        <span class="s2">"imagens, PDFs,</span><span class="se">\n</span><span class="s2">navegação encadeada"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"AgentBench · vários ambientes"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"8 ambientes,</span><span class="se">\n</span><span class="s2">~4 mil a 13 mil turnos por divisão"</span><span class="p">,</span>
+        <span class="s2">"código: Bash, BD, KG"</span><span class="p">,</span>
+        <span class="s2">"jogos: Alfworld, LTP"</span><span class="p">,</span>
+        <span class="s2">"web: WebShop, Mind2Web"</span><span class="p">,</span>
+        <span class="s2">"geração aberta"</span><span class="p">,</span>
+        <span class="s2">"obstáculo dos LLMs abertos:</span><span class="se">\n</span><span class="s2">raciocínio de longo prazo"</span><span class="p">]),</span>
+<span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">titulo</span><span class="p">,</span> <span class="n">cor</span><span class="p">,</span> <span class="n">itens</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">colunas</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">j</span> <span class="o">*</span> <span class="mf">4.1</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="mf">6.3</span><span class="p">),</span> <span class="mf">3.7</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">cor</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.85</span><span class="p">,</span> <span class="mf">6.65</span><span class="p">,</span> <span class="n">titulo</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">itens</span><span class="p">):</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mf">5.3</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">1.0</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="mf">3.7</span><span class="p">,</span> <span class="mf">0.78</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.85</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.39</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">12.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Três benchmarks de agentes: código, generalista e vários ambientes"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">12.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="631" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="swe-bench-jimenez-et-al-iclr-2024-apresentacao-oral">SWE-bench (Jimenez et al., ICLR 2024, apresenta&#231;&#227;o oral)</h3><ul>
+<li>2.294 issues reais do GitHub, de 12 repositórios Python populares.</li>
+<li>O agente recebe: o código no commit anterior à correção + a descrição da issue em linguagem natural.</li>
+<li>O agente produz: um patch.</li>
+<li>Avaliador: aplica o patch e roda a suíte de testes do repositório. O patch precisa virar os testes FAIL_TO_PASS (antes falhavam, agora passam) sem quebrar os testes PASS_TO_PASS.</li>
+</ul>
+<p>O SWE-agent (Yang et al., 2024) chegou a 12,5% no lançamento ao caprichar nas interfaces agente-computador (comandos de edição de arquivo, sintaxe de busca que o modelo entende).</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.9</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">bold</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span> <span class="k">if</span> <span class="n">bold</span> <span class="k">else</span> <span class="s2">"normal"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.12</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">texto</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">((</span><span class="n">x0</span> <span class="o">+</span> <span class="n">x1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">y0</span> <span class="o">+</span> <span class="n">y1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dy</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"repositório no</span><span class="se">\n</span><span class="s2">commit antes</span><span class="se">\n</span><span class="s2">da correção"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#EAF0F8"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"texto da issue</span><span class="se">\n</span><span class="s2">(linguagem natural)"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#EAF0F8"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"AGENTE"</span><span class="p">,</span> <span class="n">bold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"patch</span><span class="se">\n</span><span class="s2">(diff)"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.8</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"aplica o patch e</span><span class="se">\n</span><span class="s2">roda os testes</span><span class="se">\n</span><span class="s2">(em sandbox)"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"FAIL_TO_PASS:</span><span class="se">\n</span><span class="s2">todos passam?"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"PASS_TO_PASS:</span><span class="se">\n</span><span class="s2">nenhum quebrou?"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">2.65</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="mf">2.05</span><span class="p">);</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="mf">1.85</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">4.55</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">);</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.15</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">7.8</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">9.75</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">);</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">9.75</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">10.4</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">11.35</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="s2">"resolvido = os dois </span><span class="se">\"</span><span class="s2">sim</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">12.5</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Como o SWE-bench decide se uma tarefa foi resolvida"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="371" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="swe-bench-verified">SWE-bench Verified</h3><p>OpenAI, agosto de 2024. Subconjunto de 500 tarefas com curadoria humana. Remove issues ambíguas, testes pouco confiáveis e tarefas em que a correção não era clara. É o benchmark principal para responder &quot;o seu agente entrega patches de verdade?&quot;.</p>
+<h3 id="contaminacao">Contamina&#231;&#227;o</h3><ul>
+<li>Mais de 94% das issues do SWE-bench são anteriores à data de corte da maioria dos modelos.</li>
+<li>O <strong>SWE-bench+</strong> descobriu que 32,67% dos patches bem-sucedidos tinham a solução vazada no texto da issue (o modelo viu a correção na descrição), e 31,08% eram suspeitos por cobertura de testes fraca.</li>
+<li>O Verified é mais limpo, mas não está livre de contaminação.</li>
+</ul>
+<p>Implicação prática: um modelo que marca 50% no SWE-bench pode marcar 35% no SWE-bench+. Se você afirmar desempenho no SWE-bench, informe sempre os dois.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">rotulos</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"solução vazada</span><span class="se">\n</span><span class="s2">no texto da issue"</span><span class="p">,</span> <span class="s2">"suspeitos por</span><span class="se">\n</span><span class="s2">testes fracos"</span><span class="p">]</span>
+<span class="n">valores</span> <span class="o">=</span> <span class="p">[</span><span class="mf">32.67</span><span class="p">,</span> <span class="mf">31.08</span><span class="p">]</span>
+<span class="n">barras</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">rotulos</span><span class="p">,</span> <span class="n">valores</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">barras</span><span class="p">,</span> <span class="n">valores</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">v</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">get_y</span><span class="p">()</span> <span class="o">+</span> <span class="n">b</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">),</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"</span><span class="si">% d</span><span class="s2">os patches bem-sucedidos"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"O que o SWE-bench+ encontrou"</span><span class="p">)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">eixos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">"SWE-bench</span><span class="se">\n</span><span class="s2">(placar comum)"</span><span class="p">,</span> <span class="s2">"SWE-bench+</span><span class="se">\n</span><span class="s2">(auditado)"</span><span class="p">],</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">35</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">r</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">%"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mi">36</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">49</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">62</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"taxa de resolução"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Exemplo do texto: o mesmo modelo, dois números"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="339" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="gaia-mialon-et-al-novembro-de-2023">GAIA (Mialon et al., novembro de 2023)</h3><ul>
+<li>466 perguntas; 300 reservadas para o placar privado em huggingface.co/gaia-benchmark.</li>
+<li>Filosofia de desenho: &quot;conceitualmente simples para humanos (92%), mas difícil para IA (GPT-4 com plugins: 15%)&quot;.</li>
+<li>Testa raciocínio, multimodalidade, web e uso de ferramentas.</li>
+<li>Três níveis de dificuldade; o Nível 3 exige cadeias longas de ferramentas passando por várias modalidades.</li>
+</ul>
+<p>O GAIA é o que você roda para medir &quot;capacidade generalista&quot;. Não confunda com benchmarks específicos de código.</p>
+<h3 id="agentbench-liu-et-al-iclr-2024">AgentBench (Liu et al., ICLR 2024)</h3><ul>
+<li>8 ambientes em código (Bash, banco de dados, grafo de conhecimento), jogos (Alfworld, LTP), web (WebShop, Mind2Web) e geração aberta.</li>
+<li>Vários turnos, cerca de 4 mil a 13 mil turnos por divisão.</li>
+<li>Achado principal: raciocínio de longo prazo, tomada de decisão e seguir instruções são os obstáculos para os LLMs de código aberto alcançarem os comerciais.</li>
+</ul>
+<h3 id="o-que-eles-nao-medem">O que eles n&#227;o medem</h3><ul>
+<li>O custo operacional real (tokens, tempo de relógio).</li>
+<li>O comportamento de segurança em condições adversárias.</li>
+<li>O desempenho no seu domínio (use as suas próprias avaliações, F14.30).</li>
+<li>As falhas de cauda (benchmarks tiram médias; quem opera em produção se importa com o pior 1%).</li>
+</ul>
+<h3 id="onde-o-benchmarking-da-errado">Onde o benchmarking d&#225; errado</h3><ul>
+<li><strong>Fixação num número só.</strong> &quot;50% no SWE-bench&quot; diz menos que a distribuição P50/P75/P95 de custo e de passos.</li>
+<li><strong>Afirmações contaminadas.</strong> Informar o SWE-bench sem mencionar o Verified ou o SWE-bench+ engana.</li>
+<li><strong>Benchmark como alvo de desenvolvimento.</strong> Otimizar para o benchmark se afasta da utilidade em produção.</li>
+</ul>
+<p>A figura mostra por que a média engana: duas distribuições de passos por tarefa (sintéticas, só para ilustrar) com a mesma média e caudas muito diferentes.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="mf">2.75</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"agente A"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"agente B"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">dados</span><span class="p">,</span> <span class="n">cor</span><span class="p">,</span> <span class="n">nome</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">)]:</span>
+    <span class="n">p95</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">dados</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">p95</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">p95</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.85</span> <span class="k">if</span> <span class="n">nome</span> <span class="o">==</span> <span class="s2">"A"</span> <span class="k">else</span> <span class="mf">0.6</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"P95 de </span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="se">\n</span><span class="s2">= </span><span class="si">{</span><span class="n">p95</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> passos"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"passos até resolver"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"tarefas"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mesma média (</span><span class="si">{</span><span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> passos), caudas diferentes"</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">","</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"center right"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="494" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h2 id="construa-um-avaliador-de-brinquedo-no-estilo-swe-bench">Construa: um avaliador de brinquedo no estilo SWE-bench</h2><p>O código do original implementa um avaliador sintético:</p>
+<ul>
+<li>três tarefas sintéticas de correção de bug;</li>
+<li>um &quot;agente&quot; roteirizado que propõe patches;</li>
+<li>um executor de testes que confere FAIL_TO_PASS (o bug foi corrigido) e PASS_TO_PASS (nada quebrou);</li>
+<li>um classificador de dificuldade no estilo GAIA, baseado na profundidade de decomposição da pergunta.</li>
+</ul>
+<p>O &quot;código&quot; de cada tarefa é um dicionário de estado, e um patch é uma função que devolve o novo estado. Os testes são funções que olham o estado. Primeiro, as estruturas de dados.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Task</span><span class="p">:</span>
+    <span class="n">tid</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">state_before</span><span class="p">:</span> <span class="nb">dict</span>
+    <span class="n">patch</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">dict</span><span class="p">],</span> <span class="nb">dict</span><span class="p">]</span>
+    <span class="n">fail_to_pass</span><span class="p">:</span> <span class="nb">list</span>   <span class="c1"># [(nome, teste)]: testes que falham antes e devem passar depois</span>
+    <span class="n">pass_to_pass</span><span class="p">:</span> <span class="nb">list</span>   <span class="c1"># [(nome, teste)]: testes que passam e devem continuar passando</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TaskResult</span><span class="p">:</span>
+    <span class="n">tid</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">ftp_passed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">ftp_total</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">ptp_passed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">ptp_total</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">resolved</span><span class="p">:</span> <span class="nb">bool</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><p>O executor aplica o patch numa cópia do estado, conta quantos testes passam antes e depois, e só declara a tarefa resolvida se <strong>todos</strong> os FAIL_TO_PASS passarem <strong>e</strong> nenhum PASS_TO_PASS quebrar.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">run_task</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="n">Task</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TaskResult</span><span class="p">:</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">state_before</span><span class="p">)</span>
+    <span class="n">ptp_pre</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">pass_to_pass</span> <span class="k">if</span> <span class="n">check</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+
+    <span class="n">new_state</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">state</span><span class="p">))</span>
+
+    <span class="n">ftp_post</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">fail_to_pass</span> <span class="k">if</span> <span class="n">check</span><span class="p">(</span><span class="n">new_state</span><span class="p">))</span>
+    <span class="n">ptp_post</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">check</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">pass_to_pass</span> <span class="k">if</span> <span class="n">check</span><span class="p">(</span><span class="n">new_state</span><span class="p">))</span>
+
+    <span class="n">ptp_broke</span> <span class="o">=</span> <span class="n">ptp_pre</span> <span class="o">-</span> <span class="n">ptp_post</span>
+    <span class="n">resolved</span> <span class="o">=</span> <span class="p">(</span><span class="n">ftp_post</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">fail_to_pass</span><span class="p">))</span> <span class="ow">and</span> <span class="p">(</span><span class="n">ptp_broke</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">TaskResult</span><span class="p">(</span><span class="n">tid</span><span class="o">=</span><span class="n">task</span><span class="o">.</span><span class="n">tid</span><span class="p">,</span>
+                      <span class="n">ftp_passed</span><span class="o">=</span><span class="n">ftp_post</span><span class="p">,</span> <span class="n">ftp_total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">fail_to_pass</span><span class="p">),</span>
+                      <span class="n">ptp_passed</span><span class="o">=</span><span class="n">ptp_post</span><span class="p">,</span> <span class="n">ptp_total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">pass_to_pass</span><span class="p">),</span>
+                      <span class="n">resolved</span><span class="o">=</span><span class="n">resolved</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><p>As três tarefas. A terceira é a interessante: o agente &quot;exagera&quot;, corrige o bug pedido, mas muda outra coisa (<code>flag</code>) e quebra um teste que passava.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">Task</span><span class="p">(</span><span class="s2">"t001"</span><span class="p">,</span> <span class="s2">"corrigir erro de um a menos no contador"</span><span class="p">,</span>
+         <span class="n">state_before</span><span class="o">=</span><span class="p">{</span><span class="s2">"counter"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+         <span class="n">patch</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">s</span><span class="p">,</span> <span class="s2">"counter"</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"counter"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">},</span>
+         <span class="n">fail_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"counter &gt; 0"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"counter"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)],</span>
+         <span class="n">pass_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"multiplier inalterado"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"multiplier"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)]),</span>
+    <span class="n">Task</span><span class="p">(</span><span class="s2">"t002"</span><span class="p">,</span> <span class="s2">"corrigir regressão no multiplicador"</span><span class="p">,</span>
+         <span class="n">state_before</span><span class="o">=</span><span class="p">{</span><span class="s2">"counter"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+         <span class="n">patch</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">s</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+         <span class="n">fail_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"multiplier &gt; 0"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"multiplier"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)],</span>
+         <span class="n">pass_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"counter inalterado"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"counter"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]),</span>
+    <span class="n">Task</span><span class="p">(</span><span class="s2">"t003"</span><span class="p">,</span> <span class="s2">"o agente exagera e quebra um teste que passava"</span><span class="p">,</span>
+         <span class="n">state_before</span><span class="o">=</span><span class="p">{</span><span class="s2">"counter"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"multiplier"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"flag"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+         <span class="n">patch</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="p">{</span><span class="o">**</span><span class="n">s</span><span class="p">,</span> <span class="s2">"counter"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"flag"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+         <span class="n">fail_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"counter &gt; 1"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"counter"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)],</span>
+         <span class="n">pass_to_pass</span><span class="o">=</span><span class="p">[(</span><span class="s2">"flag continua True"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"flag"</span><span class="p">]),</span>
+                       <span class="p">(</span><span class="s2">"multiplier inalterado"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="s2">"multiplier"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)]),</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Avaliador no estilo SWE-bench (FAIL_TO_PASS + PASS_TO_PASS)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">resultados</span> <span class="o">=</span> <span class="p">[</span><span class="n">run_task</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">resultados</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">tid</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    FAIL_TO_PASS: </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ftp_passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ftp_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    PASS_TO_PASS: </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ptp_passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ptp_total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    resolvido:    </span><span class="si">{</span><span class="s1">'sim'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">r</span><span class="o">.</span><span class="n">resolved</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'não'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">resolvidas</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">resolved</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">resultados</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">taxa de resolução: </span><span class="si">{</span><span class="n">resolvidas</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">----------------------------------------------------------------------
+Avaliador no estilo SWE-bench (FAIL_TO_PASS + PASS_TO_PASS)
+----------------------------------------------------------------------
+  t001: corrigir erro de um a menos no contador
+    FAIL_TO_PASS: 1/1
+    PASS_TO_PASS: 1/1
+    resolvido:    sim
+  t002: corrigir regressão no multiplicador
+    FAIL_TO_PASS: 1/1
+    PASS_TO_PASS: 1/1
+    resolvido:    sim
+  t003: o agente exagera e quebra um teste que passava
+    FAIL_TO_PASS: 1/1
+    PASS_TO_PASS: 1/2
+    resolvido:    não
+
+taxa de resolução: 2/3
+</pre></div></div><div class="nb-md"><p>A tarefa t003 mostra por que o portão PASS_TO_PASS existe: o bug pedido foi corrigido (FAIL_TO_PASS 1/1), mas um teste que passava quebrou, então a tarefa <strong>não</strong> conta como resolvida. A figura resume o placar.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">resultados</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">ok</span><span class="p">,</span> <span class="n">txt</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="n">r</span><span class="o">.</span><span class="n">ftp_passed</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">ftp_total</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"FAIL_TO_PASS </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ftp_passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ftp_total</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+                                   <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">ptp_passed</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">ptp_total</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"PASS_TO_PASS </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ptp_passed</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">ptp_total</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span>
+                                   <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">resolved</span><span class="p">,</span> <span class="s2">"resolvida"</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">resolved</span> <span class="k">else</span> <span class="s2">"não resolvida"</span><span class="p">)]):</span>
+        <span class="n">cor</span> <span class="o">=</span> <span class="s2">"#E8F5EC"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"#FBE9EA"</span>
+        <span class="n">ec</span> <span class="o">=</span> <span class="s2">"#1E7B45"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"#C44E52"</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">j</span> <span class="o">*</span> <span class="mf">2.6</span><span class="p">,</span> <span class="o">-</span><span class="n">i</span><span class="p">),</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.03"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span> <span class="o">*</span> <span class="mf">2.6</span> <span class="o">+</span> <span class="mf">1.15</span><span class="p">,</span> <span class="o">-</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.375</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">"normal"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="o">-</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.375</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tid</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mf">7.9</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Placar do avaliador de brinquedo: os dois portões precisam passar"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/05.png" alt="Gráfico gerado pelo código acima" width="1000" height="406" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="classificador-de-dificuldade-no-estilo-gaia">Classificador de dificuldade no estilo GAIA</h3><p>O segundo pedaço do código estima o nível de uma pergunta pela soma de três contagens: passos encadeados (palavras como &quot;depois&quot;, &quot;então&quot;, &quot;e&quot;), modalidades (imagem, vídeo, áudio, PDF, gráfico) e ferramentas (buscar, encontrar, visitar, extrair). Até 2 pontos é Nível 1, até 5 é Nível 2, acima disso é Nível 3. É uma heurística de brinquedo: o GAIA de verdade é classificado por pessoas. Aqui as palavras-chave foram traduzidas para o português.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">gaia_level</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">question</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">q</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"então"</span><span class="p">,</span> <span class="s2">"depois"</span><span class="p">,</span> <span class="s2">"finalmente"</span><span class="p">,</span> <span class="s2">"seguida"</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">})</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">modalities</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"imagem"</span><span class="p">,</span> <span class="s2">"vídeo"</span><span class="p">,</span> <span class="s2">"áudio"</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"gráfico"</span><span class="p">))</span>
+    <span class="n">tools</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span> <span class="ow">in</span> <span class="n">q</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"busque"</span><span class="p">,</span> <span class="s2">"procure"</span><span class="p">,</span> <span class="s2">"encontre"</span><span class="p">,</span> <span class="s2">"visite"</span><span class="p">,</span> <span class="s2">"extraia"</span><span class="p">))</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">steps</span> <span class="o">+</span> <span class="n">modalities</span> <span class="o">+</span> <span class="n">tools</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="mi">3</span>
+
+
+<span class="n">perguntas</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"Qual é a capital da França?"</span><span class="p">,</span>
+    <span class="s2">"Busque o artigo da Wikipédia sobre ReAct e extraia o primeiro autor."</span><span class="p">,</span>
+    <span class="s2">"Visite a página do ReAct no arXiv, encontre o GitHub citado no PDF, depois conte as issues "</span>
+    <span class="s2">"abertas com o rótulo 'bug' e devolva a razão entre bugs e o total de issues como decimal."</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Classificador de dificuldade no estilo GAIA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">perguntas</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [Nível </span><span class="si">{</span><span class="n">gaia_level</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">q</span><span class="p">[:</span><span class="mi">70</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"SWE-bench: baseado em patch, decidido por testes de unidade. O Verified remove a ambiguidade."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GAIA: profundidade + modalidades + ferramentas -&gt; nível de dificuldade."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Informe a sua nota no benchmark E a nota no Verified ou na versão auditada (+)."</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">----------------------------------------------------------------------
+Classificador de dificuldade no estilo GAIA
+----------------------------------------------------------------------
+  [Nível 1] Qual é a capital da França?
+  [Nível 2] Busque o artigo da Wikipédia sobre ReAct e extraia o primeiro autor.
+  [Nível 3] Visite a página do ReAct no arXiv, encontre o GitHub citado no PDF, de
+
+SWE-bench: baseado em patch, decidido por testes de unidade. O Verified remove a ambiguidade.
+GAIA: profundidade + modalidades + ferramentas -&gt; nível de dificuldade.
+Informe a sua nota no benchmark E a nota no Verified ou na versão auditada (+).
+</pre></div></div><div class="nb-md"><h2 id="use-os-benchmarks-de-verdade">Use: os benchmarks de verdade</h2><ul>
+<li><strong>SWE-bench Verified</strong> para agentes de código. Informe sempre a nota no Verified.</li>
+<li><strong>GAIA</strong> para agentes generalistas. Use a divisão do placar privado.</li>
+<li><strong>AgentBench</strong> para comparar em vários ambientes.</li>
+<li><strong>Avaliações próprias</strong> (F14.30) para o formato real do seu produto.</li>
+</ul>
+<p>Rodar os benchmarks oficiais exige baixar os conjuntos de dados, contêineres e chamar um modelo com a sua chave, o que não cabe neste ambiente. O avaliador de brinquedo acima reproduz as regras de decisão; os números de referência estão no texto e nos artigos citados.</p>
+<p>A figura resume qual benchmark escolher para cada pergunta.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="s2">"O que você</span><span class="se">\n</span><span class="s2">quer medir?"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F2F2F2"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">bold</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">opcoes</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"o agente entrega</span><span class="se">\n</span><span class="s2">patches reais?"</span><span class="p">,</span> <span class="s2">"SWE-bench Verified</span><span class="se">\n</span><span class="s2">(+ SWE-bench+)"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"#EAF0F8"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"capacidade</span><span class="se">\n</span><span class="s2">generalista?"</span><span class="p">,</span> <span class="s2">"GAIA</span><span class="se">\n</span><span class="s2">(placar privado)"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="s2">"#E8F5EC"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"vários ambientes,</span><span class="se">\n</span><span class="s2">muitos turnos?"</span><span class="p">,</span> <span class="s2">"AgentBench"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="s2">"#FDF0E6"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"o seu produto,</span><span class="se">\n</span><span class="s2">o seu domínio?"</span><span class="p">,</span> <span class="s2">"avaliações próprias</span><span class="se">\n</span><span class="s2">(F14.30)"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#FBE9EA"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">perg</span><span class="p">,</span> <span class="n">resp</span><span class="p">,</span> <span class="n">ec</span><span class="p">,</span> <span class="n">fc</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">opcoes</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mf">2.85</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">0.95</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">2.05</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="n">ec</span><span class="p">)</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">perg</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.1</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.8</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">5.15</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mf">5.95</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="n">ec</span><span class="p">)</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">6.05</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">resp</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">9.0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="s2">"Relate sempre:</span><span class="se">\n</span><span class="s2">• nota por tarefa</span><span class="se">\n</span><span class="s2">• P50/P75/P95 de</span><span class="se">\n</span><span class="s2">  passos e custo</span><span class="se">\n</span><span class="s2">• nota auditada"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span>
+        <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FFF8E1"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">11.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench/06.png" alt="Gráfico gerado pelo código acima" width="1000" height="340" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h2 id="entregue-uma-skill-de-avaliador-no-estilo-swe-bench">Entregue: uma skill de avaliador no estilo SWE-bench</h2><p>O artefato desta aula é uma skill que monta um avaliador no estilo SWE-bench para qualquer par código-tarefa, com os portões FAIL_TO_PASS e PASS_TO_PASS:</p>
+<pre><code>---
+name: benchmark-harness
+description: Monta um avaliador no estilo SWE-bench para uma base de código, com portões FAIL_TO_PASS / PASS_TO_PASS, checagem de contaminação e métrica de número de passos.
+version: 1.0.0
+phase: 14
+lesson: 19
+tags: [swe-bench, gaia, agentbench, harness, evaluation]
+---
+
+Dada uma base de código e uma lista de pares (bug, correção), monte um avaliador que decida com
+testes de unidade reais e registre métricas operacionais.
+
+Produza:
+
+1. Definição por tarefa: (tid, description, state_before, fail_to_pass_tests, pass_to_pass_tests, solution).
+2. Um executor que aplica o patch do agente, roda a suíte de testes do repositório numa sandbox e
+   registra: contagem de FTP que passam, contagem de PTP que passam, número de passos, tokens,
+   tempo de relógio e custo.
+3. Uma checagem de contaminação: compare o texto da issue com o patch produzido; sinalize
+   sobreposição &gt;= 30%.
+4. Um relatório que emite as notas por tarefa e agregadas em JSON, mais P50/P75/P95 de passos e custo.
+5. Um job de CI que roda o avaliador em todo PR e falha com regressão &gt;= 5%.
+
+Rejeições definitivas:
+
+- Avaliador que informa só um número agregado. Exija resultados por tarefa + distribuições.
+- Avaliador que roda testes sem sandbox. Patches vindos do agente são código não confiável.
+- Avaliador sem portão PASS_TO_PASS. Patches que quebram outros testes fazem o produto regredir em silêncio.
+
+Regras de recusa:
+
+- Se o usuário pedir &quot;só a nota de FAIL_TO_PASS&quot;, recuse. Acrescente PASS_TO_PASS; quebrar testes
+  existentes é uma regressão pior que não corrigir o bug.
+- Se os testes não estiverem fixados num commit específico, recuse. Testes que mudam tornam as
+  notas incomparáveis entre execuções.
+- Se as tarefas se sobrepuserem a textos de issue vistos no treino, sinalize explicitamente.
+
+Saída: tasks.py, harness.py, contamination.py, report.py e um README.md explicando a sandbox, os
+portões e a política de contaminação. Termine com &quot;o que ler em seguida&quot;, apontando para a aula 30
+(desenvolvimento guiado por avaliação em cima do avaliador).
+</code></pre>
+</div><div class="nb-md"><h2 id="exercicios">Exerc&#237;cios</h2><ol>
+<li>Leve o avaliador de brinquedo para um repositório real (escolha um seu). Escreva 3 testes FAIL_TO_PASS para bugs conhecidos.</li>
+<li>Acrescente uma métrica de número de passos. Nas suas 3 tarefas, quantos passos do agente por resolução?</li>
+<li>Leia o artigo do SWE-bench+. Implemente uma checagem de vazamento de solução (compare o texto da issue com o diff).</li>
+<li>Baixe uma pergunta da divisão pública do GAIA. Trace o que um agente da classe do GPT-4 faria. De que ferramentas ele precisa?</li>
+<li>Leia o detalhamento por ambiente do AgentBench. Qual ambiente espelha a superfície do seu produto? Como é o &quot;estado da arte&quot; ali?</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Espaço para o exercício 3: uma checagem simples de vazamento</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sobreposicao</span><span class="p">(</span><span class="n">texto_issue</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">diff</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="c1"># dica: compare os conjuntos de linhas (ou de tokens) adicionadas no diff com o texto da issue</span>
+    <span class="o">...</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="teste-rapido">Teste r&#225;pido</h2><ol>
+<li><strong>O que o avaliador do SWE-bench confere num patch candidato?</strong>
+(a) A nota BLEU contra a correção de referência. (b) Testes que falhavam agora passam (FAIL_TO_PASS) e testes que passavam continuam passando (PASS_TO_PASS). (c) Patch com menos de 200 linhas. (d) Aprovação de um LLM juiz separado.</li>
+<li><strong>Por que existe o SWE-bench Verified?</strong>
+(a) Roda mais rápido. (b) É o subconjunto de 500 tarefas da OpenAI, com curadoria humana, que remove issues ambíguas e testes pouco confiáveis. (c) Inclui mais linguagens. (d) Usa outro formato de patch.</li>
+<li><strong>O que o SWE-bench+ descobriu sobre os patches bem-sucedidos?</strong>
+(a) 32,67% tinham a solução vazada no texto da issue e 31,08% tinham cobertura de testes suspeitamente fraca. (b) Todos os patches foram memorizados. (c) Não há contaminação. (d) Os patches sempre passavam de 1.000 linhas.</li>
+<li><strong>Qual é a filosofia de desenho do GAIA?</strong>
+(a) Difícil para humanos, fácil para IA. (b) Conceitualmente simples para humanos (cerca de 92%), mas difícil para IA (o GPT-4 inicial com plugins: cerca de 15%). (c) Um benchmark puro de recuperação vetorial. (d) Só perguntas de um turno.</li>
+<li><strong>Qual destas NÃO é uma categoria de ambiente do AgentBench?</strong>
+(a) Código (Bash, BD, KG). (b) Jogos (Alfworld, LTP). (c) Web (WebShop, Mind2Web). (d) Gradiente (RL, IRL).</li>
+<li><strong>Qual é, segundo a aula, o jeito errado de informar números do SWE-bench?</strong>
+(a) Informar o detalhamento por repositório. (b) Informar um único número agregado sem mencionar o contexto do Verified ou do SWE-bench+. (c) Informar o número de passos. (d) Informar o tempo de relógio.</li>
+<li><strong>Que dimensão esses benchmarks NÃO medem?</strong>
+(a) O custo operacional real (tokens, tempo de relógio), a segurança sob ataque e o seu próprio domínio. (b) As transições dos testes. (c) O sucesso por tarefa. (d) O número de passos.</li>
+</ol>
+<p><strong>Respostas:</strong></p>
+<ol>
+<li><strong>(b)</strong> O avaliador decide pelas transições dos testes: os que revelam o bug precisam virar, e os de regressão precisam continuar verdes.</li>
+<li><strong>(b)</strong> O Verified é o subconjunto mais limpo, para relatos críveis.</li>
+<li><strong>(a)</strong> O SWE-bench+ apontou vazamento de solução e cobertura fraca numa fração grande dos patches bem-sucedidos.</li>
+<li><strong>(b)</strong> O GAIA é de propósito fácil para humanos e difícil para IA, testando raciocínio, ferramentas e modalidades.</li>
+<li><strong>(d)</strong> O AgentBench cobre código, jogos, web e geração aberta. Não existe categoria de gradiente.</li>
+<li><strong>(b)</strong> A fixação num número só esconde contaminação e custo; informe sempre o Verified e o contexto das distribuições.</li>
+<li><strong>(a)</strong> Benchmarks agregam; eles não captam custo, robustez a ataques nem o seu domínio.</li>
+</ol>
+<h2 id="termos-chave">Termos-chave</h2><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Termo</th>
+  <th>O que as pessoas dizem</th>
+  <th>O que significa de fato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SWE-bench</td>
+  <td>&quot;Benchmark de agente de código&quot;</td>
+  <td>2.294 issues do GitHub; o patch precisa virar os testes FAIL_TO_PASS</td>
+</tr>
+<tr>
+  <td>SWE-bench Verified</td>
+  <td>&quot;O SWE-bench limpo&quot;</td>
+  <td>500 tarefas com curadoria humana, da OpenAI</td>
+</tr>
+<tr>
+  <td>FAIL_TO_PASS</td>
+  <td>&quot;Portão da correção&quot;</td>
+  <td>Testes que falhavam e precisam passar depois do patch</td>
+</tr>
+<tr>
+  <td>PASS_TO_PASS</td>
+  <td>&quot;Portão de não regressão&quot;</td>
+  <td>Testes que passavam e precisam continuar passando</td>
+</tr>
+<tr>
+  <td>GAIA</td>
+  <td>&quot;Benchmark generalista&quot;</td>
+  <td>466 perguntas fáceis para humanos e difíceis para IA, com várias ferramentas</td>
+</tr>
+<tr>
+  <td>AgentBench</td>
+  <td>&quot;Benchmark de vários ambientes&quot;</td>
+  <td>8 ambientes; muitos turnos, horizonte longo</td>
+</tr>
+<tr>
+  <td>Contaminação</td>
+  <td>&quot;Vazamento para o treino&quot;</td>
+  <td>Tarefas do benchmark presentes no treino do modelo</td>
+</tr>
+<tr>
+  <td>SWE-bench+</td>
+  <td>&quot;Auditoria de contaminação&quot;</td>
+  <td>Encontrou 32,67% de vazamento de solução nos patches bem-sucedidos do SWE-bench</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="leituras-complementares">Leituras complementares</h2><ul>
+<li><a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener">Jimenez et al., SWE-bench (arXiv:2310.06770)</a>: o benchmark original.</li>
+<li><a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener">OpenAI, SWE-bench Verified</a>: o subconjunto com curadoria.</li>
+<li><a href="https://arxiv.org/abs/2311.12983" target="_blank" rel="noopener">Mialon et al., GAIA (arXiv:2311.12983)</a>: o benchmark generalista.</li>
+<li><a href="https://arxiv.org/abs/2308.03688" target="_blank" rel="noopener">Liu et al., AgentBench (arXiv:2308.03688)</a>: a suíte de vários ambientes.</li>
+</ul>
+<p><strong>Próxima aula:</strong> F14.20 · Benchmarks: WebArena e OSWorld.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="ia-f14-18-agno-e-mastra-ambientes-de-execucao.html"><small>← Anterior</small><b>F14.18 · Agno e Mastra: ambientes de execução em produção</b></a><a class="prox" href="ia-f14-20-benchmarks-webarena-e-osworld.html"><small>Próximo →</small><b>F14.20 · Benchmarks: WebArena e OSWorld</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'ia-f14-19-benchmarks-swe-bench-gaia-e-agentbench'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

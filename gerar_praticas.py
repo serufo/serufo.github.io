@@ -50,6 +50,8 @@ TRILHAS = {
               "desc": "Tratamento de dados, dados sintéticos, IA responsável e experimentos bem feitos: k-fold, todas as métricas, desbalanceamento, imputação, seleção de variáveis e busca de algoritmos, sem vazamento de dados."},
     "empresarial": {"nome": "Empresarial", "ic": "fa-briefcase",
                     "desc": "As dores mais comuns das empresas: business intelligence, atendimento ao cliente, classificação, padrões de clientes, recomendação e previsão."},
+    "ia-do-zero": {"nome": "Engenharia de IA do zero", "ic": "fa-microchip",
+                   "desc": "A versão em português do curso AI Engineering from Scratch: da matemática aos agentes, cada algoritmo construído do zero antes de usar a biblioteca."},
     "r": {"nome": "Em R", "ic": "fa-chart-area",
           "desc": "Os mesmos conceitos na linguagem R, com ggplot2 e dplyr, a partir das aulas de ciência de dados para engenharia de produção."},
 }
@@ -127,7 +129,7 @@ def carregar():
                 break
         m["num"] = h1.split("·")[0].strip() if "·" in h1 else str(m.get("ordem", ""))
         lista.append(m)
-    ordem_trilha = {"base": 0, "saude": 1, "empresarial": 2, "r": 3}
+    ordem_trilha = {"base": 0, "saude": 1, "empresarial": 2, "r": 3, "ia-do-zero": 4}
     lista.sort(key=lambda m: (ordem_trilha.get(m["trilha"], 9), m["ordem"]))
     return lista
 
@@ -541,6 +543,24 @@ def card_nb(m):
             f'<a class="colab" href="{url_colab(m["slug"])}" target="_blank" rel="noopener">Abrir no Colab</a></div></article>')
 
 
+def cards_fases_iaz(ms):
+    """Um card por fase traduzida do curso IA do zero, em vez de um card por aula."""
+    traduzidas = _iaz_slug_map(ms)
+    html = ""
+    for i, (pasta, nome, ic, desc, titulos) in enumerate(IAZ.FASES):
+        aulas = sorted((nb for (f, _), nb in traduzidas.items() if f == i), key=lambda m: m["ordem"])
+        if not aulas:
+            continue
+        exemplos = "".join(f"<li>{e(t)}</li>" for t in titulos[:4])
+        html += (f'<article class="pr-card"><div class="pr-topo"><span class="pr-num"><i class="fas {ic}" aria-hidden="true"></i></span>'
+                 f'<span class="tag">Fase {i}</span><span class="pr-tempo">{len(aulas)} aulas</span></div>'
+                 f'<h3><a href="ia-do-zero.html#fase-{i}">{e(nome)}</a></h3><p>{e(desc)}</p>'
+                 f'<ul class="pr-topicos">{exemplos}</ul>'
+                 f'<div class="pr-acoes"><a href="ia-do-zero.html#fase-{i}">Ver as aulas →</a>'
+                 f'<a class="colab" href="{aulas[0]["slug"]}.html">Começar pela F{i}.01</a></div></article>')
+    return html
+
+
 def card_app(a, por_slug):
     if a["tipo"] == "externo":
         botao = f'<a class="btn btn-primary" href="{e(a["url"])}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>Abrir o app</span></a>'
@@ -579,9 +599,17 @@ def pagina_index(lista):
     def secao_trilha(chave, alt):
         tr = TRILHAS[chave]
         ms = [m for m in lista if m["trilha"] == chave]
-        conteudo = blocos_base if chave == "base" else f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
+        if chave == "base":
+            conteudo = blocos_base
+        elif chave == "ia-do-zero":
+            conteudo = f'<div class="pr-grade">{cards_fases_iaz(ms)}</div>'
+        else:
+            conteudo = f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
         pre = ""
-        if chave == "r":
+        if chave == "ia-do-zero":
+            pre = (f'<p class="sub">Tradução e adaptação do curso de Rohit Ghumare (licença MIT), com figuras novas em cada aula: {len(ms)} aulas em português, '
+                   'em seis fases. <a href="ia-do-zero.html">Veja o catálogo das 20 fases e 453 aulas</a>.</p>')
+        elif chave == "r":
             pre = '<p class="sub">Notebooks em R, que abrem no Colab com o ambiente de execução R. Não exigem a trilha base. Todos usam dados públicos ou sintéticos.</p>'
         elif chave != "base":
             pre = '<p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base. Todos usam dados públicos ou sintéticos.</p>'
@@ -615,6 +643,7 @@ def pagina_index(lista):
       <a href="#saude"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Saúde</a>
       <a href="#empresarial"><i class="fas fa-briefcase" aria-hidden="true"></i>Empresarial</a>
       <a href="#r"><i class="fas fa-chart-area" aria-hidden="true"></i>Em R</a>
+      <a href="#ia-do-zero"><i class="fas fa-microchip" aria-hidden="true"></i>IA do zero</a>
       <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
       <a href="curso-ciencia-de-dados.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Curso completo</a>
     </nav>
@@ -642,7 +671,8 @@ def pagina_index(lista):
 {secao_trilha("saude", False)}
 {secao_trilha("empresarial", True)}
 {secao_trilha("r", False)}
-<section class="pg-secao alt" id="apps">
+{secao_trilha("ia-do-zero", True)}
+<section class="pg-secao" id="apps">
   <div class="container">
     <div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-window-maximize"></i></span>
       <div><h2>Apps</h2><p class="sub">Interfaces em Streamlit construídas com o que se aprende nos notebooks. Abra, mexa nos filtros e veja o código.</p></div></div>
@@ -846,6 +876,111 @@ def pagina_curso(lista):
     return total
 
 
+
+# ---------------------------------------------------------------- catálogo "Engenharia de IA do zero"
+import ia_do_zero_catalogo as IAZ
+
+CSS_IAZ = CSS_CURSO + r"""
+.iaz-fases{display:grid;gap:14px}
+.iaz-fase{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.iaz-fase summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px 18px}
+.iaz-fase summary::-webkit-details-marker{display:none}
+.iaz-fase summary .ic{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
+.iaz-fase summary h2{font-size:1.1rem;margin:0}
+.iaz-fase summary h2 span{font-family:'Space Grotesk',sans-serif;color:var(--secondary);margin-right:8px}
+.iaz-fase summary p{margin:2px 0 0;font-size:.88rem;color:var(--text-muted)}
+.iaz-fase summary .cont{margin-left:auto;font-size:.8rem;color:var(--text-muted);white-space:nowrap}
+.iaz-fase .cd-lista{margin:0 18px 16px}
+.cd-tipo.pt{border-color:rgba(var(--tint),.45);color:var(--secondary)}
+"""
+
+
+def _iaz_slug_map(lista):
+    m = {}
+    for nb in lista:
+        if nb["trilha"] == "ia-do-zero":
+            mm = re.match(r"ia-f(\d\d)-(\d\d)-", nb["slug"])
+            if mm:
+                m[(int(mm.group(1)), int(mm.group(2)))] = nb
+    return m
+
+
+def pagina_ia_do_zero(lista):
+    traduzidas = _iaz_slug_map(lista)
+    total = sum(len(f[4]) for f in IAZ.FASES)
+    fases_html = ""
+    for i, (pasta, nome, ic, desc, titulos) in enumerate(IAZ.FASES):
+        linhas = ""
+        n_pt = 0
+        for j, titulo in enumerate(titulos, start=1):
+            nb = traduzidas.get((i, j))
+            num = f"F{i}.{j:02d}"
+            if nb:
+                n_pt += 1
+                linhas += (f'<li><span class="cd-tit"><a href="{nb["slug"]}.html">{num} · {e(titulo)}</a></span>'
+                           f'<span class="cd-tipo pt">Em português</span>'
+                           f'<span class="cd-links"><a href="{nb["slug"]}.html">Ver a aula</a>'
+                           f'<a class="gh" href="{url_colab(nb["slug"])}" target="_blank" rel="noopener">Abrir no Colab</a></span></li>')
+            else:
+                url = f"https://github.com/{IAZ.REPO}/blob/{IAZ.RAMO}/phases/{pasta}/{IAZ.PASTAS[pasta][j - 1]}/docs/en.md"
+                linhas += (f'<li><span class="cd-tit">{num} · {e(titulo)}</span><span class="cd-tipo">Original em inglês</span>'
+                           f'<span class="cd-links"><a class="gh" href="{url}" target="_blank" rel="noopener">Ver no GitHub</a></span></li>')
+        cont = f"{len(titulos)} aulas" + (f" · {n_pt} em português" if n_pt else "")
+        aberto = " open" if n_pt and i == 1 else ""
+        fases_html += (f'<details class="iaz-fase" id="fase-{i}"{aberto}><summary><span class="ic" aria-hidden="true"><i class="fas {ic}"></i></span>'
+                       f'<div><h2><span>{i:02d}</span>{e(nome)}</h2><p>{e(desc)}</p></div><span class="cont">{cont}</span></summary>'
+                       f'<ul class="cd-lista">{linhas}</ul></details>')
+    n_trad = len(traduzidas)
+    primeira = min(traduzidas.values(), key=lambda m: m["ordem"])["slug"] if traduzidas else ""
+    corpo = f"""
+<section class="pg-hero pr-hero">
+  <div class="container">
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Aula · Práticas</span>
+    <h1>Engenharia de IA <span>do zero</span></h1>
+    <p class="lead">Um currículo completo de engenharia de IA em {len(IAZ.FASES)} fases e {total} aulas, da álgebra linear aos agentes autônomos. Cada algoritmo é construído primeiro com matemática pura e depois usado na biblioteca de verdade. Esta é a versão em português, com figuras novas para explicar cada conceito.</p>
+    <div class="pg-acoes">
+      {"<a class='btn btn-primary' href='" + primeira + ".html'><i class='fas fa-flag-checkered' aria-hidden='true'></i><span>Começar pela primeira aula</span></a>" if primeira else ""}
+      <a class="btn btn-outline" href="https://github.com/{IAZ.REPO}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Repositório no GitHub</span></a>
+    </div>
+    <div class="numeros">
+      <div class="numero"><b>{len(IAZ.FASES)}</b><span>fases</span></div>
+      <div class="numero"><b>{total}</b><span>aulas no curso</span></div>
+      <div class="numero"><b>{n_trad}</b><span>já em português</span></div>
+    </div>
+  </div>
+</section>
+<section class="pg-secao" id="como">
+  <div class="container">
+    <h2>Como o curso funciona</h2>
+    <p class="sub">As fases se apoiam umas nas outras: a matemática é o chão e os agentes e a produção são o telhado.</p>
+    <div class="pr-como">
+      <div class="pr-passo"><i class="fas fa-hammer" aria-hidden="true"></i><h3>Construa, depois use</h3><p>Cada aula implementa o algoritmo do zero e só então mostra a mesma coisa em NumPy, scikit-learn ou PyTorch.</p></div>
+      <div class="pr-passo"><i class="fas fa-play" aria-hidden="true"></i><h3>Rode no Colab</h3><p>As aulas em português são notebooks prontos para o Google Colab, com o código executado e figuras explicativas.</p></div>
+      <div class="pr-passo"><i class="fas fa-box-open" aria-hidden="true"></i><h3>Leve um artefato</h3><p>Toda aula termina com algo reutilizável: um prompt, uma skill, um agente ou um servidor MCP.</p></div>
+    </div>
+  </div>
+</section>
+<section class="pg-secao alt" id="fases">
+  <div class="container">
+    <h2>As {len(IAZ.FASES)} fases</h2>
+    <p class="sub">Títulos em português. As aulas marcadas como "Em português" já têm a versão traduzida; as demais levam ao original em inglês no GitHub.</p>
+    <div class="iaz-fases">{fases_html}</div>
+  </div>
+</section>
+<section class="pg-secao" id="creditos">
+  <div class="container">
+    <h2>Créditos</h2>
+    <p class="cd-credito">Curso original <i>AI Engineering from Scratch</i>, de Rohit Ghumare, publicado sob a licença MIT (Copyright © 2026 Rohit Ghumare), a partir da cópia em <a href="https://github.com/{IAZ.REPO}" target="_blank" rel="noopener">{IAZ.REPO}</a>. A tradução, a adaptação e as figuras desta versão são da seção Práticas.</p>
+  </div>
+</section>
+"""
+    pg = moldura("Engenharia de IA do zero | Práticas | Serufo",
+                 f"Versão em português do curso AI Engineering from Scratch: {len(IAZ.FASES)} fases e {total} aulas, da matemática aos agentes de IA.",
+                 "praticas/ia-do-zero.html", "praticas", corpo, CSS_IAZ, "")
+    with open(os.path.join(PASTA, "ia-do-zero.html"), "w", encoding="utf-8") as f:
+        f.write(pg)
+
+
 def gerar():
     os.makedirs(PASTA, exist_ok=True)
     assets = os.path.join(PASTA, "assets")
@@ -866,6 +1001,7 @@ def gerar():
             imgs += c["img"]
     pagina_index(lista)
     n_curso = pagina_curso(lista)
+    pagina_ia_do_zero(lista)
     gerar_apps()
     print(f"praticas/: {len(lista)} notebooks, {imgs} imagens, {figs} gráficos interativos, {len(APPS)} apps, curso com {n_curso} notebooks")
 

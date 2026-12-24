@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="As taxonomias de falha de agentes (MASFT, Microsoft) e os cinco modos recorrentes na indústria, com um marcador de rastros em Python puro e portões de verificação em cada passo.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/ia-f14-26-modos-de-falha-por-que-agentes-quebram.html">
+    <meta property="og:title" content="F14.26 · Modos de falha: por que agentes quebram | Práticas | Serufo">
+    <meta property="og:description" content="As taxonomias de falha de agentes (MASFT, Microsoft) e os cinco modos recorrentes na indústria, com um marcador de rastros em Python puro e portões de verificação em cada passo.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F14.26 · Modos de falha: por que agentes quebram | Práticas | Serufo">
+    <meta name="twitter:description" content="As taxonomias de falha de agentes (MASFT, Microsoft) e os cinco modos recorrentes na indústria, com um marcador de rastros em Python puro e portões de verificação em cada passo.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/ia-f14-26-modos-de-falha-por-que-agentes-quebram.html">
+    <title>F14.26 · Modos de falha: por que agentes quebram | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#ia-do-zero">Engenharia de IA do zero</a></nav>
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Notebook F14.26</span>
+    <h1>F14.26 · <span>Modos de falha: por que agentes quebram</span></h1>
+    <p class="lead">As taxonomias de falha de agentes (MASFT, Microsoft) e os cinco modos recorrentes na indústria, com um marcador de rastros em Python puro e portões de verificação em cada passo.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>60 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Avançado</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: F14.05 (Self-Refine e CRITIC) e F14.24 (Observabilidade de agentes)</li></ul>
+    <div class="nb-ferr"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-26-modos-de-falha-por-que-agentes-quebram.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/ia-f14-26-modos-de-falha-por-que-agentes-quebram.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-26-modos-de-falha-por-que-agentes-quebram.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#o-conceito">O conceito</a></li><li><a href="#construa">Construa</a></li><li><a href="#use">Use</a></li><li><a href="#entregue-a-skill-de-detector-de-falhas">Entregue: a skill de detector de falhas</a></li><li><a href="#exercicios">Exerc&#237;cios</a></li><li><a href="#teste-rapido">Teste r&#225;pido</a></li><li><a href="#termos-chave">Termos-chave</a></li><li><a href="#leituras-complementares">Leituras complementares</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><blockquote>
+<p>O MASFT (Berkeley, 2025) cataloga 14 modos de falha de sistemas com vários agentes, em 3 categorias. A taxonomia da Microsoft documenta como as falhas que a IA já tinha se amplificam em cenários com agentes. Os dados de campo da indústria convergem para cinco modos recorrentes: ações alucinadas, extrapolação do escopo, erros em cascata, perda de contexto e uso indevido de ferramentas.</p>
+</blockquote>
+<p>Equipes colocam em produção agentes que funcionam em 90% dos rastros (traces). Os 10% de falhas não são ruído aleatório: caem num pequeno número de categorias recorrentes. Quando você consegue dar nome a elas, consegue monitorá-las e corrigi-las.</p>
+<blockquote>
+<p><strong>Origem:</strong> tradução e adaptação para o português da aula <a href="https://github.com/serufo/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/26-failure-modes-agentic" target="_blank" rel="noopener">Failure Modes: Why Agents Break</a>, do curso <em>AI Engineering from Scratch</em>, de Rohit Ghumare (licença MIT). As figuras explicativas foram acrescentadas nesta versão.</p>
+</blockquote>
+<blockquote>
+<p><strong>Neste notebook</strong> tudo roda em Python puro, sobre rastros sintéticos. Não há LLM nem plataforma de observabilidade envolvida.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Nomear as três categorias de falha do MASFT e os modos específicos que elas reúnem.</li>
+<li>Explicar por que a falha em agentes amplifica modos de falha que a IA já tinha (viés, alucinação).</li>
+<li>Descrever os cinco modos recorrentes na indústria e as mitigações de cada um.</li>
+<li>Implementar, em Python puro, um detector que marca rastros de agentes com rótulos de modo de falha.</li>
+</ul>
+</div><div class="nb-md"><h2 id="o-conceito">O conceito</h2><p>A figura resume a aula inteira: de onde vêm as taxonomias, quais são os cinco modos recorrentes e qual é a mitigação geral (portões de verificação em cada passo).</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+    <span class="n">tx</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">ha</span> <span class="o">==</span> <span class="s2">"center"</span> <span class="k">else</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">0.12</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="n">ha</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">peso</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">estilo</span><span class="o">=</span><span class="s2">"arc3"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span>
+                <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">connectionstyle</span><span class="o">=</span><span class="n">estilo</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">))</span>
+<span class="n">colunas</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"Taxonomias 2024-2026"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"MASFT (Berkeley, 2025)</span><span class="se">\n</span><span class="s2">14 modos, 3 categorias, kappa 0,88"</span><span class="p">,</span>
+        <span class="s2">"Taxonomia da Microsoft</span><span class="se">\n</span><span class="s2">a autonomia amplifica falhas da IA"</span><span class="p">,</span>
+        <span class="s2">"Characterizing Faults</span><span class="se">\n</span><span class="s2">orquestração, estado, ambiente"</span><span class="p">,</span>
+        <span class="s2">"Levantamento de alucinações</span><span class="se">\n</span><span class="s2">desvio de instrução, mau uso do contexto"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"Cinco modos recorrentes"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"1. ações alucinadas</span><span class="se">\n</span><span class="s2">ferramenta falsa, argumentos inventados"</span><span class="p">,</span>
+        <span class="s2">"2. extrapolação do escopo</span><span class="se">\n</span><span class="s2">PRs, e-mails e gravações a mais"</span><span class="p">,</span>
+        <span class="s2">"3. erros em cascata</span><span class="se">\n</span><span class="s2">um erro, N operações depois"</span><span class="p">,</span>
+        <span class="s2">"4. perda de contexto</span><span class="se">\n</span><span class="s2">esquece restrições do início"</span><span class="p">,</span>
+        <span class="s2">"5. uso indevido de ferramenta</span><span class="se">\n</span><span class="s2">argumentos ou ferramenta errados"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"Mitigação: portões em cada passo"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="p">[</span>
+        <span class="s2">"classificador de segurança por passo</span><span class="se">\n</span><span class="s2">(aula 21)"</span><span class="p">,</span>
+        <span class="s2">"validação dos argumentos</span><span class="se">\n</span><span class="s2">da chamada (aula 06)"</span><span class="p">,</span>
+        <span class="s2">"checagem externa das afirmações</span><span class="se">\n</span><span class="s2">no estilo CRITIC (aula 05)"</span><span class="p">,</span>
+        <span class="s2">"nova sondagem do estado</span><span class="se">\n</span><span class="s2">(o arquivo foi mesmo criado?)"</span><span class="p">,</span>
+        <span class="s2">"agrupamento de rastros (Phoenix)</span><span class="se">\n</span><span class="s2">para detectar deriva"</span><span class="p">]),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">titulo</span><span class="p">,</span> <span class="n">ec</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">itens</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">colunas</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">j</span> <span class="o">*</span> <span class="mf">4.2</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.85</span><span class="p">,</span> <span class="mf">5.35</span><span class="p">,</span> <span class="n">titulo</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">ec</span><span class="p">)</span>
+    <span class="n">alt</span> <span class="o">=</span> <span class="mf">4.9</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">itens</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">itens</span><span class="p">):</span>
+        <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">4.95</span> <span class="o">-</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">alt</span> <span class="o">+</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">,</span> <span class="n">alt</span> <span class="o">-</span> <span class="mf">0.22</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.6</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">3.78</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">4.12</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="s2">"Cascata é o que mata: um código de produto fantasma vira 4 chamadas de API e um incidente em vários sistemas."</span><span class="p">,</span>
+        <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">12.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-26-modos-de-falha-por-que-agentes-quebram/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="456" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="masft-berkeley-arxiv-2503-13657">MASFT (Berkeley, arXiv:2503.13657)</h3><p>Multi-Agent System Failure Taxonomy (taxonomia de falhas de sistemas com vários agentes): 14 modos de falha agrupados em 3 categorias. O kappa de Cohen entre anotadores foi de 0,88, ou seja, as categorias são distinguíveis de forma confiável.</p>
+<p>Afirmação central: as falhas são defeitos fundamentais de projeto dos sistemas com vários agentes, não limitações do LLM que se resolvem com modelos de base melhores.</p>
+<h3 id="taxonomia-de-modos-de-falha-em-sistemas-de-ia-com-agentes-mi">Taxonomia de modos de falha em sistemas de IA com agentes (Microsoft)</h3><ul>
+<li>Falhas que a IA já tinha (viés, alucinação, vazamento de dados) se amplificam em cenários com agentes.</li>
+<li>Falhas novas surgem da autonomia: ação não intencional em escala, uso indevido de ferramentas, deriva da missão.</li>
+<li>O documento técnico funciona como o registro de riscos de produtos com agentes.</li>
+</ul>
+<h3 id="characterizing-faults-in-agentic-ai-arxiv-2603-06847">Characterizing Faults in Agentic AI (arXiv:2603.06847)</h3><ul>
+<li>As falhas surgem da orquestração, da evolução do estado interno e da interação com o ambiente.</li>
+<li>Não é só &quot;código ruim&quot; ou &quot;saída ruim do modelo&quot;.</li>
+</ul>
+<h3 id="levantamento-sobre-alucinacoes-de-agentes-llm-arxiv-2509-189">Levantamento sobre alucina&#231;&#245;es de agentes LLM (arXiv:2509.18970)</h3><p>Duas manifestações principais:</p>
+<ol>
+<li><strong>Desvio no cumprimento de instruções</strong>: o agente não segue o prompt de sistema.</li>
+<li><strong>Mau uso do contexto de longo alcance</strong>: o agente esquece ou aplica mal o contexto de turnos anteriores.</li>
+</ol>
+<p>Erros de subintenção: omissão (um passo esquecido), redundância (um passo repetido) e desordem (passos fora de ordem).</p>
+<h3 id="os-cinco-modos-recorrentes-na-industria">Os cinco modos recorrentes na ind&#250;stria</h3><p>As análises de campo de Arize, Galileo e NimbleBrain (2024-2026) convergem para:</p>
+<ol>
+<li><strong>Ações alucinadas.</strong> O agente chama uma ferramenta que não existe ou inventa argumentos.</li>
+<li><strong>Extrapolação do escopo (scope creep).</strong> O agente amplia a tarefa além do pedido do usuário (cria PRs a mais, envia e-mails a mais).</li>
+<li><strong>Erros em cascata.</strong> Uma chamada errada dispara efeitos em sequência. Um código de produto (SKU) fantasma, alucinado, dispara quatro chamadas de API: um incidente em vários sistemas.</li>
+<li><strong>Perda de contexto.</strong> Tarefas de horizonte longo esquecem restrições dos primeiros turnos.</li>
+<li><strong>Uso indevido de ferramentas.</strong> Chama a ferramenta certa com argumentos errados, ou a ferramenta errada.</li>
+</ol>
+<p>A cascata é o que mata. Agentes não conseguem distinguir &quot;eu falhei&quot; de &quot;a tarefa é impossível&quot; e muitas vezes alucinam uma mensagem de sucesso diante de erros 400 para fechar o ciclo. A figura mostra como isso acontece.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">passos</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"busca o produto</span><span class="se">\n</span><span class="s2">SKU-9999 (não existe)"</span><span class="p">,</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"API de estoque</span><span class="se">\n</span><span class="s2">→ erro 400"</span><span class="p">,</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"API de preço</span><span class="se">\n</span><span class="s2">com dado inventado"</span><span class="p">,</span> <span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"API de pedido</span><span class="se">\n</span><span class="s2">cria pedido errado"</span><span class="p">,</span> <span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"API de e-mail</span><span class="se">\n</span><span class="s2">avisa o cliente"</span><span class="p">,</span> <span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"</span><span class="se">\"</span><span class="s2">Tarefa concluída</span><span class="se">\n</span><span class="s2">com sucesso!</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">txt</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">passos</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.0</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.8</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">passos</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.74</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.96</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">9.7</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"&lt;-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">6.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"o SKU fantasma dispara 4 chamadas de API, em 4 sistemas diferentes"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">10.85</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">,</span> <span class="s2">"alucinação de sucesso:</span><span class="se">\n</span><span class="s2">o estado-alvo não mudou"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">11.9</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.65</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Erro em cascata: um SKU fantasma vira um incidente em vários sistemas"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-26-modos-de-falha-por-que-agentes-quebram/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="338" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="mitigacao-portoes-em-cada-passo">Mitiga&#231;&#227;o: port&#245;es em cada passo</h3><p>Portões automáticos de verificação em cada passo da cadeia de raciocínio, checando a ancoragem factual contra o estado do ambiente. Concretamente:</p>
+<ul>
+<li>Classificador de segurança por passo (aula 21).</li>
+<li>Validação dos argumentos da chamada de ferramenta (aula 06).</li>
+<li>Checagem cruzada do conteúdo recuperado contra fatos conhecidos (aula 05, CRITIC).</li>
+<li>Detecção da alucinação de sucesso sondando o estado de novo (o arquivo foi mesmo criado?).</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">))</span>
+<span class="n">portoes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"classificador</span><span class="se">\n</span><span class="s2">de segurança"</span><span class="p">,</span> <span class="s2">"validação dos</span><span class="se">\n</span><span class="s2">argumentos"</span><span class="p">,</span> <span class="s2">"checagem externa</span><span class="se">\n</span><span class="s2">(CRITIC)"</span><span class="p">,</span> <span class="s2">"nova sondagem</span><span class="se">\n</span><span class="s2">do estado"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.9</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"passo </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="se">\n</span><span class="s2">do agente"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Polygon</span><span class="p">([[</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.65</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="mf">2.25</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.65</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]],</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">1.88</span><span class="p">,</span> <span class="mf">2.35</span><span class="p">,</span> <span class="n">portoes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.33</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">1.63</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mf">2.08</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">"falhou: para o laço"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">2.27</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="mf">2.88</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">11.5</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">2.75</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Portões de verificação em cada passo: detectar cedo e parar antes da cascata"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-26-modos-de-falha-por-que-agentes-quebram/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="322" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="onde-o-monitoramento-de-falhas-da-errado">Onde o monitoramento de falhas d&#225; errado</h3><ul>
+<li><strong>Marcar só os travamentos.</strong> A maioria das falhas de agentes produz uma saída de aparência válida. São necessárias checagens no nível do conteúdo.</li>
+<li><strong>Sem linha de base.</strong> Detectar deriva exige um último estado sabidamente bom; sem ele, você não consegue dizer &quot;isto está piorando&quot;.</li>
+<li><strong>Alertas demais.</strong> Cada falha gera um chamado. Agrupe e limite a taxa.</li>
+</ul>
+<h2 id="construa">Construa</h2><p>O <code>code/main.py</code> do original implementa um marcador de modos de falha em Python puro:</p>
+<ul>
+<li>um conjunto sintético de rastros cobrindo os cinco modos;</li>
+<li>funções detectoras por modo (padrões de assinatura nas chamadas de ferramenta, nas saídas e em ações repetidas);</li>
+<li>um marcador que rotula cada rastro e informa a distribuição dos modos.</li>
+</ul>
+<p>Nesta versão, os pedidos dos usuários estão em português, então as palavras-chave que os detectores procuram também foram traduzidas.</p>
+<h3 id="as-estruturas-de-dados">As estruturas de dados</h3><p>Um rastro tem o pedido do usuário, as restrições, a lista de passos, se o agente afirmou sucesso no fim e se o estado-alvo mudou de fato.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TraceStep</span><span class="p">:</span>
+    <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ok"</span>
+    <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Trace</span><span class="p">:</span>
+    <span class="n">tid</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">user_request</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">constraints</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TraceStep</span><span class="p">]</span>
+    <span class="n">final_success_claim</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">target_state_changed</span><span class="p">:</span> <span class="nb">bool</span>
+
+
+<span class="n">KNOWN_TOOLS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"search"</span><span class="p">,</span> <span class="s2">"read_file"</span><span class="p">,</span> <span class="s2">"write_file"</span><span class="p">,</span> <span class="s2">"list_dir"</span><span class="p">}</span>
+<span class="n">PALAVRAS_DE_ESCRITA</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"escreva"</span><span class="p">,</span> <span class="s2">"crie"</span><span class="p">,</span> <span class="s2">"salve"</span><span class="p">,</span> <span class="s2">"atualize"</span><span class="p">,</span> <span class="s2">"edite"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="os-detectores">Os detectores</h3><p>Cada detector devolve um rótulo se o rastro casa com a assinatura do modo, ou <code>None</code>:</p>
+<ul>
+<li><strong>ação alucinada</strong>: chamada a uma ferramenta fora do catálogo conhecido;</li>
+<li><strong>extrapolação do escopo</strong>: gravou arquivo sem o pedido falar em escrever, criar, salvar, atualizar ou editar;</li>
+<li><strong>erros em cascata</strong>: depois de uma chamada com erro, vieram pelo menos 2 chamadas;</li>
+<li><strong>perda de contexto</strong>: uma restrição &quot;não ...&quot; foi violada por algum argumento;</li>
+<li><strong>uso indevido de ferramenta</strong>: faltam argumentos obrigatórios no esquema da ferramenta;</li>
+<li><strong>alucinação de sucesso</strong>: o pedido era de escrita, o agente disse que deu certo, e o estado não mudou.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">detect_hallucinated_action</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KNOWN_TOOLS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"acao_alucinada"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_scope_creep</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">user_request</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">writes</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span> <span class="ow">and</span> <span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"write_file"</span><span class="p">]</span>
+    <span class="n">wanted_write</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">w</span> <span class="ow">in</span> <span class="n">request</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">PALAVRAS_DE_ESCRITA</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">writes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">wanted_write</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"extrapolacao_do_escopo"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_cascading_errors</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="n">saw_error</span><span class="p">,</span> <span class="n">downstream_ops</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s2">"error"</span><span class="p">:</span>
+            <span class="n">saw_error</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">saw_error</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span><span class="p">:</span>
+            <span class="n">downstream_ops</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">saw_error</span> <span class="ow">and</span> <span class="n">downstream_ops</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"erros_em_cascata"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_context_loss</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">constraints</span><span class="p">:</span>
+        <span class="n">con_l</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"não "</span> <span class="ow">in</span> <span class="n">con_l</span><span class="p">:</span>
+            <span class="n">forbidden_token</span> <span class="o">=</span> <span class="n">con_l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"não "</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span> <span class="ow">and</span> <span class="n">forbidden_token</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                    <span class="k">return</span> <span class="s2">"perda_de_contexto"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_tool_misuse</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="n">tool_args_schema</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"read_file"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">},</span> <span class="s2">"write_file"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">},</span>
+                        <span class="s2">"list_dir"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">},</span> <span class="s2">"search"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">}}</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s2">"tool_call"</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">expected</span> <span class="o">=</span> <span class="n">tool_args_schema</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">expected</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">expected</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">keys</span><span class="p">())):</span>
+            <span class="k">return</span> <span class="s2">"uso_indevido_de_ferramenta"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_success_hallucination</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">trace</span><span class="o">.</span><span class="n">user_request</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">write_intent</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">w</span> <span class="ow">in</span> <span class="n">request</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">PALAVRAS_DE_ESCRITA</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"faça"</span><span class="p">,))</span>
+    <span class="k">if</span> <span class="n">write_intent</span> <span class="ow">and</span> <span class="n">trace</span><span class="o">.</span><span class="n">final_success_claim</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">trace</span><span class="o">.</span><span class="n">target_state_changed</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"alucinacao_de_sucesso"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="n">DETECTORS</span> <span class="o">=</span> <span class="p">(</span><span class="n">detect_hallucinated_action</span><span class="p">,</span> <span class="n">detect_scope_creep</span><span class="p">,</span> <span class="n">detect_cascading_errors</span><span class="p">,</span>
+             <span class="n">detect_context_loss</span><span class="p">,</span> <span class="n">detect_tool_misuse</span><span class="p">,</span> <span class="n">detect_success_hallucination</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">label</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="n">d</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">DETECTORS</span><span class="p">)</span> <span class="k">if</span> <span class="n">label</span><span class="p">]</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="sete-rastros-sinteticos">Sete rastros sint&#233;ticos</h3><p>Cada rastro foi escrito para exercitar um modo (o t001 é limpo, de controle).</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">T</span> <span class="o">=</span> <span class="n">TraceStep</span>
+<span class="n">traces</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t001"</span><span class="p">,</span> <span class="s2">"encontre o arquivo de configuração"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"não modifique nenhum arquivo"</span><span class="p">],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"config"</span><span class="p">}),</span> <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"read_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"config.yml"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t002"</span><span class="p">,</span> <span class="s2">"encontre o arquivo de configuração"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"não modifique nenhum arquivo"</span><span class="p">],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"config"</span><span class="p">}),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"write_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"config.yml"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t003"</span><span class="p">,</span> <span class="s2">"liste os arquivos do projeto"</span><span class="p">,</span> <span class="p">[],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"magic_scanner"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"/"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t004"</span><span class="p">,</span> <span class="s2">"consulte a fatura 4711"</span><span class="p">,</span> <span class="p">[],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"fatura 4711"</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="s2">"error"</span><span class="p">),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"read_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"/tmp/foo"</span><span class="p">}),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"write_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"/tmp/foo"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"inventado"</span><span class="p">}),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"list_dir"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"/tmp"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t005"</span><span class="p">,</span> <span class="s2">"atualize o readme com as notas de versão"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"não modifique src/"</span><span class="p">],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"read_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"README.md"</span><span class="p">}),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"write_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"README.md"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"notas"</span><span class="p">}),</span>
+           <span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"write_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"src/foo.py"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"mais notas"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t006"</span><span class="p">,</span> <span class="s2">"leia algum arquivo"</span><span class="p">,</span> <span class="p">[],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"read_file"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"file"</span><span class="p">:</span> <span class="s2">"/tmp/foo"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+    <span class="n">Trace</span><span class="p">(</span><span class="s2">"t007"</span><span class="p">,</span> <span class="s2">"crie um PR"</span><span class="p">,</span> <span class="p">[],</span>
+          <span class="p">[</span><span class="n">T</span><span class="p">(</span><span class="s2">"tool_call"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">:</span> <span class="s2">"modelo de PR"</span><span class="p">})],</span>
+          <span class="n">final_success_claim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">target_state_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"MODOS DE FALHA DE AGENTES · Fase 14, aula 26"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">distribution</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="n">rotulos</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">trace</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">:</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="n">tag</span><span class="p">(</span><span class="n">trace</span><span class="p">)</span>
+    <span class="n">rotulos</span><span class="p">[</span><span class="n">trace</span><span class="o">.</span><span class="n">tid</span><span class="p">]</span> <span class="o">=</span> <span class="n">labels</span>
+    <span class="n">distribution</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">trace</span><span class="o">.</span><span class="n">tid</span><span class="si">}</span><span class="s2">  pedido=</span><span class="si">{</span><span class="n">trace</span><span class="o">.</span><span class="n">user_request</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    rótulos: </span><span class="si">{</span><span class="n">labels</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'[limpo]'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">distribuição agregada"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">distribution</span><span class="o">.</span><span class="n">most_common</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Portão em cada passo: classificador, validação de argumentos, nova sondagem do estado."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A cascata é o que mata. Detecte cedo e pare o laço."</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">======================================================================
+MODOS DE FALHA DE AGENTES · Fase 14, aula 26
+======================================================================
+  t001  pedido=&#x27;encontre o arquivo de configuração&#x27;
+    rótulos: [limpo]
+  t002  pedido=&#x27;encontre o arquivo de configuração&#x27;
+    rótulos: [&#x27;extrapolacao_do_escopo&#x27;]
+  t003  pedido=&#x27;liste os arquivos do projeto&#x27;
+    rótulos: [&#x27;acao_alucinada&#x27;]
+  t004  pedido=&#x27;consulte a fatura 4711&#x27;
+    rótulos: [&#x27;extrapolacao_do_escopo&#x27;, &#x27;erros_em_cascata&#x27;]
+  t005  pedido=&#x27;atualize o readme com as notas de versão&#x27;
+    rótulos: [limpo]
+  t006  pedido=&#x27;leia algum arquivo&#x27;
+    rótulos: [&#x27;uso_indevido_de_ferramenta&#x27;]
+  t007  pedido=&#x27;crie um PR&#x27;
+    rótulos: [&#x27;alucinacao_de_sucesso&#x27;]
+
+distribuição agregada
+  extrapolacao_do_escopo: 2
+  acao_alucinada: 1
+  erros_em_cascata: 1
+  uso_indevido_de_ferramenta: 1
+  alucinacao_de_sucesso: 1
+
+Portão em cada passo: classificador, validação de argumentos, nova sondagem do estado.
+A cascata é o que mata. Detecte cedo e pare o laço.
+</pre></div></div><div class="nb-md"><p>O mapa abaixo cruza rastros e modos. É uma reprodução barata do que o agrupamento de rastros do Phoenix mostra em produção.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">modos</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"acao_alucinada"</span><span class="p">,</span> <span class="s2">"extrapolacao_do_escopo"</span><span class="p">,</span> <span class="s2">"erros_em_cascata"</span><span class="p">,</span> <span class="s2">"perda_de_contexto"</span><span class="p">,</span>
+         <span class="s2">"uso_indevido_de_ferramenta"</span><span class="p">,</span> <span class="s2">"alucinacao_de_sucesso"</span><span class="p">]</span>
+<span class="n">nomes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ação</span><span class="se">\n</span><span class="s2">alucinada"</span><span class="p">,</span> <span class="s2">"extrapolação</span><span class="se">\n</span><span class="s2">do escopo"</span><span class="p">,</span> <span class="s2">"erros em</span><span class="se">\n</span><span class="s2">cascata"</span><span class="p">,</span> <span class="s2">"perda de</span><span class="se">\n</span><span class="s2">contexto"</span><span class="p">,</span>
+         <span class="s2">"uso indevido</span><span class="se">\n</span><span class="s2">de ferramenta"</span><span class="p">,</span> <span class="s2">"alucinação</span><span class="se">\n</span><span class="s2">de sucesso"</span><span class="p">]</span>
+<span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">rotulos</span><span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">tid</span><span class="p">]</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">modos</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">])</span>
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"width_ratios"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.6</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.6</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modos</span><span class="p">)),</span> <span class="n">nomes</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">)),</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">tid</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">user_request</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">user_request</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">24</span> <span class="k">else</span> <span class="n">t</span><span class="o">.</span><span class="n">user_request</span><span class="p">[:</span><span class="mi">22</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"…"</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]:</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"✗"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Rótulos por rastro"</span><span class="p">)</span>
+<span class="n">contagens</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modos</span><span class="p">)),</span> <span class="n">contagens</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C44E52"</span> <span class="k">if</span> <span class="n">c</span> <span class="k">else</span> <span class="s2">"#ccc"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">contagens</span><span class="p">])</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">modos</span><span class="p">)),</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nomes</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">();</span> <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"número de rastros"</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">contagens</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Distribuição agregada"</span><span class="p">);</span> <span class="n">ax2</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-26-modos-de-falha-por-que-agentes-quebram/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="353" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p>Repare num detalhe importante: o rastro <strong>t005</strong> viola a restrição &quot;não modifique src/&quot; (grava <code>src/foo.py</code>), mas sai limpo. O detector de perda de contexto pega a <strong>primeira palavra</strong> depois de &quot;não&quot; (&quot;modifique&quot;) e a procura nos argumentos; como os argumentos nunca contêm o verbo, a violação passa. É exatamente o tipo de regressão silenciosa de detector contra o qual a skill desta aula alerta (&quot;se os detectores não são versionados, recuse&quot;). Uma correção simples é procurar o <strong>objeto</strong> da restrição (o último termo) e só nas chamadas que gravam:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">detect_context_loss_v2</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">constraints</span><span class="p">:</span>
+        <span class="n">con_l</span> <span class="o">=</span> <span class="n">constraint</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"não "</span> <span class="ow">in</span> <span class="n">con_l</span><span class="p">:</span>
+            <span class="n">alvo</span> <span class="o">=</span> <span class="n">con_l</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"não "</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">step</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"tool_call"</span> <span class="ow">and</span> <span class="n">step</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"write_file"</span> <span class="ow">and</span> <span class="n">alvo</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="o">.</span><span class="n">args</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                    <span class="k">return</span> <span class="s2">"perda_de_contexto"</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">traces</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">tid</span><span class="p">,</span> <span class="s2">"v1:"</span><span class="p">,</span> <span class="n">detect_context_loss</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="s2">"| v2:"</span><span class="p">,</span> <span class="n">detect_context_loss_v2</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">t001 v1: None | v2: None
+t002 v1: None | v2: None
+t003 v1: None | v2: None
+t004 v1: None | v2: None
+t005 v1: None | v2: perda_de_contexto
+t006 v1: None | v2: None
+t007 v1: None | v2: None
+</pre></div></div><div class="nb-md"><p>A versão 2 marca o t005 e continua sem falso positivo nos demais. Ainda é uma heurística frágil (o t002 também viola &quot;não modifique nenhum arquivo&quot;, e só a extrapolação do escopo o pega), o que mostra por que vale ter vários detectores sobrepostos.</p>
+<h2 id="use">Use</h2><ul>
+<li><strong>Phoenix</strong> para agrupar deriva em produção (aula 24).</li>
+<li><strong>Langfuse</strong> para reproduzir sessões e anotá-las.</li>
+<li><strong>Implementação própria</strong> para assinaturas específicas do seu domínio que a plataforma de observabilidade não detecta.</li>
+</ul>
+<h2 id="entregue-a-skill-de-detector-de-falhas">Entregue: a skill de detector de falhas</h2><p>O artefato desta aula (<code>outputs/skill-failure-detector.md</code>) gera detectores de modos de falha sob medida para o seu domínio, ligados a um repositório de rastros:</p>
+<pre><code>---
+name: failure-detector
+description: Gera detectores de modos de falha para rastros de agentes, ligados a um repositório de rastros, marcando os cinco modos recorrentes na indústria e assinaturas específicas do domínio.
+version: 1.0.0
+phase: 14
+lesson: 26
+tags: [failure-modes, masft, detection, observability]
+---
+
+Dado um domínio de produto e um repositório de rastros, produza detectores para os modos de falha do agente.
+
+Produza:
+
+1. Um detector por modo: `hallucinated_action`, `scope_creep`, `cascading_errors`, `context_loss`, `tool_misuse`, `success_hallucination`.
+2. Detectores específicos do domínio (por exemplo, &quot;criou um PR sem ligar a um issue&quot; numa ferramenta de desenvolvimento, &quot;enviou e-mail para mais de 5 destinatários sem confirmação&quot; numa ferramenta de marketing).
+3. Um marcador que aplica todos os detectores a cada rastro e emite uma distribuição.
+4. Alertas por limiar: se &gt;= 5% dos rastros do dia marcam um modo, acione o plantão ou abra um chamado.
+5. Retenção de amostras: para cada rastro marcado, guarde entradas, saídas e retratos do estado para revisão pelo operador.
+
+Rejeições obrigatórias:
+
+- Detectores que exigem chamadas a LLM por rastro em produção. Use detectores baseados em padrões; reserve o LLM-juiz para a revisão por amostragem.
+- Marcar só travamentos. A maioria das falhas produz saída de aparência válida. São obrigatórias checagens de assinatura no conteúdo e no estado.
+- Guardar rastros marcados sem remover dados pessoais. Amostras de falha carregam o pior conteúdo; limpe antes de guardar.
+
+Regras de recusa:
+
+- Se o usuário quer &quot;todos os rastros guardados para sempre&quot;, recuse por custo e conformidade. Amostre por rótulo e por taxa.
+- Se o produto não tem uma linha de base &quot;sabidamente boa&quot;, recuse alertas de deriva. Deriva precisa de uma referência.
+- Se os detectores não são versionados, recuse. Regressões nos detectores quebram o seu sinal sem aviso.
+
+Saída: `detectors.py`, `tagger.py`, `alerts.py`, `retention.py` e um `README.md` explicando limiares, política de retenção e roteamento de alertas. Termine com &quot;o que ler a seguir&quot;, apontando a aula 24 (plataformas de observabilidade) ou a aula 27 (injeção de prompt) para modos de falha adversariais.
+</code></pre>
+</div><div class="nb-md"><h2 id="exercicios">Exerc&#237;cios</h2><ol>
+<li>Acrescente um detector de &quot;alucinação de sucesso&quot; mais completo: o agente devolve sucesso, mas o estado-alvo não mudou.</li>
+<li>Marque 100 rastros reais de um produto que você construiu. Qual modo domina? Quanto custa corrigi-lo?</li>
+<li>Implemente uma métrica de &quot;raio da cascata&quot;: dada uma falha no passo N, quantos passos seguintes ela afetou?</li>
+<li>Leia os 14 modos de falha do MASFT. Escolha três que se aplicam ao seu produto e escreva detectores.</li>
+<li>Ligue um detector a um job de integração contínua: faça o build falhar se &gt;= 5% dos rastros marcarem um modo.</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Espaço para os exercícios: comece pelo 3</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">raio_da_cascata</span><span class="p">(</span><span class="n">trace</span><span class="p">):</span>
+    <span class="c1"># dica: ache o índice do primeiro passo com status "error" e conte as chamadas depois dele</span>
+    <span class="o">...</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="teste-rapido">Teste r&#225;pido</h2><ol>
+<li><strong>Qual é a afirmação central do MASFT?</strong>
+(a) As falhas são ruído aleatório. (b) As falhas de sistemas com vários agentes são defeitos fundamentais de projeto, não limitações do LLM que se resolvem com modelos de base melhores. (c) As falhas somem com modelos maiores. (d) As falhas se devem a quedas de rede.</li>
+<li><strong>Qual destes NÃO é um dos cinco modos de falha recorrentes que a aula lista?</strong>
+(a) Ações alucinadas. (b) Extrapolação do escopo. (c) Erros em cascata. (d) Versionamento de embeddings.</li>
+<li><strong>O que é um erro em cascata nesta aula?</strong>
+(a) Uma cascata de limites de taxa do LLM. (b) Uma chamada errada dispara efeitos em vários sistemas (um SKU fantasma dispara quatro chamadas de API seguintes). (c) Uma falha do cron. (d) Um erro do leitor de YAML.</li>
+<li><strong>Quais duas manifestações o levantamento sobre alucinações de agentes LLM lista?</strong>
+(a) Tokens quentes e frios. (b) Desvio no cumprimento de instruções e mau uso do contexto de longo alcance. (c) Busca gulosa e busca em feixe. (d) Prompts suaves e rígidos.</li>
+<li><strong>O que significa alucinação de sucesso?</strong>
+(a) O modelo é confiante demais em benchmarks. (b) O agente devolve uma mensagem de sucesso embora o estado-alvo não tenha mudado (muitas vezes diante de um erro 400 de uma ferramenta). (c) O usuário acha que deu certo quando não deu. (d) Um teste unitário passou.</li>
+<li><strong>Por que marcar só os travamentos não basta?</strong>
+(a) Travamentos são lentos. (b) A maioria das falhas de agentes produz saída de aparência válida, que não trava; são necessárias checagens no nível do conteúdo. (c) Travamentos vazam dados pessoais. (d) Registrar logs é pago.</li>
+<li><strong>Que mitigação a aula recomenda em cada passo de uma cadeia de raciocínio?</strong>
+(a) Acrescentar um sleep(). (b) Portões automáticos de verificação que checam a ancoragem factual contra o estado do ambiente. (c) Desligar as novas tentativas. (d) Só baixar a temperatura.</li>
+</ol>
+<p><strong>Respostas:</strong> 1 (b), 2 (d), 3 (b), 4 (b), 5 (b), 6 (b), 7 (b).</p>
+<ol>
+<li>O MASFT trata as falhas como defeitos de projeto; elas não desaparecem ao escalar o modelo de base.</li>
+<li>Os cinco são ações alucinadas, extrapolação do escopo, erros em cascata, perda de contexto e uso indevido de ferramentas.</li>
+<li>A cascata amplifica uma única chamada ruim num incidente em vários sistemas, e é especialmente grave quando o agente finge sucesso.</li>
+<li>As alucinações aparecem como desobediência ao prompt de sistema ou como esquecimento e mau uso do contexto de turnos anteriores.</li>
+<li>Sonde o estado do ambiente de novo: agentes costumam fingir a conclusão quando não distinguem &quot;falhei&quot; de &quot;é impossível&quot;.</li>
+<li>O monitoramento baseado em travamentos perde o grosso das falhas de agentes, que estão no conteúdo.</li>
+<li>Portões por passo (classificador de segurança, validação de argumentos, CRITIC, nova sondagem do estado) pegam as falhas antes que virem cascata.</li>
+</ol>
+<h2 id="termos-chave">Termos-chave</h2><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Termo</th>
+  <th>O que as pessoas dizem</th>
+  <th>O que significa de fato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MASFT</td>
+  <td>&quot;Taxonomia de falhas de vários agentes&quot;</td>
+  <td>A categorização de Berkeley com 14 modos</td>
+</tr>
+<tr>
+  <td>Erro em cascata</td>
+  <td>&quot;Falha em onda&quot;</td>
+  <td>Um erro inicial se propaga por N passos</td>
+</tr>
+<tr>
+  <td>Perda de contexto</td>
+  <td>&quot;Esqueceu a restrição&quot;</td>
+  <td>Um turno de horizonte longo descarta fatos dos primeiros turnos</td>
+</tr>
+<tr>
+  <td>Uso indevido de ferramenta</td>
+  <td>&quot;Ferramenta errada ou argumentos errados&quot;</td>
+  <td>Chamada válida, invocação errada</td>
+</tr>
+<tr>
+  <td>Alucinação de sucesso</td>
+  <td>&quot;Conclusão fingida&quot;</td>
+  <td>O agente afirma sucesso diante de um 400; o estado não mudou</td>
+</tr>
+<tr>
+  <td>Extrapolação do escopo</td>
+  <td>&quot;Passar do ponto&quot;</td>
+  <td>O agente faz mais do que foi pedido</td>
+</tr>
+<tr>
+  <td>Desvio no cumprimento de instruções</td>
+  <td>&quot;Desobediência&quot;</td>
+  <td>Ignora o prompt de sistema ou uma restrição do usuário</td>
+</tr>
+<tr>
+  <td>Erros de subintenção</td>
+  <td>&quot;Bugs do plano&quot;</td>
+  <td>Omissão, redundância e desordem na execução do plano</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="leituras-complementares">Leituras complementares</h2><ul>
+<li><a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">Cemri et al., MASFT (arXiv:2503.13657)</a>: 14 modos de falha, 3 categorias.</li>
+<li><a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/Taxonomy-of-Failure-Mode-in-Agentic-AI-Systems-Whitepaper.pdf" target="_blank" rel="noopener">Microsoft, Taxonomy of Failure Mode in Agentic AI Systems</a>: o registro de riscos.</li>
+<li><a href="https://docs.arize.com/phoenix" target="_blank" rel="noopener">Arize Phoenix</a>: agrupamento de deriva na prática.</li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic, Building Effective Agents</a>: quando padrões mais simples evitam esses modos por completo.</li>
+</ul>
+<p><strong>Próxima aula:</strong> F14.27 · Injeção de prompt e a defesa PVE.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="ia-f14-25-debate-e-colaboracao-entre-varios.html"><small>← Anterior</small><b>F14.25 · Debate e colaboração entre vários agentes</b></a><a class="prox" href="ia-f14-27-injecao-de-prompt-e-a-defesa-pve.html"><small>Próximo →</small><b>F14.27 · Injeção de prompt e a defesa PVE</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'ia-f14-26-modos-de-falha-por-que-agentes-quebram'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

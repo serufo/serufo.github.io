@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="27 notebooks em Python, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/">
+    <meta property="og:title" content="Práticas: ciência de dados e IA em notebooks | Serufo">
+    <meta property="og:description" content="27 notebooks em Python, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Práticas: ciência de dados e IA em notebooks | Serufo">
+    <meta name="twitter:description" content="27 notebooks em Python, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/">
+    <title>Práticas: ciência de dados e IA em notebooks | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.pr-hero{padding-bottom:40px}
+.pr-como{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.pr-passo{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.pr-passo i{font-size:1.3rem;color:var(--secondary)}
+.pr-passo h3{font-size:1.05rem;margin:10px 0 6px;color:var(--text)}
+.pr-passo p{font-size:.92rem;color:var(--text-muted);margin:0}
+.pr-ir{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pr-ir a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.9rem;font-weight:600}
+.pr-ir a:hover{border-color:var(--secondary);color:var(--secondary)}
+.pr-nivel{display:flex;align-items:center;gap:10px;margin:34px 0 14px;font-size:1.05rem;color:var(--text)}
+.pr-nivel:first-of-type{margin-top:8px}
+.pr-nivel span{font-size:.8rem;color:var(--text-muted);font-weight:500}
+.pr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.pr-card{display:flex;flex-direction:column;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:var(--transition);min-width:0}
+.pg-secao.alt .pr-card{background:var(--bg)}
+.pr-card:hover{border-color:rgba(var(--tint),.45);transform:translateY(-2px)}
+.pr-topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:var(--secondary);min-width:2.2ch}
+.pr-tempo{margin-left:auto;font-size:.8rem;color:var(--text-muted);white-space:nowrap}
+.pr-card h3{font-size:1.08rem;line-height:1.35;margin:0}
+.pr-card h3 a{color:var(--text)}
+.pr-card h3 a:hover{color:var(--secondary)}
+.pr-card p{font-size:.92rem;color:var(--text-muted);margin:0}
+.pr-topicos{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.pr-topicos li{font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted)}
+.pr-acoes{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:.9rem;font-weight:600}
+.pr-acoes a:not(.btn){color:var(--secondary)}
+.pr-acoes a.colab{color:var(--text-muted)}
+.pr-acoes a.colab:hover{color:var(--secondary)}
+.pr-trilha-cab{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.pr-trilha-cab .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
+.pr-trilha-cab h2{margin:0 0 4px}
+.pr-trilha-cab .sub{margin-bottom:0}
+.pr-app .pr-num{font-size:1.1rem}
+.pr-app .pr-acoes a.btn{font-size:.88rem;color:#fff}
+[data-theme="terminal"] .pr-app .pr-acoes a.btn{color:#031a07}
+.pr-nota{font-size:.82rem!important}
+.pr-explica{margin-top:22px;padding:16px 18px;border:1px dashed rgba(var(--tint),.4);border-radius:var(--radius);font-size:.92rem;color:var(--text-muted)}
+.pr-explica b{color:var(--text)}
+@media (max-width:560px){.pr-trilha-cab .ic{flex-basis:42px;height:42px;font-size:1.1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero pr-hero">
+  <div class="container">
+    <span class="badge"><i class="fas fa-laptop-code" aria-hidden="true"></i>Práticas</span>
+    <h1>Ciência de dados e IA <span>na prática</span></h1>
+    <p class="lead">27 notebooks em Python, do primeiro comando ao modelo avaliado e ao painel interativo, com explicação em português a cada passo. Leia aqui com o código já executado ou abra no Google Colab e rode você mesmo, de graça.</p>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="01-python-para-dados.html"><i class="fas fa-flag-checkered" aria-hidden="true"></i><span>Começar pelo 01</span></a>
+      <a class="btn btn-outline" href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i><span>Ver os apps</span></a>
+    </div>
+    <div class="numeros">
+      <div class="numero"><b>14</b><span>notebooks na trilha base</span></div>
+      <div class="numero"><b>7</b><span>estudos de caso em saúde</span></div>
+      <div class="numero"><b>6</b><span>estudos de caso em empresas</span></div>
+      <div class="numero"><b>5</b><span>apps em Streamlit</span></div>
+    </div>
+    <nav class="pr-ir" aria-label="Ir para">
+      <a href="#base"><i class="fas fa-route" aria-hidden="true"></i>Trilha base</a>
+      <a href="#saude"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Saúde</a>
+      <a href="#empresarial"><i class="fas fa-briefcase" aria-hidden="true"></i>Empresarial</a>
+      <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
+    </nav>
+  </div>
+</section>
+<section class="pg-secao" id="como">
+  <div class="container">
+    <h2>Como usar</h2>
+    <p class="sub">Cada notebook mistura texto, código e resultado. Você escolhe como estudar.</p>
+    <div class="pr-como">
+      <div class="pr-passo"><i class="fas fa-book-open" aria-hidden="true"></i><h3>Leia aqui</h3><p>A página do notebook mostra o código já executado, com tabelas e gráficos. Os gráficos interativos respondem ao mouse e ao toque.</p></div>
+      <div class="pr-passo"><i class="fas fa-play" aria-hidden="true"></i><h3>Rode no Colab</h3><p>O botão Abrir no Colab abre o mesmo notebook no Google Colab. Rode as células com Shift+Enter e mude o que quiser. Para guardar, use Arquivo › Salvar uma cópia no Drive.</p></div>
+      <div class="pr-passo"><i class="fas fa-window-maximize" aria-hidden="true"></i><h3>Use os apps</h3><p>Os painéis em Streamlit mostram a análise virando interface: filtros, indicadores e gráficos, abertos direto no navegador.</p></div>
+    </div>
+  </div>
+</section>
+<section class="pg-secao alt" id="base"><div class="container"><div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-route"></i></span><div><h2>Trilha base</h2><p class="sub">Do primeiro comando em Python à rede neural, à busca semântica e aos painéis interativos, um passo de cada vez.</p></div></div><h3 class="pr-nivel">Básico <span>4 notebooks</span></h3><div class="pr-grade"><article class="pr-card"><div class="pr-topo"><span class="pr-num">01</span><span class="tag">Básico</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 30 min</span></div><h3><a href="01-python-para-dados.html">Python para dados: primeiros passos</a></h3><p>Para quem nunca programou: variáveis, listas, dicionários, laços, funções e a primeira tabela com pandas, com exemplos de clínica e de loja.</p><ul class="pr-topicos"><li>notebooks e Colab</li><li>variáveis e tipos</li><li>listas e dicionários</li><li>laços e funções</li><li>primeira tabela com pandas</li></ul><div class="pr-acoes"><a href="01-python-para-dados.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/01-python-para-dados.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">02</span><span class="tag">Básico</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="02-numpy-e-pandas.html">NumPy e pandas: tabelas na prática</a></h3><p>Arrays e contas vetorizadas, DataFrames, filtros, groupby, merge, datas e CSV, com 200 atendimentos sintéticos de um ambulatório.</p><ul class="pr-topicos"><li>arrays e vetorização</li><li>Series e DataFrame</li><li>loc e iloc</li><li>groupby e pivot_table</li><li>merge e datas</li></ul><div class="pr-acoes"><a href="02-numpy-e-pandas.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/02-numpy-e-pandas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">03</span><span class="tag">Básico</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 35 min</span></div><h3><a href="03-visualizacao-de-dados.html">Visualização de dados</a></h3><p>Escolha o gráfico pela pergunta: linha, barras, histograma, boxplot, dispersão e mapa de calor, com matplotlib, seaborn e boas práticas.</p><ul class="pr-topicos"><li>quarteto de Anscombe</li><li>figura e eixos</li><li>escolha do gráfico</li><li>distribuições e correlações</li><li>boas práticas</li></ul><div class="pr-acoes"><a href="03-visualizacao-de-dados.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/03-visualizacao-de-dados.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">04</span><span class="tag">Básico</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="04-limpeza-e-preparacao.html">Limpeza e preparação de dados</a></h3><p>Diagnostique e corrija um cadastro sujo: duplicatas, tipos, textos, valores impossíveis, faltantes, codificação e escala sem vazamento.</p><ul class="pr-topicos"><li>diagnóstico de dados</li><li>tipos e texto</li><li>valores impossíveis e atípicos</li><li>valores faltantes</li><li>codificação e escala</li></ul><div class="pr-acoes"><a href="04-limpeza-e-preparacao.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/04-limpeza-e-preparacao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article></div><h3 class="pr-nivel">Intermediário <span>4 notebooks</span></h3><div class="pr-grade"><article class="pr-card"><div class="pr-topo"><span class="pr-num">05</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="05-estatistica-para-dados.html">Estatística para ciência de dados</a></h3><p>Média, mediana, distribuições, teorema central do limite, intervalo de confiança, p-valor sem mitos e confusão, tudo com simulações.</p><ul class="pr-topicos"><li>estatística descritiva</li><li>distribuições</li><li>teorema central do limite</li><li>intervalo de confiança</li><li>teste de hipótese</li></ul><div class="pr-acoes"><a href="05-estatistica-para-dados.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/05-estatistica-para-dados.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">06</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="06-regressao.html">Seu primeiro modelo: regressão</a></h3><p>Do ajuste de uma reta à mão à regressão múltipla com dados de diabetes: métricas, coeficientes, resíduos, sobreajuste e regularização Ridge.</p><ul class="pr-topicos"><li>regressão linear</li><li>MAE, RMSE e R²</li><li>regressão múltipla</li><li>resíduos</li><li>sobreajuste</li></ul><div class="pr-acoes"><a href="06-regressao.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/06-regressao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">07</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="07-classificacao-e-metricas.html">Classificação e métricas de avaliação</a></h3><p>Regressão logística e KNN, matriz de confusão, sensibilidade e especificidade, ROC e precisão-revocação, e o limiar escolhido pelo custo de cada erro.</p><ul class="pr-topicos"><li>regressão logística</li><li>KNN e escala</li><li>matriz de confusão</li><li>classes desbalanceadas</li><li>curva ROC e AUC</li></ul><div class="pr-acoes"><a href="07-classificacao-e-metricas.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/07-classificacao-e-metricas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">08</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="08-validacao-e-pipelines.html">Validação cruzada, pipelines e vazamento de dados</a></h3><p>Avalie modelos de forma honesta: validação cruzada, Pipeline com ColumnTransformer, vazamento de dados, GridSearchCV e validação por grupo e no tempo.</p><ul class="pr-topicos"><li>validação cruzada</li><li>Pipeline e ColumnTransformer</li><li>vazamento de dados</li><li>GridSearchCV</li><li>validação por grupo e temporal</li></ul><div class="pr-acoes"><a href="08-validacao-e-pipelines.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/08-validacao-e-pipelines.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article></div><h3 class="pr-nivel">Avançado <span>6 notebooks</span></h3><div class="pr-grade"><article class="pr-card"><div class="pr-topo"><span class="pr-num">09</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="09-arvores-e-conjuntos.html">Árvores de decisão, florestas e boosting</a></h3><p>Como uma árvore escolhe suas perguntas, por que ela sobreajusta e como florestas e boosting resolvem isso, com importância de variáveis bem interpretada.</p><ul class="pr-topicos"><li>árvore de decisão</li><li>Gini e entropia</li><li>sobreajuste</li><li>floresta aleatória</li><li>boosting</li></ul><div class="pr-acoes"><a href="09-arvores-e-conjuntos.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/09-arvores-e-conjuntos.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">10</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="10-nao-supervisionado.html">Agrupamento e redução de dimensionalidade</a></h3><p>Encontre grupos em dados sem rótulo com k-means, DBSCAN e agrupamento hierárquico, e resuma muitas variáveis com PCA, interpretando cada grupo.</p><ul class="pr-topicos"><li>k-means</li><li>cotovelo e silhueta</li><li>DBSCAN</li><li>dendrograma</li><li>PCA</li></ul><div class="pr-acoes"><a href="10-nao-supervisionado.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/10-nao-supervisionado.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">11</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="11-redes-neurais.html">Redes neurais do zero ao scikit-learn</a></h3><p>Monte um neurônio e uma rede pequena com NumPy, entenda retropropagação, use o MLPClassifier em dígitos manuscritos e controle o sobreajuste.</p><ul class="pr-topicos"><li>neurônio artificial</li><li>funções de ativação</li><li>retropropagação</li><li>MLPClassifier</li><li>dígitos manuscritos</li></ul><div class="pr-acoes"><a href="11-redes-neurais.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/11-redes-neurais.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">12</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="12-texto-e-busca.html">Texto, PLN e busca: a base do RAG</a></h3><p>Transforme textos em vetores com TF-IDF, classifique documentos por tema e construa um buscador por similaridade, a etapa de recuperação do RAG.</p><ul class="pr-topicos"><li>pré-processamento de texto</li><li>saco de palavras e TF-IDF</li><li>classificação de textos</li><li>similaridade de cosseno</li><li>RAG e embeddings</li></ul><div class="pr-acoes"><a href="12-texto-e-busca.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/12-texto-e-busca.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">13</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="13-explicabilidade-e-equidade.html">Explicabilidade e equidade de modelos</a></h3><p>Explique modelos com permutação, dependência parcial e análises caso a caso, e meça a equidade por grupo num caso sintético de crédito com viés histórico.</p><ul class="pr-topicos"><li>importância por permutação</li><li>dependência parcial e ICE</li><li>explicação local</li><li>métricas de equidade</li><li>variáveis proxy</li></ul><div class="pr-acoes"><a href="13-explicabilidade-e-equidade.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/13-explicabilidade-e-equidade.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">14</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="14-graficos-interativos-e-paineis.html">Gráficos interativos e painéis: Plotly e Streamlit</a></h3><p>Plotly Express do básico ao avançado, figuras sob medida, boas práticas e um app Streamlit com filtros, testado no notebook e pronto para publicar.</p><ul class="pr-topicos"><li>Plotly Express</li><li>make_subplots</li><li>boas práticas de visualização</li><li>Streamlit</li><li>cache e session_state</li></ul><div class="pr-acoes"><a href="14-graficos-interativos-e-paineis.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/14-graficos-interativos-e-paineis.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article></div></div></section>
+<section class="pg-secao" id="saude"><div class="container"><div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-heart-pulse"></i></span><div><h2>Saúde</h2><p class="sub">Tratamento de dados, dados sintéticos, IA responsável e experimentos bem feitos: k-fold, todas as métricas, desbalanceamento, imputação, seleção de variáveis e busca de algoritmos, sem vazamento de dados.</p></div></div><p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base. Todos usam dados públicos ou sintéticos.</p><div class="pr-grade"><article class="pr-card"><div class="pr-topo"><span class="pr-num">S1</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="s1-dados-de-saude-e-ia-responsavel.html">Dados de saúde: tratamento, dados sintéticos e IA responsável</a></h3><p>Do ciclo do projeto à ficha descritiva: trate uma base clínica, entenda as ausências, proteja a privacidade e avalie dados sintéticos.</p><ul class="pr-topicos"><li>IA responsável e LGPD</li><li>tratamento de dados clínicos</li><li>MCAR, MAR e MNAR</li><li>pseudonimização e k-anonimato</li><li>dados sintéticos</li></ul><div class="pr-acoes"><a href="s1-dados-de-saude-e-ia-responsavel.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s1-dados-de-saude-e-ia-responsavel.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S2</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="s2-imputacao-selecao-e-kfold.html">Imputação, seleção de variáveis e k-fold sem vazamento</a></h3><p>Experimentos honestos com desfecho raro: k-fold estratificado e por paciente, vazamento medido, imputação, seleção de variáveis e todas as métricas.</p><ul class="pr-topicos"><li>k-fold estratificado e GroupKFold</li><li>vazamento de dados</li><li>imputação</li><li>seleção de variáveis</li><li>métricas para dados desbalanceados</li></ul><div class="pr-acoes"><a href="s2-imputacao-selecao-e-kfold.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s2-imputacao-selecao-e-kfold.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S3</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="s3-triagem-cancer-de-mama.html">Triagem de câncer de mama: sensibilidade, especificidade e limiar</a></h3><p>Classifique punções de mama e leia o modelo como a clínica lê: sensibilidade, especificidade, VPP, prevalência, limiar e calibração.</p><ul class="pr-topicos"><li>matriz de confusão</li><li>sensibilidade e especificidade</li><li>VPP e prevalência</li><li>escolha do limiar</li><li>calibração</li></ul><div class="pr-acoes"><a href="s3-triagem-cancer-de-mama.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s3-triagem-cancer-de-mama.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S4</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="s4-progressao-do-diabetes.html">Progressão do diabetes: regressão e interpretação</a></h3><p>Preveja a progressão do diabetes com regressão linear, Ridge, Lasso e floresta, leia os erros em unidades do alvo e comunique a incerteza.</p><ul class="pr-topicos"><li>regressão linear, Ridge e Lasso</li><li>MAE, RMSE e R²</li><li>seleção de variáveis</li><li>resíduos e intervalo de previsão</li><li>associação x causa</li></ul><div class="pr-acoes"><a href="s4-progressao-do-diabetes.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s4-progressao-do-diabetes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S5</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 60 min</span></div><h3><a href="s5-busca-de-algoritmos-e-hiperparametros.html">Busca de algoritmos e hiperparâmetros com dados desbalanceados</a></h3><p>Do protocolo ao relatório: compare algoritmos com a mesma régua, trate o desbalanceamento, ajuste hiperparâmetros e meça o otimismo com validação aninhada.</p><ul class="pr-topicos"><li>protocolo de experimento</li><li>dados desbalanceados</li><li>ajuste de limiar</li><li>busca de hiperparâmetros</li><li>validação aninhada</li></ul><div class="pr-acoes"><a href="s5-busca-de-algoritmos-e-hiperparametros.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s5-busca-de-algoritmos-e-hiperparametros.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S6</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="s6-readmissao-hospitalar.html">Risco de readmissão: desbalanceamento, equidade e LGPD</a></h3><p>Modele readmissão hospitalar com dados sintéticos: pseudonimização pela LGPD, classes desbalanceadas, calibração e auditoria de viés por grupo.</p><ul class="pr-topicos"><li>LGPD e pseudonimização</li><li>desbalanceamento e AUC-PR</li><li>calibração</li><li>equidade por grupo</li><li>viés de registro</li></ul><div class="pr-acoes"><a href="s6-readmissao-hospitalar.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s6-readmissao-hospitalar.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">S7</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="s7-sindrome-gripal-serie-temporal.html">Síndrome gripal: série temporal, sazonalidade e alerta</a></h3><p>Analise uma série sintética de síndrome gripal: reamostragem, sazonalidade, previsão com linha de base e canal endêmico para alertas.</p><ul class="pr-topicos"><li>datas e reamostragem</li><li>tendência e sazonalidade</li><li>previsão com divisão temporal</li><li>defasagens</li><li>canal endêmico</li></ul><div class="pr-acoes"><a href="s7-sindrome-gripal-serie-temporal.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s7-sindrome-gripal-serie-temporal.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article></div></div></section>
+<section class="pg-secao alt" id="empresarial"><div class="container"><div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-briefcase"></i></span><div><h2>Empresarial</h2><p class="sub">As dores mais comuns das empresas: business intelligence, atendimento ao cliente, classificação, padrões de clientes, recomendação e previsão.</p></div></div><p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base. Todos usam dados públicos ou sintéticos.</p><div class="pr-grade"><article class="pr-card"><div class="pr-topo"><span class="pr-num">E1</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 45 min</span></div><h3><a href="e1-bi-painel-de-vendas.html">Business intelligence: indicadores e painel de vendas</a></h3><p>Dicionário de indicadores, tabela fato e dimensões, crescimento, Pareto e sazonalidade com Plotly, e um painel Streamlit com filtros e cartões.</p><ul class="pr-topicos"><li>indicadores e dicionário</li><li>tabela fato e dimensões</li><li>média de médias</li><li>curva de Pareto</li><li>gráficos interativos</li></ul><div class="pr-acoes"><a href="e1-bi-painel-de-vendas.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e1-bi-painel-de-vendas.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">E2</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="e2-atendimento-ao-cliente.html">Atendimento ao cliente: classificar, priorizar e prever chamados</a></h3><p>Indicadores de atendimento, classificação de chamados por texto, roteamento com limiar de confiança, urgência, risco de SLA e respostas prontas.</p><ul class="pr-topicos"><li>indicadores de atendimento</li><li>classificação de texto</li><li>roteamento automático</li><li>detecção de urgência</li><li>risco de SLA</li></ul><div class="pr-acoes"><a href="e2-atendimento-ao-cliente.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e2-atendimento-ao-cliente.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">E3</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="e3-churn-de-clientes.html">Evasão de clientes (churn): modelo e custo da campanha</a></h3><p>Modelo de evasão para uma operadora fictícia: pipeline, validação cruzada, curva de ganho e quantos clientes contatar para maximizar o lucro.</p><ul class="pr-topicos"><li>churn</li><li>pipeline e ColumnTransformer</li><li>curva de ganho e lift</li><li>curva de lucro</li><li>importância por permutação</li></ul><div class="pr-acoes"><a href="e3-churn-de-clientes.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e3-churn-de-clientes.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">E4</span><span class="tag">Intermediário</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 40 min</span></div><h3><a href="e4-segmentacao-rfm.html">Segmentação de clientes com RFM e k-means</a></h3><p>Transações de um e-commerce fictício viram segmentos: RFM por quintis, k-means com silhueta, perfis, PCA e ações de marketing por grupo.</p><ul class="pr-topicos"><li>RFM</li><li>segmentação por quintis</li><li>k-means</li><li>silhueta</li><li>PCA</li></ul><div class="pr-acoes"><a href="e4-segmentacao-rfm.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e4-segmentacao-rfm.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">E5</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 60 min</span></div><h3><a href="e5-sistema-de-recomendacao.html">Sistema de recomendação de produtos</a></h3><p>Regras de associação, filtragem colaborativa, fatoração com SVD, conteúdo e cold start num e-commerce fictício, com avaliação por holdout e medida de vieses.</p><ul class="pr-topicos"><li>matriz de interações</li><li>regras de associação</li><li>filtragem colaborativa</li><li>fatoração de matrizes</li><li>cold start e híbridos</li></ul><div class="pr-acoes"><a href="e5-sistema-de-recomendacao.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e5-sistema-de-recomendacao.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article><article class="pr-card"><div class="pr-topo"><span class="pr-num">E6</span><span class="tag">Avançado</span><span class="pr-tempo"><i class="far fa-clock" aria-hidden="true"></i> 50 min</span></div><h3><a href="e6-previsao-de-demanda.html">Previsão de demanda e detecção de anomalias</a></h3><p>Vendas diárias fictícias de três anos: linha de base, gradient boosting com validação temporal, previsão de quatro semanas, anomalias e estoque de segurança.</p><ul class="pr-topicos"><li>séries temporais</li><li>defasagens sem vazamento</li><li>TimeSeriesSplit</li><li>MAE e MAPE</li><li>detecção de anomalias</li></ul><div class="pr-acoes"><a href="e6-previsao-de-demanda.html">Ver o notebook →</a><a class="colab" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/e6-previsao-de-demanda.ipynb" target="_blank" rel="noopener">Abrir no Colab</a></div></article></div></div></section>
+<section class="pg-secao" id="apps">
+  <div class="container">
+    <div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-window-maximize"></i></span>
+      <div><h2>Apps</h2><p class="sub">Interfaces em Streamlit construídas com o que se aprende nos notebooks. Abra, mexa nos filtros e veja o código.</p></div></div>
+    <div class="pr-grade"><article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas fa-hospital" aria-hidden="true"></i></span><span class="tag">Streamlit</span><span class="tag">Streamlit Cloud</span></div><h3>ConecteCSUS</h3><p>App em Streamlit publicado no Streamlit Community Cloud.</p><p class="pr-nota">Abre no Streamlit Community Cloud. Se o app estiver parado, ele leva alguns segundos para acordar.</p><div class="pr-acoes"><a class="btn btn-primary" href="https://conectecsus.streamlit.app/" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>Abrir o app</span></a></div></article><article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas fa-shapes" aria-hidden="true"></i></span><span class="tag">Streamlit</span><span class="tag">No navegador</span></div><h3>Recursos do Streamlit</h3><p>Um tour em 10 páginas pelos recursos do Streamlit: texto, dados, gráficos, entradas, layout, estado, formulários, status, chat e um mini painel de saúde, cada um com o código ao lado.</p><p class="pr-nota">Roda no seu navegador, sem servidor. Na primeira vez leva uns 20 a 40 segundos para carregar.</p><div class="pr-acoes"><a class="btn btn-primary" href="apps/recursos-streamlit.html"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir o app</span></a><a href="14-graficos-interativos-e-paineis.html">Ver o notebook 14</a><a class="colab" href="apps/recursos_streamlit.py" download>Baixar o código</a><a class="colab" href="https://github.com/serufo/serufo-streamlit-app" target="_blank" rel="noopener">Repositório no GitHub</a></div></article><article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="tag">No site</span></div><h3>PREDRIFT</h3><p>Prova de conceito de predição de desfechos clínicos resistente a mudanças nos dados ao longo do tempo (drift), com monitor de drift, lista de pacientes e validação. Dados sintéticos.</p><p class="pr-nota">Página interativa do próprio site.</p><div class="pr-acoes"><a class="btn btn-primary" href="../UNIMED/predrift.html"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir o app</span></a></div></article><article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="tag">Streamlit</span><span class="tag">No navegador</span></div><h3>Painel de vendas</h3><p>Business intelligence com filtros de período, loja, canal e categoria, cartões de indicadores e gráficos interativos. Dados fictícios.</p><p class="pr-nota">Roda no seu navegador, sem servidor. Na primeira vez leva uns 20 a 40 segundos para carregar.</p><div class="pr-acoes"><a class="btn btn-primary" href="apps/painel-vendas.html"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir o app</span></a><a href="e1-bi-painel-de-vendas.html">Ver o notebook E1</a><a class="colab" href="apps/painel_vendas.py" download>Baixar o código</a></div></article><article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas fa-sliders" aria-hidden="true"></i></span><span class="tag">Streamlit</span><span class="tag">No navegador</span></div><h3>Explorador de limiar de triagem</h3><p>Mova o limiar de decisão e a prevalência e veja sensibilidade, especificidade, VPP e VPN mudarem. Material didático, não é ferramenta clínica.</p><p class="pr-nota">Roda no seu navegador, sem servidor. Na primeira vez leva uns 20 a 40 segundos para carregar.</p><div class="pr-acoes"><a class="btn btn-primary" href="apps/limiar-triagem.html"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir o app</span></a><a href="s3-triagem-cancer-de-mama.html">Ver o notebook S3</a><a class="colab" href="apps/limiar_triagem.py" download>Baixar o código</a></div></article></div>
+    <p class="pr-explica"><b>Por que o Streamlit não abre direto no Colab?</b> O Streamlit precisa de um servidor rodando o app. Nos notebooks, o app é escrito e testado ali mesmo, e há três formas de abrir a interface: no seu computador (<code>streamlit run app.py</code>), publicado de graça no Streamlit Community Cloud, ou no navegador sem servidor com o stlite, que é como os painéis desta página funcionam. O notebook 14 explica as três.</p>
+  </div>
+</section>
+<section class="cta-final">
+  <div class="container">
+    <h2>Quer receber os próximos notebooks?</h2>
+    <p>Novos notebooks, apps e estudos de caso entram no resumo semanal gratuito.</p>
+    <div class="pg-acoes"><a class="btn btn-primary" href="../#captura"><i class="fas fa-envelope" aria-hidden="true"></i><span>Assinar o resumo semanal</span></a>
+    <a class="btn btn-outline" href="../aulas/"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Ver as aulas</span></a></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

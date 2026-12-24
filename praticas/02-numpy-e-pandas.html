@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arrays e contas vetorizadas, DataFrames, filtros, groupby, merge, datas e CSV, com 200 atendimentos sintéticos de um ambulatório.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/02-numpy-e-pandas.html">
+    <meta property="og:title" content="02 · NumPy e pandas: tabelas na prática | Práticas | Serufo">
+    <meta property="og:description" content="Arrays e contas vetorizadas, DataFrames, filtros, groupby, merge, datas e CSV, com 200 atendimentos sintéticos de um ambulatório.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="02 · NumPy e pandas: tabelas na prática | Práticas | Serufo">
+    <meta name="twitter:description" content="Arrays e contas vetorizadas, DataFrames, filtros, groupby, merge, datas e CSV, com 200 atendimentos sintéticos de um ambulatório.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/02-numpy-e-pandas.html">
+    <title>02 · NumPy e pandas: tabelas na prática | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#base">Trilha base</a></nav>
+    <span class="badge"><i class="fas fa-route" aria-hidden="true"></i>Notebook 02</span>
+    <h1>02 · <span>NumPy e pandas: tabelas na prática</span></h1>
+    <p class="lead">Arrays e contas vetorizadas, DataFrames, filtros, groupby, merge, datas e CSV, com 200 atendimentos sintéticos de um ambulatório.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>40 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Básico</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: notebook 01</li></ul>
+    <div class="nb-ferr"><span class="tag">numpy</span><span class="tag">pandas</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/02-numpy-e-pandas.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/02-numpy-e-pandas.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/02-numpy-e-pandas.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#como-usar-este-notebook">Como usar este notebook</a></li><li><a href="#1-numpy-arrays-e-operacoes-vetorizadas">1. NumPy: arrays e opera&#231;&#245;es vetorizadas</a></li><li><a href="#2-series-e-dataframe">2. Series e DataFrame</a></li><li><a href="#3-selecionar-linhas-e-colunas-loc-e-iloc">3. Selecionar linhas e colunas: loc e iloc</a></li><li><a href="#4-filtrar-criar-colunas-e-ordenar">4. Filtrar, criar colunas e ordenar</a></li><li><a href="#5-agrupar-e-resumir-groupby-agg-e-pivot-table">5. Agrupar e resumir: groupby, agg e pivot_table</a></li><li><a href="#6-juntar-tabelas-com-merge">6. Juntar tabelas com merge</a></li><li><a href="#7-datas-com-pd-to-datetime-e-dt">7. Datas com pd.to_datetime e .dt</a></li><li><a href="#8-salvar-e-ler-csv">8. Salvar e ler CSV</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#para-praticar">Para praticar</a></li><li><a href="#proximo-passo">Pr&#243;ximo passo</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><p>Planilhas resolvem muita coisa até o dia em que a tabela tem milhares de linhas, a mesma conta precisa ser refeita toda semana e ninguém lembra quais filtros foram aplicados. Neste notebook você vai aprender as duas bibliotecas que sustentam quase toda a ciência de dados em Python: o <strong>NumPy</strong>, para contas rápidas com muitos números, e o <strong>pandas</strong>, para tabelas. O fio condutor é um ambulatório fictício com 200 atendimentos.</p>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Criar arrays do NumPy e fazer contas vetorizadas, sem laço.</li>
+<li>Entender Series e DataFrame, as estruturas centrais do pandas.</li>
+<li>Selecionar linhas e colunas com <code>loc</code> e <code>iloc</code>, filtrar, criar colunas e ordenar.</li>
+<li>Resumir dados por grupo com <code>groupby</code>, <code>agg</code> e <code>pivot_table</code>.</li>
+<li>Juntar duas tabelas com <code>merge</code> e trabalhar com datas.</li>
+<li>Salvar e ler arquivos CSV.</li>
+</ul>
+</div><div class="nb-md"><h2 id="como-usar-este-notebook">Como usar este notebook</h2><ul>
+<li>Rode as células em ordem, de cima para baixo, com <strong>Shift+Enter</strong>.</li>
+<li>No Colab, use <strong>Arquivo &gt; Salvar uma cópia no Drive</strong> para guardar suas alterações.</li>
+<li>Tudo roda sem baixar nada: os dados são gerados no próprio notebook.</li>
+<li>Os atendimentos são <strong>sintéticos</strong>, criados por sorteio com semente fixa. Os números não representam nenhum serviço de saúde nem população real.</li>
+</ul>
+</div><div class="nb-md"><h2 id="1-numpy-arrays-e-operacoes-vetorizadas">1. NumPy: arrays e opera&#231;&#245;es vetorizadas</h2><p>No notebook 01, para fazer uma conta em cada item de uma lista, usamos um laço <code>for</code>. O NumPy oferece o <strong>array</strong>: uma sequência de números do mesmo tipo, guardados lado a lado na memória. Com ele, uma operação escrita uma vez vale para todos os elementos. Isso se chama <strong>operação vetorizada</strong>.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">pressoes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">128</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">142</span><span class="p">,</span> <span class="mi">118</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">139</span><span class="p">,</span> <span class="mi">131</span><span class="p">])</span>   <span class="c1"># mmHg</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tipo e formato:"</span><span class="p">,</span> <span class="n">pressoes</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">pressoes</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Em kPa:"</span><span class="p">,</span> <span class="p">(</span><span class="n">pressoes</span> <span class="o">*</span> <span class="mf">0.1333</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>     <span class="c1"># conta em todos de uma vez</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Média: </span><span class="si">{</span><span class="n">pressoes</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> | Desvio padrão: </span><span class="si">{</span><span class="n">pressoes</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Máscara booleana: um True/False para cada elemento</span>
+<span class="n">altas</span> <span class="o">=</span> <span class="n">pressoes</span> <span class="o">&gt;=</span> <span class="mi">140</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Máscara:"</span><span class="p">,</span> <span class="n">altas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Só as altas:"</span><span class="p">,</span> <span class="n">pressoes</span><span class="p">[</span><span class="n">altas</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Quantas altas:"</span><span class="p">,</span> <span class="n">altas</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Tipo e formato: int64 (8,)
+Em kPa: [17.1 18.  18.9 15.7 20.  16.5 18.5 17.5]
+Média: 133.4 | Desvio padrão: 9.6
+Máscara: [False False  True False  True False False False]
+Só as altas: [142 150]
+Quantas altas: 2
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li><code>pressoes * 0.1333</code> converteu as 8 medidas para quilopascal sem nenhum laço.</li>
+<li>A comparação <code>pressoes &gt;= 140</code> devolveu um array de verdadeiros e falsos, a <strong>máscara booleana</strong>. Usada entre colchetes, ela filtra os elementos: sobraram 142 e 150.</li>
+<li>Somar uma máscara conta os <code>True</code>, porque o Python trata <code>True</code> como 1 e <code>False</code> como 0.</li>
+</ul>
+<p><strong>Por que é mais rápido que um laço?</strong> Num laço em Python, cada passo verifica o tipo do valor, busca a operação e guarda o resultado num objeto novo. No array, todos os números têm o mesmo tipo e estão contíguos na memória, então o NumPy entrega o trabalho inteiro a um código compilado em C que percorre os dados de uma vez. Para milhões de valores, a diferença costuma ser de dezenas a centenas de vezes. Se quiser medir no seu Colab, experimente o comando mágico <code>%timeit</code> numa célula à parte.</p>
+<p>Arrays também podem ter duas dimensões, como uma pequena tabela de números.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># 4 pacientes (linhas) x 2 medidas (colunas): peso em kg e altura em m</span>
+<span class="n">medidas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">72.5</span><span class="p">,</span> <span class="mf">1.62</span><span class="p">],</span>
+                    <span class="p">[</span><span class="mf">81.0</span><span class="p">,</span> <span class="mf">1.78</span><span class="p">],</span>
+                    <span class="p">[</span><span class="mf">64.2</span><span class="p">,</span> <span class="mf">1.55</span><span class="p">],</span>
+                    <span class="p">[</span><span class="mf">98.0</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">]])</span>
+
+<span class="n">peso</span> <span class="o">=</span> <span class="n">medidas</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>      <span class="c1"># todas as linhas, coluna 0</span>
+<span class="n">altura</span> <span class="o">=</span> <span class="n">medidas</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>    <span class="c1"># todas as linhas, coluna 1</span>
+<span class="n">imc</span> <span class="o">=</span> <span class="n">peso</span> <span class="o">/</span> <span class="n">altura</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"IMC:"</span><span class="p">,</span> <span class="n">imc</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># axis=0 resume ao longo das linhas (uma resposta por coluna)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Média de cada coluna:"</span><span class="p">,</span> <span class="n">medidas</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">IMC: [27.6 25.6 26.7 32. ]
+Média de cada coluna: [78.92  1.68]
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> <code>medidas[:, 0]</code> lê-se &quot;todas as linhas, coluna 0&quot;. O IMC dos quatro pacientes saiu numa única linha de código. O argumento <code>axis=0</code> pediu a média de cada coluna: peso médio de 78,92 kg e altura média de 1,68 m. Arrays são ótimos para números, mas não têm nomes de colunas nem misturam texto e números. Para isso existe o pandas.</p>
+</div><div class="nb-md"><h2 id="2-series-e-dataframe">2. Series e DataFrame</h2><p>O pandas tem duas estruturas principais:</p>
+<ul>
+<li><strong>Series</strong>: uma coluna de valores com um <strong>índice</strong> (os rótulos de cada linha).</li>
+<li><strong>DataFrame</strong>: uma tabela, ou seja, várias Series que compartilham o mesmo índice. Cada coluna pode ter um tipo diferente.</li>
+</ul>
+<p>Por baixo, cada coluna do pandas é um array do NumPy (ou parecido), por isso as contas vetorizadas continuam valendo.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">vendas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">1830.5</span><span class="p">,</span> <span class="mf">1420.0</span><span class="p">,</span> <span class="mf">1975.2</span><span class="p">,</span> <span class="mf">2210.8</span><span class="p">,</span> <span class="mf">3105.4</span><span class="p">,</span> <span class="mf">3890.0</span><span class="p">],</span>
+                   <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"seg"</span><span class="p">,</span> <span class="s2">"ter"</span><span class="p">,</span> <span class="s2">"qua"</span><span class="p">,</span> <span class="s2">"qui"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"sáb"</span><span class="p">],</span>
+                   <span class="n">name</span><span class="o">=</span><span class="s2">"vendas_reais"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vendas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="n">vendas</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"| Melhor dia:"</span><span class="p">,</span> <span class="n">vendas</span><span class="o">.</span><span class="n">idxmax</span><span class="p">())</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">seg    1830.5
+ter    1420.0
+qua    1975.2
+qui    2210.8
+sex    3105.4
+sáb    3890.0
+Name: vendas_reais, dtype: float64
+Total: 14431.9 | Melhor dia: sáb
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> a Series mostra o índice (os dias) à esquerda e os valores à direita. <code>idxmax()</code> devolve o <strong>rótulo</strong> do maior valor (sábado), e não a posição.</p>
+<p>Agora vamos criar o conjunto de dados que usaremos até o fim: <strong>200 atendimentos sintéticos</strong> de um ambulatório no primeiro semestre de 2026. Para o exemplo ficar realista, o tempo de espera varia por especialidade e a satisfação (nota de 1 a 5) cai quando a espera aumenta. Com a semente 42, você obtém exatamente os mesmos números.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">200</span>
+
+<span class="n">especialidades</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Cardiologia"</span><span class="p">,</span> <span class="s2">"Clínica médica"</span><span class="p">,</span> <span class="s2">"Dermatologia"</span><span class="p">,</span> <span class="s2">"Ortopedia"</span><span class="p">,</span> <span class="s2">"Pediatria"</span><span class="p">]</span>
+<span class="n">esp</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">especialidades</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">])</span>
+
+<span class="c1"># Pediatria atende de 0 a 17 anos; as demais, de 18 a 90</span>
+<span class="n">idade</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">esp</span> <span class="o">==</span> <span class="s2">"Pediatria"</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+
+<span class="c1"># Espera média diferente por especialidade (minutos) + variação aleatória</span>
+<span class="n">base</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Cardiologia"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span> <span class="s2">"Clínica médica"</span><span class="p">:</span> <span class="mi">35</span><span class="p">,</span> <span class="s2">"Dermatologia"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">"Ortopedia"</span><span class="p">:</span> <span class="mi">55</span><span class="p">,</span> <span class="s2">"Pediatria"</span><span class="p">:</span> <span class="mi">30</span><span class="p">}</span>
+<span class="n">espera</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">base</span><span class="p">[</span><span class="n">e</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">esp</span><span class="p">])</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="n">espera</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">espera</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># Satisfação de 1 a 5: começa alta e cai com a espera</span>
+<span class="n">satisfacao</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mf">5.3</span> <span class="o">-</span> <span class="n">espera</span> <span class="o">/</span> <span class="mi">25</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">n</span><span class="p">)),</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">dias</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">177</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>       <span class="c1"># dias a partir de 05/01/2026</span>
+<span class="n">datas</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2026-01-05"</span><span class="p">)</span> <span class="o">+</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">dias</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"D"</span><span class="p">))</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">atend</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"id_atendimento"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"A</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)],</span>
+    <span class="s2">"data"</span><span class="p">:</span> <span class="n">datas</span><span class="p">,</span>
+    <span class="s2">"idade"</span><span class="p">:</span> <span class="n">idade</span><span class="p">,</span>
+    <span class="s2">"sexo"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"F"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">]),</span>
+    <span class="s2">"especialidade"</span><span class="p">:</span> <span class="n">esp</span><span class="p">,</span>
+    <span class="s2">"tempo_espera_min"</span><span class="p">:</span> <span class="n">espera</span><span class="p">,</span>
+    <span class="s2">"satisfacao"</span><span class="p">:</span> <span class="n">satisfacao</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">atend</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id_atendimento</th>
+      <th>data</th>
+      <th>idade</th>
+      <th>sexo</th>
+      <th>especialidade</th>
+      <th>tempo_espera_min</th>
+      <th>satisfacao</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>A001</td>
+      <td>2026-01-21</td>
+      <td>62</td>
+      <td>F</td>
+      <td>Ortopedia</td>
+      <td>62</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>A002</td>
+      <td>2026-06-09</td>
+      <td>74</td>
+      <td>F</td>
+      <td>Clínica médica</td>
+      <td>43</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>A003</td>
+      <td>2026-03-19</td>
+      <td>5</td>
+      <td>F</td>
+      <td>Pediatria</td>
+      <td>34</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>A004</td>
+      <td>2026-04-09</td>
+      <td>27</td>
+      <td>M</td>
+      <td>Ortopedia</td>
+      <td>34</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>A005</td>
+      <td>2026-02-03</td>
+      <td>78</td>
+      <td>F</td>
+      <td>Cardiologia</td>
+      <td>10</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong> cada linha é um atendimento e cada coluna, uma variável. A coluna <code>data</code> foi gerada como <strong>texto</strong> de propósito, como costuma chegar de planilhas e sistemas; vamos convertê-la na seção 7. O DataFrame foi criado a partir de um dicionário: cada chave virou o nome de uma coluna.</p>
+<p>Antes de qualquer análise, olhe a estrutura da tabela. O método <code>info</code> mostra quantas linhas, quais colunas, de que tipo e se há valores faltando. O <code>describe</code> resume as colunas numéricas: contagem, média, desvio padrão (<em>std</em>), mínimo, quartis e máximo.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Linhas e colunas:"</span><span class="p">,</span> <span class="n">atend</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">atend</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+
+<span class="n">atend</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Linhas e colunas: (200, 7)
+&lt;class &#x27;pandas.DataFrame&#x27;&gt;
+RangeIndex: 200 entries, 0 to 199
+Data columns (total 7 columns):
+ #   Column            Non-Null Count  Dtype
+---  ------            --------------  -----
+ 0   id_atendimento    200 non-null    str  
+ 1   data              200 non-null    str  
+ 2   idade             200 non-null    int64
+ 3   sexo              200 non-null    str  
+ 4   especialidade     200 non-null    str  
+ 5   tempo_espera_min  200 non-null    int64
+ 6   satisfacao        200 non-null    int64
+dtypes: int64(3), str(4)
+memory usage: 11.1 KB
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>idade</th>
+      <th>tempo_espera_min</th>
+      <th>satisfacao</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>200.00</td>
+      <td>200.00</td>
+      <td>200.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>50.48</td>
+      <td>39.20</td>
+      <td>3.67</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>25.39</td>
+      <td>16.98</td>
+      <td>0.99</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.00</td>
+      <td>5.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>28.75</td>
+      <td>30.00</td>
+      <td>3.00</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>53.00</td>
+      <td>38.00</td>
+      <td>4.00</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>71.00</td>
+      <td>51.00</td>
+      <td>4.00</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>90.00</td>
+      <td>86.00</td>
+      <td>5.00</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>São 200 linhas e 7 colunas, nenhuma com valores faltando (<em>non-null</em> igual a 200 em todas).</li>
+<li>As colunas numéricas aparecem como <code>int64</code>. As de texto aparecem como <code>str</code> no pandas 3 e como <code>object</code> no pandas 2, a versão que muitos Colabs ainda usam; para nós, as duas significam texto.</li>
+<li>A idade vai de 0 a 90 anos, porque misturamos pediatria e adultos. A espera média é de 39,2 minutos, mas o máximo chega a 86. A satisfação média é 3,67.</li>
+</ul>
+<p>O <code>describe</code> não diz <strong>onde</strong> estão as esperas longas: para isso precisamos selecionar, filtrar e agrupar.</p>
+</div><div class="nb-md"><h2 id="3-selecionar-linhas-e-colunas-loc-e-iloc">3. Selecionar linhas e colunas: <code>loc</code> e <code>iloc</code></h2><ul>
+<li>Uma coluna: <code>atend[&quot;idade&quot;]</code> devolve uma Series.</li>
+<li>Várias colunas: <code>atend[[&quot;idade&quot;, &quot;sexo&quot;]]</code>, com <strong>dois</strong> pares de colchetes, devolve um DataFrame.</li>
+<li><code>iloc</code> seleciona por <strong>posição</strong> (números inteiros, como nas listas). O fim da fatia fica de fora.</li>
+<li><code>loc</code> seleciona por <strong>rótulo</strong> (o índice e os nomes das colunas). O fim da fatia <strong>entra</strong>.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Duas colunas, três primeiras linhas</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">atend</span><span class="p">[[</span><span class="s2">"especialidade"</span><span class="p">,</span> <span class="s2">"tempo_espera_min"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># iloc: linhas nas posições 0, 1 e 2; colunas nas posições 0 a 3 (a 4 fica de fora)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">atend</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># loc: linhas de rótulo 5 a 7 (o 7 entra!) e colunas pelo nome</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">atend</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="p">[</span><span class="s2">"idade"</span><span class="p">,</span> <span class="s2">"especialidade"</span><span class="p">,</span> <span class="s2">"satisfacao"</span><span class="p">]])</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">    especialidade  tempo_espera_min
+0       Ortopedia                62
+1  Clínica médica                43
+2       Pediatria                34
+
+  id_atendimento        data  idade sexo
+0           A001  2026-01-21     62    F
+1           A002  2026-06-09     74    F
+2           A003  2026-03-19      5    F
+
+   idade especialidade  satisfacao
+5      9     Pediatria           4
+6     41     Ortopedia           5
+7     55     Ortopedia           2
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> <code>iloc[0:3]</code> trouxe 3 linhas e <code>loc[5:7]</code> também trouxe 3 (5, 6 e 7), porque no <code>loc</code> o último rótulo é incluído. Aqui o índice é 0, 1, 2..., então rótulo e posição coincidem; depois de filtrar ou ordenar a tabela eles deixam de coincidir, e confundir os dois é um erro clássico. Regra prática: use <code>loc</code> com nomes e condições, <code>iloc</code> quando quiser &quot;as primeiras N linhas&quot; ou uma posição.</p>
+</div><div class="nb-md"><h2 id="4-filtrar-criar-colunas-e-ordenar">4. Filtrar, criar colunas e ordenar</h2><p>Filtrar no pandas é usar a máscara booleana da seção 1 numa tabela. Para combinar condições, use <code>&amp;</code> (e), <code>|</code> (ou) e <code>~</code> (não), com cada condição entre parênteses. As palavras <code>and</code> e <code>or</code> do Python não funcionam aqui.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">longas</span> <span class="o">=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"tempo_espera_min"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">60</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Esperas acima de 60 min:"</span><span class="p">,</span> <span class="n">longas</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="c1"># Ortopedia E espera longa</span>
+<span class="n">orto_longa</span> <span class="o">=</span> <span class="n">atend</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="n">atend</span><span class="p">[</span><span class="s2">"especialidade"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Ortopedia"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">longas</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Na ortopedia:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">orto_longa</span><span class="p">))</span>
+
+<span class="c1"># isin: pertence a uma lista de valores</span>
+<span class="n">clinicas</span> <span class="o">=</span> <span class="n">atend</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">atend</span><span class="p">[</span><span class="s2">"especialidade"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"Cardiologia"</span><span class="p">,</span> <span class="s2">"Clínica médica"</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cardiologia ou clínica médica:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">clinicas</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Esperas acima de 60 min: 23
+Na ortopedia: 16
+Cardiologia ou clínica médica: 104
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> dos 200 atendimentos, 23 esperaram mais de uma hora, e 16 deles foram na ortopedia, a especialidade com maior espera no nosso sorteio. Repare no <code>.loc[condição]</code>: é a forma recomendada de filtrar, e deixa claro que estamos escolhendo linhas.</p>
+<p>Para criar uma coluna, basta atribuir um valor a um nome novo. A função <code>pd.cut</code> transforma números em <strong>faixas</strong> (uma variável categórica). Para ordenar, use <code>sort_values</code>.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">atend</span><span class="p">[</span><span class="s2">"espera_longa"</span><span class="p">]</span> <span class="o">=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"tempo_espera_min"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">60</span>
+<span class="n">atend</span><span class="p">[</span><span class="s2">"espera_horas"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">atend</span><span class="p">[</span><span class="s2">"tempo_espera_min"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Faixas etárias: [0, 18), [18, 40), [40, 60), [60, 120)</span>
+<span class="n">atend</span><span class="p">[</span><span class="s2">"faixa_etaria"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">atend</span><span class="p">[</span><span class="s2">"idade"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">120</span><span class="p">],</span>
+                               <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"0-17"</span><span class="p">,</span> <span class="s2">"18-39"</span><span class="p">,</span> <span class="s2">"40-59"</span><span class="p">,</span> <span class="s2">"60+"</span><span class="p">],</span> <span class="n">right</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">atend</span><span class="p">[</span><span class="s2">"faixa_etaria"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
+
+<span class="c1"># As cinco maiores esperas</span>
+<span class="n">colunas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"id_atendimento"</span><span class="p">,</span> <span class="s2">"especialidade"</span><span class="p">,</span> <span class="s2">"idade"</span><span class="p">,</span> <span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="s2">"satisfacao"</span><span class="p">]</span>
+<span class="n">atend</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">colunas</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">faixa_etaria
+0-17     25
+18-39    44
+40-59    46
+60+      85
+Name: count, dtype: int64
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>id_atendimento</th>
+      <th>especialidade</th>
+      <th>idade</th>
+      <th>tempo_espera_min</th>
+      <th>satisfacao</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>167</th>
+      <td>A168</td>
+      <td>Ortopedia</td>
+      <td>52</td>
+      <td>86</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>A042</td>
+      <td>Ortopedia</td>
+      <td>84</td>
+      <td>81</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>138</th>
+      <td>A139</td>
+      <td>Ortopedia</td>
+      <td>71</td>
+      <td>76</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>93</th>
+      <td>A094</td>
+      <td>Clínica médica</td>
+      <td>87</td>
+      <td>74</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>82</th>
+      <td>A083</td>
+      <td>Ortopedia</td>
+      <td>88</td>
+      <td>72</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Três colunas novas, todas calculadas na tabela inteira de uma vez. <code>value_counts</code> contou os atendimentos de cada faixa etária: o grupo 60+ é o maior, com 85.</li>
+<li>O argumento <code>right=False</code> faz cada faixa incluir o limite da esquerda e excluir o da direita, então quem tem 18 anos fica em &quot;18-39&quot;.</li>
+<li>Das cinco maiores esperas, quatro são da ortopedia. As cinco passam de 70 minutos e receberam satisfação 2 ou 3.</li>
+<li>Os números à esquerda da tabela são o índice original: ordenar não renumera as linhas, outro motivo para preferir <code>loc</code> com rótulos.</li>
+</ul>
+</div><div class="nb-md"><h2 id="5-agrupar-e-resumir-groupby-agg-e-pivot-table">5. Agrupar e resumir: <code>groupby</code>, <code>agg</code> e <code>pivot_table</code></h2><p>Boa parte das perguntas de gestão tem a forma &quot;qual o indicador <strong>por</strong> grupo?&quot;. O <code>groupby</code> segue três passos: <strong>separar</strong> a tabela em grupos, <strong>aplicar</strong> uma conta em cada grupo e <strong>combinar</strong> os resultados numa tabela nova.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">atend</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"especialidade"</span><span class="p">)[</span><span class="s2">"tempo_espera_min"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">especialidade
+Dermatologia      29.6
+Pediatria         30.2
+Clínica médica    34.9
+Cardiologia       39.8
+Ortopedia         54.4
+Name: tempo_espera_min, dtype: float64</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> a espera média vai de 29,6 minutos na dermatologia a 54,4 na ortopedia, coerente com a forma como geramos os dados. Uma linha de código respondeu à pergunta &quot;qual especialidade faz o paciente esperar mais?&quot;.</p>
+<p>Com <code>agg</code> calculamos vários indicadores de uma vez, cada um com o nome que quisermos.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">resumo</span> <span class="o">=</span> <span class="n">atend</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"especialidade"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">atendimentos</span><span class="o">=</span><span class="p">(</span><span class="s2">"id_atendimento"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+    <span class="n">espera_media</span><span class="o">=</span><span class="p">(</span><span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+    <span class="n">espera_mediana</span><span class="o">=</span><span class="p">(</span><span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">),</span>
+    <span class="n">satisfacao_media</span><span class="o">=</span><span class="p">(</span><span class="s2">"satisfacao"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+    <span class="n">pct_espera_longa</span><span class="o">=</span><span class="p">(</span><span class="s2">"espera_longa"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>   <span class="c1"># média de True/False = proporção</span>
+<span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">resumo</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"espera_media"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>atendimentos</th>
+      <th>espera_media</th>
+      <th>espera_mediana</th>
+      <th>satisfacao_media</th>
+      <th>pct_espera_longa</th>
+    </tr>
+    <tr>
+      <th>especialidade</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Ortopedia</th>
+      <td>46</td>
+      <td>54.41</td>
+      <td>53.5</td>
+      <td>3.09</td>
+      <td>0.35</td>
+    </tr>
+    <tr>
+      <th>Cardiologia</th>
+      <td>43</td>
+      <td>39.79</td>
+      <td>40.0</td>
+      <td>3.67</td>
+      <td>0.05</td>
+    </tr>
+    <tr>
+      <th>Clínica médica</th>
+      <td>61</td>
+      <td>34.93</td>
+      <td>36.0</td>
+      <td>3.75</td>
+      <td>0.07</td>
+    </tr>
+    <tr>
+      <th>Pediatria</th>
+      <td>25</td>
+      <td>30.16</td>
+      <td>31.0</td>
+      <td>4.08</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Dermatologia</th>
+      <td>25</td>
+      <td>29.60</td>
+      <td>31.0</td>
+      <td>4.12</td>
+      <td>0.04</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Na ortopedia, 35% dos atendimentos (0,35) passaram de uma hora de espera, e a satisfação média é a mais baixa (3,09).</li>
+<li>A dermatologia tem a menor espera média e a maior satisfação (4,12). Média e mediana ficam próximas em todas as especialidades, sinal de que não há valores extremos puxando a média para cima.</li>
+<li>A média de uma coluna de verdadeiro/falso é a <strong>proporção</strong> de verdadeiros, um truque muito útil.</li>
+</ul>
+<p>A <strong>tabela dinâmica</strong> (<code>pivot_table</code>), a mesma ideia das planilhas, cruza duas variáveis: uma nas linhas e outra nas colunas.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">pd</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">atend</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="s2">"especialidade"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"sexo"</span><span class="p">,</span>
+               <span class="n">values</span><span class="o">=</span><span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span>
+               <span class="n">margins</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">margins_name</span><span class="o">=</span><span class="s2">"Geral"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sexo</th>
+      <th>F</th>
+      <th>M</th>
+      <th>Geral</th>
+    </tr>
+    <tr>
+      <th>especialidade</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Cardiologia</th>
+      <td>37.7</td>
+      <td>42.7</td>
+      <td>39.8</td>
+    </tr>
+    <tr>
+      <th>Clínica médica</th>
+      <td>37.7</td>
+      <td>30.4</td>
+      <td>34.9</td>
+    </tr>
+    <tr>
+      <th>Dermatologia</th>
+      <td>29.2</td>
+      <td>29.9</td>
+      <td>29.6</td>
+    </tr>
+    <tr>
+      <th>Ortopedia</th>
+      <td>53.4</td>
+      <td>55.8</td>
+      <td>54.4</td>
+    </tr>
+    <tr>
+      <th>Pediatria</th>
+      <td>31.1</td>
+      <td>29.2</td>
+      <td>30.2</td>
+    </tr>
+    <tr>
+      <th>Geral</th>
+      <td>39.8</td>
+      <td>38.4</td>
+      <td>39.2</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong> cada célula é a espera média para uma combinação de especialidade e sexo; a linha e a coluna &quot;Geral&quot; (de <code>margins=True</code>) trazem as médias gerais. Na clínica médica, as mulheres esperaram em média 37,7 minutos e os homens 30,4. Parece uma diferença importante, mas no nosso sorteio o sexo <strong>não</strong> influencia a espera: ela veio só do acaso. Esta é uma lição valiosa: com poucos atendimentos por célula, o acaso produz diferenças que parecem reais. Antes de concluir algo assim em dados reais, é preciso testar (veremos como no notebook 05).</p>
+</div><div class="nb-md"><h2 id="6-juntar-tabelas-com-merge">6. Juntar tabelas com <code>merge</code></h2><p>Dados raramente vêm numa tabela só. Aqui, uma segunda tabela traz, para cada especialidade, o andar do ambulatório e a <strong>meta de espera</strong> definida pela gestão. O <code>merge</code> junta as duas pela coluna em comum, como o PROCV das planilhas, só que mais seguro.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[12]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">metas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"especialidade"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Cardiologia"</span><span class="p">,</span> <span class="s2">"Clínica médica"</span><span class="p">,</span> <span class="s2">"Dermatologia"</span><span class="p">,</span> <span class="s2">"Ortopedia"</span><span class="p">,</span> <span class="s2">"Pediatria"</span><span class="p">],</span>
+    <span class="s2">"andar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s2">"meta_espera_min"</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+<span class="p">})</span>
+
+<span class="c1"># how="left": mantém todos os atendimentos; validate confere que cada especialidade aparece uma vez em metas</span>
+<span class="n">atend</span> <span class="o">=</span> <span class="n">atend</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">metas</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"especialidade"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">)</span>
+<span class="n">atend</span><span class="p">[</span><span class="s2">"dentro_da_meta"</span><span class="p">]</span> <span class="o">=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"tempo_espera_min"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"meta_espera_min"</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Linhas depois do merge:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">atend</span><span class="p">))</span>
+<span class="n">atend</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"especialidade"</span><span class="p">)[</span><span class="s2">"dentro_da_meta"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Linhas depois do merge: 200
+</pre><pre class="nb-texto">especialidade
+Ortopedia         0.26
+Clínica médica    0.33
+Dermatologia      0.48
+Pediatria         0.48
+Cardiologia       0.51
+Name: dentro_da_meta, dtype: float64</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A tabela continua com 200 linhas: o <code>merge</code> acrescentou colunas sem duplicar atendimentos. O argumento <code>validate=&quot;many_to_one&quot;</code> faria o código parar com erro se uma especialidade aparecesse duas vezes em <code>metas</code>, o que multiplicaria linhas sem ninguém perceber.</li>
+<li>Nenhuma especialidade cumpre a meta em muito mais da metade dos atendimentos: a melhor é a cardiologia (51%) e a pior, a ortopedia (26%).</li>
+<li>A pediatria tem uma das menores esperas médias (30,2 minutos), mas cumpre a meta em só 48% dos casos, porque a meta dela também é exigente (30 minutos). A média sozinha escondia isso.</li>
+</ul>
+<p>Comparar com uma meta costuma ser mais útil para a gestão do que olhar o número bruto.</p>
+</div><div class="nb-md"><h2 id="7-datas-com-pd-to-datetime-e-dt">7. Datas com <code>pd.to_datetime</code> e <code>.dt</code></h2><p>A coluna <code>data</code> ainda é texto: o pandas não sabe que <code>&quot;2026-03-14&quot;</code> vem antes de <code>&quot;2026-04-02&quot;</code> no calendário, nem qual dia da semana é. A função <code>pd.to_datetime</code> converte texto em data. Informar o formato (<code>%Y</code> ano, <code>%m</code> mês, <code>%d</code> dia) evita ambiguidades como 03/04: é 3 de abril ou 4 de março?</p>
+<p>Depois da conversão, o acessor <code>.dt</code> dá acesso às partes da data: ano, mês, dia, dia da semana.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[13]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tipo:"</span><span class="p">,</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Período:"</span><span class="p">,</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">(),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+
+<span class="n">atend</span><span class="p">[</span><span class="s2">"mes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span>
+<span class="c1"># dayofweek: 0 = segunda ... 6 = domingo; traduzimos com um dicionário</span>
+<span class="n">nomes_dias</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"seg"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"ter"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"qua"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"qui"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"sex"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"sáb"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"dom"</span><span class="p">}</span>
+<span class="n">atend</span><span class="p">[</span><span class="s2">"dia_semana"</span><span class="p">]</span> <span class="o">=</span> <span class="n">atend</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">dayofweek</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nomes_dias</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">atend</span><span class="p">[[</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"mes"</span><span class="p">,</span> <span class="s2">"dia_semana"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="c1"># Atendimentos e espera média por mês</span>
+<span class="n">nomes_meses</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"jan"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"fev"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"mar"</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s2">"abr"</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s2">"mai"</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s2">"jun"</span><span class="p">}</span>
+<span class="n">por_mes</span> <span class="o">=</span> <span class="n">atend</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"mes"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">atendimentos</span><span class="o">=</span><span class="p">(</span><span class="s2">"id_atendimento"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">),</span>
+    <span class="n">espera_media</span><span class="o">=</span><span class="p">(</span><span class="s2">"tempo_espera_min"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+<span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">por_mes</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">por_mes</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">nomes_meses</span><span class="p">)</span>
+<span class="n">por_mes</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Tipo: datetime64[us]
+Período: 2026-01-05 a 2026-06-28
+        data  mes dia_semana
+0 2026-01-21    1        qua
+1 2026-06-09    6        ter
+2 2026-03-19    3        qui
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>atendimentos</th>
+      <th>espera_media</th>
+    </tr>
+    <tr>
+      <th>mes</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>jan</th>
+      <td>29</td>
+      <td>38.3</td>
+    </tr>
+    <tr>
+      <th>fev</th>
+      <td>32</td>
+      <td>34.2</td>
+    </tr>
+    <tr>
+      <th>mar</th>
+      <td>40</td>
+      <td>42.0</td>
+    </tr>
+    <tr>
+      <th>abr</th>
+      <td>32</td>
+      <td>43.0</td>
+    </tr>
+    <tr>
+      <th>mai</th>
+      <td>30</td>
+      <td>39.7</td>
+    </tr>
+    <tr>
+      <th>jun</th>
+      <td>37</td>
+      <td>37.5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>O tipo passou a ser <code>datetime64</code>, e o período vai de 5 de janeiro a 28 de junho de 2026.</li>
+<li>Usamos dicionários para os nomes dos dias e dos meses porque <code>.dt.day_name()</code> e <code>.dt.month_name()</code> devolvem os nomes em inglês.</li>
+<li>Cada mês tem entre 29 e 40 atendimentos, e a espera média oscila sem tendência clara, entre 34,2 e 43,0 minutos.</li>
+</ul>
+<p>Como as datas foram sorteadas ao acaso, não há sazonalidade aqui. No notebook s3 da trilha Saúde trabalharemos com uma série temporal que tem padrão de verdade.</p>
+</div><div class="nb-md"><h2 id="8-salvar-e-ler-csv">8. Salvar e ler CSV</h2><p>O <strong>CSV</strong> (valores separados por vírgula) é o formato mais comum para trocar tabelas. <code>to_csv</code> grava e <code>read_csv</code> lê. Use <code>index=False</code> para não gravar o índice como uma coluna extra.</p>
+<p>No Colab, o arquivo vai para a pasta da sessão (<code>/content</code>) e <strong>some quando a sessão termina</strong>. Para guardar, baixe pelo ícone de pasta à esquerda ou monte o seu Google Drive.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[14]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">atend</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"atendimentos.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Ao ler, parse_dates pede para converter a coluna de data já na leitura</span>
+<span class="n">lido</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"atendimentos.csv"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"data"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Formato:"</span><span class="p">,</span> <span class="n">lido</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lido</span><span class="o">.</span><span class="n">dtypes</span><span class="p">[[</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"faixa_etaria"</span><span class="p">,</span> <span class="s2">"espera_longa"</span><span class="p">]])</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Formato: (200, 15)
+data            datetime64[us]
+faixa_etaria               str
+espera_longa              bool
+dtype: object
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> a tabela voltou com as mesmas 200 linhas e 15 colunas, e a data já veio como data graças ao <code>parse_dates</code>. Mas a <code>faixa_etaria</code>, que era uma categoria ordenada, voltou como texto comum: o CSV guarda só texto, sem tipos. Por isso vale reconverter os tipos depois de ler, ou usar formatos que guardam tipos, como o Parquet.</p>
+<p>Dica para planilhas em português: o Excel brasileiro costuma esperar ponto e vírgula como separador e vírgula como decimal. Nesse caso, grave com <code>to_csv(&quot;arquivo.csv&quot;, sep=&quot;;&quot;, decimal=&quot;,&quot;, index=False, encoding=&quot;utf-8-sig&quot;)</code>; o <code>utf-8-sig</code> ajuda o Excel a mostrar os acentos corretamente.</p>
+</div><div class="nb-md"><h2 id="resumo">Resumo</h2><ul>
+<li>Arrays do NumPy fazem contas em todos os elementos de uma vez (vetorização), muito mais rápido que laços.</li>
+<li>Máscaras booleanas filtram dados; somá-las conta e tirar a média dá a proporção.</li>
+<li>No pandas, a Series é uma coluna com índice e o DataFrame é uma tabela; <code>loc</code> seleciona por rótulo e <code>iloc</code> por posição.</li>
+<li><code>groupby</code> com <code>agg</code> e <code>pivot_table</code> respondem perguntas do tipo &quot;indicador por grupo&quot;.</li>
+<li><code>merge</code> junta tabelas por uma chave; <code>validate</code> protege contra linhas duplicadas sem querer.</li>
+<li>Converta datas com <code>pd.to_datetime</code> e informe o formato; o CSV não guarda tipos.</li>
+</ul>
+</div><div class="nb-md"><h2 id="para-praticar">Para praticar</h2><ol>
+<li><strong>Filtro simples.</strong> Quantos atendimentos de pacientes com 60 anos ou mais tiveram satisfação menor ou igual a 2? Qual a espera média deles?</li>
+<li><strong>Indicador por dia da semana.</strong> Use <code>groupby(&quot;dia_semana&quot;)</code> para calcular o número de atendimentos e a proporção dentro da meta em cada dia. Ordene os dias de segunda a sábado (dica: <code>reindex</code> com a lista de dias).</li>
+<li><strong>Tabela dinâmica com metas.</strong> Monte uma <code>pivot_table</code> com especialidade nas linhas, mês nas colunas e a proporção de atendimentos dentro da meta nos valores. Que especialidade piorou ao longo do semestre? Lembre que, com poucos atendimentos por célula, variações grandes podem ser só acaso.</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[15]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Sua resposta aqui</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="proximo-passo">Pr&#243;ximo passo</h2><p>Tabelas de números contam muito, mas gráficos mostram padrões que os números escondem. Siga para <a href="03-visualizacao-de-dados.html">03 · Visualização de dados</a>.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="01-python-para-dados.html"><small>← Anterior</small><b>01 · Python para dados: primeiros passos</b></a><a class="prox" href="03-visualizacao-de-dados.html"><small>Próximo →</small><b>03 · Visualização de dados</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'02-numpy-e-pandas'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

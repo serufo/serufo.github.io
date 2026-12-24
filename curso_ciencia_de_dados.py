@@ -8,7 +8,7 @@ RAMO = "master"
 
 MODULOS = [
     {
-        "id": "pre-requisitos", "num": "00", "nome": "Pré-requisitos", "ic": "fa-screwdriver-wrench",
+        "id": "pre-requisitos", "curto": "Pré-requisitos", "num": "00", "nome": "Pré-requisitos", "ic": "fa-screwdriver-wrench",
         "desc": "Python do zero, a matemática que aparece nos modelos (álgebra linear, cálculo numérico e otimização) e a ligação do Python com bancos SQL.",
         "praticas": ["01-python-para-dados", "02-numpy-e-pandas"],
         "grupos": [
@@ -32,7 +32,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "eda-estatistica", "num": "01", "nome": "Python, análise exploratória e estatística univariada", "ic": "fa-chart-simple",
+        "id": "eda-estatistica", "curto": "Estatística univariada", "num": "01", "nome": "Python, análise exploratória e estatística univariada", "ic": "fa-chart-simple",
         "desc": "Medidas de centralidade e dispersão, pandas, probabilidade, distribuições, inferência, testes A/B e ANOVA, e SQL integrado ao pandas.",
         "praticas": ["02-numpy-e-pandas", "03-visualizacao-de-dados", "05-estatistica-para-dados"],
         "grupos": [
@@ -78,7 +78,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "estatistica-multivariada", "num": "02", "nome": "Estatística multivariada e regressão", "ic": "fa-chart-line",
+        "id": "estatistica-multivariada", "curto": "Regressão", "num": "02", "nome": "Estatística multivariada e regressão", "ic": "fa-chart-line",
         "desc": "Da correlação à regressão múltipla, não linearidades, interações, regressão logística e os sete pecados da regressão.",
         "praticas": ["06-regressao", "07-classificacao-e-metricas", "s4-progressao-do-diabetes"],
         "grupos": [
@@ -103,7 +103,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "ml-tabular", "num": "03", "nome": "Machine learning com dados tabulares", "ic": "fa-table",
+        "id": "ml-tabular", "curto": "ML tabular", "num": "03", "nome": "Machine learning com dados tabulares", "ic": "fa-table",
         "desc": "Gradiente descendente, validação, regularização, compressão e agrupamento, classificação e métricas, balanceamento, busca de hiperparâmetros, árvores e conjuntos, pipelines, explicabilidade e seleção de variáveis.",
         "praticas": ["07-classificacao-e-metricas", "08-validacao-e-pipelines", "09-arvores-e-conjuntos", "10-nao-supervisionado", "13-explicabilidade-e-equidade", "s2-imputacao-selecao-e-kfold", "s5-busca-de-algoritmos-e-hiperparametros"],
         "grupos": [
@@ -147,7 +147,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "series-temporais", "num": "04", "nome": "Séries temporais", "ic": "fa-clock-rotate-left",
+        "id": "series-temporais", "curto": "Séries temporais", "num": "04", "nome": "Séries temporais", "ic": "fa-clock-rotate-left",
         "desc": "Dados autocorrelacionados, decomposição, modelos ARIMA e SARIMAX com variáveis externas.",
         "praticas": ["s7-sindrome-gripal-serie-temporal", "e6-previsao-de-demanda"],
         "grupos": [
@@ -160,7 +160,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "ml-nao-tabular", "num": "05", "nome": "Machine learning com imagens, texto e sequências", "ic": "fa-image",
+        "id": "ml-nao-tabular", "curto": "Imagens e texto", "num": "05", "nome": "Machine learning com imagens, texto e sequências", "ic": "fa-image",
         "desc": "Redes recorrentes para sequências, redes convolucionais para imagens e processamento de linguagem natural.",
         "praticas": ["11-redes-neurais", "12-texto-e-busca", "e2-atendimento-ao-cliente"],
         "grupos": [
@@ -173,7 +173,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "derivando-modelos", "num": "06", "nome": "Derivando os modelos", "ic": "fa-square-root-variable",
+        "id": "derivando-modelos", "curto": "Modelos por dentro", "num": "06", "nome": "Derivando os modelos", "ic": "fa-square-root-variable",
         "desc": "Os modelos por dentro: regressão linear, árvores de decisão, Naive Bayes e redes neurais construídos passo a passo.",
         "praticas": ["06-regressao", "09-arvores-e-conjuntos", "11-redes-neurais"],
         "grupos": [
@@ -186,7 +186,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "recomendacao", "num": "07", "nome": "Sistemas de recomendação", "ic": "fa-thumbs-up",
+        "id": "recomendacao", "curto": "Recomendação", "num": "07", "nome": "Sistemas de recomendação", "ic": "fa-thumbs-up",
         "desc": "Sistemas que preveem o que cada cliente quer: filtragem colaborativa, conteúdo e avaliação.",
         "praticas": ["e5-sistema-de-recomendacao"],
         "grupos": [
@@ -197,7 +197,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "visualizacao", "num": "09", "nome": "Visualização de dados", "ic": "fa-chart-pie",
+        "id": "visualizacao", "curto": "Visualização", "num": "09", "nome": "Visualização de dados", "ic": "fa-chart-pie",
         "desc": "Matplotlib, seaborn, Bokeh, GeoPandas, HoloViews, Kepler e Folium, de gráficos estáticos a mapas interativos.",
         "praticas": ["03-visualizacao-de-dados", "14-graficos-interativos-e-paineis", "e1-bi-painel-de-vendas"],
         "grupos": [
@@ -218,7 +218,7 @@ MODULOS = [
         ],
     },
     {
-        "id": "dados", "num": "98", "nome": "Fontes e engenharia de dados", "ic": "fa-database",
+        "id": "dados", "curto": "Engenharia de dados", "num": "98", "nome": "Fontes e engenharia de dados", "ic": "fa-database",
         "desc": "SQLite com pandas, consumo e criação de APIs, raspagem da web, grafos com NetworkX e processamento distribuído com Dask.",
         "praticas": ["02-numpy-e-pandas"],
         "grupos": [

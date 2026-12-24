@@ -760,7 +760,7 @@ def _pasta_curso(caminho):
 def pagina_curso(lista):
     por_slug = {m["slug"]: m for m in lista}
     total = sum(len(its) for mod in CURSO.MODULOS for _, its in mod["grupos"])
-    nav = "".join(f'<a href="#{mod["id"]}"><i class="fas {mod["ic"]}" aria-hidden="true"></i>{e(mod["num"])} · {e(mod["nome"].split(",")[0])}</a>'
+    nav = "".join(f'<a href="#{mod["id"]}"><i class="fas {mod["ic"]}" aria-hidden="true"></i>{e(mod["num"])} · {e(mod["curto"])}</a>'
                   for mod in CURSO.MODULOS)
     secoes = ""
     for i, mod in enumerate(CURSO.MODULOS):

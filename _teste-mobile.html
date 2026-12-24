@@ -33,11 +33,11 @@ function analisar(fr, url, w){
   for(const el of d.body.querySelectorAll("*")){
     const r=el.getBoundingClientRect(); if(r.width===0||r.height===0) continue;
     const cs=win.getComputedStyle(el); if(cs.position==="fixed") continue;
-    if((r.right>cw+1||r.left<-1)&&!rolavel(el,win)) ofens.push([el,r]);
+    if((r.right>cw+1||r.left<-1)&&(params.get("todos")||!rolavel(el,win))) ofens.push([el,r]);
   }
   // mantém só os mais externos
   const externos=ofens.filter(([el])=>!ofens.some(([o])=>o!==el&&o.contains(el)));
-  for(const [el,r] of externos.slice(0,10)) linhas.push(`   estoura: ${caminho(el)}  left=${r.left.toFixed(0)} right=${r.right.toFixed(0)} w=${r.width.toFixed(0)}`);
+  for(const [el,r] of externos.slice(0,12)) linhas.push(`   estoura: ${caminho(el)}  left=${r.left.toFixed(0)} right=${r.right.toFixed(0)} w=${r.width.toFixed(0)}`);
   // elementos fixos / sticky
   const hdr=d.querySelector("header, .site-header, nav"); const hb=hdr?hdr.getBoundingClientRect().bottom:0;
   for(const el of d.body.querySelectorAll("*")){

@@ -585,6 +585,8 @@ def pagina_index(lista):
 
     n = len(lista)
     apps_html = "".join(card_app(a, por_slug) for a in APPS)
+    n_curso = sum(len(its) for mod in CURSO.MODULOS for _, its in mod["grupos"])
+    n_mod_curso = len(CURSO.MODULOS)
     primeiro = base[0]["slug"] if base else ""
     corpo = f"""
 <section class="pg-hero pr-hero">
@@ -607,6 +609,7 @@ def pagina_index(lista):
       <a href="#saude"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Saúde</a>
       <a href="#empresarial"><i class="fas fa-briefcase" aria-hidden="true"></i>Empresarial</a>
       <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
+      <a href="curso-ciencia-de-dados.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Curso completo</a>
     </nav>
   </div>
 </section>
@@ -619,6 +622,13 @@ def pagina_index(lista):
       <div class="pr-passo"><i class="fas fa-play" aria-hidden="true"></i><h3>Rode no Colab</h3><p>O botão Abrir no Colab abre o mesmo notebook no Google Colab. Rode as células com Shift+Enter e mude o que quiser. Para guardar, use Arquivo › Salvar uma cópia no Drive.</p></div>
       <div class="pr-passo"><i class="fas fa-window-maximize" aria-hidden="true"></i><h3>Use os apps</h3><p>Os painéis em Streamlit mostram a análise virando interface: filtros, indicadores e gráficos, abertos direto no navegador.</p></div>
     </div>
+  </div>
+</section>
+<section class="pg-secao" id="curso">
+  <div class="container">
+    <div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-chalkboard-teacher"></i></span>
+      <div><h2>Curso de ciência de dados</h2><p class="sub">Quer ir além das trilhas? O curso completo reúne {n_curso} notebooks em {n_mod_curso} módulos, dos pré-requisitos de Python e matemática ao machine learning, às séries temporais e à engenharia de dados, e cada módulo aponta para os notebooks de Práticas sobre o mesmo tema.</p></div></div>
+    <div class="pg-acoes"><a class="btn btn-primary" href="curso-ciencia-de-dados.html"><i class="fas fa-book-open" aria-hidden="true"></i><span>Ver o curso completo</span></a></div>
   </div>
 </section>
 {secao_trilha("base", True)}
@@ -702,6 +712,132 @@ def gerar_apps():
 
 
 # ---------------------------------------------------------------- principal
+
+# ---------------------------------------------------------------- curso de ciência de dados (repositório datascience_course)
+from urllib.parse import quote as _quote
+import curso_ciencia_de_dados as CURSO
+
+CSS_CURSO = CSS_INDEX + r"""
+.cd-mod{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:22px}
+.pg-secao.alt .cd-mod{background:var(--bg)}
+.cd-mod-cab{display:flex;gap:14px;align-items:flex-start}
+.cd-mod-cab .ic{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.2rem;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
+.cd-mod-cab h2{font-size:1.3rem;margin:0 0 4px}
+.cd-mod-cab h2 span{font-family:'Space Grotesk',sans-serif;color:var(--secondary);margin-right:8px}
+.cd-mod-cab p{margin:0;color:var(--text-muted);font-size:.95rem}
+.cd-grupo{margin-top:18px}
+.cd-grupo h3{font-size:.95rem;margin:0 0 8px;color:var(--text);text-transform:none}
+.cd-lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.cd-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cd-tit{flex:1 1 260px;min-width:0;color:var(--text);font-size:.95rem}
+.cd-tipo{font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);white-space:nowrap}
+.cd-tipo.exercicio{border-color:rgba(var(--tint),.45);color:var(--secondary)}
+.cd-dados{font-size:.78rem;color:var(--text-muted);white-space:nowrap}
+.cd-links{display:flex;gap:14px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.cd-links a{color:var(--secondary)}
+.cd-links a.gh{color:var(--text-muted)}
+.cd-links a.gh:hover{color:var(--secondary)}
+.cd-pratique{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(var(--tint),.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+.cd-pratique b{color:var(--text);margin-right:4px}
+.cd-pratique a{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.85rem;font-weight:600}
+.cd-pratique a:hover{border-color:var(--secondary);color:var(--secondary)}
+.cd-credito{font-size:.88rem;color:var(--text-muted)}
+@media (max-width:560px){.cd-mod{padding:16px}.cd-links{gap:12px}}
+"""
+
+
+def _url_curso(caminho, modo="colab"):
+    p = _quote(caminho)
+    if modo == "colab":
+        return f"https://colab.research.google.com/github/{CURSO.REPO}/blob/{CURSO.RAMO}/{p}"
+    return f"https://github.com/{CURSO.REPO}/blob/{CURSO.RAMO}/{p}"
+
+
+def _pasta_curso(caminho):
+    return f"https://github.com/{CURSO.REPO}/tree/{CURSO.RAMO}/{_quote(os.path.dirname(caminho))}"
+
+
+def pagina_curso(lista):
+    por_slug = {m["slug"]: m for m in lista}
+    total = sum(len(its) for mod in CURSO.MODULOS for _, its in mod["grupos"])
+    nav = "".join(f'<a href="#{mod["id"]}"><i class="fas {mod["ic"]}" aria-hidden="true"></i>{e(mod["num"])} · {e(mod["nome"].split(",")[0])}</a>'
+                  for mod in CURSO.MODULOS)
+    secoes = ""
+    for i, mod in enumerate(CURSO.MODULOS):
+        n_mod = sum(len(its) for _, its in mod["grupos"])
+        grupos = ""
+        for nome_g, its in mod["grupos"]:
+            linhas = ""
+            for it in its:
+                caminho, titulo, tipo = it[0], it[1], it[2]
+                dados = len(it) > 3 and it[3]
+                classe = "exercicio" if tipo in ("exercício", "solução") else ""
+                aviso = (f'<a class="cd-dados" href="{_pasta_curso(caminho)}" target="_blank" rel="noopener" title="Abre a pasta do notebook no GitHub">'
+                         f'<i class="fas fa-database" aria-hidden="true"></i> usa arquivos da pasta</a>') if dados else ""
+                linhas += (f'<li><span class="cd-tit">{e(titulo)}</span><span class="cd-tipo {classe}">{e(tipo.capitalize())}</span>{aviso}'
+                           f'<span class="cd-links"><a href="{_url_curso(caminho)}" target="_blank" rel="noopener">Abrir no Colab</a>'
+                           f'<a class="gh" href="{_url_curso(caminho, "github")}" target="_blank" rel="noopener">Ver no GitHub</a></span></li>')
+            grupos += f'<div class="cd-grupo"><h3>{e(nome_g)}</h3><ul class="cd-lista">{linhas}</ul></div>'
+        prat = "".join(f'<a href="{s}.html">{e(por_slug[s]["num"])} · {e(por_slug[s]["titulo"].split(":")[0])}</a>'
+                       for s in mod["praticas"] if s in por_slug)
+        pratique = f'<div class="cd-pratique"><b>Pratique com a versão atual em Práticas:</b>{prat}</div>' if prat else ""
+        secoes += (f'<section class="pg-secao{" alt" if i % 2 == 0 else ""}" id="{mod["id"]}"><div class="container">'
+                   f'<article class="cd-mod"><div class="cd-mod-cab"><span class="ic" aria-hidden="true"><i class="fas {mod["ic"]}"></i></span>'
+                   f'<div><h2><span>{e(mod["num"])}</span>{e(mod["nome"])}</h2><p>{e(mod["desc"])} {n_mod} notebooks.</p></div></div>'
+                   f'{grupos}{pratique}</article></div></section>')
+    corpo = f"""
+<section class="pg-hero pr-hero">
+  <div class="container">
+    <span class="badge"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Aula · Práticas</span>
+    <h1>Curso de ciência de dados <span>em notebooks</span></h1>
+    <p class="lead">Um curso completo em {total} notebooks, dos pré-requisitos de Python e matemática à estatística, ao machine learning, às séries temporais, à visualização e à engenharia de dados. Cada notebook abre no Google Colab com um clique.</p>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="#{CURSO.MODULOS[0]["id"]}"><i class="fas fa-flag-checkered" aria-hidden="true"></i><span>Começar pelos pré-requisitos</span></a>
+      <a class="btn btn-outline" href="https://github.com/{CURSO.REPO}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Repositório no GitHub</span></a>
+    </div>
+    <div class="numeros">
+      <div class="numero"><b>{len(CURSO.MODULOS)}</b><span>módulos</span></div>
+      <div class="numero"><b>{total}</b><span>notebooks</span></div>
+      <div class="numero"><b>{len(lista)}</b><span>notebooks atuais em Práticas</span></div>
+    </div>
+    <nav class="pr-ir" aria-label="Módulos do curso">{nav}</nav>
+  </div>
+</section>
+<section class="pg-secao" id="como">
+  <div class="container">
+    <h2>Como usar</h2>
+    <p class="sub">O curso é a base teórica e os notebooks de Práticas são a versão atual, com explicação passo a passo.</p>
+    <div class="pr-como">
+      <div class="pr-passo"><i class="fas fa-list-ol" aria-hidden="true"></i><h3>Siga os módulos</h3><p>A ordem vai do 00 ao 98. Em cada módulo, comece pelas aulas e depois faça os exercícios. As soluções vêm logo abaixo.</p></div>
+      <div class="pr-passo"><i class="fas fa-play" aria-hidden="true"></i><h3>Rode no Colab</h3><p>Abrir no Colab carrega o notebook direto do GitHub. Os marcados com “usa arquivos da pasta” leem dados que estão junto do notebook: baixe a pasta no GitHub e envie os arquivos no painel Arquivos do Colab antes de rodar.</p></div>
+      <div class="pr-passo"><i class="fas fa-laptop-code" aria-hidden="true"></i><h3>Pratique a versão atual</h3><p>O material é de 2018 a 2020 e algumas bibliotecas mudaram desde então. No fim de cada módulo há os notebooks de Práticas sobre o mesmo tema, já atualizados e executados.</p></div>
+    </div>
+  </div>
+</section>
+{secoes}
+<section class="pg-secao" id="creditos">
+  <div class="container">
+    <h2>Créditos</h2>
+    <p class="cd-credito">Material do repositório <a href="https://github.com/{CURSO.REPO}" target="_blank" rel="noopener">{CURSO.REPO}</a>, baseado no curso de ciência de dados de Marcos Silva, publicado sob a licença MIT (Copyright © 2019 Marcos Silva). Os títulos em português e a organização desta página são da seção Práticas.</p>
+  </div>
+</section>
+<section class="cta-final">
+  <div class="container">
+    <h2>Continue praticando</h2>
+    <p>Os {len(lista)} notebooks de Práticas levam os mesmos temas para casos de saúde e de empresas, com apps em Streamlit.</p>
+    <div class="pg-acoes"><a class="btn btn-primary" href="index.html"><i class="fas fa-laptop-code" aria-hidden="true"></i><span>Ver as Práticas</span></a>
+    <a class="btn btn-outline" href="../aulas/"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i><span>Ver as aulas</span></a></div>
+  </div>
+</section>
+"""
+    pg = moldura("Curso de ciência de dados em notebooks | Práticas | Serufo",
+                 f"Curso de ciência de dados em {total} notebooks do Google Colab: Python, estatística, machine learning, séries temporais, visualização e dados.",
+                 "praticas/curso-ciencia-de-dados.html", "praticas", corpo, CSS_CURSO, "")
+    with open(os.path.join(PASTA, "curso-ciencia-de-dados.html"), "w", encoding="utf-8") as f:
+        f.write(pg)
+    return total
+
+
 def gerar():
     os.makedirs(PASTA, exist_ok=True)
     assets = os.path.join(PASTA, "assets")
@@ -721,8 +857,9 @@ def gerar():
             figs += c["fig"]
             imgs += c["img"]
     pagina_index(lista)
+    n_curso = pagina_curso(lista)
     gerar_apps()
-    print(f"praticas/: {len(lista)} notebooks, {imgs} imagens, {figs} gráficos interativos, {len(APPS)} apps")
+    print(f"praticas/: {len(lista)} notebooks, {imgs} imagens, {figs} gráficos interativos, {len(APPS)} apps, curso com {n_curso} notebooks")
 
 
 if __name__ == "__main__":

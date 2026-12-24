@@ -348,7 +348,7 @@ JS_NB = r"""
         var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
         var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
         var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
-        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, locale:'pt-BR'});
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
       });
     };
     if ('IntersectionObserver' in window) {
@@ -661,7 +661,7 @@ def pagina_app(a):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@{STLITE}/build/stlite.css">
 <style>
 body{{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}}
-.barra{{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0f172a;color:#e2e8f0;font-size:.9rem}}
+.barra{{position:fixed;left:12px;bottom:12px;z-index:100000;display:flex;align-items:center;gap:12px;padding:8px 14px;background:#0f172a;color:#e2e8f0;font-size:.85rem;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}}
 .barra a{{color:#93c5fd;text-decoration:none;font-weight:600}}
 .barra b{{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .espera{{max-width:640px;margin:48px auto;padding:0 20px;color:#334155;line-height:1.6}}

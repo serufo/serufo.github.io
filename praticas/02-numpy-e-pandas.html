@@ -1165,6 +1165,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
 /* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
 @media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.75rem}}
 .nowrap{white-space:nowrap}
 .nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
 @media (max-width:1200px){
@@ -2193,7 +2197,7 @@ dtype: object
         var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
         var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
         var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
-        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, locale:'pt-BR'});
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
       });
     };
     if ('IntersectionObserver' in window) {

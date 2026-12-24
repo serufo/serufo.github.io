@@ -162,15 +162,15 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 14.0,
+    "cliques_mortos_pct": 15.52,
     "desempenho": 90,
-    "paginas_por_sessao": 3.2,
-    "rolagem_media_pct": 47.04,
-    "sessoes": 50,
+    "paginas_por_sessao": 3.12,
+    "rolagem_media_pct": 47.01,
+    "sessoes": 58,
     "tempo_ativo_medio_seg": 56,
-    "usuarios_unicos": 28
+    "usuarios_unicos": 33
   },
-  "coletado_em": "2026-12-23T17:02:29-03:00",
+  "coletado_em": "2026-12-23T22:57:35-03:00",
   "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse",
   "ga4": {
     "cliques": [

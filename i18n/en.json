@@ -569,7 +569,9 @@
   "Plataforma corporativa de agentes de IA": "Enterprise AI agent platform",
   "Guia aberto: arquitetura, ambientes, identidade, SAP, custos e LGPD, com plano de estudo.": "Open guide: architecture, environments, identity, SAP, costs and LGPD, with a study plan (in Portuguese).",
   "Da especificação à investigação de incidentes": "From specification to incident investigation",
-  "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Open guide: the 8 stages to take an AI agent's code to production, from Docker and CI/CD to human approval and incidents (in Portuguese)."
+  "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Open guide: the 8 stages to take an AI agent's code to production, from Docker and CI/CD to human approval and incidents (in Portuguese).",
+  "<1>Práticas</1>": "<1>Practice</1>",
+  "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Práticas</6><7>Consultoria</7><8>Portfólio</8><9>Certificados</9><10>Contato</10>": "<1>Series</1><2>IA sem complicação</2><3>Videos</3><4>News</4><5>Classes</5><6>Practice</6><7>Consulting</7><8>Portfolio</8><9>Certificates</9><10>Contact</10>"
  },
  "js": {
   "'Link copiado!'": "'Link copied!'",

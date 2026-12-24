@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de vendas | Apps | Práticas | Serufo</title>
+<meta name="description" content="Business intelligence com filtros de período, loja, canal e categoria, cartões de indicadores e gráficos interativos. Dados fictícios.">
+<link rel="canonical" href="https://serufo.github.io/praticas/apps/painel-vendas.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.8.1/build/stlite.css">
+<style>
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+.barra{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 16px;background:#0f172a;color:#e2e8f0;font-size:.9rem}
+.barra a{color:#93c5fd;text-decoration:none;font-weight:600}
+.barra b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.espera{max-width:640px;margin:48px auto;padding:0 20px;color:#334155;line-height:1.6}
+.espera h1{font-size:1.4rem;margin:0 0 8px}
+.giro{width:36px;height:36px;border:4px solid #cbd5e1;border-top-color:#2563eb;border-radius:50%;animation:g 1s linear infinite;margin:18px 0}
+@keyframes g{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="barra"><a href="../#apps">← Práticas</a><b>Painel de vendas</b><a href="painel_vendas.py" download>Código</a></div>
+<div id="root"><div class="espera"><h1>Painel de vendas</h1><p>Business intelligence com filtros de período, loja, canal e categoria, cartões de indicadores e gráficos interativos. Dados fictícios.</p><div class="giro" aria-hidden="true"></div>
+<p>Carregando o Python no seu navegador. Na primeira vez leva uns 20 a 40 segundos; depois fica mais rápido. Nada é enviado a servidor: o app roda no seu aparelho.</p></div></div>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.8.1/build/stlite.js";
+mount({
+  requirements: ["plotly"],
+  entrypoint: "app.py",
+  files: { "app.py": { url: "./painel_vendas.py" } }
+}, document.getElementById("root"));
+</script>
+</body>
+</html>

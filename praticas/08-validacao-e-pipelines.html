@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Avalie modelos de forma honesta: validação cruzada, Pipeline com ColumnTransformer, vazamento de dados, GridSearchCV e validação por grupo e no tempo.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/08-validacao-e-pipelines.html">
+    <meta property="og:title" content="08 · Validação cruzada, pipelines e vazamento de dados | Práticas | Serufo">
+    <meta property="og:description" content="Avalie modelos de forma honesta: validação cruzada, Pipeline com ColumnTransformer, vazamento de dados, GridSearchCV e validação por grupo e no tempo.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="08 · Validação cruzada, pipelines e vazamento de dados | Práticas | Serufo">
+    <meta name="twitter:description" content="Avalie modelos de forma honesta: validação cruzada, Pipeline com ColumnTransformer, vazamento de dados, GridSearchCV e validação por grupo e no tempo.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/08-validacao-e-pipelines.html">
+    <title>08 · Validação cruzada, pipelines e vazamento de dados | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#base">Trilha base</a></nav>
+    <span class="badge"><i class="fas fa-route" aria-hidden="true"></i>Notebook 08</span>
+    <h1>08 · <span>Validação cruzada, pipelines e vazamento de dados</span></h1>
+    <p class="lead">Avalie modelos de forma honesta: validação cruzada, Pipeline com ColumnTransformer, vazamento de dados, GridSearchCV e validação por grupo e no tempo.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>50 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Intermediário</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: notebook 07</li></ul>
+    <div class="nb-ferr"><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">numpy</span><span class="tag">matplotlib</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/08-validacao-e-pipelines.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/08-validacao-e-pipelines.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/08-validacao-e-pipelines.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#como-usar-este-notebook">Como usar este notebook</a></li><li><a href="#1-por-que-uma-unica-divisao-treino-teste-engana">1. Por que uma &#250;nica divis&#227;o treino/teste engana</a></li><li><a href="#2-validacao-cruzada-k-fold-e-estratificada">2. Valida&#231;&#227;o cruzada k-fold e estratificada</a></li><li><a href="#3-pipeline-e-columntransformer-o-preparo-dentro-do-modelo">3. Pipeline e ColumnTransformer: o preparo dentro do modelo</a></li><li><a href="#4-vazamento-de-dados-o-erro-que-faz-tudo-parecer-otimo">4. Vazamento de dados: o erro que faz tudo parecer &#243;timo</a></li><li><a href="#5-busca-de-hiperparametros-com-gridsearchcv">5. Busca de hiperpar&#226;metros com GridSearchCV</a></li><li><a href="#6-o-conjunto-de-teste-guardado-ate-o-fim">6. O conjunto de teste, guardado at&#233; o fim</a></li><li><a href="#7-quando-os-dados-tem-grupos-ou-tempo">7. Quando os dados t&#234;m grupos ou tempo</a></li><li><a href="#8-checklist-de-validacao">8. Checklist de valida&#231;&#227;o</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#para-praticar">Para praticar</a></li><li><a href="#proximo-passo">Pr&#243;ximo passo</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><p>Um modelo só é útil se funcionar em dados que ele nunca viu. Parece simples, mas a maioria dos resultados bons demais para ser verdade vem de falhas na avaliação: um único sorteio de teste com sorte, uma padronização feita antes da divisão, uma variável que só existe depois do desfecho. Neste notebook você vai aprender a avaliar modelos de forma honesta e a organizar todo o preparo dos dados num <strong>pipeline</strong>, que é a principal proteção contra esses erros.</p>
+<blockquote>
+<p>Usamos o conjunto público <code>load_breast_cancer</code>, embutido no scikit-learn, e dados <strong>sintéticos</strong> de agendamentos e atendimentos gerados no próprio código. Os números não representam nenhum serviço ou população real. O material é para aprender; os modelos aqui não são ferramentas clínicas nem de gestão e não devem apoiar decisões sobre pessoas.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Por que uma única divisão treino/teste pode enganar.</li>
+<li>Usar validação cruzada k-fold e estratificada para estimar o desempenho com sua incerteza.</li>
+<li>Montar um <code>Pipeline</code> com <code>ColumnTransformer</code> para tratar variáveis numéricas e categóricas.</li>
+<li>Reconhecer e evitar o vazamento de dados (<em>data leakage</em>).</li>
+<li>Ajustar hiperparâmetros com <code>GridSearchCV</code> dentro do pipeline e guardar o teste até o fim.</li>
+<li>Escolher a validação certa quando os dados têm tempo ou grupos (vários atendimentos do mesmo paciente).</li>
+</ul>
+</div><div class="nb-md"><h2 id="como-usar-este-notebook">Como usar este notebook</h2><ul>
+<li>Rode as células em ordem, de cima para baixo, com <strong>Shift+Enter</strong>.</li>
+<li>No Colab, use <strong>Arquivo &gt; Salvar uma cópia no Drive</strong> para guardar suas alterações.</li>
+<li>Tudo roda sem baixar nada: os dados já vêm com o scikit-learn ou são gerados aqui, com semente fixa.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">train_test_split</span><span class="p">,</span> <span class="n">KFold</span><span class="p">,</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">GroupKFold</span><span class="p">,</span>
+                                     <span class="n">TimeSeriesSplit</span><span class="p">,</span> <span class="n">cross_val_score</span><span class="p">,</span> <span class="n">cross_validate</span><span class="p">,</span> <span class="n">GridSearchCV</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span><span class="p">,</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleImputer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span><span class="p">,</span> <span class="n">OneHotEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">SelectKBest</span><span class="p">,</span> <span class="n">f_classif</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">average_precision_score</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bibliotecas carregadas."</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Bibliotecas carregadas.
+</pre></div></div><div class="nb-md"><h2 id="1-por-que-uma-unica-divisao-treino-teste-engana">1. Por que uma &#250;nica divis&#227;o treino/teste engana</h2><p>No notebook 07, dividimos os dados uma vez em treino e teste e calculamos a acurácia. Mas aquela divisão foi um sorteio entre muitos possíveis. E se tivéssemos sorteado outra? Vamos repetir exatamente o mesmo procedimento com 50 sementes diferentes no conjunto de câncer de mama.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">cancer</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">()</span>
+<span class="n">X_c</span><span class="p">,</span> <span class="n">y_c</span> <span class="o">=</span> <span class="n">cancer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">cancer</span><span class="o">.</span><span class="n">target</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>   <span class="c1"># 1 = maligno</span>
+<span class="n">modelo_c</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>
+
+<span class="n">acuracias</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">semente</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+    <span class="n">Xtr</span><span class="p">,</span> <span class="n">Xte</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">yte</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_c</span><span class="p">,</span> <span class="n">y_c</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y_c</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">semente</span><span class="p">)</span>
+    <span class="n">acuracias</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">yte</span><span class="p">,</span> <span class="n">modelo_c</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">)</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xte</span><span class="p">)))</span>
+<span class="n">acuracias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">acuracias</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Acurácia em 50 divisões: mínimo </span><span class="si">{</span><span class="n">acuracias</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> | média </span><span class="si">{</span><span class="n">acuracias</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> | máximo </span><span class="si">{</span><span class="n">acuracias</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Com 143 exames no teste, a acurácia só muda em saltos: contamos os erros de cada divisão</span>
+<span class="n">erros</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">acuracias</span><span class="p">)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">yte</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">contagem</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">erros</span><span class="p">)</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">contagem</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">contagem</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#6a9fd4"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"O mesmo modelo, 50 sorteios diferentes de treino e teste"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"número de erros entre os </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">yte</span><span class="p">)</span><span class="si">}</span><span class="s2"> exames de teste"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"número de divisões"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Acurácia em 50 divisões: mínimo 0.951 | média 0.976 | máximo 1.000
+</pre><figure class="nb-figura"><img src="img/08-validacao-e-pipelines/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="490" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong> nada mudou no modelo, só o sorteio. Ainda assim, a acurácia variou de 0,951 a 1,000: numa divisão o modelo errou 7 exames, em outra não errou nenhum. Um artigo que relatasse só a melhor divisão pareceria bem melhor do que outro que relatasse a pior, com o mesmo modelo. Com 143 exames no teste, cada erro a mais ou a menos muda a acurácia em 0,7 ponto percentual. Precisamos de uma estimativa que use os dados de forma mais completa e que venha acompanhada da sua variação.</p>
+</div><div class="nb-md"><h2 id="2-validacao-cruzada-k-fold-e-estratificada">2. Valida&#231;&#227;o cruzada k-fold e estratificada</h2><p>Na <strong>validação cruzada k-fold</strong>, dividimos os dados em <code>k</code> partes (<em>folds</em>). Treinamos <code>k</code> vezes: em cada rodada, uma parte fica de fora para avaliação e as outras <code>k - 1</code> servem de treino. No fim, todo exemplo foi avaliado uma vez por um modelo que não o viu, e temos <code>k</code> resultados para calcular média e desvio padrão.</p>
+<p>Duas precauções:</p>
+<ul>
+<li><strong>Embaralhar</strong> antes de dividir (<code>shuffle=True</code>), porque os dados podem estar ordenados (por data, por classe, por hospital).</li>
+<li><strong>Estratificar</strong> em classificação (<code>StratifiedKFold</code>), para que cada parte tenha a mesma proporção de cada classe. Isso é essencial quando uma classe é rara.</li>
+</ul>
+<p>Veja o que acontece com 100 exemplos, 10 positivos, ordenados por classe:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">y_ordenado</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">90</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>       <span class="c1"># dados ordenados: todos os positivos no fim</span>
+<span class="n">X_fake</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="n">estrategias</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"KFold sem embaralhar"</span><span class="p">:</span> <span class="n">KFold</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>
+               <span class="s2">"KFold embaralhado"</span><span class="p">:</span> <span class="n">KFold</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+               <span class="s2">"StratifiedKFold"</span><span class="p">:</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)}</span>
+<span class="n">tabela</span> <span class="o">=</span> <span class="p">{</span><span class="n">nome</span><span class="p">:</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">y_ordenado</span><span class="p">[</span><span class="n">teste</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">teste</span> <span class="ow">in</span> <span class="n">cv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">X_fake</span><span class="p">,</span> <span class="n">y_ordenado</span><span class="p">)]</span>
+          <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">cv</span> <span class="ow">in</span> <span class="n">estrategias</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">tabela</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"parte </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)])</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"positivos em cada parte de teste"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>parte 1</th>
+      <th>parte 2</th>
+      <th>parte 3</th>
+      <th>parte 4</th>
+      <th>parte 5</th>
+    </tr>
+    <tr>
+      <th>positivos em cada parte de teste</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>KFold sem embaralhar</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>KFold embaralhado</th>
+      <td>1</td>
+      <td>2</td>
+      <td>1</td>
+      <td>4</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>StratifiedKFold</th>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong> sem embaralhar, quatro partes não têm nenhum positivo e a última tem todos; métricas como a revocação nem poderiam ser calculadas nessas partes. Embaralhar ajuda, mas o acaso ainda deixa partes desiguais. A estratificada coloca exatamente 2 positivos em cada parte.</p>
+<p>Agora a validação cruzada de verdade, com várias métricas de uma vez usando <code>cross_validate</code>:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">cv5</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">resultado</span> <span class="o">=</span> <span class="n">cross_validate</span><span class="p">(</span><span class="n">modelo_c</span><span class="p">,</span> <span class="n">X_c</span><span class="p">,</span> <span class="n">y_c</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="p">[</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">,</span> <span class="s2">"roc_auc"</span><span class="p">])</span>
+
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"acurácia"</span><span class="p">:</span> <span class="s2">"test_accuracy"</span><span class="p">,</span> <span class="s2">"revocação (sensibilidade)"</span><span class="p">:</span> <span class="s2">"test_recall"</span><span class="p">,</span> <span class="s2">"AUC ROC"</span><span class="p">:</span> <span class="s2">"test_roc_auc"</span><span class="p">}</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">nome</span><span class="p">:</span> <span class="p">{</span><span class="s2">"média"</span><span class="p">:</span> <span class="n">resultado</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">"desvio padrão"</span><span class="p">:</span> <span class="n">resultado</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span>
+                     <span class="s2">"menor parte"</span><span class="p">:</span> <span class="n">resultado</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"maior parte"</span><span class="p">:</span> <span class="n">resultado</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()}</span>
+              <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">chave</span> <span class="ow">in</span> <span class="n">metricas</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>média</th>
+      <th>desvio padrão</th>
+      <th>menor parte</th>
+      <th>maior parte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>acurácia</th>
+      <td>0.974</td>
+      <td>0.017</td>
+      <td>0.947</td>
+      <td>0.991</td>
+    </tr>
+    <tr>
+      <th>revocação (sensibilidade)</th>
+      <td>0.944</td>
+      <td>0.052</td>
+      <td>0.860</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <th>AUC ROC</th>
+      <td>0.995</td>
+      <td>0.005</td>
+      <td>0.985</td>
+      <td>1.000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong> a validação cruzada entrega uma estimativa (acurácia média de 0,974) <strong>e</strong> sua variação entre as partes (desvio de 0,017). A revocação é a métrica mais instável (de 0,860 a 1,000 entre as partes), porque depende de apenas cerca de 42 malignos em cada parte. Relatar &quot;acurácia de 0,97 ± 0,02 em validação cruzada de 5 partes&quot; é muito mais honesto do que um número de uma divisão só.</p>
+</div><div class="nb-md"><h2 id="3-pipeline-e-columntransformer-o-preparo-dentro-do-modelo">3. Pipeline e ColumnTransformer: o preparo dentro do modelo</h2><p>Dados reais misturam tipos de variáveis, e cada tipo pede um preparo diferente:</p>
+<ul>
+<li><strong>Numéricas:</strong> preencher valores ausentes (imputação) e padronizar a escala.</li>
+<li><strong>Categóricas:</strong> preencher ausentes e transformar categorias em colunas de 0 e 1 (<em>one-hot encoding</em>).</li>
+</ul>
+<p>O <code>ColumnTransformer</code> aplica cada preparo às colunas certas, e o <code>Pipeline</code> encadeia o preparo e o modelo num objeto só. A grande vantagem: quando você chama <code>fit</code>, <strong>todo</strong> o preparo aprende só com os dados de treino (a média usada na imputação, a escala, a lista de categorias). Na validação cruzada, isso é refeito dentro de cada parte, sem espiar os dados de avaliação.</p>
+<p>Vamos usar dados sintéticos de 2000 consultas agendadas, em que o alvo é se o paciente <strong>faltou</strong> à consulta.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="n">consultas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"idade"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"antecedencia_dias"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>            <span class="c1"># dias entre o agendamento e a consulta</span>
+    <span class="s2">"faltas_anteriores"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"distancia_km"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+    <span class="s2">"canal"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"telefone"</span><span class="p">,</span> <span class="s2">"aplicativo"</span><span class="p">,</span> <span class="s2">"presencial"</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span>
+    <span class="s2">"especialidade"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"clínica geral"</span><span class="p">,</span> <span class="s2">"cardiologia"</span><span class="p">,</span> <span class="s2">"pediatria"</span><span class="p">,</span> <span class="s2">"ortopedia"</span><span class="p">,</span> <span class="s2">"dermatologia"</span><span class="p">],</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s2">"lembrete_sms"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"sim"</span><span class="p">,</span> <span class="s2">"não"</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]),</span>
+<span class="p">})</span>
+<span class="c1"># Regra que gera o desfecho (desconhecida pelo modelo)</span>
+<span class="n">pontuacao</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">2.6</span> <span class="o">+</span> <span class="mf">0.035</span> <span class="o">*</span> <span class="n">consultas</span><span class="p">[</span><span class="s2">"antecedencia_dias"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">consultas</span><span class="p">[</span><span class="s2">"faltas_anteriores"</span><span class="p">]</span>
+             <span class="o">+</span> <span class="mf">0.03</span> <span class="o">*</span> <span class="n">consultas</span><span class="p">[</span><span class="s2">"distancia_km"</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="p">(</span><span class="n">consultas</span><span class="p">[</span><span class="s2">"lembrete_sms"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"sim"</span><span class="p">)</span>
+             <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="p">(</span><span class="n">consultas</span><span class="p">[</span><span class="s2">"canal"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"telefone"</span><span class="p">))</span>
+<span class="n">consultas</span><span class="p">[</span><span class="s2">"faltou"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">pontuacao</span><span class="p">)))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># Valores ausentes, como em qualquer cadastro real</span>
+<span class="n">consultas</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.10</span><span class="p">,</span> <span class="s2">"distancia_km"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">consultas</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">"lembrete_sms"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Taxa de faltas: </span><span class="si">{</span><span class="n">consultas</span><span class="p">[</span><span class="s1">'faltou'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Valores ausentes:"</span><span class="p">,</span> <span class="n">consultas</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()[</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="n">consultas</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Taxa de faltas: 25.9%
+Valores ausentes: {&#x27;distancia_km&#x27;: 208, &#x27;lembrete_sms&#x27;: 103}
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>idade</th>
+      <th>antecedencia_dias</th>
+      <th>faltas_anteriores</th>
+      <th>distancia_km</th>
+      <th>canal</th>
+      <th>especialidade</th>
+      <th>lembrete_sms</th>
+      <th>faltou</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>8</td>
+      <td>52</td>
+      <td>1</td>
+      <td>18.0</td>
+      <td>presencial</td>
+      <td>pediatria</td>
+      <td>não</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>69</td>
+      <td>3</td>
+      <td>2</td>
+      <td>2.6</td>
+      <td>presencial</td>
+      <td>clínica geral</td>
+      <td>não</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>59</td>
+      <td>23</td>
+      <td>1</td>
+      <td>8.2</td>
+      <td>presencial</td>
+      <td>clínica geral</td>
+      <td>sim</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>40</td>
+      <td>27</td>
+      <td>0</td>
+      <td>3.7</td>
+      <td>aplicativo</td>
+      <td>dermatologia</td>
+      <td>não</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>39</td>
+      <td>47</td>
+      <td>0</td>
+      <td>11.4</td>
+      <td>presencial</td>
+      <td>cardiologia</td>
+      <td>sim</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Separamos o teste AGORA e não tocamos nele até a seção 6</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">consultas</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"faltou"</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">consultas</span><span class="p">[</span><span class="s2">"faltou"</span><span class="p">]</span>
+<span class="n">X_treino</span><span class="p">,</span> <span class="n">X_teste</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">,</span> <span class="n">y_teste</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="n">numericas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"idade"</span><span class="p">,</span> <span class="s2">"antecedencia_dias"</span><span class="p">,</span> <span class="s2">"faltas_anteriores"</span><span class="p">,</span> <span class="s2">"distancia_km"</span><span class="p">]</span>
+<span class="n">categoricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"canal"</span><span class="p">,</span> <span class="s2">"especialidade"</span><span class="p">,</span> <span class="s2">"lembrete_sms"</span><span class="p">]</span>
+
+<span class="n">preparo</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"num"</span><span class="p">,</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"imputar"</span><span class="p">,</span> <span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)),</span>
+                      <span class="p">(</span><span class="s2">"escalar"</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">())]),</span> <span class="n">numericas</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cat"</span><span class="p">,</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"imputar"</span><span class="p">,</span> <span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"constant"</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="s2">"desconhecido"</span><span class="p">)),</span>
+                      <span class="p">(</span><span class="s2">"codificar"</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">handle_unknown</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">))]),</span> <span class="n">categoricas</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"preparo"</span><span class="p">,</span> <span class="n">preparo</span><span class="p">),</span> <span class="p">(</span><span class="s2">"modelo"</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Pipeline(steps=[(&#x27;preparo&#x27;,
+                 ColumnTransformer(transformers=[(&#x27;num&#x27;,
+                                                  Pipeline(steps=[(&#x27;imputar&#x27;,
+                                                                   SimpleImputer(strategy=&#x27;median&#x27;)),
+                                                                  (&#x27;escalar&#x27;,
+                                                                   StandardScaler())]),
+                                                  [&#x27;idade&#x27;, &#x27;antecedencia_dias&#x27;,
+                                                   &#x27;faltas_anteriores&#x27;,
+                                                   &#x27;distancia_km&#x27;]),
+                                                 (&#x27;cat&#x27;,
+                                                  Pipeline(steps=[(&#x27;imputar&#x27;,
+                                                                   SimpleImputer(fill_value=&#x27;desconhecido&#x27;,
+                                                                                 strategy=&#x27;constant&#x27;)),
+                                                                  (&#x27;codificar&#x27;,
+                                                                   OneHotEncoder(handle_unknown=&#x27;ignore&#x27;))]),
+                                                  [&#x27;canal&#x27;, &#x27;especialidade&#x27;,
+                                                   &#x27;lembrete_sms&#x27;])])),
+                (&#x27;modelo&#x27;, LogisticRegression(max_iter=1000))])
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">auc_cv</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC na validação cruzada (treino): </span><span class="si">{</span><span class="n">auc_cv</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> ± </span><span class="si">{</span><span class="n">auc_cv</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">pipeline</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">)</span>
+<span class="n">colunas_geradas</span> <span class="o">=</span> <span class="n">pipeline</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"preparo"</span><span class="p">]</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">numericas</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">categoricas</span><span class="p">)</span><span class="si">}</span><span class="s2"> colunas originais viraram </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">colunas_geradas</span><span class="p">)</span><span class="si">}</span><span class="s2"> colunas para o modelo"</span><span class="p">)</span>
+
+<span class="c1"># Um agendamento com uma especialidade que não existia no treino</span>
+<span class="n">novo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span><span class="s2">"idade"</span><span class="p">:</span> <span class="mi">35</span><span class="p">,</span> <span class="s2">"antecedencia_dias"</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span> <span class="s2">"faltas_anteriores"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"distancia_km"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
+                      <span class="s2">"canal"</span><span class="p">:</span> <span class="s2">"telefone"</span><span class="p">,</span> <span class="s2">"especialidade"</span><span class="p">:</span> <span class="s2">"neurologia"</span><span class="p">,</span> <span class="s2">"lembrete_sms"</span><span class="p">:</span> <span class="s2">"não"</span><span class="p">}])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Probabilidade de falta do novo agendamento: </span><span class="si">{</span><span class="n">pipeline</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">novo</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">AUC na validação cruzada (treino): 0.721 ± 0.037
+7 colunas originais viraram 15 colunas para o modelo
+Probabilidade de falta do novo agendamento: 0.61
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>O pipeline inteiro é avaliado com uma linha de <code>cross_val_score</code>; a imputação e a padronização são reaprendidas dentro de cada parte.</li>
+<li>As 7 colunas originais viraram 15: cada categoria ganhou sua própria coluna de 0 e 1, e a categoria &quot;desconhecido&quot; do lembrete também.</li>
+<li>O novo agendamento tem distância ausente (preenchida pela mediana do treino) e uma especialidade que o modelo nunca viu. Graças a <code>handle_unknown=&quot;ignore&quot;</code>, o pipeline não quebra: a especialidade desconhecida simplesmente fica com zeros em todas as colunas de especialidade.</li>
+<li>Na prática, você salva e implanta o pipeline inteiro, não só o modelo. Assim o preparo em produção é exatamente o mesmo do treino.</li>
+</ul>
+</div><div class="nb-md"><h2 id="4-vazamento-de-dados-o-erro-que-faz-tudo-parecer-otimo">4. Vazamento de dados: o erro que faz tudo parecer &#243;timo</h2><p><strong>Vazamento de dados</strong> (<em>data leakage</em>) acontece quando informação dos dados de avaliação, ou do próprio desfecho, entra no treino. O resultado é uma métrica otimista que desaba quando o modelo encontra dados novos. Vamos ver os dois tipos mais comuns.</p>
+<h3 id="vazamento-no-preparo-selecionar-variaveis-antes-de-dividir">Vazamento no preparo: selecionar vari&#225;veis antes de dividir</h3><p>Um erro clássico: com milhares de variáveis, escolher as &quot;mais associadas ao desfecho&quot; usando <strong>todos</strong> os dados e só depois fazer a validação cruzada. Para deixar o efeito evidente, vamos usar dados de <strong>puro ruído</strong>: 200 pacientes, 5000 variáveis sorteadas e um desfecho sorteado ao acaso. Não existe nada a aprender aqui; o desempenho honesto é 50% de acerto.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">X_ruido</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">5000</span><span class="p">))</span>
+<span class="n">y_ruido</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>        <span class="c1"># desfecho sorteado: nenhuma relação com X</span>
+
+<span class="c1"># ERRADO: seleciona as 20 variáveis mais associadas ao desfecho usando todos os dados</span>
+<span class="n">X_selecionado</span> <span class="o">=</span> <span class="n">SelectKBest</span><span class="p">(</span><span class="n">f_classif</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_ruido</span><span class="p">,</span> <span class="n">y_ruido</span><span class="p">)</span>
+<span class="n">errado</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">X_selecionado</span><span class="p">,</span> <span class="n">y_ruido</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">)</span>
+
+<span class="c1"># CERTO: a seleção faz parte do pipeline e é refeita só com o treino de cada parte</span>
+<span class="n">certo</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">SelectKBest</span><span class="p">(</span><span class="n">f_classif</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">20</span><span class="p">),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)),</span>
+                        <span class="n">X_ruido</span><span class="p">,</span> <span class="n">y_ruido</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Seleção ANTES da validação cruzada:  acurácia = </span><span class="si">{</span><span class="n">errado</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Seleção DENTRO do pipeline:          acurácia = </span><span class="si">{</span><span class="n">certo</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Seleção ANTES da validação cruzada:  acurácia = 0.840
+Seleção DENTRO do pipeline:          acurácia = 0.550
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> com a seleção feita antes, o modelo &quot;acerta&quot; 84% de dados que são puro ruído. As 20 variáveis escolhidas parecem associadas ao desfecho justamente porque foram escolhidas olhando também os exemplos de avaliação. Com a seleção dentro do pipeline, a acurácia cai para 55%, perto dos 50% que são a verdade (com só 200 exemplos, o acaso ainda mexe alguns pontos para cima ou para baixo).</p>
+<p>O mesmo vale, em menor escala, para padronizar, imputar ou reamostrar classes antes de dividir: a média, o desvio padrão ou os exemplos sintéticos passam a carregar informação do conjunto de avaliação. Com poucas variáveis, como abaixo, a diferença costuma ser pequena, mas o erro é o mesmo, e com dados pequenos ou muitas variáveis ele cresce.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">knn</span> <span class="o">=</span> <span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># ERRADO: padroniza com média e desvio calculados em todos os dados</span>
+<span class="n">X_padronizado_tudo</span> <span class="o">=</span> <span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_c</span><span class="p">)</span>
+<span class="n">padroniza_antes</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">knn</span><span class="p">,</span> <span class="n">X_padronizado_tudo</span><span class="p">,</span> <span class="n">y_c</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">)</span>
+
+<span class="c1"># CERTO: a padronização é aprendida só com o treino de cada parte</span>
+<span class="n">padroniza_dentro</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">knn</span><span class="p">),</span> <span class="n">X_c</span><span class="p">,</span> <span class="n">y_c</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Padronizar antes:  acurácia = </span><span class="si">{</span><span class="n">padroniza_antes</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Padronizar dentro: acurácia = </span><span class="si">{</span><span class="n">padroniza_dentro</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Padronizar antes:  acurácia = 0.9666
+Padronizar dentro: acurácia = 0.9631
+</pre></div></div><div class="nb-md"><h3 id="vazamento-pelo-alvo-uma-variavel-que-so-existe-depois-do-des">Vazamento pelo alvo: uma vari&#225;vel que s&#243; existe depois do desfecho</h3><p>O segundo tipo é mais traiçoeiro porque não é erro de código, e sim de entendimento do processo. Imagine que o cadastro tenha a coluna <code>remarcou_depois</code>, preenchida quando a recepção liga para remarcar a consulta. Quem faltou quase sempre recebe essa ligação. A variável é ótima para &quot;prever&quot; a falta, mas no momento do agendamento ela ainda não existe.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">X_vazado</span> <span class="o">=</span> <span class="n">X_treino</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="c1"># Quem faltou recebe a ligação em 90% das vezes; quem compareceu, em 3%</span>
+<span class="n">X_vazado</span><span class="p">[</span><span class="s2">"remarcou_depois"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">y_treino</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_treino</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.90</span><span class="p">,</span>
+                                       <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y_treino</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">0.03</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">preparo_vazado</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"num"</span><span class="p">,</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"imputar"</span><span class="p">,</span> <span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"median"</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"escalar"</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">())]),</span>
+     <span class="n">numericas</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"remarcou_depois"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"cat"</span><span class="p">,</span> <span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"imputar"</span><span class="p">,</span> <span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"constant"</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="s2">"desconhecido"</span><span class="p">)),</span>
+                      <span class="p">(</span><span class="s2">"codificar"</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">handle_unknown</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">))]),</span> <span class="n">categoricas</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="n">auc_vazado</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">Pipeline</span><span class="p">([(</span><span class="s2">"preparo"</span><span class="p">,</span> <span class="n">preparo_vazado</span><span class="p">),</span> <span class="p">(</span><span class="s2">"modelo"</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))]),</span>
+                             <span class="n">X_vazado</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC sem a coluna vazada: </span><span class="si">{</span><span class="n">auc_cv</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC com a coluna vazada: </span><span class="si">{</span><span class="n">auc_vazado</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">AUC sem a coluna vazada: 0.721
+AUC com a coluna vazada: 0.963
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> a AUC salta de 0,721 para 0,963. Nenhuma técnica de validação pega esse erro, porque a coluna está &quot;certa&quot; nos dados históricos. A única defesa é perguntar, para cada variável: <strong>essa informação estaria disponível no momento em que o modelo vai ser usado?</strong> Em saúde, os suspeitos de sempre são códigos de alta, exames pedidos por causa da suspeita diagnóstica e campos preenchidos depois do desfecho. Desconfie sempre de um resultado bom demais.</p>
+</div><div class="nb-md"><h2 id="5-busca-de-hiperparametros-com-gridsearchcv">5. Busca de hiperpar&#226;metros com GridSearchCV</h2><p><strong>Hiperparâmetros</strong> são escolhas feitas antes do treino, como o número de vizinhos do KNN, o peso dado a cada classe ou a forma de imputar valores ausentes. Escolhê-los olhando o conjunto de teste é outra forma de vazamento. O <code>GridSearchCV</code> testa cada combinação com validação cruzada <strong>só no treino</strong> e, no fim, retreina a melhor combinação com todo o treino.</p>
+<p>Como o pipeline é um objeto só, podemos buscar hiperparâmetros de qualquer etapa usando os nomes das etapas separados por dois sublinhados: <code>modelo__n_neighbors</code> é o número de vizinhos do modelo, e <code>preparo__num__imputar__strategy</code> é a estratégia de imputação das numéricas, lá dentro do <code>ColumnTransformer</code>. Podemos até trocar o modelo inteiro.</p>
+<p>Um parâmetro clássico de ajuste é a força da regularização da regressão logística. Ele mudou de nome no scikit-learn 1.10 (de <code>C</code> para <code>alpha</code>), então aqui o deixamos no valor padrão para o código funcionar igual em versões antigas e novas.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">grade</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"modelo"</span><span class="p">:</span> <span class="p">[</span><span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)],</span>
+     <span class="s2">"modelo__class_weight"</span><span class="p">:</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"balanced"</span><span class="p">],</span>                 <span class="c1"># "balanced" dá mais peso à classe rara</span>
+     <span class="s2">"preparo__num__imputar__strategy"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">]},</span>
+    <span class="p">{</span><span class="s2">"modelo"</span><span class="p">:</span> <span class="p">[</span><span class="n">KNeighborsClassifier</span><span class="p">()],</span> <span class="s2">"modelo__n_neighbors"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">75</span><span class="p">]},</span>
+<span class="p">]</span>
+<span class="n">busca</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">grade</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">)</span>
+<span class="n">busca</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">)</span>
+
+<span class="n">resultados</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"modelo"</span><span class="p">:</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"modelo"</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">busca</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s2">"params"</span><span class="p">]],</span>
+    <span class="s2">"hiperparâmetros"</span><span class="p">:</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"k = </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'modelo__n_neighbors'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="s2">"modelo__n_neighbors"</span> <span class="ow">in</span> <span class="n">p</span>
+                        <span class="k">else</span> <span class="sa">f</span><span class="s2">"pesos = </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'modelo__class_weight'</span><span class="p">]</span><span class="si">}</span><span class="s2">, imputação = </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'preparo__num__imputar__strategy'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+                        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">busca</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s2">"params"</span><span class="p">]],</span>
+    <span class="s2">"AUC média"</span><span class="p">:</span> <span class="n">busca</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s2">"mean_test_score"</span><span class="p">],</span>
+    <span class="s2">"desvio"</span><span class="p">:</span> <span class="n">busca</span><span class="o">.</span><span class="n">cv_results_</span><span class="p">[</span><span class="s2">"std_test_score"</span><span class="p">],</span>
+<span class="p">})</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"AUC média"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Melhor combinação:"</span><span class="p">,</span> <span class="n">resultados</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"modelo"</span><span class="p">],</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">resultados</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"hiperparâmetros"</span><span class="p">])</span>
+<span class="n">resultados</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Melhor combinação: LogisticRegression | pesos = balanced, imputação = mean
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>modelo</th>
+      <th>hiperparâmetros</th>
+      <th>AUC média</th>
+      <th>desvio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>LogisticRegression</td>
+      <td>pesos = balanced, imputação = mean</td>
+      <td>0.723</td>
+      <td>0.037</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>LogisticRegression</td>
+      <td>pesos = None, imputação = mean</td>
+      <td>0.722</td>
+      <td>0.036</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>LogisticRegression</td>
+      <td>pesos = balanced, imputação = median</td>
+      <td>0.721</td>
+      <td>0.038</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>LogisticRegression</td>
+      <td>pesos = None, imputação = median</td>
+      <td>0.721</td>
+      <td>0.037</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>KNeighborsClassifier</td>
+      <td>k = 75</td>
+      <td>0.709</td>
+      <td>0.039</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>KNeighborsClassifier</td>
+      <td>k = 25</td>
+      <td>0.693</td>
+      <td>0.040</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>KNeighborsClassifier</td>
+      <td>k = 5</td>
+      <td>0.653</td>
+      <td>0.034</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A melhor combinação foi a regressão logística com pesos balanceados e imputação pela média, com AUC média de 0,723 na validação cruzada.</li>
+<li>As quatro regressões logísticas ficam entre 0,721 e 0,723, uma diferença muito menor que o desvio entre as partes (cerca de 0,037). Quando isso acontece, a &quot;vitória&quot; pode ser só ruído: prefira a opção mais simples ou a mais fácil de explicar.</li>
+<li>O KNN vai pior, principalmente com poucos vizinhos (0,653 com k = 5). Os dados sintéticos foram gerados por uma regra quase linear, e nesse caso um modelo linear é difícil de bater.</li>
+</ul>
+</div><div class="nb-md"><h2 id="6-o-conjunto-de-teste-guardado-ate-o-fim">6. O conjunto de teste, guardado at&#233; o fim</h2><p>Todas as decisões (preparo, modelo, hiperparâmetros) foram tomadas só com o treino. Agora, <strong>uma única vez</strong>, avaliamos o modelo final no teste que separamos na seção 3. Esse número é a estimativa mais honesta de como o modelo se sairia com dados novos da mesma origem.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[12]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">modelo_final</span> <span class="o">=</span> <span class="n">busca</span><span class="o">.</span><span class="n">best_estimator_</span>            <span class="c1"># já retreinado com todo o treino</span>
+<span class="n">prob_teste</span> <span class="o">=</span> <span class="n">modelo_final</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_teste</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC média na validação cruzada (treino): </span><span class="si">{</span><span class="n">busca</span><span class="o">.</span><span class="n">best_score_</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC no teste guardado:                   </span><span class="si">{</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_teste</span><span class="p">,</span><span class="w"> </span><span class="n">prob_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Precisão média (AP) no teste:            </span><span class="si">{</span><span class="n">average_precision_score</span><span class="p">(</span><span class="n">y_teste</span><span class="p">,</span><span class="w"> </span><span class="n">prob_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">"  (linha de base = taxa de faltas de </span><span class="si">{</span><span class="n">y_teste</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">AUC média na validação cruzada (treino): 0.723
+AUC no teste guardado:                   0.700
+Precisão média (AP) no teste:            0.476  (linha de base = taxa de faltas de 0.260)
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> a AUC no teste (0,700) fica um pouco abaixo da estimada na validação cruzada (0,723), dentro da variação que vimos entre as partes. É o que esperamos quando não houve vazamento. A precisão média de 0,476 fica bem acima da linha de base de 0,260 (a taxa de faltas), mas o desempenho é modesto: um modelo assim pode ajudar a priorizar lembretes, nunca a negar ou cortar o agendamento de alguém. Se o teste fosse muito pior que a validação cruzada, seria sinal de que alguma decisão foi contaminada ou de que o teste é diferente do treino.</p>
+<p>Duas regras para o teste:</p>
+<ul>
+<li>Se você voltar a mexer no modelo depois de olhar o teste, ele deixa de ser teste. Em projetos sérios, ele fica guardado até a última etapa.</li>
+<li>Para estimar o desempenho de todo o processo de escolha, há a <strong>validação cruzada aninhada</strong>: um <code>GridSearchCV</code> dentro de um <code>cross_val_score</code>. É mais cara, mas não precisa reservar um teste.</li>
+</ul>
+<p>E um limite que nenhuma divisão resolve: teste e treino vêm da mesma origem. Um modelo de faltas treinado numa clínica pode funcionar mal em outra cidade ou em outro ano. Para isso existe a <strong>validação externa</strong>, com dados de outro lugar ou de outro período.</p>
+</div><div class="nb-md"><h2 id="7-quando-os-dados-tem-grupos-ou-tempo">7. Quando os dados t&#234;m grupos ou tempo</h2><p>A validação cruzada comum supõe que os exemplos são independentes. Em saúde, muitas vezes não são.</p>
+<h3 id="validacao-por-grupo-varios-atendimentos-do-mesmo-paciente">Valida&#231;&#227;o por grupo: v&#225;rios atendimentos do mesmo paciente</h3><p>Se o mesmo paciente aparece várias vezes, um sorteio comum coloca atendimentos dele no treino e no teste ao mesmo tempo. O modelo pode &quot;reconhecer&quot; o paciente pelas características que não mudam (idade, altura) e acertar por memória, não por ter aprendido algo que valha para pacientes novos. O <code>GroupKFold</code> mantém todos os atendimentos de um paciente na mesma parte.</p>
+<p>Vamos simular 150 pacientes com 6 atendimentos cada. O desfecho depende principalmente de um risco individual que não está nas variáveis.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[13]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">pacientes</span><span class="p">,</span> <span class="n">visitas</span> <span class="o">=</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">6</span>
+<span class="n">paciente_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">pacientes</span><span class="p">),</span> <span class="n">visitas</span><span class="p">)</span>
+<span class="n">risco_individual</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">pacientes</span><span class="p">)[</span><span class="n">paciente_id</span><span class="p">]</span>     <span class="c1"># não observado pelo modelo</span>
+
+<span class="n">atendimentos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"idade"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="n">pacientes</span><span class="p">)[</span><span class="n">paciente_id</span><span class="p">],</span>                     <span class="c1"># fixa por paciente</span>
+    <span class="s2">"altura_cm"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">168</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">pacientes</span><span class="p">)[</span><span class="n">paciente_id</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>          <span class="c1"># fixa por paciente</span>
+    <span class="s2">"pressao"</span><span class="p">:</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">125</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">pacientes</span><span class="p">)[</span><span class="n">paciente_id</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">pacientes</span> <span class="o">*</span> <span class="n">visitas</span><span class="p">))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="n">desfecho</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">pacientes</span> <span class="o">*</span> <span class="n">visitas</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">risco_individual</span><span class="p">)))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">knn_grupo</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">auc_kfold</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">knn_grupo</span><span class="p">,</span> <span class="n">atendimentos</span><span class="p">,</span> <span class="n">desfecho</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">,</span>
+                            <span class="n">cv</span><span class="o">=</span><span class="n">KFold</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">))</span>
+<span class="n">auc_grupo</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">knn_grupo</span><span class="p">,</span> <span class="n">atendimentos</span><span class="p">,</span> <span class="n">desfecho</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">,</span>
+                            <span class="n">cv</span><span class="o">=</span><span class="n">GroupKFold</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">groups</span><span class="o">=</span><span class="n">paciente_id</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC com KFold comum (paciente pode estar no treino e no teste): </span><span class="si">{</span><span class="n">auc_kfold</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"AUC com GroupKFold (paciente inteiro numa parte só):            </span><span class="si">{</span><span class="n">auc_grupo</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">AUC com KFold comum (paciente pode estar no treino e no teste): 0.752
+AUC com GroupKFold (paciente inteiro numa parte só):            0.465
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> com o KFold comum, a AUC parece razoável (0,752). Com o GroupKFold, ela cai para 0,465, que é o nível do acaso. As variáveis não dizem quase nada sobre o risco de um paciente novo; o KNN só acertava porque encontrava, entre os vizinhos, outros atendimentos <strong>do mesmo paciente</strong> no treino. Se o modelo vai ser usado em pacientes novos, a validação tem que ser por paciente.</p>
+<h3 id="validacao-temporal">Valida&#231;&#227;o temporal</h3><p>Quando os dados têm ordem no tempo (demanda mensal, casos semanais de uma doença), treinar com o futuro para prever o passado é vazamento. O <code>TimeSeriesSplit</code> sempre treina com o passado e avalia no período seguinte.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[14]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">meses</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="s2">"2024-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="n">divisao_temporal</span> <span class="o">=</span> <span class="n">TimeSeriesSplit</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">treino_idx</span><span class="p">,</span> <span class="n">teste_idx</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">divisao_temporal</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">meses</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rodada </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: treino </span><span class="si">{</span><span class="n">meses</span><span class="p">[</span><span class="n">treino_idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> a </span><span class="si">{</span><span class="n">meses</span><span class="p">[</span><span class="n">treino_idx</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">treino_idx</span><span class="p">)</span><span class="si">}</span><span class="s2"> meses)"</span>
+          <span class="sa">f</span><span class="s2">" | teste </span><span class="si">{</span><span class="n">meses</span><span class="p">[</span><span class="n">teste_idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="si">}</span><span class="s2"> a </span><span class="si">{</span><span class="n">meses</span><span class="p">[</span><span class="n">teste_idx</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Rodada 1: treino 2024-01 a 2024-12 (12 meses) | teste 2025-01 a 2025-03
+Rodada 2: treino 2024-01 a 2025-03 (15 meses) | teste 2025-04 a 2025-06
+Rodada 3: treino 2024-01 a 2025-06 (18 meses) | teste 2025-07 a 2025-09
+Rodada 4: treino 2024-01 a 2025-09 (21 meses) | teste 2025-10 a 2025-12
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> em todas as rodadas, o teste vem depois do treino, e o treino cresce a cada rodada, como aconteceria na vida real. Os notebooks de série temporal da trilha de saúde e de previsão de demanda da trilha empresarial usam essa ideia.</p>
+</div><div class="nb-md"><h2 id="8-checklist-de-validacao">8. Checklist de valida&#231;&#227;o</h2><p>Antes de confiar num resultado, ou de apresentá-lo, passe por esta lista:</p>
+<ol>
+<li><strong>Pergunta e momento de uso:</strong> quando o modelo vai ser usado e com que informação disponível naquele momento? Retire toda variável que só existe depois.</li>
+<li><strong>Unidade de independência:</strong> os exemplos são independentes? Se houver pacientes, clientes ou hospitais repetidos, valide por grupo (<code>GroupKFold</code>). Se houver tempo, valide no tempo (<code>TimeSeriesSplit</code>).</li>
+<li><strong>Teste separado primeiro:</strong> separe o teste antes de qualquer exploração ou preparo e não olhe para ele até o fim.</li>
+<li><strong>Tudo dentro do pipeline:</strong> imputação, escala, codificação, seleção de variáveis e reamostragem de classes ficam dentro do <code>Pipeline</code>.</li>
+<li><strong>Validação cruzada estratificada</strong> para escolher modelo e hiperparâmetros, relatando média e desvio.</li>
+<li><strong>Referência simples:</strong> compare com um modelo bobo (média, classe mais comum) e com um modelo simples.</li>
+<li><strong>Métricas certas para o problema:</strong> com classes raras, além da AUC, olhe precisão, revocação e a curva precisão-revocação; escolha o limiar pelo custo dos erros.</li>
+<li><strong>Desconfie do bom demais:</strong> um resultado muito acima do esperado é, antes de tudo, suspeita de vazamento.</li>
+<li><strong>Validação externa e acompanhamento:</strong> antes de uso real, teste com dados de outro lugar ou período, avalie o desempenho em subgrupos (sexo, idade, região) e monitore depois de implantar.</li>
+</ol>
+<p>Em saúde, some a isso a proteção dos dados pessoais conforme a LGPD e a definição clara de quem é responsável pelas decisões: o modelo apoia, as pessoas decidem.</p>
+</div><div class="nb-md"><h2 id="resumo">Resumo</h2><ul>
+<li>Uma única divisão treino/teste é um sorteio: o resultado pode variar bastante só por acaso.</li>
+<li>A validação cruzada estratificada usa todos os dados para avaliar e mostra a variação da estimativa.</li>
+<li><code>Pipeline</code> e <code>ColumnTransformer</code> colocam todo o preparo dentro do modelo, o que evita vazamento e facilita implantar.</li>
+<li>Vazamento no preparo (selecionar, padronizar ou imputar antes de dividir) e vazamento pelo alvo (variáveis do futuro) produzem métricas falsamente ótimas.</li>
+<li>Hiperparâmetros são escolhidos com <code>GridSearchCV</code> no treino; o teste é usado uma única vez, no fim.</li>
+<li>Com pacientes repetidos, valide por grupo; com dados no tempo, valide respeitando a ordem temporal.</li>
+</ul>
+</div><div class="nb-md"><h2 id="para-praticar">Para praticar</h2><ol>
+<li><strong>Partes:</strong> na seção 2, rode a validação cruzada com 10 partes em vez de 5. A média muda muito? E o desvio padrão?</li>
+<li><strong>Vazamento:</strong> na seção 4, troque <code>k=20</code> por <code>k=5</code> e por <code>k=200</code> na seleção feita antes da validação cruzada. Como a acurácia &quot;falsa&quot; muda? E a correta?</li>
+<li><strong>Pipeline completo:</strong> acrescente ao conjunto de consultas uma coluna categórica nova, <code>turno</code> (manhã ou tarde), com alguns valores ausentes. Inclua-a no <code>ColumnTransformer</code>, refaça a busca da seção 5 incluindo <code>&quot;preparo__cat__imputar__strategy&quot;: [&quot;constant&quot;, &quot;most_frequent&quot;]</code> na grade da regressão logística e verifique se algo muda na melhor combinação.</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[15]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Sua resposta aqui</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="proximo-passo">Pr&#243;ximo passo</h2><p>Com uma avaliação honesta em mãos, você está pronto para modelos mais poderosos, que capturam relações não lineares e interações: <a href="09-arvores-e-conjuntos.html">09 · Árvores de decisão, florestas e boosting</a>.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="07-classificacao-e-metricas.html"><small>← Anterior</small><b>07 · Classificação e métricas de avaliação</b></a><a class="prox" href="09-arvores-e-conjuntos.html"><small>Próximo →</small><b>09 · Árvores de decisão, florestas e boosting</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, locale:'pt-BR'});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'08-validacao-e-pipelines'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

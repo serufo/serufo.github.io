@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monte um neurônio e uma rede pequena com NumPy, entenda retropropagação, use o MLPClassifier em dígitos manuscritos e controle o sobreajuste.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/11-redes-neurais.html">
+    <meta property="og:title" content="11 · Redes neurais do zero ao scikit-learn | Práticas | Serufo">
+    <meta property="og:description" content="Monte um neurônio e uma rede pequena com NumPy, entenda retropropagação, use o MLPClassifier em dígitos manuscritos e controle o sobreajuste.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="11 · Redes neurais do zero ao scikit-learn | Práticas | Serufo">
+    <meta name="twitter:description" content="Monte um neurônio e uma rede pequena com NumPy, entenda retropropagação, use o MLPClassifier em dígitos manuscritos e controle o sobreajuste.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/11-redes-neurais.html">
+    <title>11 · Redes neurais do zero ao scikit-learn | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="document.querySelectorAll('.nb-mat').forEach(function(el){renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});});"></script>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#base">Trilha base</a></nav>
+    <span class="badge"><i class="fas fa-route" aria-hidden="true"></i>Notebook 11</span>
+    <h1>11 · <span>Redes neurais do zero ao scikit-learn</span></h1>
+    <p class="lead">Monte um neurônio e uma rede pequena com NumPy, entenda retropropagação, use o MLPClassifier em dígitos manuscritos e controle o sobreajuste.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>50 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Avançado</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: notebooks 07 e 08</li></ul>
+    <div class="nb-ferr"><span class="tag">numpy</span><span class="tag">pandas</span><span class="tag">matplotlib</span><span class="tag">scikit-learn</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/11-redes-neurais.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/11-redes-neurais.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/11-redes-neurais.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#como-usar-este-notebook">Como usar este notebook</a></li><li><a href="#1-o-neuronio-artificial">1. O neur&#244;nio artificial</a></li><li><a href="#2-funcoes-de-ativacao">2. Fun&#231;&#245;es de ativa&#231;&#227;o</a></li><li><a href="#3-o-problema-do-xor-por-que-uma-camada-nao-basta">3. O problema do XOR: por que uma camada n&#227;o basta</a></li><li><a href="#4-uma-rede-do-zero-com-numpy">4. Uma rede do zero com NumPy</a></li><li><a href="#5-a-mesma-ideia-com-o-scikit-learn">5. A mesma ideia com o scikit-learn</a></li><li><a href="#6-reconhecendo-digitos-escritos-a-mao">6. Reconhecendo d&#237;gitos escritos &#224; m&#227;o</a></li><li><a href="#7-sobreajuste-regularizacao-e-parada-antecipada">7. Sobreajuste, regulariza&#231;&#227;o e parada antecipada</a></li><li><a href="#8-alem-do-scikit-learn-pytorch-tensorflow-convolucoes-e-tran">8. Al&#233;m do scikit-learn: PyTorch, TensorFlow, convolu&#231;&#245;es e Transformers</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#para-praticar">Para praticar</a></li><li><a href="#proximo-passo">Pr&#243;ximo passo</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><p>Redes neurais estão por trás do reconhecimento de imagens, da tradução automática e dos grandes modelos de linguagem. Parecem mágicas, mas a peça básica é simples: uma soma ponderada seguida de uma função que decide quanto &quot;acender&quot;. Neste notebook você vai montar essa peça com NumPy, juntar várias delas numa rede pequena, treiná-la à mão e depois fazer o mesmo em poucas linhas com o scikit-learn. Entender o que acontece por dentro ajuda a usar bem as ferramentas e a desconfiar quando algo parece bom demais.</p>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>O que é um neurônio artificial: soma ponderada, viés e função de ativação.</li>
+<li>Por que uma única camada não resolve o problema do XOR e duas camadas resolvem.</li>
+<li>Como uma rede aprende: descida do gradiente e retropropagação, em linguagem simples.</li>
+<li>Como programar e treinar uma rede pequena do zero com NumPy.</li>
+<li>Como usar o <code>MLPClassifier</code> do scikit-learn, inclusive para reconhecer dígitos escritos à mão.</li>
+<li>Como perceber e controlar o sobreajuste com regularização e parada antecipada.</li>
+</ul>
+</div><div class="nb-md"><h2 id="como-usar-este-notebook">Como usar este notebook</h2><p>Rode as células em ordem, de cima para baixo, com <strong>Shift+Enter</strong>. No Colab, use <strong>Arquivo &gt; Salvar uma cópia no Drive</strong> para guardar suas alterações. Tudo roda sem baixar nada: usamos dados sintéticos e um conjunto de dígitos que já vem com o scikit-learn. A execução completa leva poucos segundos.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_moons</span><span class="p">,</span> <span class="n">load_digits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neural_network</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>   <span class="c1"># semente fixa: os resultados batem com o texto</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bibliotecas carregadas."</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Bibliotecas carregadas.
+</pre></div></div><div class="nb-md"><h2 id="1-o-neuronio-artificial">1. O neur&#244;nio artificial</h2><p>Um neurônio artificial recebe alguns números de entrada, multiplica cada um por um <strong>peso</strong>, soma tudo, acrescenta um número fixo chamado <strong>viés</strong> (<em>bias</em>) e passa o resultado por uma <strong>função de ativação</strong>:</p>
+<p><span class="nb-mat nb-mat-bloco">\[ \text{saída} = f(w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b) \]</span></p>
+<p>Os pesos dizem quanto cada entrada importa e em que direção (peso negativo puxa a saída para baixo). O viés desloca o ponto a partir do qual o neurônio &quot;acende&quot;. Treinar uma rede é, no fundo, encontrar bons valores para pesos e vieses.</p>
+<p>Vamos calcular um neurônio à mão com um exemplo inventado: decidir se vale a pena levar guarda-chuva a partir de três sinais (céu nublado, previsão de chuva e se a pessoa vai andar a pé), cada um entre 0 e 1.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">sigmoide</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="c1"># espreme qualquer número para o intervalo (0, 1)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">neuronio</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pesos</span><span class="p">,</span> <span class="n">vies</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">pesos</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">vies</span>      <span class="c1"># soma ponderada</span>
+    <span class="k">return</span> <span class="n">sigmoide</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>               <span class="c1"># ativação</span>
+
+<span class="n">pesos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>   <span class="c1"># nublado, previsão de chuva, vai a pé</span>
+<span class="n">vies</span> <span class="o">=</span> <span class="o">-</span><span class="mf">2.5</span>
+
+<span class="n">situacoes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"céu limpo, sem previsão, de carro"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+    <span class="s2">"nublado, sem previsão, a pé"</span><span class="p">:</span>       <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span>
+    <span class="s2">"nublado, previsão de chuva, a pé"</span><span class="p">:</span>  <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">situacoes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="si">:</span><span class="s2">36s</span><span class="si">}</span><span class="s2"> -&gt; saída = </span><span class="si">{</span><span class="n">neuronio</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">pesos</span><span class="p">,</span><span class="w"> </span><span class="n">vies</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">céu limpo, sem previsão, de carro    -&gt; saída = 0.08
+nublado, sem previsão, a pé          -&gt; saída = 0.50
+nublado, previsão de chuva, a pé     -&gt; saída = 0.95
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Sem nenhum sinal, a saída fica em 0,08: o viés negativo deixa o neurônio &quot;desligado&quot; por padrão.</li>
+<li>Nublado e a pé somam 1,5 + 1,0 = 2,5, exatamente o que o viés tira, e a saída fica em 0,50: dúvida total.</li>
+<li>Com previsão de chuva, que tem o maior peso, a saída sobe para 0,95.</li>
+</ul>
+<p>Aqui nós escolhemos os pesos. Numa rede de verdade, eles são aprendidos a partir dos dados.</p>
+</div><div class="nb-md"><h2 id="2-funcoes-de-ativacao">2. Fun&#231;&#245;es de ativa&#231;&#227;o</h2><p>A função de ativação é o que dá poder à rede. Sem ela, empilhar camadas seria inútil: uma soma ponderada de somas ponderadas continua sendo uma soma ponderada, ou seja, uma reta (ou um plano). As três funções mais conhecidas são:</p>
+<ul>
+<li><strong>Sigmoide</strong>: leva qualquer número para o intervalo de 0 a 1. Boa para representar uma probabilidade na saída.</li>
+<li><strong>Tangente hiperbólica</strong> (<em>tanh</em>): parecida com a sigmoide, mas vai de -1 a 1 e é centrada no zero.</li>
+<li><strong>ReLU</strong> (<em>rectified linear unit</em>, unidade linear retificada): devolve zero para números negativos e o próprio número para positivos. É simples, rápida e a mais usada nas camadas ocultas de redes modernas.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">ativacoes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Sigmoide"</span><span class="p">:</span> <span class="n">sigmoide</span><span class="p">(</span><span class="n">z</span><span class="p">),</span>
+    <span class="s2">"Tangente hiperbólica (tanh)"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">z</span><span class="p">),</span>
+    <span class="s2">"ReLU"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">valores</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">eixos</span><span class="p">,</span> <span class="n">ativacoes</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">valores</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">nome</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"entrada z (soma ponderada)"</span><span class="p">)</span>
+<span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"saída f(z)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="354" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Sigmoide e tanh &quot;achatam&quot; nas pontas: para entradas muito grandes ou muito pequenas, a curva fica quase plana. Isso deixa o aprendizado lento em redes profundas, porque a inclinação (o gradiente) quase some.</li>
+<li>A ReLU não achata do lado positivo, por isso costuma treinar mais rápido.</li>
+<li>Todas são curvas, e é essa curvatura que permite à rede desenhar fronteiras que não são retas.</li>
+</ul>
+</div><div class="nb-md"><h2 id="3-o-problema-do-xor-por-que-uma-camada-nao-basta">3. O problema do XOR: por que uma camada n&#227;o basta</h2><p>O XOR (<em>ou exclusivo</em>) é um problema minúsculo que marcou a história das redes neurais. Temos duas entradas, cada uma 0 ou 1, e a resposta é 1 quando <strong>exatamente uma</strong> delas vale 1. Nos anos 1960 mostrou-se que um único neurônio não consegue resolvê-lo, e isso esfriou a área por anos.</p>
+<p>O motivo é geométrico: um neurônio sozinho separa o plano com uma única reta. Vamos testar com a regressão logística, que é exatamente um neurônio com ativação sigmoide.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">X_xor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">y_xor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="n">um_neuronio</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_xor</span><span class="p">,</span> <span class="n">y_xor</span><span class="p">)</span>
+<span class="n">tabela_xor</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">X_xor</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"x1"</span><span class="p">,</span> <span class="s2">"x2"</span><span class="p">])</span>
+<span class="n">tabela_xor</span><span class="p">[</span><span class="s2">"resposta certa"</span><span class="p">]</span> <span class="o">=</span> <span class="n">y_xor</span>
+<span class="n">tabela_xor</span><span class="p">[</span><span class="s2">"um neurônio prevê"</span><span class="p">]</span> <span class="o">=</span> <span class="n">um_neuronio</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_xor</span><span class="p">)</span>
+<span class="n">tabela_xor</span><span class="p">[</span><span class="s2">"probabilidade"</span><span class="p">]</span> <span class="o">=</span> <span class="n">um_neuronio</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_xor</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Acurácia de um neurônio no XOR: </span><span class="si">{</span><span class="n">um_neuronio</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_xor</span><span class="p">,</span><span class="w"> </span><span class="n">y_xor</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">tabela_xor</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Acurácia de um neurônio no XOR: 50%
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>resposta certa</th>
+      <th>um neurônio prevê</th>
+      <th>probabilidade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0.5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.5</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p>Com um neurônio só, a probabilidade fica em 0,5 para os quatro pontos: o modelo desiste, porque nenhuma reta deixa os dois pontos da classe 1 de um lado e os dois da classe 0 do outro. A melhor reta possível acertaria 3 de 4.</p>
+<p>A solução é colocar uma <strong>camada oculta</strong> no meio. Com dois neurônios ocultos, um faz o papel de &quot;OU&quot; (acende se pelo menos uma entrada vale 1) e o outro de &quot;E&quot; (acende só se as duas valem 1). O neurônio de saída responde &quot;OU, mas não E&quot;, que é exatamente o XOR. Para deixar a ideia nítida, usamos aqui uma ativação em degrau (0 ou 1) e escolhemos os pesos à mão.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">degrau</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># camada oculta: duas retas no plano</span>
+<span class="n">h_ou</span> <span class="o">=</span> <span class="n">degrau</span><span class="p">(</span><span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>   <span class="c1"># acende se x1 + x2 &gt; 0,5</span>
+<span class="n">h_e</span>  <span class="o">=</span> <span class="n">degrau</span><span class="p">(</span><span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">)</span>   <span class="c1"># acende se x1 + x2 &gt; 1,5</span>
+<span class="c1"># camada de saída: "OU, mas não E"</span>
+<span class="n">saida</span> <span class="o">=</span> <span class="n">degrau</span><span class="p">(</span><span class="n">h_ou</span> <span class="o">-</span> <span class="n">h_e</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">tabela_duas</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"x1"</span><span class="p">:</span> <span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"x2"</span><span class="p">:</span> <span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+                            <span class="s2">"neurônio OU"</span><span class="p">:</span> <span class="n">h_ou</span><span class="p">,</span> <span class="s2">"neurônio E"</span><span class="p">:</span> <span class="n">h_e</span><span class="p">,</span>
+                            <span class="s2">"saída da rede"</span><span class="p">:</span> <span class="n">saida</span><span class="p">,</span> <span class="s2">"resposta certa"</span><span class="p">:</span> <span class="n">y_xor</span><span class="p">})</span>
+<span class="n">tabela_duas</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x1</th>
+      <th>x2</th>
+      <th>neurônio OU</th>
+      <th>neurônio E</th>
+      <th>saída da rede</th>
+      <th>resposta certa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">reta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">reta</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">reta</span><span class="p">,</span> <span class="mf">1.5</span> <span class="o">-</span> <span class="n">reta</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+                <span class="n">label</span><span class="o">=</span><span class="s2">"região da classe 1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">reta</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">reta</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"reta do neurônio OU"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">reta</span><span class="p">,</span> <span class="mf">1.5</span> <span class="o">-</span> <span class="n">reta</span><span class="p">,</span> <span class="s2">"--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:purple"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"reta do neurônio E"</span><span class="p">)</span>
+<span class="n">cores</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tab:blue"</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"tab:orange"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">y_xor</span><span class="p">]</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X_xor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">cores</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">X_xor</span><span class="p">,</span> <span class="n">y_xor</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"classe </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"x1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"x2"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"XOR resolvido com duas camadas: a faixa entre as duas retas"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="638" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A rede de duas camadas acerta os quatro casos.</li>
+<li>Cada neurônio oculto traça uma reta. A camada de saída combina as duas e forma uma faixa, algo que nenhuma reta sozinha consegue.</li>
+<li>Essa é a ideia central do aprendizado profundo: cada camada cria novas representações a partir da anterior, e a combinação delas desenha fronteiras complexas.</li>
+</ul>
+<p>Falta uma peça: aqui escolhemos os pesos à mão. Na próxima seção a rede vai encontrá-los sozinha.</p>
+</div><div class="nb-md"><h2 id="4-uma-rede-do-zero-com-numpy">4. Uma rede do zero com NumPy</h2><h3 id="como-uma-rede-aprende">Como uma rede aprende</h3><p>Treinar uma rede tem três ingredientes:</p>
+<ol>
+<li><strong>Uma medida de erro</strong> (a <em>perda</em>, ou <em>loss</em>). Para classificação em duas classes usamos a <strong>entropia cruzada binária</strong>: ela é pequena quando a rede dá probabilidade alta para a classe certa e cresce muito quando a rede erra com confiança.</li>
+<li><strong>Descida do gradiente</strong> (<em>gradient descent</em>). Imagine que você está numa montanha com neblina e quer chegar ao vale. Você não vê o caminho todo, mas sente a inclinação do chão sob os pés e dá um passo morro abaixo. Repete até o chão ficar plano. O <strong>gradiente</strong> é essa inclinação: diz como a perda muda quando cada peso muda um pouquinho. O tamanho do passo é a <strong>taxa de aprendizado</strong> (<em>learning rate</em>): grande demais, você pula o vale; pequena demais, demora uma eternidade.</li>
+<li><strong>Retropropagação</strong> (<em>backpropagation</em>). É a forma eficiente de calcular o gradiente de todos os pesos de uma vez. Primeiro os dados passam pela rede da entrada para a saída (a <em>ida</em>) e medimos o erro. Depois o erro volta da saída para a entrada (a <em>volta</em>), e cada peso recebe sua &quot;parcela de culpa&quot;, proporcional ao quanto contribuiu para o erro. Matematicamente, é a regra da cadeia do cálculo aplicada camada por camada.</li>
+</ol>
+<p>Cada repetição completa (ida, volta e ajuste dos pesos usando todos os exemplos de treino) é chamada de <strong>época</strong> (<em>epoch</em>).</p>
+<h3 id="os-dados">Os dados</h3><p>Usaremos o conjunto sintético <code>make_moons</code>: duas &quot;luas&quot; entrelaçadas que nenhuma reta separa bem.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">X_treino</span><span class="p">,</span> <span class="n">X_teste</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">,</span> <span class="n">y_teste</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X_treino</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X_treino</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y_treino</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"coolwarm"</span><span class="p">,</span>
+           <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Duas luas: 300 pontos de treino em duas classes"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"variável 1"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"variável 2"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Treino: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_treino</span><span class="p">)</span><span class="si">}</span><span class="s2"> pontos | Teste: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">X_teste</span><span class="p">)</span><span class="si">}</span><span class="s2"> pontos"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="565" loading="lazy" decoding="async"></figure><pre class="nb-texto">Treino: 300 pontos | Teste: 100 pontos
+</pre></div></div><div class="nb-md"><h3 id="a-rede">A rede</h3><p>Nossa rede terá 2 entradas, uma camada oculta com 8 neurônios (ativação tanh) e 1 neurônio de saída (ativação sigmoide, que dá a probabilidade da classe 1). Primeiro escrevemos a ida e a medida de erro. Depois, o laço de treino, com três partes: ida, volta (retropropagação) e passo da descida do gradiente. As fórmulas da volta saem da regra da cadeia; você não precisa decorá-las, mas vale ver que são só multiplicações de matrizes.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">propagar</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+    <span class="c1"># ida (forward): da entrada até a probabilidade de saída</span>
+    <span class="n">W1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">W2</span><span class="p">,</span> <span class="n">b2</span> <span class="o">=</span> <span class="n">params</span>
+    <span class="n">A1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">W1</span> <span class="o">+</span> <span class="n">b1</span><span class="p">)</span>        <span class="c1"># camada oculta: 8 neurônios</span>
+    <span class="n">P</span> <span class="o">=</span> <span class="n">sigmoide</span><span class="p">(</span><span class="n">A1</span> <span class="o">@</span> <span class="n">W2</span> <span class="o">+</span> <span class="n">b2</span><span class="p">)</span>       <span class="c1"># saída: probabilidade da classe 1</span>
+    <span class="k">return</span> <span class="n">A1</span><span class="p">,</span> <span class="n">P</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">entropia_cruzada</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">)</span>   <span class="c1"># evita log(0)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">treinar_rede</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">n_ocultos</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">taxa</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">epocas</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">semente</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+    <span class="n">gerador</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">semente</span><span class="p">)</span>
+    <span class="n">W1</span> <span class="o">=</span> <span class="n">gerador</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">n_ocultos</span><span class="p">))</span>       <span class="c1"># pesos iniciais aleatórios</span>
+    <span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_ocultos</span><span class="p">)</span>
+    <span class="n">W2</span> <span class="o">=</span> <span class="n">gerador</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">n_ocultos</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_ocultos</span><span class="p">)</span>
+    <span class="n">b2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">epoca</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epocas</span><span class="p">):</span>
+        <span class="n">A1</span><span class="p">,</span> <span class="n">P</span> <span class="o">=</span> <span class="n">propagar</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="p">(</span><span class="n">W1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">W2</span><span class="p">,</span> <span class="n">b2</span><span class="p">))</span>                 <span class="c1"># 1) ida</span>
+        <span class="n">historico</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entropia_cruzada</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">P</span><span class="p">))</span>
+        <span class="n">dZ2</span> <span class="o">=</span> <span class="p">(</span><span class="n">P</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>                                     <span class="c1"># 2) volta: erro na saída</span>
+        <span class="n">dW2</span><span class="p">,</span> <span class="n">db2</span> <span class="o">=</span> <span class="n">A1</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">dZ2</span><span class="p">,</span> <span class="n">dZ2</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">dZ1</span> <span class="o">=</span> <span class="p">(</span><span class="n">dZ2</span> <span class="o">@</span> <span class="n">W2</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">A1</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>                    <span class="c1">#    culpa de cada neurônio oculto</span>
+        <span class="n">dW1</span><span class="p">,</span> <span class="n">db1</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">dZ1</span><span class="p">,</span> <span class="n">dZ1</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">W1</span> <span class="o">-=</span> <span class="n">taxa</span> <span class="o">*</span> <span class="n">dW1</span><span class="p">;</span> <span class="n">b1</span> <span class="o">-=</span> <span class="n">taxa</span> <span class="o">*</span> <span class="n">db1</span>                    <span class="c1"># 3) passo morro abaixo</span>
+        <span class="n">W2</span> <span class="o">-=</span> <span class="n">taxa</span> <span class="o">*</span> <span class="n">dW2</span><span class="p">;</span> <span class="n">b2</span> <span class="o">-=</span> <span class="n">taxa</span> <span class="o">*</span> <span class="n">db2</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">W1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">W2</span><span class="p">,</span> <span class="n">b2</span><span class="p">),</span> <span class="n">historico</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">params</span><span class="p">,</span> <span class="n">historico</span> <span class="o">=</span> <span class="n">treinar_rede</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prever_numpy</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">propagar</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">params</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">base_linear</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Perda na época 1:    </span><span class="si">{</span><span class="n">historico</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Perda na época 2000: </span><span class="si">{</span><span class="n">historico</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Acurácia da nossa rede  | treino: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">prever_numpy</span><span class="p">(</span><span class="n">X_treino</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">y_treino</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">" | teste: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">prever_numpy</span><span class="p">(</span><span class="n">X_teste</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">y_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Regressão logística     | teste: </span><span class="si">{</span><span class="n">base_linear</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_teste</span><span class="p">,</span><span class="w"> </span><span class="n">y_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Perda na época 1:    0.690
+Perda na época 2000: 0.012
+Acurácia da nossa rede  | treino: 99.3% | teste: 97.0%
+Regressão logística     | teste: 92.0%
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">historico</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">historico</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Curva de perda da rede feita com NumPy"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"época (escala logarítmica)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"entropia cruzada no treino"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="494" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A perda começa em 0,69 (com pesos aleatórios, a rede dá cerca de 50% para cada classe, ou seja, está chutando) e cai para cerca de 0,01 ao fim de 2.000 épocas.</li>
+<li>A queda é rápida no começo e depois fica lenta: perto do vale o chão é quase plano e os passos rendem pouco. Por isso o eixo das épocas está em escala logarítmica.</li>
+<li>No teste, a rede acerta 97% dos pontos, contra 92% da regressão logística. A diferença está nas pontas das luas, onde uma reta não consegue chegar.</li>
+</ul>
+<p>Vamos ver a fronteira de decisão, isto é, a linha onde a rede muda de opinião. A função de desenho abaixo será reaproveitada mais adiante.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[12]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">desenhar_fronteira</span><span class="p">(</span><span class="n">prever_proba</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="n">titulo</span><span class="p">):</span>
+    <span class="c1"># pinta o plano com a probabilidade prevista e marca os pontos reais</span>
+    <span class="n">x0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="n">x1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+    <span class="n">g0</span><span class="p">,</span> <span class="n">g1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">)</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">g0</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">g1</span><span class="o">.</span><span class="n">ravel</span><span class="p">()])</span>
+    <span class="n">prob</span> <span class="o">=</span> <span class="n">prever_proba</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">g0</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">g0</span><span class="p">,</span> <span class="n">g1</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"coolwarm"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">g0</span><span class="p">,</span> <span class="n">g1</span><span class="p">,</span> <span class="n">prob</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">],</span> <span class="n">colors</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">c</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"coolwarm"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">titulo</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"variável 1"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"variável 2"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">desenhar_fronteira</span><span class="p">(</span><span class="k">lambda</span> <span class="n">G</span><span class="p">:</span> <span class="n">base_linear</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">G</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">X_teste</span><span class="p">,</span> <span class="n">y_teste</span><span class="p">,</span>
+                   <span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"Regressão logística (um neurônio)"</span><span class="p">)</span>
+<span class="n">desenhar_fronteira</span><span class="p">(</span><span class="k">lambda</span> <span class="n">G</span><span class="p">:</span> <span class="n">propagar</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">params</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">X_teste</span><span class="p">,</span> <span class="n">y_teste</span><span class="p">,</span>
+                   <span class="n">eixos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"Nossa rede (8 neurônios ocultos)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/05.png" alt="Gráfico gerado pelo código acima" width="1000" height="394" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A linha preta é a fronteira (probabilidade 0,5). À esquerda, uma reta; à direita, uma curva que acompanha o formato das luas.</li>
+<li>As cores de fundo mostram a confiança: quanto mais forte a cor, mais perto de 0 ou de 1 está a probabilidade.</li>
+<li>Com cerca de 15 linhas de NumPy, construímos e treinamos uma rede neural completa. Tudo o que as bibliotecas grandes fazem é isso, em escala muito maior e com muitos truques de eficiência.</li>
+</ul>
+</div><div class="nb-md"><h2 id="5-a-mesma-ideia-com-o-scikit-learn">5. A mesma ideia com o scikit-learn</h2><p>Programar a retropropagação à mão é ótimo para entender, mas no dia a dia usamos uma biblioteca. O scikit-learn oferece o <code>MLPClassifier</code> (<em>multilayer perceptron</em>, perceptron de múltiplas camadas). Os parâmetros principais:</p>
+<ul>
+<li><code>hidden_layer_sizes</code>: quantos neurônios em cada camada oculta. <code>(16,)</code> é uma camada com 16; <code>(32, 16)</code> seriam duas camadas.</li>
+<li><code>activation</code>: a função de ativação das camadas ocultas (<code>&quot;relu&quot;</code> é o padrão).</li>
+<li><code>solver</code>: o método de otimização. O padrão <code>&quot;adam&quot;</code> é uma versão melhorada da descida do gradiente que ajusta o tamanho do passo sozinho e usa pequenos lotes de exemplos por vez.</li>
+<li><code>learning_rate_init</code>: a taxa de aprendizado inicial.</li>
+<li><code>max_iter</code>: o número máximo de épocas. O treino para antes se a perda parar de melhorar.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[13]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">mlp</span> <span class="o">=</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,),</span> <span class="n">activation</span><span class="o">=</span><span class="s2">"relu"</span><span class="p">,</span>
+                    <span class="n">learning_rate_init</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">mlp</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span> <span class="n">y_treino</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Épocas até parar: </span><span class="si">{</span><span class="n">mlp</span><span class="o">.</span><span class="n">n_iter_</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Acurácia | treino: </span><span class="si">{</span><span class="n">mlp</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_treino</span><span class="p">,</span><span class="w"> </span><span class="n">y_treino</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> | teste: </span><span class="si">{</span><span class="n">mlp</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X_teste</span><span class="p">,</span><span class="w"> </span><span class="n">y_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">mlp</span><span class="o">.</span><span class="n">loss_curve_</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">)</span>
+<span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Curva de perda do MLPClassifier"</span><span class="p">)</span>
+<span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"época"</span><span class="p">)</span>
+<span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"perda no treino"</span><span class="p">)</span>
+<span class="n">desenhar_fronteira</span><span class="p">(</span><span class="k">lambda</span> <span class="n">G</span><span class="p">:</span> <span class="n">mlp</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">G</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">X_teste</span><span class="p">,</span> <span class="n">y_teste</span><span class="p">,</span>
+                   <span class="n">eixos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"Fronteira do MLPClassifier (16 neurônios, ReLU)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Épocas até parar: 444
+Acurácia | treino: 99.7% | teste: 98.0%
+</pre><figure class="nb-figura"><img src="img/11-redes-neurais/06.png" alt="Gráfico gerado pelo código acima" width="1000" height="394" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>O treino parou sozinho em 444 épocas, porque a perda deixou de melhorar.</li>
+<li>A acurácia no teste ficou em 98%, no mesmo patamar da nossa rede feita à mão.</li>
+<li>A fronteira com ReLU é formada por pedaços quase retos, emendados em ângulos. Cada neurônio ReLU contribui com uma &quot;dobra&quot;.</li>
+<li>O ganho foi de praticidade: o mesmo resultado em três linhas, com um otimizador melhor e parada automática.</li>
+</ul>
+</div><div class="nb-md"><h2 id="6-reconhecendo-digitos-escritos-a-mao">6. Reconhecendo d&#237;gitos escritos &#224; m&#227;o</h2><p>Agora um problema clássico de visão computacional. O conjunto <code>load_digits</code>, que vem com o scikit-learn, tem 1.797 imagens de dígitos de 0 a 9, cada uma com 8 por 8 pixels em tons de cinza. Para a rede, cada imagem vira uma lista de 64 números, um por pixel.</p>
+<p>Depois de olhar alguns exemplos, vamos separar treino e teste e montar um pipeline (notebook 08) que padroniza os pixels antes da rede. Redes neurais são sensíveis à escala das entradas: com tudo na mesma escala, a descida do gradiente anda de forma mais equilibrada. Guardamos também os índices das imagens de teste para poder desenhá-las depois.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[14]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">digitos</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Imagens: </span><span class="si">{</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> | tamanho de cada uma: </span><span class="si">{</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> pixels"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Valores dos pixels: de </span><span class="si">{</span><span class="n">digitos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> (branco) a </span><span class="si">{</span><span class="n">digitos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> (preto)"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">eixos</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray_r"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">digitos</span><span class="o">.</span><span class="n">target</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Exemplos do conjunto de dígitos (8x8 pixels)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Imagens: 1797 | tamanho de cada uma: 8x8 pixels
+Valores dos pixels: de 0 (branco) a 16 (preto)
+</pre><figure class="nb-figura"><img src="img/11-redes-neurais/07.png" alt="Gráfico gerado pelo código acima" width="1000" height="167" loading="lazy" decoding="async"></figure></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[15]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">digitos</span><span class="o">.</span><span class="n">target</span><span class="p">))</span>
+<span class="n">Xd_treino</span><span class="p">,</span> <span class="n">Xd_teste</span><span class="p">,</span> <span class="n">yd_treino</span><span class="p">,</span> <span class="n">yd_teste</span><span class="p">,</span> <span class="n">idx_treino</span><span class="p">,</span> <span class="n">idx_teste</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">digitos</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">digitos</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span>
+    <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">digitos</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+
+<span class="n">rede_digitos</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span>
+    <span class="n">StandardScaler</span><span class="p">(),</span>
+    <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">))</span>
+<span class="n">rede_digitos</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xd_treino</span><span class="p">,</span> <span class="n">yd_treino</span><span class="p">)</span>
+
+<span class="n">previsoes</span> <span class="o">=</span> <span class="n">rede_digitos</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">Xd_teste</span><span class="p">)</span>
+<span class="n">erros</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">previsoes</span> <span class="o">!=</span> <span class="n">yd_teste</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Épocas até parar: </span><span class="si">{</span><span class="n">rede_digitos</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">n_iter_</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Acurácia | treino: </span><span class="si">{</span><span class="n">rede_digitos</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xd_treino</span><span class="p">,</span><span class="w"> </span><span class="n">yd_treino</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">" | teste: </span><span class="si">{</span><span class="n">rede_digitos</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xd_teste</span><span class="p">,</span><span class="w"> </span><span class="n">yd_teste</span><span class="p">)</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Erros no teste: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">erros</span><span class="p">)</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">yd_teste</span><span class="p">)</span><span class="si">}</span><span class="s2"> imagens"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Épocas até parar: 164
+Acurácia | treino: 100.0% | teste: 98.0%
+Erros no teste: 9 de 450 imagens
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[16]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">acertos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">previsoes</span> <span class="o">==</span> <span class="n">yd_teste</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span>
+<span class="n">mostrar_erros</span> <span class="o">=</span> <span class="n">erros</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">acertos</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">idx_teste</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray_r"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"real </span><span class="si">{</span><span class="n">yd_teste</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> | previsto </span><span class="si">{</span><span class="n">previsoes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:green"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">eixos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">mostrar_erros</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">digitos</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">idx_teste</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray_r"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"real </span><span class="si">{</span><span class="n">yd_teste</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> | previsto </span><span class="si">{</span><span class="n">previsoes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:red"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Linha de cima: acertos | Linha de baixo: erros"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/08.png" alt="Gráfico gerado pelo código acima" width="1000" height="484" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A rede acertou 98% das 450 imagens de teste, com apenas 9 erros, usando uma única camada oculta de 64 neurônios.</li>
+<li>No treino a acurácia foi de 100%. A diferença pequena para o teste indica que a rede aprendeu padrões que generalizam, e não apenas decorou.</li>
+<li>Olhe as imagens erradas: com só 8 por 8 pixels, vários traços são ambíguos até para nós. Analisar os erros um a um é um hábito valioso; muitas vezes revela problemas nos dados, e não no modelo.</li>
+<li>Atenção: a rede não &quot;sabe&quot; que pixels vizinhos estão próximos. Ela vê 64 números soltos. Se embaralhássemos a ordem dos pixels (a mesma ordem em todas as imagens), ela aprenderia igual. As redes convolucionais, comentadas na seção 8, exploram justamente essa vizinhança.</li>
+</ul>
+</div><div class="nb-md"><h2 id="7-sobreajuste-regularizacao-e-parada-antecipada">7. Sobreajuste, regulariza&#231;&#227;o e parada antecipada</h2><p>Redes neurais têm muitos parâmetros e, com poucos dados, conseguem <strong>decorar</strong> o treino, inclusive o ruído. Isso é o <strong>sobreajuste</strong> (<em>overfitting</em>): desempenho ótimo no treino e pior em dados novos. Há duas defesas simples no <code>MLPClassifier</code>:</p>
+<ul>
+<li><strong>Regularização</strong> (<code>alpha</code>): acrescenta à perda uma penalidade para pesos grandes. Pesos menores produzem fronteiras mais suaves. <code>alpha</code> maior significa penalidade mais forte.</li>
+<li><strong>Parada antecipada</strong> (<em>early stopping</em>): separa uma parte do treino para validação e interrompe o treino quando o desempenho nessa parte para de melhorar.</li>
+</ul>
+<p>Para ver o efeito com clareza, vamos criar uma situação difícil de propósito: só 80 pontos de treino, bastante ruído e uma rede grande, com duas camadas de 50 neurônios. O teste terá 1.000 pontos novos, gerados com outra semente.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[17]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">Xp_teste</span><span class="p">,</span> <span class="n">yp_teste</span> <span class="o">=</span> <span class="n">make_moons</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">noise</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rede_grande</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="o">**</span><span class="n">extras</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">MLPClassifier</span><span class="p">(</span><span class="n">hidden_layer_sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">learning_rate_init</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+                         <span class="n">max_iter</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span> <span class="n">n_iter_no_change</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+                         <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="o">**</span><span class="n">extras</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span><span class="p">)</span>
+
+<span class="n">resultados</span><span class="p">,</span> <span class="n">modelos</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.0001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">]:</span>
+    <span class="n">modelos</span><span class="p">[</span><span class="n">alpha</span><span class="p">]</span> <span class="o">=</span> <span class="n">rede_grande</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span>
+    <span class="n">resultados</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"alpha"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">alpha</span><span class="p">),</span> <span class="s2">"épocas"</span><span class="p">:</span> <span class="n">modelos</span><span class="p">[</span><span class="n">alpha</span><span class="p">]</span><span class="o">.</span><span class="n">n_iter_</span><span class="p">,</span>
+                       <span class="s2">"acurácia treino"</span><span class="p">:</span> <span class="n">modelos</span><span class="p">[</span><span class="n">alpha</span><span class="p">]</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span><span class="p">),</span>
+                       <span class="s2">"acurácia teste"</span><span class="p">:</span> <span class="n">modelos</span><span class="p">[</span><span class="n">alpha</span><span class="p">]</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_teste</span><span class="p">,</span> <span class="n">yp_teste</span><span class="p">)})</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resultados</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>alpha</th>
+      <th>épocas</th>
+      <th>acurácia treino</th>
+      <th>acurácia teste</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.0001</td>
+      <td>1066</td>
+      <td>1.000</td>
+      <td>0.810</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.01</td>
+      <td>1419</td>
+      <td>0.950</td>
+      <td>0.840</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.1</td>
+      <td>1951</td>
+      <td>1.000</td>
+      <td>0.847</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1</td>
+      <td>461</td>
+      <td>0.875</td>
+      <td>0.842</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>3</td>
+      <td>208</td>
+      <td>0.875</td>
+      <td>0.829</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>10</td>
+      <td>149</td>
+      <td>0.850</td>
+      <td>0.804</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[18]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">rotulo</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">eixos</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0001</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="p">[</span><span class="s2">"decorou"</span><span class="p">,</span> <span class="s2">"equilibrado"</span><span class="p">,</span> <span class="s2">"rígido demais"</span><span class="p">]):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">modelos</span><span class="p">[</span><span class="n">alpha</span><span class="p">]</span>
+    <span class="n">desenhar_fronteira</span><span class="p">(</span><span class="k">lambda</span> <span class="n">G</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">G</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span>
+                       <span class="sa">f</span><span class="s2">"alpha = </span><span class="si">{</span><span class="n">alpha</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">rotulo</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/11-redes-neurais/09.png" alt="Gráfico gerado pelo código acima" width="1000" height="374" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Com <code>alpha = 0.0001</code> (quase sem penalidade), a rede acerta 100% do treino, mas só 81% do teste. A fronteira faz curvas estranhas para abraçar pontos isolados: ela decorou o ruído.</li>
+<li>Com <code>alpha = 1</code>, a acurácia de treino cai para 87,5%, mas a de teste sobe para 84,2%. A fronteira fica mais suave e mais parecida com o formato real das luas.</li>
+<li>Com <code>alpha = 10</code>, a penalidade é forte demais: a fronteira vira praticamente uma reta e o teste cai para 80,4%. Isso é o <strong>subajuste</strong> (<em>underfitting</em>).</li>
+<li>Os valores intermediários (0,01 e 0,1) chegam perto de 84 a 85% no teste. A tabela não mostra um único valor mágico: na prática, escolhe-se <code>alpha</code> com validação cruzada (notebook 08), nunca olhando o teste.</li>
+</ul>
+<p>Agora a parada antecipada, com a mesma rede quase sem regularização:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[19]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">sem_parada</span> <span class="o">=</span> <span class="n">modelos</span><span class="p">[</span><span class="mf">0.0001</span><span class="p">]</span>
+<span class="n">com_parada</span> <span class="o">=</span> <span class="n">rede_grande</span><span class="p">(</span><span class="mf">0.0001</span><span class="p">,</span> <span class="n">early_stopping</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">validation_fraction</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+
+<span class="n">comparacao</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"épocas"</span><span class="p">:</span> <span class="p">[</span><span class="n">sem_parada</span><span class="o">.</span><span class="n">n_iter_</span><span class="p">,</span> <span class="n">com_parada</span><span class="o">.</span><span class="n">n_iter_</span><span class="p">],</span>
+    <span class="s2">"acurácia treino"</span><span class="p">:</span> <span class="p">[</span><span class="n">sem_parada</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span><span class="p">),</span> <span class="n">com_parada</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_treino</span><span class="p">,</span> <span class="n">yp_treino</span><span class="p">)],</span>
+    <span class="s2">"acurácia teste"</span><span class="p">:</span> <span class="p">[</span><span class="n">sem_parada</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_teste</span><span class="p">,</span> <span class="n">yp_teste</span><span class="p">),</span> <span class="n">com_parada</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">Xp_teste</span><span class="p">,</span> <span class="n">yp_teste</span><span class="p">)],</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"sem parada antecipada"</span><span class="p">,</span> <span class="s2">"com parada antecipada"</span><span class="p">])</span>
+<span class="n">comparacao</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>épocas</th>
+      <th>acurácia treino</th>
+      <th>acurácia teste</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>sem parada antecipada</th>
+      <td>1066</td>
+      <td>1.000</td>
+      <td>0.810</td>
+    </tr>
+    <tr>
+      <th>com parada antecipada</th>
+      <td>57</td>
+      <td>0.862</td>
+      <td>0.812</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>Com parada antecipada, o treino terminou em 57 épocas em vez de 1.066, e a rede deixou de decorar o treino (86% em vez de 100%).</li>
+<li>O ganho no teste, porém, foi pequeno (81,2% contra 81,0%). Com apenas 80 pontos, separar 25% para validação deixa só 20 pontos para decidir quando parar, e essa decisão fica instável.</li>
+<li>Lição prática: a parada antecipada economiza tempo e brilha com muitos dados. Com poucos dados, a regularização e, sobretudo, <strong>conseguir mais dados</strong> costumam ajudar mais.</li>
+</ul>
+</div><div class="nb-md"><h2 id="8-alem-do-scikit-learn-pytorch-tensorflow-convolucoes-e-tran">8. Al&#233;m do scikit-learn: PyTorch, TensorFlow, convolu&#231;&#245;es e Transformers</h2><p>O <code>MLPClassifier</code> é ótimo para aprender e para tabelas de tamanho moderado, mas tem limites: roda só no processador (CPU), não permite montar arquiteturas sob medida e fica lento com milhões de exemplos. Para ir além existem outras ferramentas e outros tipos de rede. Esta seção é só conceitual; não há código.</p>
+<h3 id="pytorch-e-tensorflow">PyTorch e TensorFlow</h3><p>São bibliotecas especializadas em redes neurais. Fazem o mesmo que nossa função <code>treinar_rede</code>, com três diferenças importantes:</p>
+<ul>
+<li><strong>Derivadas automáticas</strong> (<em>autograd</em>): você escreve só a ida, e a biblioteca calcula a volta sozinha, para qualquer arquitetura.</li>
+<li><strong>Placas gráficas</strong> (GPU): as multiplicações de matrizes rodam em paralelo, dezenas de vezes mais rápido. O Colab oferece GPU gratuita, com limites de uso.</li>
+<li><strong>Blocos prontos</strong>: camadas, otimizadores e modelos já treinados por outras pessoas, que você pode adaptar ao seu problema (<em>transfer learning</em>, aprendizado por transferência).</li>
+</ul>
+<p>O PyTorch domina a pesquisa e boa parte da indústria; o TensorFlow, com sua interface Keras, também é muito usado, sobretudo em produção e em dispositivos móveis.</p>
+<h3 id="redes-convolucionais-cnn">Redes convolucionais (CNN)</h3><p>As <strong>redes convolucionais</strong> (<em>convolutional neural networks</em>) foram feitas para imagens. Em vez de ligar cada pixel a cada neurônio, elas passam pequenos filtros pela imagem, que detectam bordas, texturas e formas, e combinam esses detalhes em padrões maiores camada após camada. Assim aproveitam a vizinhança entre pixels, que o nosso MLP ignorava. São a base de muitos sistemas de apoio à leitura de exames de imagem, como radiografias, fotos de lesões de pele e lâminas de patologia.</p>
+<h3 id="transformers">Transformers</h3><p>Os <strong>Transformers</strong> usam um mecanismo chamado <strong>atenção</strong> (<em>attention</em>): cada palavra de um texto &quot;olha&quot; para todas as outras e decide quais importam para o seu significado naquele contexto. Isso permitiu treinar modelos gigantes com enormes quantidades de texto. Os grandes modelos de linguagem (LLMs), como os que estão por trás dos assistentes de conversa, são Transformers. Hoje a mesma arquitetura também é usada para imagens, áudio e sequências biológicas.</p>
+<h3 id="quando-vale-a-pena">Quando vale a pena?</h3><ul>
+<li><strong>Dados em tabela</strong> (planilhas, prontuários estruturados, cadastros): comece por regressão logística e por modelos de árvores com boosting (notebook 09). Em geral empatam ou ganham das redes, treinam mais rápido e são mais fáceis de explicar.</li>
+<li><strong>Imagens, áudio, texto livre e sinais</strong> (como eletrocardiograma): redes profundas costumam ser a melhor escolha. Partir de um modelo pré-treinado em vez de treinar do zero economiza dados e tempo.</li>
+<li><strong>Poucos dados</strong>: redes grandes sobreajustam com facilidade, como vimos na seção 7. Prefira modelos simples ou modelos pré-treinados.</li>
+</ul>
+<p>Em saúde, um modelo com acurácia alta num conjunto de teste ainda está longe de uma ferramenta clínica. Ele precisa de validação externa com dados de outros hospitais e populações, avaliação de vieses e acompanhamento depois de implantado. A decisão sobre o paciente continua sendo de um profissional humano.</p>
+</div><div class="nb-md"><h2 id="resumo">Resumo</h2><ul>
+<li>Um neurônio artificial faz uma soma ponderada das entradas, soma um viés e aplica uma função de ativação (sigmoide, tanh ou ReLU).</li>
+<li>Um neurônio sozinho só traça retas, por isso não resolve o XOR. Com uma camada oculta, a rede combina retas e desenha fronteiras curvas.</li>
+<li>A rede aprende por descida do gradiente: mede o erro, usa a retropropagação para distribuir a culpa entre os pesos e dá pequenos passos para reduzir a perda.</li>
+<li>Nossa rede de 8 neurônios feita em NumPy chegou a 97% no teste das duas luas, e o <code>MLPClassifier</code> chegou a 98% em poucas linhas; nos dígitos, foram 98% de acerto.</li>
+<li>Redes grandes com poucos dados sobreajustam. Regularização (<code>alpha</code>) e parada antecipada ajudam; mais dados ajudam mais.</li>
+<li>Para imagens, texto e escala maior, entram PyTorch ou TensorFlow, redes convolucionais e Transformers. Para tabelas, modelos mais simples costumam bastar.</li>
+</ul>
+</div><div class="nb-md"><h2 id="para-praticar">Para praticar</h2><ol>
+<li><strong>Mexa na taxa de aprendizado.</strong> Rode <code>treinar_rede</code> com <code>taxa=0.05</code> e com <code>taxa=5.0</code> e compare as curvas de perda com a original. O que acontece com passos pequenos demais e grandes demais?</li>
+<li><strong>Mude a arquitetura.</strong> No <code>MLPClassifier</code> dos dígitos, teste <code>hidden_layer_sizes=(16,)</code>, <code>(128,)</code> e <code>(64, 32)</code>. Anote a acurácia de teste e o número de épocas. Mais neurônios sempre ajudam?</li>
+<li><strong>Desafio: escolha <code>alpha</code> do jeito certo.</strong> Use <code>GridSearchCV</code> (notebook 08) com validação cruzada de 5 dobras nos 80 pontos de treino da seção 7 para escolher <code>alpha</code> entre <code>[0.0001, 0.01, 0.1, 1, 3, 10]</code>. Só depois avalie o melhor modelo no teste. O valor escolhido coincide com o que parecia melhor na tabela?</li>
+</ol>
+</div><div class="nb-md"><h2 id="proximo-passo">Pr&#243;ximo passo</h2><p>No próximo notebook você vai trabalhar com texto: transformar frases em números, classificar documentos e construir um buscador simples, que é a base dos sistemas de RAG. Siga para <a href="12-texto-e-busca.html">12 · Texto, PLN e busca: a base do RAG</a>.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="10-nao-supervisionado.html"><small>← Anterior</small><b>10 · Agrupamento e redução de dimensionalidade</b></a><a class="prox" href="12-texto-e-busca.html"><small>Próximo →</small><b>12 · Texto, PLN e busca: a base do RAG</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, locale:'pt-BR'});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'11-redes-neurais'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

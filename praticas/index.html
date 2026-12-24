@@ -1325,7 +1325,7 @@ main a.link{color:var(--secondary);font-weight:600}
 .pr-topicos{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .pr-topicos li{font-size:.75rem;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted)}
 .pr-acoes{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-size:.9rem;font-weight:600}
-.pr-acoes a{color:var(--secondary)}
+.pr-acoes a:not(.btn){color:var(--secondary)}
 .pr-acoes a.colab{color:var(--text-muted)}
 .pr-acoes a.colab:hover{color:var(--secondary)}
 .pr-trilha-cab{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
@@ -1333,7 +1333,8 @@ main a.link{color:var(--secondary);font-weight:600}
 .pr-trilha-cab h2{margin:0 0 4px}
 .pr-trilha-cab .sub{margin-bottom:0}
 .pr-app .pr-num{font-size:1.1rem}
-.pr-app .pr-acoes a.btn{font-size:.88rem}
+.pr-app .pr-acoes a.btn{font-size:.88rem;color:#fff}
+[data-theme="terminal"] .pr-app .pr-acoes a.btn{color:#031a07}
 .pr-nota{font-size:.82rem!important}
 .pr-explica{margin-top:22px;padding:16px 18px;border:1px dashed rgba(var(--tint),.4);border-radius:var(--radius);font-size:.92rem;color:var(--text-muted)}
 .pr-explica b{color:var(--text)}

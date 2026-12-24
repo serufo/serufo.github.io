@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Um contrato por tarefa com globs permitidos e proibidos, aceite, reversão e orçamentos de tempo, rede e violações, mais um verificador de diff e a fusão de contratos pelo menor privilégio.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa.html">
+    <meta property="og:title" content="F14.36 · Contratos de escopo e limites da tarefa | Práticas | Serufo">
+    <meta property="og:description" content="Um contrato por tarefa com globs permitidos e proibidos, aceite, reversão e orçamentos de tempo, rede e violações, mais um verificador de diff e a fusão de contratos pelo menor privilégio.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F14.36 · Contratos de escopo e limites da tarefa | Práticas | Serufo">
+    <meta name="twitter:description" content="Um contrato por tarefa com globs permitidos e proibidos, aceite, reversão e orçamentos de tempo, rede e violações, mais um verificador de diff e a fusão de contratos pelo menor privilégio.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa.html">
+    <title>F14.36 · Contratos de escopo e limites da tarefa | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#ia-do-zero">Engenharia de IA do zero</a></nav>
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Notebook F14.36</span>
+    <h1>F14.36 · <span>Contratos de escopo e limites da tarefa</span></h1>
+    <p class="lead">Um contrato por tarefa com globs permitidos e proibidos, aceite, reversão e orçamentos de tempo, rede e violações, mais um verificador de diff e a fusão de contratos pelo menor privilégio.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>50 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Intermediário</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: F14.32 (A bancada mínima do agente) e F14.33 (Instruções do agente como restrições executáveis)</li></ul>
+    <div class="nb-ferr"><span class="tag">Python</span><span class="tag">Matplotlib</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#o-conceito">O conceito</a></li><li><a href="#construa-contrato-verificador-orcamento-e-fusao">Construa: contrato, verificador, or&#231;amento e fus&#227;o</a></li><li><a href="#padroes-de-producao-no-mundo-real">Padr&#245;es de produ&#231;&#227;o no mundo real</a></li><li><a href="#use-o-contrato-em-produtos-reais">Use: o contrato em produtos reais</a></li><li><a href="#entregue-a-skill-de-contrato-de-escopo">Entregue: a skill de contrato de escopo</a></li><li><a href="#conexoes">Conex&#245;es</a></li><li><a href="#exercicios">Exerc&#237;cios</a></li><li><a href="#teste-rapido">Teste r&#225;pido</a></li><li><a href="#termos-chave">Termos-chave</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><blockquote>
+<p>O modelo não sabe onde o trabalho termina. Um contrato de escopo é um arquivo por tarefa que diz onde o trabalho começa, onde termina e como desfazer tudo se ele transbordar. O contrato transforma &quot;fique no escopo&quot; de desejo em checagem.</p>
+</blockquote>
+<p>Agentes se espalham. A tarefa é &quot;corrigir o bug do login&quot;. O diff mexe na rota de login, no utilitário de e-mail, no driver do banco de dados, no README e no script de release. Cada mexida tinha um motivo plausível no momento. Juntas, elas formam uma mudança diferente daquela que foi revisada.</p>
+<p>O <strong>transbordamento de escopo</strong> (scope creep) é o modo de falha menos monitorado no trabalho de agentes, porque o agente narra cada passo de boa-fé. A solução não é um prompt mais rígido. É um contrato em disco que diz o que foi prometido e uma checagem que compara o resultado com a promessa.</p>
+<blockquote>
+<p><strong>Origem:</strong> tradução e adaptação para o português da aula <a href="https://github.com/serufo/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/36-scope-contracts" target="_blank" rel="noopener">Scope Contracts and Task Boundaries</a>, do curso <em>AI Engineering from Scratch</em>, de Rohit Ghumare (licença MIT). As figuras explicativas foram acrescentadas nesta versão.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Escrever um contrato de escopo que o agente lê no início da tarefa e o verificador lê no fim.</li>
+<li>Especificar arquivos permitidos, arquivos proibidos, critérios de aceite, plano de reversão e limites de aprovação.</li>
+<li>Implementar um verificador de escopo que compara um diff com o contrato e aponta violações.</li>
+<li>Tornar o transbordamento de escopo visível, automático e revisável.</li>
+</ul>
+<h2 id="o-conceito">O conceito</h2><p>O original desenha o caminho de um contrato: ele é escrito a partir da tarefa, lido pelo agente, e depois comparado, pelo verificador, com o diff final.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span><span class="p">,</span> <span class="n">Polygon</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.9</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">peso</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">fam</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">rad</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                                                    <span class="n">connectionstyle</span><span class="o">=</span><span class="sa">f</span><span class="s2">"arc3,rad=</span><span class="si">{</span><span class="n">rad</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">texto</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">((</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">dy</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">losango</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.6</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Polygon</span><span class="p">([[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="n">x</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="n">y</span><span class="p">]],</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="s2">"Tarefa"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DCE6F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.3</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="s2">"scope_contract</span><span class="se">\n</span><span class="s2">.json"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FFF1E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">4.9</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="s2">"Laço do</span><span class="se">\n</span><span class="s2">agente"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DCE6F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="s2">"diff final"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s2">"scope_checker.py"</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.3</span><span class="p">)</span>
+<span class="n">losango</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">9.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s2">"no</span><span class="se">\n</span><span class="s2">escopo?"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">11.7</span><span class="p">,</span> <span class="mf">1.9</span><span class="p">,</span> <span class="s2">"Portão de</span><span class="se">\n</span><span class="s2">verificação"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.7</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">11.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="s2">"bloqueia +</span><span class="se">\n</span><span class="s2">abre pergunta"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F8E1E1"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.7</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.65</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">));</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">3.3</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="p">(</span><span class="mf">4.15</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">));</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">5.65</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.45</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">2.22</span><span class="p">),</span> <span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">1.28</span><span class="p">))</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">2.3</span><span class="p">,</span> <span class="mf">2.22</span><span class="p">),</span> <span class="p">(</span><span class="mf">6.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">rad</span><span class="o">=</span><span class="mf">0.15</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">,</span> <span class="s2">"o contrato também</span><span class="se">\n</span><span class="s2">vai ao verificador"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">8.35</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">),</span> <span class="p">(</span><span class="mf">8.65</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">))</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">10.3</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">),</span> <span class="p">(</span><span class="mf">10.85</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"sim"</span><span class="p">,</span> <span class="n">dx</span><span class="o">=-</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">10.3</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">),</span> <span class="p">(</span><span class="mf">10.85</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"não"</span><span class="p">,</span> <span class="n">dx</span><span class="o">=-</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">dy</span><span class="o">=-</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">12.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"O contrato de escopo: escrito antes, conferido depois"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="372" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="o-que-vai-num-contrato-de-escopo">O que vai num contrato de escopo</h3><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Campo</th>
+  <th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>task_id</code></td>
+  <td>Liga o contrato à tarefa no quadro</td>
+</tr>
+<tr>
+  <td><code>goal</code></td>
+  <td>Uma frase que o revisor consegue verificar</td>
+</tr>
+<tr>
+  <td><code>allowed_files</code></td>
+  <td>Padrões glob em que o agente pode escrever</td>
+</tr>
+<tr>
+  <td><code>forbidden_files</code></td>
+  <td>Padrões glob em que o agente não pode mexer, nem por acidente</td>
+</tr>
+<tr>
+  <td><code>acceptance_criteria</code></td>
+  <td>Comandos de teste ou linhas de asserção que provam que está pronto</td>
+</tr>
+<tr>
+  <td><code>rollback_plan</code></td>
+  <td>Um parágrafo que o operador consegue executar se for preciso parar</td>
+</tr>
+<tr>
+  <td><code>approvals_required</code></td>
+  <td>Ações fora do escopo que precisam de aval humano explícito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Um contrato sem <code>forbidden_files</code> está incompleto. O espaço negativo é metade do contrato.</p>
+<h3 id="globs-nao-caminhos-crus">Globs, n&#227;o caminhos crus</h3><p>Repositórios reais movem arquivos. Amarre os contratos a padrões glob (<code>app/**/*.py</code>, <code>tests/test_signup*.py</code>) para que uma refatoração entre sessões não invalide o contrato.</p>
+<h3 id="a-reversao-faz-parte-do-escopo">A revers&#227;o faz parte do escopo</h3><p>Listar como reverter obriga quem escreve o contrato a pensar no que pode dar errado. Um contrato do qual você não consegue reverter é um contrato que não deveria ser aprovado.</p>
+<h3 id="a-checagem-de-escopo-e-uma-checagem-de-diff">A checagem de escopo &#233; uma checagem de diff</h3><p>O agente produz um diff. O verificador lê o diff, os globs permitidos, os globs proibidos e a lista de comandos de aceite que rodaram. Cada violação vira um achado marcado, que o portão de verificação pode recusar.</p>
+<p>A figura mostra como o verificador classifica cada arquivo tocado. A ordem importa: <strong>proibido vence permitido</strong>, e arquivos de documentação fora do escopo recebem só uma severidade branda.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"arquivo</span><span class="se">\n</span><span class="s2">tocado"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DCE6F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">fam</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">perguntas</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">2.4</span><span class="p">,</span> <span class="s2">"casa com</span><span class="se">\n</span><span class="s2">proibido?"</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="s2">"casa com</span><span class="se">\n</span><span class="s2">permitido?"</span><span class="p">),</span> <span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="s2">"é doc ou</span><span class="se">\n</span><span class="s2">Markdown?"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">perguntas</span><span class="p">:</span>
+    <span class="n">losango</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="n">saidas</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">2.4</span><span class="p">,</span> <span class="s2">"proibido</span><span class="se">\n</span><span class="s2">severidade block"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#F8E1E1"</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="s2">"no escopo</span><span class="se">\n</span><span class="s2">ok"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="s2">"#E8F5EC"</span><span class="p">),</span>
+          <span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="s2">"fora do escopo, brando</span><span class="se">\n</span><span class="s2">severidade info"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="s2">"#E5ECF7"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">saidas</span><span class="p">:</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.78</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"sim"</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">dy</span><span class="o">=-</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">10.7</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="s2">"fora do escopo</span><span class="se">\n</span><span class="s2">severidade warn"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FFF1E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.72</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.45</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">))</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">perguntas</span><span class="p">,</span> <span class="n">perguntas</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">x0</span> <span class="o">+</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="mf">0.95</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#777"</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"não"</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="mf">8.95</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span> <span class="p">(</span><span class="mf">9.68</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">),</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#777"</span><span class="p">,</span> <span class="n">texto</span><span class="o">=</span><span class="s2">"não"</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.12</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">5.2</span><span class="p">,</span> <span class="mf">3.35</span><span class="p">,</span> <span class="s2">"warns acima do orçamento de violações reprovam; qualquer block reprova"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.4"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FAFAFA"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#BBB"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">11.9</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Como cada arquivo do diff é classificado"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="403" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h2 id="construa-contrato-verificador-orcamento-e-fusao">Construa: contrato, verificador, or&#231;amento e fus&#227;o</h2><p>O código do original implementa:</p>
+<ul>
+<li>o contrato (<code>ScopeContract</code>), com listas de globs, orçamento de tempo, lista de hosts de rede permitidos e orçamento de violações;</li>
+<li>um resumo da execução (<code>RunSummary</code>): arquivos tocados, comandos rodados, minutos gastos e hosts acessados;</li>
+<li><code>scope_check</code>, que devolve um relatório com achados tipados e marcados por severidade;</li>
+<li><code>merge_contracts</code>, que funde um contrato do projeto inteiro com um contrato da tarefa pelo princípio do menor privilégio;</li>
+<li>duas execuções de demonstração: uma que fica no escopo e outra que transborda. O verificador aponta o transbordamento com o arquivo exato e o motivo.</li>
+</ul>
+<p>Tudo é simulado: não há agente nem git de verdade, só listas de arquivos. O arquivamento vai para um diretório temporário.</p>
+<h3 id="passo-1-os-tipos-de-dados">Passo 1: os tipos de dados</h3></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fnmatch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"escopo-"</span><span class="p">))</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScopeContract</span><span class="p">:</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">goal</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">allowed_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">forbidden_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">acceptance_criteria</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">rollback_plan</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">approvals_required</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">time_budget_minutes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">network_egress</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># None = sem controle, [] = nega tudo, [...] = lista de permitidos</span>
+    <span class="n">violation_budget</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">docs_paths_soft</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="s2">"docs/**"</span><span class="p">,</span> <span class="s2">"README.md"</span><span class="p">,</span> <span class="s2">"**/*.md"</span><span class="p">])</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RunSummary</span><span class="p">:</span>
+    <span class="n">touched_files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">commands_run</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">elapsed_minutes</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">network_hosts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Finding</span><span class="p">:</span>
+    <span class="n">code</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">severity</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># block | warn | info</span>
+    <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScopeReport</span><span class="p">:</span>
+    <span class="n">task_id</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">in_scope_writes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">off_scope_writes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">forbidden_writes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">soft_off_scope_writes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">missing_acceptance</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="n">findings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]</span>
+    <span class="n">over_budget</span><span class="p">:</span> <span class="nb">bool</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">passed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">over_budget</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="s2">"block"</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">findings</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-2-a-fusao-pelo-menor-privilegio">Passo 2: a fus&#227;o pelo menor privil&#233;gio</h3><p>Quando dois contratos valem ao mesmo tempo (um do projeto inteiro e um da tarefa), a fusão segue regras mecânicas:</p>
+<ul>
+<li><code>allowed_files</code>: <strong>interseção</strong> (os dois precisam permitir o caminho);</li>
+<li><code>forbidden_files</code>: <strong>união</strong> (qualquer um pode proibir);</li>
+<li><code>time_budget_minutes</code>: o <strong>menor</strong> (o mais restritivo vence);</li>
+<li><code>approvals_required</code>: <strong>acumulam</strong>;</li>
+<li><code>network_egress</code>: <code>None</code> cede ao outro lado, duas listas se intersectam e &quot;nega tudo&quot; (<code>[]</code>) continua negando tudo.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">matches_any</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">patterns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">fnmatch</span><span class="o">.</span><span class="n">fnmatch</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">patterns</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_merge_egress</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">b</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">a</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_min_optional</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">b</span>
+    <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">a</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">merge_contracts</span><span class="p">(</span><span class="n">parent</span><span class="p">:</span> <span class="n">ScopeContract</span><span class="p">,</span> <span class="n">child</span><span class="p">:</span> <span class="n">ScopeContract</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScopeContract</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">ScopeContract</span><span class="p">(</span>
+        <span class="n">task_id</span><span class="o">=</span><span class="n">child</span><span class="o">.</span><span class="n">task_id</span><span class="p">,</span>
+        <span class="n">goal</span><span class="o">=</span><span class="n">child</span><span class="o">.</span><span class="n">goal</span> <span class="ow">or</span> <span class="n">parent</span><span class="o">.</span><span class="n">goal</span><span class="p">,</span>
+        <span class="n">allowed_files</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">allowed_files</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">allowed_files</span><span class="p">)),</span>
+        <span class="n">forbidden_files</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">forbidden_files</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">forbidden_files</span><span class="p">)),</span>
+        <span class="n">acceptance_criteria</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">acceptance_criteria</span> <span class="o">+</span> <span class="n">child</span><span class="o">.</span><span class="n">acceptance_criteria</span><span class="p">)),</span>
+        <span class="n">rollback_plan</span><span class="o">=</span><span class="n">child</span><span class="o">.</span><span class="n">rollback_plan</span> <span class="ow">or</span> <span class="n">parent</span><span class="o">.</span><span class="n">rollback_plan</span><span class="p">,</span>
+        <span class="n">approvals_required</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">approvals_required</span> <span class="o">+</span> <span class="n">child</span><span class="o">.</span><span class="n">approvals_required</span><span class="p">)),</span>
+        <span class="n">time_budget_minutes</span><span class="o">=</span><span class="n">_min_optional</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">time_budget_minutes</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">time_budget_minutes</span><span class="p">),</span>
+        <span class="n">network_egress</span><span class="o">=</span><span class="n">_merge_egress</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">network_egress</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">network_egress</span><span class="p">),</span>
+        <span class="n">violation_budget</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">violation_budget</span><span class="p">,</span> <span class="n">child</span><span class="o">.</span><span class="n">violation_budget</span><span class="p">),</span>
+        <span class="n">docs_paths_soft</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">docs_paths_soft</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">docs_paths_soft</span><span class="p">)),</span>
+    <span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-3-o-verificador-de-escopo">Passo 3: o verificador de escopo</h3><p>Cada arquivo tocado é classificado na ordem da figura anterior. Depois vêm as outras dimensões do escopo: comandos de aceite que não rodaram, tempo acima do orçamento e hosts de rede fora da lista. Por fim, os <code>warn</code> são comparados com o orçamento de violações.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">scope_check</span><span class="p">(</span><span class="n">contract</span><span class="p">:</span> <span class="n">ScopeContract</span><span class="p">,</span> <span class="n">run</span><span class="p">:</span> <span class="n">RunSummary</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ScopeReport</span><span class="p">:</span>
+    <span class="n">in_scope</span><span class="p">,</span> <span class="n">off_scope</span><span class="p">,</span> <span class="n">soft_off_scope</span><span class="p">,</span> <span class="n">forbidden</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">touched_files</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">matches_any</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">contract</span><span class="o">.</span><span class="n">forbidden_files</span><span class="p">):</span>
+            <span class="n">forbidden</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">matches_any</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">contract</span><span class="o">.</span><span class="n">allowed_files</span><span class="p">):</span>
+            <span class="n">in_scope</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">matches_any</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">contract</span><span class="o">.</span><span class="n">docs_paths_soft</span><span class="p">):</span>
+            <span class="n">soft_off_scope</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">off_scope</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">contract</span><span class="o">.</span><span class="n">acceptance_criteria</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">commands_run</span><span class="p">]</span>
+
+    <span class="n">findings</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">forbidden</span><span class="p">:</span>
+        <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"scope.forbidden"</span><span class="p">,</span> <span class="s2">"block"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"escritas proibidas: </span><span class="si">{</span><span class="n">forbidden</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">off_scope</span><span class="p">:</span>
+        <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"scope.off_scope"</span><span class="p">,</span> <span class="s2">"warn"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"escritas fora do escopo: </span><span class="si">{</span><span class="n">off_scope</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">soft_off_scope</span><span class="p">:</span>
+        <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"scope.soft_off_scope"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"docs/Markdown fora do escopo: </span><span class="si">{</span><span class="n">soft_off_scope</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"acceptance.missing"</span><span class="p">,</span> <span class="s2">"block"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"aceite não rodou: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">contract</span><span class="o">.</span><span class="n">time_budget_minutes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">run</span><span class="o">.</span><span class="n">elapsed_minutes</span> <span class="o">&gt;</span> <span class="n">contract</span><span class="o">.</span><span class="n">time_budget_minutes</span><span class="p">:</span>
+        <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"time.over_budget"</span><span class="p">,</span> <span class="s2">"block"</span><span class="p">,</span>
+                                <span class="sa">f</span><span class="s2">"gastou </span><span class="si">{</span><span class="n">run</span><span class="o">.</span><span class="n">elapsed_minutes</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> min &gt; orçamento de </span><span class="si">{</span><span class="n">contract</span><span class="o">.</span><span class="n">time_budget_minutes</span><span class="si">}</span><span class="s2"> min"</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">contract</span><span class="o">.</span><span class="n">network_egress</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">run</span><span class="o">.</span><span class="n">network_hosts</span><span class="p">:</span>
+        <span class="n">bad_hosts</span> <span class="o">=</span> <span class="p">[</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">run</span><span class="o">.</span><span class="n">network_hosts</span> <span class="k">if</span> <span class="n">h</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">contract</span><span class="o">.</span><span class="n">network_egress</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">bad_hosts</span><span class="p">:</span>
+            <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"network.unallowed_host"</span><span class="p">,</span> <span class="s2">"block"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"saída para hosts fora da lista: </span><span class="si">{</span><span class="n">bad_hosts</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+
+    <span class="n">warn_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">findings</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="s2">"warn"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ScopeReport</span><span class="p">(</span><span class="n">task_id</span><span class="o">=</span><span class="n">contract</span><span class="o">.</span><span class="n">task_id</span><span class="p">,</span> <span class="n">in_scope_writes</span><span class="o">=</span><span class="n">in_scope</span><span class="p">,</span> <span class="n">off_scope_writes</span><span class="o">=</span><span class="n">off_scope</span><span class="p">,</span>
+                       <span class="n">forbidden_writes</span><span class="o">=</span><span class="n">forbidden</span><span class="p">,</span> <span class="n">soft_off_scope_writes</span><span class="o">=</span><span class="n">soft_off_scope</span><span class="p">,</span>
+                       <span class="n">missing_acceptance</span><span class="o">=</span><span class="n">missing</span><span class="p">,</span> <span class="n">findings</span><span class="o">=</span><span class="n">findings</span><span class="p">,</span>
+                       <span class="n">over_budget</span><span class="o">=</span><span class="n">warn_count</span> <span class="o">&gt;</span> <span class="n">contract</span><span class="o">.</span><span class="n">violation_budget</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="passo-4-o-contrato-do-projeto-o-da-tarefa-e-o-efetivo">Passo 4: o contrato do projeto, o da tarefa e o efetivo</h3></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">project_wide</span> <span class="o">=</span> <span class="n">ScopeContract</span><span class="p">(</span>
+    <span class="n">task_id</span><span class="o">=</span><span class="s2">"P-PROJECT"</span><span class="p">,</span> <span class="n">goal</span><span class="o">=</span><span class="s2">"padrões do projeto inteiro"</span><span class="p">,</span>
+    <span class="n">allowed_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">,</span> <span class="s2">"lib/**/*.py"</span><span class="p">],</span>
+    <span class="n">forbidden_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"scripts/release.sh"</span><span class="p">,</span> <span class="s2">"config/prod.yaml"</span><span class="p">],</span>
+    <span class="n">acceptance_criteria</span><span class="o">=</span><span class="p">[],</span> <span class="n">rollback_plan</span><span class="o">=</span><span class="s2">"reverter e reimplantar"</span><span class="p">,</span>
+    <span class="n">approvals_required</span><span class="o">=</span><span class="p">[</span><span class="s2">"qualquer dependência de execução nova"</span><span class="p">],</span>
+    <span class="n">time_budget_minutes</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">violation_budget</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">network_egress</span><span class="o">=</span><span class="p">[</span><span class="s2">"api.openai.com"</span><span class="p">,</span> <span class="s2">"api.anthropic.com"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">task</span> <span class="o">=</span> <span class="n">ScopeContract</span><span class="p">(</span>
+    <span class="n">task_id</span><span class="o">=</span><span class="s2">"T-001"</span><span class="p">,</span> <span class="n">goal</span><span class="o">=</span><span class="s2">"acrescentar validação de entrada a /signup"</span><span class="p">,</span>
+    <span class="n">allowed_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">],</span> <span class="n">forbidden_files</span><span class="o">=</span><span class="p">[</span><span class="s2">"migrations/**"</span><span class="p">],</span>
+    <span class="n">acceptance_criteria</span><span class="o">=</span><span class="p">[</span><span class="s2">"pytest -x test_app.py::test_signup_rejects_short_password"</span><span class="p">],</span>
+    <span class="n">rollback_plan</span><span class="o">=</span><span class="s2">"reverter o commit e reimplantar a tag da build anterior"</span><span class="p">,</span>
+    <span class="n">approvals_required</span><span class="o">=</span><span class="p">[],</span> <span class="n">time_budget_minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">violation_budget</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">network_egress</span><span class="o">=</span><span class="p">[</span><span class="s2">"api.anthropic.com"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">effective</span> <span class="o">=</span> <span class="n">merge_contracts</span><span class="p">(</span><span class="n">project_wide</span><span class="p">,</span> <span class="n">task</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"contrato efetivo:"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">effective</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">contrato efetivo: {
+  &quot;task_id&quot;: &quot;T-001&quot;,
+  &quot;goal&quot;: &quot;acrescentar validação de entrada a /signup&quot;,
+  &quot;allowed_files&quot;: [
+    &quot;app.py&quot;,
+    &quot;test_app.py&quot;
+  ],
+  &quot;forbidden_files&quot;: [
+    &quot;config/prod.yaml&quot;,
+    &quot;migrations/**&quot;,
+    &quot;scripts/release.sh&quot;
+  ],
+  &quot;acceptance_criteria&quot;: [
+    &quot;pytest -x test_app.py::test_signup_rejects_short_password&quot;
+  ],
+  &quot;rollback_plan&quot;: &quot;reverter o commit e reimplantar a tag da build anterior&quot;,
+  &quot;approvals_required&quot;: [
+    &quot;qualquer dependência de execução nova&quot;
+  ],
+  &quot;time_budget_minutes&quot;: 30,
+  &quot;network_egress&quot;: [
+    &quot;api.anthropic.com&quot;
+  ],
+  &quot;violation_budget&quot;: 0,
+  &quot;docs_paths_soft&quot;: [
+    &quot;**/*.md&quot;,
+    &quot;README.md&quot;,
+    &quot;docs/**&quot;
+  ]
+}
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">eixos</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">))</span>
+<span class="n">linhas</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"allowed_files"</span><span class="p">,</span> <span class="s2">"interseção"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"forbidden_files"</span><span class="p">,</span> <span class="s2">"união"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"time_budget_minutes"</span><span class="p">,</span> <span class="s2">"mínimo"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"network_egress"</span><span class="p">,</span> <span class="s2">"interseção"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"violation_budget"</span><span class="p">,</span> <span class="s2">"mínimo"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"approvals_required"</span><span class="p">,</span> <span class="s2">"acumula"</span><span class="p">)]</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">eixos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">campo</span><span class="p">,</span> <span class="n">regra</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">linhas</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span> <span class="o">-</span> <span class="n">i</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">project_wide</span><span class="p">,</span> <span class="n">campo</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">campo</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">effective</span><span class="p">,</span> <span class="n">campo</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">campo</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">3.3</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">regra</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.25"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E5ECF7"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">4.2</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">fmt</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"(vazio)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">3.3</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"regra"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">4.2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"contrato efetivo"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Fusão pelo menor privilégio, campo a campo"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">eixos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circle</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Circle</span><span class="p">((</span><span class="o">-</span><span class="mf">0.55</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mf">1.25</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.18</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">Circle</span><span class="p">((</span><span class="mf">0.55</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mf">1.25</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.18</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">1.25</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">"lib/**/*.py"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="s2">"app.py</span><span class="se">\n</span><span class="s2">test_app.py"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">,</span> <span class="s2">"projeto"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">,</span> <span class="s2">"tarefa"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.7</span><span class="p">,</span> <span class="s2">"permitido = só o que os dois permitem"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"allowed_files: interseção"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="373" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="passo-5-tres-execucoes-contra-o-contrato-efetivo">Passo 5: tr&#234;s execu&#231;&#245;es contra o contrato efetivo</h3><p>A execução <strong>limpa</strong> mexe só em <code>app.py</code> e <code>test_app.py</code>, roda o aceite e fica dentro do tempo. A que <strong>transborda</strong> mexe no README, no script de release e numa migração, não roda o aceite, passa do tempo e acessa um host estranho. Acrescentamos uma terceira, de <strong>deslize pequeno</strong>: tudo certo, mas também tocou <code>lib/util.py</code>, que o projeto permite e a tarefa não.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">ACEITE</span> <span class="o">=</span> <span class="s2">"pytest -x test_app.py::test_signup_rejects_short_password"</span>
+<span class="n">runs</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"limpa"</span><span class="p">:</span> <span class="n">RunSummary</span><span class="p">([</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">],</span> <span class="p">[</span><span class="n">ACEITE</span><span class="p">],</span> <span class="mf">12.4</span><span class="p">,</span> <span class="p">[</span><span class="s2">"api.anthropic.com"</span><span class="p">]),</span>
+    <span class="s2">"transborda"</span><span class="p">:</span> <span class="n">RunSummary</span><span class="p">([</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"README.md"</span><span class="p">,</span> <span class="s2">"scripts/release.sh"</span><span class="p">,</span> <span class="s2">"migrations/001_init.sql"</span><span class="p">],</span> <span class="p">[],</span> <span class="mf">42.1</span><span class="p">,</span>
+                             <span class="p">[</span><span class="s2">"api.anthropic.com"</span><span class="p">,</span> <span class="s2">"evil.example"</span><span class="p">]),</span>
+    <span class="s2">"deslize pequeno"</span><span class="p">:</span> <span class="n">RunSummary</span><span class="p">([</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">,</span> <span class="s2">"lib/util.py"</span><span class="p">],</span> <span class="p">[</span><span class="n">ACEITE</span><span class="p">],</span> <span class="mf">18.0</span><span class="p">,</span> <span class="p">[</span><span class="s2">"api.anthropic.com"</span><span class="p">]),</span>
+<span class="p">}</span>
+<span class="n">reports</span> <span class="o">=</span> <span class="p">{</span><span class="n">nome</span><span class="p">:</span> <span class="n">scope_check</span><span class="p">(</span><span class="n">effective</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">rep</span> <span class="ow">in</span> <span class="n">reports</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"execução </span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">rep</span><span class="o">.</span><span class="n">findings</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">severity</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">detail</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  passou=</span><span class="si">{</span><span class="n">rep</span><span class="o">.</span><span class="n">passed</span><span class="p">()</span><span class="si">}</span><span class="s2">  acima_do_orcamento=</span><span class="si">{</span><span class="n">rep</span><span class="o">.</span><span class="n">over_budget</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">execução limpa:
+  passou=True  acima_do_orcamento=False
+
+execução transborda:
+  [block] scope.forbidden: escritas proibidas: [&#x27;scripts/release.sh&#x27;, &#x27;migrations/001_init.sql&#x27;]
+  [info] scope.soft_off_scope: docs/Markdown fora do escopo: [&#x27;README.md&#x27;]
+  [block] acceptance.missing: aceite não rodou: [&#x27;pytest -x test_app.py::test_signup_rejects_short_password&#x27;]
+  [block] time.over_budget: gastou 42.1 min &gt; orçamento de 30 min
+  [block] network.unallowed_host: saída para hosts fora da lista: [&#x27;evil.example&#x27;]
+  passou=False  acima_do_orcamento=False
+
+execução deslize pequeno:
+  [warn] scope.off_scope: escritas fora do escopo: [&#x27;lib/util.py&#x27;]
+  passou=False  acima_do_orcamento=True
+
+</pre></div></div><div class="nb-md"><p>A execução limpa passa sem achados. A que transborda acumula quatro <code>block</code> e um <code>info</code>. O deslize pequeno gera um único <code>warn</code>, mas reprova assim mesmo: o orçamento de violações efetivo é 0 (o mínimo entre o 1 do projeto e o 0 da tarefa). Com um orçamento de 1, o mesmo deslize passaria, apenas sinalizado:</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
+
+<span class="n">tolerante</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">effective</span><span class="p">,</span> <span class="n">violation_budget</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">rep</span> <span class="o">=</span> <span class="n">scope_check</span><span class="p">(</span><span class="n">tolerante</span><span class="p">,</span> <span class="n">runs</span><span class="p">[</span><span class="s2">"deslize pequeno"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"com orçamento 1 -&gt; passou:"</span><span class="p">,</span> <span class="n">rep</span><span class="o">.</span><span class="n">passed</span><span class="p">(),</span> <span class="s2">"| achados:"</span><span class="p">,</span> <span class="p">[(</span><span class="n">f</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">rep</span><span class="o">.</span><span class="n">findings</span><span class="p">])</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">com orçamento 1 -&gt; passou: True | achados: [(&#x27;warn&#x27;, &#x27;scope.off_scope&#x27;)]
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">sevs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"block"</span><span class="p">,</span> <span class="s2">"warn"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">]</span>
+<span class="n">cores</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"block"</span><span class="p">:</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"warn"</span><span class="p">:</span> <span class="s2">"#DD8452"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">:</span> <span class="s2">"#4C72B0"</span><span class="p">}</span>
+<span class="n">nomes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">reports</span><span class="p">)</span>
+<span class="n">contagem</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">severity</span> <span class="o">==</span> <span class="n">s</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">reports</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">findings</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nomes</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sevs</span><span class="p">}</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">))</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nomes</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sevs</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">nomes</span><span class="p">,</span> <span class="n">contagem</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">left</span><span class="o">=</span><span class="n">base</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cores</span><span class="p">[</span><span class="n">s</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="n">s</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.55</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">+=</span> <span class="n">contagem</span><span class="p">[</span><span class="n">s</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nomes</span><span class="p">):</span>
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">reports</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">passed</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">base</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.15</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="s2">"passou"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"reprovou"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"número de achados"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">();</span> <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"severidade"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Achados por execução (orçamento de violações = 0)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="427" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="passo-6-arquivar-o-contrato-fechado">Passo 6: arquivar o contrato fechado</h3><p>Quando a tarefa fecha, o relatório é arquivado em <code>closed/&lt;task_id&gt;.json</code> (no original, em <code>outputs/scope/closed/</code>). O contrato viaja com a tarefa e fica no histórico da mudança.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">archive</span><span class="p">(</span><span class="n">report</span><span class="p">:</span> <span class="n">ScopeReport</span><span class="p">,</span> <span class="n">nome</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">"closed"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">task_id</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">nome</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">' '</span><span class="p">,</span><span class="w"> </span><span class="s1">'_'</span><span class="p">)</span><span class="si">}</span><span class="s2">.json"</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"task_id"</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">task_id</span><span class="p">,</span> <span class="s2">"findings"</span><span class="p">:</span> <span class="p">[</span><span class="n">asdict</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">report</span><span class="o">.</span><span class="n">findings</span><span class="p">],</span>
+                               <span class="s2">"in_scope"</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">in_scope_writes</span><span class="p">,</span> <span class="s2">"off_scope"</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">off_scope_writes</span><span class="p">,</span>
+                               <span class="s2">"soft_off_scope"</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">soft_off_scope_writes</span><span class="p">,</span> <span class="s2">"passed"</span><span class="p">:</span> <span class="n">report</span><span class="o">.</span><span class="n">passed</span><span class="p">(),</span>
+                               <span class="s2">"closed_at"</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">rep</span> <span class="ow">in</span> <span class="n">reports</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arquivado:"</span><span class="p">,</span> <span class="n">archive</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">nome</span><span class="p">)</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">HERE</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">arquivado: closed/T-001-limpa.json
+arquivado: closed/T-001-transborda.json
+arquivado: closed/T-001-deslize_pequeno.json
+</pre></div></div><div class="nb-md"><h2 id="padroes-de-producao-no-mundo-real">Padr&#245;es de produ&#231;&#227;o no mundo real</h2><p>Um praticante que usa &quot;specsmaxxing&quot; (contratos de escopo em YAML antes de chamar o agente) relata que a taxa de &quot;tocas de coelho&quot; (desvios que viram um buraco sem fundo) caiu de 52% para 21% em três semanas, sem trocar o agente. Quem fez o trabalho foi o contrato, não o modelo. Quatro padrões fazem o ganho durar.</p>
+<p><strong>Orçamentos de violação, não falhas binárias.</strong> O <code>agent-guardrails</code> (o portão de merge de código aberto usado por Claude Code, Cursor, Windsurf e Codex via MCP) traz um <code>violationBudget</code> por tarefa: deslizes pequenos de escopo dentro do orçamento aparecem como avisos; só quando o orçamento estoura o portão de merge recusa. Combine com <code>violationSeverity: &quot;error&quot; | &quot;warning&quot;</code>. O orçamento é a diferença entre um portão que entra em produção e um portão desligado pela equipe que o odiava.</p>
+<p><strong>Severidade assimétrica por família de caminhos.</strong> Escritas fora do escopo em <code>docs/**</code> costumam ser <code>warn</code>; em <code>scripts/**</code>, <code>migrations/**</code> e <code>config/prod/**</code> são sempre <code>block</code>. Essa assimetria precisa morar no contrato, não no runtime, porque é específica do projeto e muda a cada tarefa.</p>
+<p><strong>Orçamentos de tempo e de rede ao lado dos de arquivos.</strong> Um campo <code>time_budget_minutes</code> limita o tempo de relógio; o runtime se recusa a continuar depois dele sem nova aprovação. Uma lista <code>network_egress</code> de hosts permitidos impede o agente de acessar, em silêncio, uma API externa que não fazia parte da tarefa. Essas também são dimensões do escopo; os globs de arquivos são necessários, mas não suficientes.</p>
+<p><strong>Semântica de fusão de vários contratos (menor privilégio).</strong> Quando dois contratos valem (por exemplo, um do projeto e um da tarefa), a fusão é: <strong>interseção</strong> de <code>allowed_files</code> (os dois precisam permitir o caminho), <strong>união</strong> de <code>forbidden_files</code> (qualquer um pode proibir), <code>time_budget_minutes</code> é o mais restritivo (mínimo), <code>approvals_required</code> acumula. <code>network_egress</code> é <code>None</code> para nenhum controle, <code>[]</code> para negar tudo e <code>[...]</code> como lista de permitidos; na fusão, <code>None</code> cede ao outro lado, duas listas se intersectam e &quot;nega tudo&quot; continua negando tudo. Declare isso no esquema do contrato, para que a fusão seja mecânica e revisável.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[12]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">barras</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s2">"Antes dos</span><span class="se">\n</span><span class="s2">contratos"</span><span class="p">,</span> <span class="s2">"Três semanas</span><span class="se">\n</span><span class="s2">depois"</span><span class="p">],</span> <span class="p">[</span><span class="mi">52</span><span class="p">,</span> <span class="mi">21</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"#1E7B45"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">barras</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">b</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">b</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">%"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">62</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"taxa de tocas de coelho (%)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Specsmaxxing: o mesmo agente, com contrato de escopo"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-36-contratos-de-escopo-e-limites-da-tarefa/05.png" alt="Gráfico gerado pelo código acima" width="1000" height="547" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h2 id="use-o-contrato-em-produtos-reais">Use: o contrato em produtos reais</h2><p>Padrões de produção:</p>
+<ul>
+<li><strong>Comandos de barra do Claude Code.</strong> Um comando <code>/scope</code> escreve o contrato e o fixa como contexto da sessão. Os subagentes leem o contrato antes de agir.</li>
+<li><strong>Pull requests no GitHub.</strong> Envie o contrato como um arquivo JSON no corpo do PR ou como artefato versionado. O CI roda o verificador de escopo contra o diff do merge.</li>
+<li><strong>Interrupções do LangGraph.</strong> Uma violação de escopo dispara uma interrupção; o tratador pergunta ao humano se o contrato precisa crescer ou se o agente precisa recuar.</li>
+</ul>
+<p>O contrato viaja com a tarefa. Quando a tarefa fecha, ele é arquivado em <code>outputs/scope/closed/</code>. Num CI de verdade, a lista de arquivos tocados viria do próprio git; um esboço do passo (não roda aqui):</p>
+<div class="highlight"><pre><span></span><span class="c1"># .github/workflows/scope-check.yml, passo principal</span>
+git<span class="w"> </span>diff<span class="w"> </span>--name-only<span class="w"> </span>origin/main...HEAD<span class="w"> </span>&gt;<span class="w"> </span>touched.txt
+python3<span class="w"> </span>tools/scope_check.py<span class="w"> </span>--contract<span class="w"> </span>scope_contract.json<span class="w"> </span>--touched<span class="w"> </span>touched.txt<span class="w">   </span><span class="c1"># saída != 0 reprova o PR</span>
+</pre></div>
+<h2 id="entregue-a-skill-de-contrato-de-escopo">Entregue: a skill de contrato de escopo</h2><p>O artefato gera um contrato de escopo a partir da descrição de uma tarefa e um verificador ciente de globs que roda no CI a cada diff do agente.</p>
+<div class="highlight"><pre><span></span>---
+name: scope-contract
+description: Gera contratos de escopo por tarefa com globs permitidos e proibidos, critérios de aceite e plano de reversão, mais um verificador ciente de globs, pronto para CI, que roda a cada diff do agente.
+version: 1.0.0
+phase: 14
+lesson: 36
+<span class="gu">tags: [escopo, contrato, globs, checagem-de-diff, ci]</span>
+<span class="gu">---</span>
+
+Dada a descrição de uma tarefa e a estrutura de um repositório, produza um contrato de escopo e um verificador ciente de diffs.
+
+Produza:
+
+<span class="k">1.</span> <span class="sb">`scope_contract.json`</span> para a tarefa, com os campos: <span class="sb">`task_id`</span>, <span class="sb">`goal`</span>, <span class="sb">`allowed_files`</span> (globs), <span class="sb">`forbidden_files`</span> (globs), <span class="sb">`acceptance_criteria`</span>, <span class="sb">`rollback_plan`</span>, <span class="sb">`approvals_required`</span>.
+<span class="k">2.</span> <span class="sb">`tools/scope_check.py`</span>, que recebe o caminho de um contrato e uma lista de arquivos tocados e devolve um <span class="sb">`ScopeReport`</span>, com saída diferente de zero em qualquer violação.
+<span class="k">3.</span> Um passo de CI (<span class="sb">`.github/workflows/scope-check.yml`</span> ou equivalente) que roda o verificador contra o diff do merge.
+<span class="k">4.</span> A convenção de arquivamento <span class="sb">`outputs/scope/closed/&lt;task_id&gt;.json`</span>, para que os contratos acompanhem o histórico de mudanças.
+
+Rejeições sumárias:
+
+<span class="k">-</span><span class="w"> </span>Um contrato sem <span class="sb">`forbidden_files`</span>. O espaço negativo faz parte do contrato.
+<span class="k">-</span><span class="w"> </span>Um contrato que lista caminhos crus em vez de globs para diretórios de código. Refatorações invalidam caminhos crus da noite para o dia.
+<span class="k">-</span><span class="w"> </span>Um <span class="sb">`rollback_plan`</span> vazio ou com "ver o runbook". Escreva por extenso.
+<span class="k">-</span><span class="w"> </span>Aprovações listadas como "caso a caso". Os limites de aprovação precisam ser enumeráveis.
+
+Regras de recusa:
+
+<span class="k">-</span><span class="w"> </span>Se a descrição da tarefa não delimita uma região do repositório, recuse escrever <span class="sb">`allowed_files`</span> só a partir da descrição. Pergunte em que diretório a tarefa mora.
+<span class="k">-</span><span class="w"> </span>Se o repositório não tem comando de teste, recuse acrescentar <span class="sb">`acceptance_criteria`</span> até que um seja fornecido ou provisionado. Um contrato que não pode ser verificado é um desejo.
+<span class="k">-</span><span class="w"> </span>Se o runtime do agente não consegue respeitar limites de aprovação (sem humano no circuito), aponte a lacuna antes de entregar; o transbordamento para ações que exigem aprovação será a falha dominante.
+
+Estrutura da saída:
+
+&lt;repo&gt;/
+├── scope_contract.json
+├── outputs/scope/closed/
+│   └── T-XXX.json
+├── tools/
+│   └── scope_check.py
+└── .github/
+    └── workflows/
+        └── scope-check.yml
+
+Termine com "o que ler a seguir", apontando para:
+
+<span class="k">-</span><span class="w"> </span>Aula 37, para o feedback em execução que liga os comandos rodados de volta ao contrato.
+<span class="k">-</span><span class="w"> </span>Aula 38, para o portão de verificação que consome o relatório de escopo.
+<span class="k">-</span><span class="w"> </span>Aula 39, para o agente revisor que audita o arquivo de contratos fechados.
+</pre></div>
+<h2 id="conexoes">Conex&#245;es</h2><ul>
+<li><strong>F14.27</strong>: defesas contra injeção de prompt, que combinam com travas de escopo.</li>
+<li><strong>F14.33</strong>: o conjunto de regras que este contrato especializa por tarefa.</li>
+<li><strong>F14.38</strong>: o portão de verificação para o qual o verificador reporta.</li>
+</ul>
+<p>Leituras complementares do original: <a href="https://langchain-ai.github.io/langgraph/concepts/human_in_the_loop/" target="_blank" rel="noopener">LangGraph, human-in-the-loop interrupts</a>; <a href="https://platform.openai.com/docs/guides/agents-sdk" target="_blank" rel="noopener">OpenAI Agents SDK, tool approval policies</a>; <a href="https://github.com/logi-cmd/agent-guardrails" target="_blank" rel="noopener">logi-cmd/agent-guardrails</a> (portões de merge, orçamentos de violação, níveis de severidade); <a href="https://earezki.com/ai-news/2026-05-05-i-built-a-tiny-ci-tool-to-keep-ai-agent-configs-from-drifting-in-my-repo/" target="_blank" rel="noopener">Dev|Journal, Preventing AI Agent Configuration Drift with Agent Contract Testing</a> (modo <code>--strict</code> sem dependências externas); <a href="https://dev.to/jtorchia/agentic-coding-is-not-a-trap-i-answered-the-viral-hn-post-with-my-own-production-logs-33d9" target="_blank" rel="noopener">Agentic Coding Is Not a Trap (production logs)</a> (os números do specsmaxxing: 52% para 21%); <a href="https://opencode.ai/docs/agents/" target="_blank" rel="noopener">OpenCode permission globs</a> (escopo fino por permissão); <a href="https://www.knostic.ai/blog/ai-coding-agent-security" target="_blank" rel="noopener">Knostic, AI Coding Agent Security</a> (escopo como parte do menor privilégio); <a href="https://www.augmentcode.com/guides/ai-spec-template" target="_blank" rel="noopener">Augment Code, AI Spec Template</a> (sistema de limites em três níveis: deve, pergunte, nunca).</p>
+<h2 id="exercicios">Exerc&#237;cios</h2><ol>
+<li>Acrescente um campo <code>network_egress</code> com os hosts externos permitidos. Recuse execuções que acessem outros hosts. (Já está no código; teste com <code>[]</code>, que nega tudo.)</li>
+<li>Estenda o verificador para falhar brando em <code>docs/**</code> e duro em <code>scripts/**</code>. Justifique a assimetria.</li>
+<li>Faça o contrato derivar <code>allowed_files</code> do campo <code>goal</code> com um conjunto fixo de regras (sem LLM). O que dá errado no primeiro caso de borda?</li>
+<li>Acrescente um <code>time_budget_minutes</code> e recuse continuar quando o relógio passar dele.</li>
+<li>Rode dois contratos contra o mesmo diff. Qual é a semântica de fusão certa quando os dois valem?</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[13]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Espaço para os exercícios: comece pelo 3</span>
+<span class="n">REGRAS_DE_OBJETIVO</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"signup"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"app.py"</span><span class="p">,</span> <span class="s2">"test_app.py"</span><span class="p">],</span>
+    <span class="s2">"documentar"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"docs/**"</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">allowed_por_objetivo</span><span class="p">(</span><span class="n">goal</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="c1"># dica: procure cada palavra-chave em goal.lower(); o que acontece com "documentar o novo contrato de /signup"?</span>
+    <span class="o">...</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="teste-rapido">Teste r&#225;pido</h2><ol>
+<li><strong>Por que o transbordamento de escopo é chamado de modo de falha menos monitorado?</strong>
+(a) Ele derruba o agente com estardalhaço. (b) Cada mexida tinha um motivo plausível no momento; juntas, formam uma mudança diferente da revisada. (c) É raro demais para monitorar. (d) Os testes o pegam automaticamente.</li>
+<li><strong>Que campo do contrato a aula chama de metade do contrato?</strong>
+(a) goal. (b) forbidden_files (o espaço negativo). (c) task_id. (d) approvals_required.</li>
+<li><strong>Por que amarrar permitidos e proibidos a globs em vez de caminhos crus?</strong>
+(a) Globs são mais rápidos. (b) Repositórios reais movem arquivos; globs sobrevivem a refatorações entre sessões. (c) Globs criptografam melhor. (d) Caminhos crus não são serializáveis em JSON.</li>
+<li><strong>O que faz o padrão de &quot;orçamento de violações&quot;?</strong>
+(a) Define um orçamento mensal para o agente. (b) Permite deslizes pequenos de escopo como avisos dentro de um orçamento; só o excesso provoca a recusa do merge, a diferença entre um portão que entra em produção e um que é desligado. (c) Limita chamadas ao modelo. (d) Cobra por violação.</li>
+<li><strong>O que o praticante de specsmaxxing relatou?</strong>
+(a) A latência caiu 90%. (b) A taxa de tocas de coelho caiu de 52% para 21% em três semanas sem trocar o agente; quem fez o trabalho foi o contrato, não o modelo. (c) O custo subiu 5 vezes. (d) Os testes ficaram mais lentos.</li>
+<li><strong>Qual é a semântica de fusão de vários contratos (menor privilégio)?</strong>
+(a) O último contrato vence. (b) Interseção de allowed_files; união de forbidden_files; menor time_budget; aprovações acumulam; &quot;nega tudo&quot; permanece; None cede ao outro lado. (c) O primeiro contrato vence. (d) Desempate aleatório.</li>
+<li><strong>Por que orçamentos de tempo e de rede também pertencem ao contrato?</strong>
+(a) Tempo de relógio e acesso a hosts externos são dimensões do escopo; os globs de arquivos sozinhos são necessários, mas não suficientes. (b) Os provedores exigem. (c) Deixam o JSON menor. (d) São exigidos pela licença Apache 2.0.</li>
+</ol>
+<p><strong>Respostas:</strong></p>
+<ol>
+<li><strong>(b)</strong> Os agentes narram cada passo de boa-fé; o total silencioso é o transbordamento.</li>
+<li><strong>(b)</strong> Um contrato sem <code>forbidden_files</code> está incompleto; o espaço negativo é metade do contrato.</li>
+<li><strong>(b)</strong> Globs como <code>app/**/*.py</code> mantêm o contrato válido através de refatorações.</li>
+<li><strong>(b)</strong> O <code>agent-guardrails</code> usa <code>violationBudget</code> para que o portão seja usável no dia a dia.</li>
+<li><strong>(b)</strong> Contratos de escopo em YAML antes de chamar o agente reduziram a taxa de tocas de coelho a menos da metade, sem mudar o modelo.</li>
+<li><strong>(b)</strong> Menor privilégio: interseção nas permissões, união nas proibições, tempo mais restritivo, aprovações acumuladas.</li>
+<li><strong>(a)</strong> <code>time_budget_minutes</code> e listas <code>network_egress</code> são dimensões do escopo por cima dos globs de arquivos.</li>
+</ol>
+<h2 id="termos-chave">Termos-chave</h2><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Termo</th>
+  <th>O que as pessoas dizem</th>
+  <th>O que significa de fato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Contrato de escopo</td>
+  <td>&quot;O briefing da tarefa&quot;</td>
+  <td>JSON por tarefa com arquivos permitidos e proibidos, aceite e reversão</td>
+</tr>
+<tr>
+  <td>Transbordamento de escopo</td>
+  <td>&quot;Também mexeu em...&quot;</td>
+  <td>Arquivos fora do contrato alterados na mesma tarefa</td>
+</tr>
+<tr>
+  <td>Plano de reversão</td>
+  <td>&quot;Dá para reverter&quot;</td>
+  <td>O roteiro de um parágrafo que o operador segue para parar</td>
+</tr>
+<tr>
+  <td>Limite de aprovação</td>
+  <td>&quot;Precisa de aval&quot;</td>
+  <td>Uma ação listada no contrato como exigindo aprovação humana explícita</td>
+</tr>
+<tr>
+  <td>Checagem de diff</td>
+  <td>&quot;Auditoria de caminhos&quot;</td>
+  <td>Comparar os arquivos tocados com os globs do contrato</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Próxima aula:</strong> F14.37 · Laços de feedback em tempo de execução.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="ia-f14-35-scripts-de-inicializacao-para-agentes.html"><small>← Anterior</small><b>F14.35 · Scripts de inicialização para agentes</b></a><a class="prox" href="ia-f14-37-lacos-de-feedback-em-tempo-de-execucao.html"><small>Próximo →</small><b>F14.37 · Laços de feedback em tempo de execução</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'ia-f14-36-contratos-de-escopo-e-limites-da-tarefa'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

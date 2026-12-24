@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Os seis formatos de execução de agentes em produção (requisição e resposta, streaming, durável, fila, eventos e cron), simulados em Python puro com a mesma lógica de agente.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/ia-f14-29-execucao-em-producao-fila-eventos-e-cron.html">
+    <meta property="og:title" content="F14.29 · Execução em produção: fila, eventos e cron | Práticas | Serufo">
+    <meta property="og:description" content="Os seis formatos de execução de agentes em produção (requisição e resposta, streaming, durável, fila, eventos e cron), simulados em Python puro com a mesma lógica de agente.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="F14.29 · Execução em produção: fila, eventos e cron | Práticas | Serufo">
+    <meta name="twitter:description" content="Os seis formatos de execução de agentes em produção (requisição e resposta, streaming, durável, fila, eventos e cron), simulados em Python puro com a mesma lógica de agente.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/ia-f14-29-execucao-em-producao-fila-eventos-e-cron.html">
+    <title>F14.29 · Execução em produção: fila, eventos e cron | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#ia-do-zero">Engenharia de IA do zero</a></nav>
+    <span class="badge"><i class="fas fa-microchip" aria-hidden="true"></i>Notebook F14.29</span>
+    <h1>F14.29 · <span>Execução em produção: fila, eventos e cron</span></h1>
+    <p class="lead">Os seis formatos de execução de agentes em produção (requisição e resposta, streaming, durável, fila, eventos e cron), simulados em Python puro com a mesma lógica de agente.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>60 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Avançado</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: F14.13 (LangGraph) e F14.22 (Agentes de voz)</li></ul>
+    <div class="nb-ferr"><span class="tag">Python</span><span class="tag">Matplotlib</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-29-execucao-em-producao-fila-eventos-e-cron.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/ia-f14-29-execucao-em-producao-fila-eventos-e-cron.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/ia-f14-29-execucao-em-producao-fila-eventos-e-cron.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#o-conceito">O conceito</a></li><li><a href="#construa">Construa</a></li><li><a href="#use">Use</a></li><li><a href="#entregue-a-skill-de-formato-de-execucao">Entregue: a skill de formato de execu&#231;&#227;o</a></li><li><a href="#exercicios">Exerc&#237;cios</a></li><li><a href="#teste-rapido">Teste r&#225;pido</a></li><li><a href="#termos-chave">Termos-chave</a></li><li><a href="#leituras-complementares">Leituras complementares</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><blockquote>
+<p>Agentes em produção rodam em seis formatos de execução: requisição e resposta, streaming, execução durável, fila em segundo plano, orientado a eventos e agendado. Escolha o formato antes de escolher o framework. A observabilidade é estrutural em todos os formatos.</p>
+</blockquote>
+<p>Agentes em produção falham de jeitos que um notebook Jupyter não mostra: tempo esgotado na rede no passo 37, usuário que desliga no meio de uma chamada de voz, job do cron que morre quando a máquina reinicia, trabalhador em segundo plano que fica sem memória. O formato de execução determina quais falhas são sobrevivíveis.</p>
+<blockquote>
+<p><strong>Origem:</strong> tradução e adaptação para o português da aula <a href="https://github.com/serufo/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/29-production-runtimes" target="_blank" rel="noopener">Production Runtimes: Queue, Event, Cron</a>, do curso <em>AI Engineering from Scratch</em>, de Rohit Ghumare (licença MIT). As figuras explicativas foram acrescentadas nesta versão.</p>
+</blockquote>
+<blockquote>
+<p><strong>Neste notebook</strong> tudo roda em Python puro: o &quot;agente&quot; é uma função roteirizada, e fila, barramento de eventos e agendador são simulados em memória. Nada de Celery, servidor ou rede.</p>
+</blockquote>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>Nomear os seis formatos de execução em produção e associar cada um a um framework ou padrão de produto.</li>
+<li>Explicar por que a execução durável (LangGraph) importa para tarefas de horizonte longo.</li>
+<li>Descrever o formato orientado a eventos e quando o Claude Managed Agents se encaixa.</li>
+<li>Explicar a afirmação de que a observabilidade é estrutural para agentes de vários passos.</li>
+</ul>
+</div><div class="nb-md"><h2 id="o-conceito">O conceito</h2><p>A figura organiza os seis formatos pela duração típica da tarefa e por quem dispara a execução.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">texto</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fs</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="n">peso</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">estilo</span><span class="o">=</span><span class="s2">"arc3"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span>
+                <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">connectionstyle</span><span class="o">=</span><span class="n">estilo</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="n">ls</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">formatos</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">,</span> <span class="s2">"Requisição e resposta"</span><span class="p">,</span> <span class="s2">"HTTP síncrono, &lt; 30 s</span><span class="se">\n</span><span class="s2">Agno, Mastra"</span><span class="p">,</span> <span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">2.55</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">,</span> <span class="s2">"Streaming"</span><span class="p">,</span> <span class="s2">"SSE, WebSocket, WebRTC</span><span class="se">\n</span><span class="s2">1º token, latência da cauda"</span><span class="p">,</span> <span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="s2">"#4C72B0"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">,</span> <span class="s2">"Fila em segundo plano"</span><span class="p">,</span> <span class="s2">"Celery, BullMQ, SQS</span><span class="se">\n</span><span class="s2">profundidade da fila, DLQ"</span><span class="p">,</span> <span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="s2">"#DD8452"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="s2">"Orientado a eventos"</span><span class="p">,</span> <span class="s2">"e-mail novo, PR aberto</span><span class="se">\n</span><span class="s2">Managed Agents, CrewAI Flows"</span><span class="p">,</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mf">8.6</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="s2">"Agendado (cron)"</span><span class="p">,</span> <span class="s2">"CronJob do Kubernetes</span><span class="se">\n</span><span class="s2">limpeza, avaliações noturnas"</span><span class="p">,</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span> <span class="ow">in</span> <span class="n">formatos</span><span class="p">:</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="mf">2.9</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="k">else</span> <span class="mf">2.4</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="mf">1.15</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.82</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.2</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.8</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">11.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s2">"Execução durável: estado salvo a cada passo, retoma do último passo bom (LangGraph, AutoGen v0.4).</span><span class="se">\n</span><span class="s2">Se encaixa por baixo de qualquer formato em que reiniciar custa caro."</span><span class="p">,</span>
+      <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">4.75</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">4.75</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">5.8</span><span class="p">,</span> <span class="mf">4.9</span><span class="p">,</span> <span class="s2">"duração da tarefa: segundos → minutos → horas"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">3.85</span><span class="p">,</span> <span class="s2">"o usuário</span><span class="se">\n</span><span class="s2">espera"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="s2">"um gatilho</span><span class="se">\n</span><span class="s2">dispara"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">11.6</span><span class="p">,</span> <span class="mf">3.85</span><span class="p">,</span> <span class="s2">"o usuário</span><span class="se">\n</span><span class="s2">não espera"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.3</span><span class="p">,</span> <span class="mf">12.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">5.15</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Os seis formatos de execução em produção"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-29-execucao-em-producao-fila-eventos-e-cron/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="446" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="requisicao-e-resposta">Requisi&#231;&#227;o e resposta</h3><ul>
+<li>HTTP síncrono. O usuário espera a conclusão.</li>
+<li>Só é viável para tarefas curtas (&lt; 30 s).</li>
+<li>Pilhas: Agno (Python e FastAPI), Mastra (TypeScript com Express, Hono, Fastify ou Koa).</li>
+<li>Observabilidade: logs de acesso HTTP comuns e spans OTel.</li>
+</ul>
+<h3 id="streaming">Streaming</h3><ul>
+<li>SSE ou WebSocket para saída progressiva.</li>
+<li>O LiveKit estende isso para WebRTC, com voz e vídeo (aula 22).</li>
+<li>Pilhas: qualquer framework com suporte a streaming e um frontend que lide com SSE ou WS.</li>
+<li>Observabilidade: tempo por pedaço (chunk), latência até o primeiro token, latência da cauda.</li>
+</ul>
+<h3 id="execucao-duravel">Execu&#231;&#227;o dur&#225;vel</h3><ul>
+<li>O estado é salvo (checkpoint) depois de cada passo; a execução retoma sozinha após uma falha.</li>
+<li>O modelo de atores do AutoGen v0.4 isola falhas num agente só (aula 14).</li>
+<li>É o grande diferencial do LangGraph (aula 13).</li>
+<li>Essencial quando o número de passos é desconhecido e o custo de recuperação é alto.</li>
+</ul>
+<h3 id="fila-em-segundo-plano">Fila em segundo plano</h3><ul>
+<li>O job entra numa fila, trabalhadores o pegam, e os resultados voltam por webhooks ou pub/sub.</li>
+<li>Essencial para agentes de horizonte longo (de dezenas a centenas de passos por tarefa, segundo o anúncio de uso do computador da Anthropic).</li>
+<li>Pilhas: Celery (Python), BullMQ (Node), SQS com Lambda (AWS), soluções próprias.</li>
+<li>Observabilidade: profundidade da fila, distribuição da latência por job, tamanho da DLQ.</li>
+</ul>
+<h3 id="orientado-a-eventos">Orientado a eventos</h3><ul>
+<li>Os agentes assinam gatilhos: e-mail novo, PR aberto, disparo do cron.</li>
+<li>O Claude Managed Agents cobre isso de fábrica (aula 17).</li>
+<li>Os CrewAI Flows (aula 15) estruturam fluxos determinísticos orientados a eventos.</li>
+<li>Observabilidade: origem do gatilho, latência do evento até o início, latência do agente.</li>
+</ul>
+<h3 id="agendado">Agendado</h3><ul>
+<li>Agentes no formato do cron, que rodam periodicamente.</li>
+<li>Combine com execução durável para que uma execução noturna que falhou seja retomada no próximo disparo.</li>
+<li>Pilhas: CronJob do Kubernetes com um framework durável; serviços hospedados (cron do Render, cron da Vercel).</li>
+</ul>
+<h3 id="padroes-de-implantacao-em-2026">Padr&#245;es de implanta&#231;&#227;o em 2026</h3><ul>
+<li><strong>CrewAI Flows</strong> para produção orientada a eventos.</li>
+<li><strong>Agno</strong> com FastAPI sem estado, para microsserviços em Python.</li>
+<li><strong>Mastra</strong> com adaptadores de servidor (Express, Hono, Fastify, Koa) para embutir.</li>
+<li><strong>Pipecat Cloud e LiveKit Cloud</strong> para voz gerenciada (aula 22).</li>
+<li><strong>Claude Managed Agents</strong> para execução assíncrona longa e hospedada.</li>
+</ul>
+<h3 id="a-observabilidade-e-estrutural">A observabilidade &#233; estrutural</h3><p>Sem spans OpenTelemetry GenAI (aula 23) e um backend Langfuse, Phoenix ou Opik (aula 24), você não consegue depurar um agente de vários passos que falhou no passo 40. Isso não é opcional em produção. É a diferença entre &quot;depuramos rápido&quot; e &quot;reexecutamos do zero com mais logs&quot;.</p>
+<h3 id="onde-a-execucao-em-producao-falha">Onde a execu&#231;&#227;o em produ&#231;&#227;o falha</h3><ul>
+<li><strong>Formato errado.</strong> Escolher requisição e resposta para uma tarefa de 5 minutos. Os usuários desistem, os trabalhadores se acumulam e as novas tentativas se multiplicam.</li>
+<li><strong>Sem DLQ.</strong> Trabalhadores de fila sem fila de mensagens mortas (dead-letter queue). Jobs que falham somem.</li>
+<li><strong>Trabalho opaco em segundo plano.</strong> Agente em segundo plano rodando sem exportar rastros. As falhas ficam invisíveis até o usuário reclamar.</li>
+<li><strong>Pular o estado durável.</strong> Qualquer execução com mais de 30 segundos que você não pode se dar ao luxo de reiniciar precisa de execução durável.</li>
+</ul>
+<h2 id="construa">Construa</h2><p>O <code>code/main.py</code> do original é uma demonstração de vários formatos em Python puro:</p>
+<ul>
+<li>um ponto de acesso de requisição e resposta (uma função comum);</li>
+<li>um tratador de streaming (um gerador);</li>
+<li>um trabalhador de fila com DLQ;</li>
+<li>um registro de gatilhos de eventos;</li>
+<li>um agendador no formato do cron.</li>
+</ul>
+<p>A mesma lógica de agente, cascas externas diferentes. O original deixa a execução durável (o sexto formato) para a aula 13, com os checkpoints do LangGraph; aqui acrescentamos no fim uma versão mínima em Python puro, para fechar o quadro.</p>
+<h3 id="a-logica-do-agente-igual-em-todos-os-formatos">A l&#243;gica do agente (igual em todos os formatos)</h3></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_agent_fn</span><span class="p">(</span><span class="n">input_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"interpreta: </span><span class="si">{</span><span class="n">input_text</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"planeja: plano de 3 passos"</span><span class="p">,</span>
+        <span class="s2">"passo 1: busca"</span><span class="p">,</span>
+        <span class="s2">"passo 2: leitura"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"final: respondido </span><span class="si">{</span><span class="n">input_text</span><span class="p">[:</span><span class="mi">20</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">]</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h3 id="1-e-2-requisicao-e-resposta-e-streaming">1 e 2. Requisi&#231;&#227;o e resposta, e streaming</h3><p>Na requisição e resposta, o chamador só recebe o último passo, depois que tudo terminou. No streaming, um gerador entrega cada passo assim que fica pronto.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">request_response</span><span class="p">(</span><span class="n">input_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_agent_fn</span><span class="p">(</span><span class="n">input_text</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">streaming</span><span class="p">(</span><span class="n">input_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">_agent_fn</span><span class="p">(</span><span class="n">input_text</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">step</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"FORMATOS DE EXECUÇÃO EM PRODUÇÃO · Fase 14, aula 29"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">1. requisição e resposta (síncrono)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  resultado: </span><span class="si">{</span><span class="n">request_response</span><span class="p">(</span><span class="s1">'liste os arquivos do projeto'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">2. streaming (gerador)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">streaming</span><span class="p">(</span><span class="s2">"revise este PR"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  pedaço: </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">======================================================================
+FORMATOS DE EXECUÇÃO EM PRODUÇÃO · Fase 14, aula 29
+======================================================================
+
+1. requisição e resposta (síncrono)
+  resultado: final: respondido liste os arquivos do
+
+2. streaming (gerador)
+  pedaço: interpreta: revise este PR
+  pedaço: planeja: plano de 3 passos
+  pedaço: passo 1: busca
+  pedaço: passo 2: leitura
+  pedaço: final: respondido revise este PR
+</pre></div></div><div class="nb-md"><h3 id="3-fila-com-novas-tentativas-e-dlq">3. Fila com novas tentativas e DLQ</h3><p>O trabalhador tira jobs da fila. Se um job falha e ainda tem tentativas (menos de 3), volta para o fim da fila; na terceira falha, vai para a DLQ, em vez de sumir.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Job</span><span class="p">:</span>
+    <span class="n">jid</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">attempt</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">QueueRuntime</span><span class="p">:</span>
+    <span class="n">queue</span><span class="p">:</span> <span class="n">deque</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">deque</span><span class="p">)</span>
+    <span class="n">dlq</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
+    <span class="n">counter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">enqueue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">jid</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"j</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">counter</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Job</span><span class="p">(</span><span class="n">jid</span><span class="o">=</span><span class="n">jid</span><span class="p">,</span> <span class="n">payload</span><span class="o">=</span><span class="n">payload</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">jid</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fail_policy</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Job</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]):</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="p">:</span>
+            <span class="n">job</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+            <span class="n">job</span><span class="o">.</span><span class="n">attempt</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">fail_policy</span><span class="p">(</span><span class="n">job</span><span class="p">)</span> <span class="ow">and</span> <span class="n">job</span><span class="o">.</span><span class="n">attempt</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+                <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">job</span><span class="o">.</span><span class="n">jid</span><span class="p">,</span> <span class="s2">"nova tentativa"</span><span class="p">))</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">fail_policy</span><span class="p">(</span><span class="n">job</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dlq</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+                <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">job</span><span class="o">.</span><span class="n">jid</span><span class="p">,</span> <span class="s2">"DLQ"</span><span class="p">))</span>
+                <span class="k">continue</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">job</span><span class="o">.</span><span class="n">jid</span><span class="p">,</span> <span class="n">_agent_fn</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">payload</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="k">return</span> <span class="n">results</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3. fila (com novas tentativas e DLQ)"</span><span class="p">)</span>
+<span class="n">rt</span> <span class="o">=</span> <span class="n">QueueRuntime</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"job longo A"</span><span class="p">,</span> <span class="s2">"job longo B"</span><span class="p">,</span> <span class="s2">"job longo C"</span><span class="p">):</span>
+    <span class="n">rt</span><span class="o">.</span><span class="n">enqueue</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">jid</span><span class="p">,</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">rt</span><span class="o">.</span><span class="n">worker</span><span class="p">(</span><span class="n">fail_policy</span><span class="o">=</span><span class="k">lambda</span> <span class="n">job</span><span class="p">:</span> <span class="n">job</span><span class="o">.</span><span class="n">payload</span> <span class="o">==</span> <span class="s2">"job longo B"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">jid</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rt</span><span class="o">.</span><span class="n">queue</span><span class="p">)</span><span class="si">}</span><span class="s2">   dlq: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rt</span><span class="o">.</span><span class="n">dlq</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">3. fila (com novas tentativas e DLQ)
+  j001: final: respondido job longo A
+  j002: nova tentativa
+  j003: final: respondido job longo C
+  j002: nova tentativa
+  j002: DLQ
+  fila: 0   dlq: 1
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.8</span><span class="p">))</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s2">"produtor</span><span class="se">\n</span><span class="s2">(enfileira A, B, C)"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">]):</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">2.3</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">0.55</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">peso</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">3.15</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="s2">"fila"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">9.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s2">"trabalhador</span><span class="se">\n</span><span class="s2">(roda o agente)"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#EEF2FA"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#4C72B0"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.4</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"resultado</span><span class="se">\n</span><span class="s2">(webhook ou pub/sub)"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"DLQ: job B</span><span class="se">\n</span><span class="s2">após 3 falhas"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">1.65</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">);</span> <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">3.95</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">4.55</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">6.35</span><span class="p">,</span> <span class="mf">2.15</span><span class="p">,</span> <span class="mf">7.35</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">6.55</span><span class="p">,</span> <span class="mf">2.75</span><span class="p">,</span> <span class="s2">"A e C"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">6.35</span><span class="p">,</span> <span class="mf">1.75</span><span class="p">,</span> <span class="mf">7.35</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">6.15</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"3ª falha"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">5.45</span><span class="p">,</span> <span class="mf">1.45</span><span class="p">,</span> <span class="mf">3.15</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">estilo</span><span class="o">=</span><span class="s2">"arc3,rad=-0.6"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">4.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="s2">"falhou com tentativas sobrando:</span><span class="se">\n</span><span class="s2">volta para o fim da fila"</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">10.2</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="s2">"métricas:</span><span class="se">\n</span><span class="s2">profundidade</span><span class="se">\n</span><span class="s2">da fila, latência</span><span class="se">\n</span><span class="s2">por job,</span><span class="se">\n</span><span class="s2">tamanho da DLQ"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F5F5F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#777"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">12.05</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Fila em segundo plano: novas tentativas e fila de mensagens mortas (DLQ)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-29-execucao-em-producao-fila-eventos-e-cron/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="355" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h3 id="4-e-5-eventos-e-agendamento">4 e 5. Eventos e agendamento</h3><p>O barramento de eventos guarda, para cada tipo de evento, a lista de tratadores assinantes. O agendador é só uma tabela de horários que disparariam eventos (no original, um substituto do cron que apenas anuncia o disparo).</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">EventBus</span><span class="p">:</span>
+    <span class="n">subscribers</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">subscribe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">handler</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">subscribers</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">publish</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">event_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">event_type</span><span class="p">,</span> <span class="n">handler</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span> <span class="k">for</span> <span class="n">handler</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">subscribers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span> <span class="p">[])]</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"4. orientado a eventos (padrão de assinantes)"</span><span class="p">)</span>
+<span class="n">bus</span> <span class="o">=</span> <span class="n">EventBus</span><span class="p">()</span>
+<span class="n">bus</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"pr.opened"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"rodou as checagens em </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">bus</span><span class="o">.</span><span class="n">subscribe</span><span class="p">(</span><span class="s2">"memory.consolidate"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"consolidou </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">evt</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">bus</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s2">"pr.opened"</span><span class="p">,</span> <span class="s2">"#123 nova funcionalidade"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">evt</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">res</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">evt</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">bus</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s2">"memory.consolidate"</span><span class="p">,</span> <span class="s2">"sessao_001"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">evt</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">res</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">5. agendado (substituto do cron)"</span><span class="p">)</span>
+<span class="n">schedule</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"02:00"</span><span class="p">,</span> <span class="s2">"memory.consolidate"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"03:00"</span><span class="p">,</span> <span class="s2">"eval.nightly"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">when</span><span class="p">,</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">schedule</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">when</span><span class="si">}</span><span class="s2">: dispararia </span><span class="si">{</span><span class="n">event</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A mesma lógica de agente, cascas externas diferentes. Escolha pelo formato da tarefa."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A observabilidade (aulas 23 e 24) é estrutural em todos os formatos."</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">4. orientado a eventos (padrão de assinantes)
+  pr.opened -&gt; rodou as checagens em #123 nova funcionalidade
+  memory.consolidate -&gt; consolidou sessao_001
+
+5. agendado (substituto do cron)
+  02:00: dispararia memory.consolidate
+  03:00: dispararia eval.nightly
+
+A mesma lógica de agente, cascas externas diferentes. Escolha pelo formato da tarefa.
+A observabilidade (aulas 23 e 24) é estrutural em todos os formatos.
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">))</span>
+<span class="n">gatilhos</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"PR aberto</span><span class="se">\n</span><span class="s2">(webhook)"</span><span class="p">,</span> <span class="s2">"pr.opened"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cron 02:00"</span><span class="p">,</span> <span class="s2">"memory.consolidate"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"cron 03:00"</span><span class="p">,</span> <span class="s2">"eval.nightly"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">ev</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">gatilhos</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mf">2.7</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">1.15</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="n">g</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">evento: </span><span class="si">{</span><span class="n">ev</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#C44E52"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">2.45</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.37</span><span class="p">,</span> <span class="mf">3.45</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">)</span>
+<span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="s2">"barramento de eventos</span><span class="se">\n</span><span class="s2">(registro de assinantes)"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#FDF0E6"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">tratadores</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"agente de checagens"</span><span class="p">,</span> <span class="s2">"roda as checagens no PR"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"agente de memória"</span><span class="p">,</span> <span class="s2">"consolida a sessão"</span><span class="p">),</span>
+              <span class="p">(</span><span class="s2">"agente de avaliação"</span><span class="p">,</span> <span class="s2">"nenhum assinante: nada roda"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">tratadores</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mf">2.7</span> <span class="o">-</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">1.15</span>
+    <span class="n">cor</span> <span class="o">=</span> <span class="s2">"#C44E52"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">"#1E7B45"</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="s2">"#E8F5EC"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">"#F5F5F5"</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mf">8.8</span><span class="p">)</span>
+    <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="mf">5.95</span><span class="p">,</span> <span class="mf">1.95</span><span class="p">,</span> <span class="mf">6.95</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.37</span><span class="p">,</span> <span class="n">cor</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="s2">"--"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">9.45</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.37</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">cor</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">12.2</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.65</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Orientado a eventos e agendado: gatilhos externos publicam, agentes assinantes reagem"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/ia-f14-29-execucao-em-producao-fila-eventos-e-cron/03.png" alt="Gráfico gerado pelo código acima" width="1000" height="363" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p>Repare no terceiro gatilho: <code>eval.nightly</code> está na agenda, mas ninguém assinou esse evento, então o disparo não faz nada (o <code>publish</code> devolveria uma lista vazia). Na vida real, isso é exatamente o &quot;trabalho opaco&quot;: um cron que &quot;roda&quot; e não produz nada. Daí a regra da skill: registro explícito de assinantes e um caminho de reprocessamento.</p>
+<h3 id="6-execucao-duravel-numa-versao-minima-acrescimo-desta-versao">6. Execu&#231;&#227;o dur&#225;vel, numa vers&#227;o m&#237;nima (acr&#233;scimo desta vers&#227;o)</h3><p>A ideia do checkpoint em poucas linhas: depois de cada passo, gravamos o índice do passo concluído. Se a execução cai, a próxima tentativa lê o checkpoint e continua de onde parou, em vez de recomeçar. Numeramos as etapas de 0 a 4 e simulamos uma falha na etapa 3 da primeira execução.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">executar_duravel</span><span class="p">(</span><span class="n">passos</span><span class="p">,</span> <span class="n">checkpoint</span><span class="p">,</span> <span class="n">falhar_no</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">executados</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">inicio</span> <span class="o">=</span> <span class="n">checkpoint</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ultimo_ok"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">passos</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">falhar_no</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tempo esgotado na rede na etapa </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">executados</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">passos</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="n">checkpoint</span><span class="p">[</span><span class="s2">"ultimo_ok"</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>          <span class="c1"># num sistema real: gravado em banco, não em memória</span>
+    <span class="k">return</span> <span class="n">executados</span>
+
+<span class="n">passos</span> <span class="o">=</span> <span class="n">_agent_fn</span><span class="p">(</span><span class="s2">"relatório de custos da semana"</span><span class="p">)</span>
+<span class="n">ck</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">executar_duravel</span><span class="p">(</span><span class="n">passos</span><span class="p">,</span> <span class="n">ck</span><span class="p">,</span> <span class="n">falhar_no</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"execução 1 caiu:"</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="s2">"| checkpoint:"</span><span class="p">,</span> <span class="n">ck</span><span class="p">)</span>
+<span class="n">retomados</span> <span class="o">=</span> <span class="n">executar_duravel</span><span class="p">(</span><span class="n">passos</span><span class="p">,</span> <span class="n">ck</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"execução 2 retomou e rodou só:"</span><span class="p">,</span> <span class="n">retomados</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">linha</span><span class="p">,</span> <span class="p">(</span><span class="n">rot</span><span class="p">,</span> <span class="n">feitos</span><span class="p">,</span> <span class="n">cor</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"execução 1"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"#4C72B0"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"execução 2"</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s2">"#1E7B45"</span><span class="p">)]):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mf">1.3</span> <span class="o">-</span> <span class="n">linha</span> <span class="o">*</span> <span class="mf">0.9</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">rot</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">passos</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">feitos</span><span class="p">:</span>
+            <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="p">,</span> <span class="n">txt</span> <span class="o">=</span> <span class="n">cor</span><span class="p">,</span> <span class="n">cor</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"etapa </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">elif</span> <span class="n">linha</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="p">,</span> <span class="n">txt</span> <span class="o">=</span> <span class="s2">"#F9E3E3"</span><span class="p">,</span> <span class="s2">"#C44E52"</span><span class="p">,</span> <span class="s2">"falha!"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="p">,</span> <span class="n">txt</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span> <span class="s2">"#ccc"</span><span class="p">,</span> <span class="s2">"pulado"</span> <span class="k">if</span> <span class="n">linha</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">i</span> <span class="o">*</span> <span class="mf">1.9</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.03"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">fc</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="mf">1.9</span> <span class="o">+</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="mf">0.25</span><span class="p">,</span> <span class="n">txt</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">feitos</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"#C44E52"</span> <span class="k">if</span> <span class="n">txt</span> <span class="o">==</span> <span class="s2">"falha!"</span> <span class="k">else</span> <span class="s2">"#999"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">"checkpoint: última etapa ok = 2"</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">4.6</span><span class="p">,</span> <span class="mf">1.85</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.98</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">,</span>
+            <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#DD8452"</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">1.6</span><span class="p">,</span> <span class="mf">9.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.25</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Execução durável: a segunda tentativa começa na etapa 3, não na etapa 0"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">execução 1 caiu: tempo esgotado na rede na etapa 3 | checkpoint: {&#x27;ultimo_ok&#x27;: 2}
+execução 2 retomou e rodou só: [&#x27;passo 2: leitura&#x27;, &#x27;final: respondido relatório de custos &#x27;]
+</pre><figure class="nb-figura"><img src="img/ia-f14-29-execucao-em-producao-fila-eventos-e-cron/04.png" alt="Gráfico gerado pelo código acima" width="1000" height="280" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><h2 id="use">Use</h2><ul>
+<li><strong>Requisição e resposta</strong> para experiências no estilo de chat.</li>
+<li><strong>Streaming</strong> para respostas progressivas.</li>
+<li><strong>Durável</strong> para tarefas de horizonte longo.</li>
+<li><strong>Fila</strong> para lotes, trabalho assíncrono e execuções longas.</li>
+<li><strong>Eventos</strong> para que o agente reaja ao mundo.</li>
+<li><strong>Cron</strong> para manutenção (consolidação de memória, avaliações, relatórios de custo).</li>
+</ul>
+<p>Um esboço de referência do formato de fila com Celery: o agente vira uma tarefa com novas tentativas, e o que esgota as tentativas vai para uma fila separada. <strong>Não roda aqui</strong>: precisa de <code>pip install celery redis</code> e de um Redis no ar. A função <code>rodar_agente</code> é a sua lógica de agente.</p>
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">Celery</span>
+
+<span class="n">app</span> <span class="o">=</span> <span class="n">Celery</span><span class="p">(</span><span class="s2">"agentes"</span><span class="p">,</span> <span class="n">broker</span><span class="o">=</span><span class="s2">"redis://localhost:6379/0"</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"redis://localhost:6379/1"</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">task</span><span class="p">(</span><span class="n">bind</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_retries</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">default_retry_delay</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">acks_late</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tarefa_agente</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">payload</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">rodar_agente</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>               <span class="c1"># a mesma lógica, em qualquer formato</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">retries</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_retries</span><span class="p">:</span>
+            <span class="n">mover_para_dlq</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">erro</span><span class="p">))</span>   <span class="c1"># a DLQ: nada some em silêncio</span>
+            <span class="k">raise</span>
+        <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">retry</span><span class="p">(</span><span class="n">exc</span><span class="o">=</span><span class="n">erro</span><span class="p">)</span>
+
+<span class="nd">@app</span><span class="o">.</span><span class="n">task</span><span class="p">(</span><span class="n">queue</span><span class="o">=</span><span class="s2">"dlq"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mover_para_dlq</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">erro</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"payload"</span><span class="p">:</span> <span class="n">payload</span><span class="p">,</span> <span class="s2">"erro"</span><span class="p">:</span> <span class="n">erro</span><span class="p">}</span>
+
+<span class="c1"># agendamento (cron) com o Celery beat</span>
+<span class="n">app</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">beat_schedule</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"avaliacao-noturna"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"task"</span><span class="p">:</span> <span class="s2">"tarefas.avaliacao"</span><span class="p">,</span> <span class="s2">"schedule"</span><span class="p">:</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span><span class="p">}}</span>
+</pre></div>
+<h2 id="entregue-a-skill-de-formato-de-execucao">Entregue: a skill de formato de execu&#231;&#227;o</h2><p>O artefato desta aula (<code>outputs/skill-runtime-shape.md</code>) escolhe um formato de execução para uma tarefa e liga os requisitos de observabilidade:</p>
+<pre><code>---
+name: runtime-shape
+description: Escolhe um formato de execução em produção (requisição e resposta, streaming, fila, eventos, cron, durável) e liga a observabilidade.
+version: 1.0.0
+phase: 14
+lesson: 29
+tags: [production, runtime, queue, event, durable, observability]
+---
+
+Dada uma classe de tarefa (duração esperada, número de passos, tipo de gatilho, orçamento de latência), escolha o formato de execução.
+
+Decisão:
+
+1. &lt; 30 s, o usuário espera -&gt; **requisição e resposta**.
+2. Experiência progressiva ou voz -&gt; **streaming**.
+3. De minutos a horas, o usuário não espera -&gt; **fila**.
+4. Reage a eventos externos -&gt; **orientado a eventos**.
+5. Manutenção periódica -&gt; **cron**.
+6. Qualquer um dos anteriores em que reiniciar custa caro -&gt; acrescente **execução durável**.
+
+Produza:
+
+1. O esqueleto do formato na sua pilha.
+2. Observabilidade: spans OTel GenAI (aula 23), backend ligado (aula 24).
+3. Para fila: DLQ, política de novas tentativas e métrica de profundidade da fila.
+4. Para eventos: registro explícito de assinantes e um caminho de reprocessamento.
+5. Para cron: arquivo de trava ou trava distribuída, para impedir execuções sobrepostas.
+6. Para durável: backend de checkpoint e a semântica de retomada.
+
+Rejeições obrigatórias:
+
+- HTTP síncrono para uma tarefa de 5 minutos. Os usuários desistem; os trabalhadores se acumulam.
+- Fila sem DLQ. Jobs que falham somem.
+- Trabalho em segundo plano sem exportar rastros. Falhas invisíveis até os usuários reclamarem.
+- &quot;Sem estado durável, a gente só tenta de novo.&quot; Horizontes longos precisam de checkpoint.
+
+Regras de recusa:
+
+- Se o produto tem SLA e exigências de reprocessamento, recuse topologia de enxame com execução não durável.
+- Se a tarefa está sujeita a conformidade, recuse o formato orientado a eventos sem trilha de auditoria.
+- Se o usuário quer cron sem trava, recuse. Execuções de cron sobrepostas são, na melhor hipótese, trabalho duplicado e, na pior, dados corrompidos.
+
+Saída: o esqueleto da execução, os ganchos de observabilidade e um README com SLA, política de novas tentativas e escolha do checkpoint. Termine com &quot;o que ler a seguir&quot;, apontando a aula 23 (OTel), a aula 24 (observabilidade) ou a aula 17 (Managed Agents para execução longa hospedada).
+</code></pre>
+</div><div class="nb-md"><h2 id="exercicios">Exerc&#237;cios</h2><ol>
+<li>Leve o seu laço ReAct da aula 01 para os seis formatos na sua pilha. Que formato combina com que superfície do produto?</li>
+<li>Acrescente uma DLQ à demonstração de fila. Simule 10% de falhas nos jobs e mostre o tamanho da DLQ.</li>
+<li>Escreva um agente de avaliação disparado pelo cron que roda toda noite sobre os 20 principais rastros do dia.</li>
+<li>Implemente streaming com contrapressão (backpressure): se o cliente está lento, pause o agente. Como isso interage com um orçamento de turnos?</li>
+<li>Leia a documentação do Claude Managed Agents. Quando você levaria um agente de horizonte longo hospedado por você para o serviço gerenciado?</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Espaço para os exercícios: comece pelo 2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">rt2</span> <span class="o">=</span> <span class="n">QueueRuntime</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">):</span>
+    <span class="n">rt2</span><span class="o">.</span><span class="n">enqueue</span><span class="p">(</span><span class="sa">f</span><span class="s2">"job </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">falhas_persistentes</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"job </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span> <span class="k">if</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.10</span><span class="p">}</span>
+<span class="c1"># dica: passe uma fail_policy que falha nos jobs de falhas_persistentes e conte len(rt2.dlq)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="teste-rapido">Teste r&#225;pido</h2><ol>
+<li><strong>Quais são os seis formatos de execução que a aula lista?</strong>
+(a) Requisição e resposta, streaming, execução durável, fila, orientado a eventos, agendado. (b) Read, write, exec, fork, exit, wait. (c) REST, gRPC, GraphQL, WebSocket, SSE, MQTT. (d) Map, filter, reduce, fold, scan, group.</li>
+<li><strong>Quando a requisição e resposta é uma escolha ruim?</strong>
+(a) Numa classificação de 1 segundo. (b) Quando a tarefa leva mais de uns 30 segundos, e os usuários desistem enquanto os trabalhadores se acumulam. (c) Em APIs REST. (d) Em serviços internos.</li>
+<li><strong>Qual é a propriedade central da execução durável?</strong>
+(a) Inferência mais rápida. (b) O estado é salvo depois de cada passo, então a execução pode retomar do último passo bem-sucedido após uma falha. (c) Custo menor em tokens. (d) Suporte nativo a voz.</li>
+<li><strong>Que observação da Anthropic justifica filas para agentes de horizonte longo?</strong>
+(a) As tarefas sempre terminam em 5 segundos. (b) O anúncio de uso do computador: de dezenas a centenas de passos por tarefa é normal. (c) As tarefas precisam rodar de forma síncrona. (d) O cron resolve tudo.</li>
+<li><strong>O que a aula quer dizer com &quot;a observabilidade é estrutural&quot;?</strong>
+(a) Os logs são bonitos. (b) Sem spans OTel GenAI e um backend Langfuse, Phoenix ou Opik, você não consegue depurar um agente de vários passos que falhou no passo 40. (c) O disco enche. (d) Os fornecedores exigem isso para cobrar.</li>
+<li><strong>Por que os trabalhadores de fila precisam de uma fila de mensagens mortas (DLQ)?</strong>
+(a) Sem DLQ, os jobs que falham somem em silêncio. (b) A AWS exige DLQ. (c) A DLQ deixa os jobs mais rápidos. (d) A DLQ é criptografada.</li>
+<li><strong>Com o que a aula recomenda combinar agentes no formato do cron?</strong>
+(a) Autoescalonadores de GPU. (b) Execução durável, para que uma execução noturna que falhou seja retomada no próximo disparo. (c) Streaming SSE. (d) WebRTC.</li>
+</ol>
+<p><strong>Respostas:</strong> 1 (a), 2 (b), 3 (b), 4 (b), 5 (b), 6 (a), 7 (b).</p>
+<ol>
+<li>São os seis formatos de execução; escolha o formato antes do framework.</li>
+<li>HTTP síncrono só é viável para tarefas curtas; tarefas longas pedem fila, execução durável ou eventos.</li>
+<li>Salvar e retomar é o diferencial; o LangGraph é a referência da aula.</li>
+<li>A Anthropic apontou que dezenas a centenas de passos por tarefa é normal, e essa carga pede filas ou execução durável.</li>
+<li>A observabilidade não é opcional em agentes de vários passos: é a diferença entre depurar e reexecutar do zero.</li>
+<li>Jobs que falham sem DLQ desaparecem; a DLQ é o estacionamento dos jobs que falharam.</li>
+<li>Cron com execução durável se recupera bem de execuções agendadas que falharam.</li>
+</ol>
+<h2 id="termos-chave">Termos-chave</h2><div class="nb-tabela"><table>
+<thead>
+<tr>
+  <th>Termo</th>
+  <th>O que as pessoas dizem</th>
+  <th>O que significa de fato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Requisição e resposta</td>
+  <td>&quot;Síncrono&quot;</td>
+  <td>O usuário espera; só para tarefas curtas</td>
+</tr>
+<tr>
+  <td>Streaming</td>
+  <td>&quot;SSE ou WS&quot;</td>
+  <td>Saída progressiva; melhor experiência; latência observável por pedaço</td>
+</tr>
+<tr>
+  <td>Execução durável</td>
+  <td>&quot;Retomar após falha&quot;</td>
+  <td>Estado salvo em checkpoints; reinicia no último passo</td>
+</tr>
+<tr>
+  <td>Fila</td>
+  <td>&quot;Jobs em segundo plano&quot;</td>
+  <td>Produtor, grupo de trabalhadores e DLQ</td>
+</tr>
+<tr>
+  <td>Orientado a eventos</td>
+  <td>&quot;Baseado em gatilhos&quot;</td>
+  <td>O agente reage a eventos externos</td>
+</tr>
+<tr>
+  <td>DLQ</td>
+  <td>&quot;Fila de mensagens mortas&quot;</td>
+  <td>O estacionamento dos jobs que falharam</td>
+</tr>
+<tr>
+  <td>Claude Managed Agents</td>
+  <td>&quot;Ambiente hospedado&quot;</td>
+  <td>Execução assíncrona longa, hospedada pela Anthropic, com cache e compactação</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="leituras-complementares">Leituras complementares</h2><ul>
+<li><a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank" rel="noopener">Visão geral do LangGraph</a>: detalhes da execução durável.</li>
+<li><a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener">Visão geral do Claude Managed Agents</a>: execução assíncrona longa e hospedada.</li>
+<li><a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener">Anthropic, Introducing computer use</a>: &quot;de dezenas a centenas de passos por tarefa&quot;.</li>
+<li><a href="https://www.microsoft.com/en-us/research/articles/autogen-v0-4-reimagining-the-foundation-of-agentic-ai-for-scale-extensibility-and-robustness/" target="_blank" rel="noopener">AutoGen v0.4 (Microsoft Research)</a>: isolamento de falhas com o modelo de atores.</li>
+</ul>
+<p><strong>Próxima aula:</strong> F14.30 · Desenvolvimento de agentes guiado por avaliação.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <nav class="nb-navega" aria-label="Notebooks da trilha"><a href="ia-f14-28-padroes-de-orquestracao-supervisor.html"><small>← Anterior</small><b>F14.28 · Padrões de orquestração: supervisor, enxame e hierárquico</b></a><a class="prox" href="ia-f14-30-desenvolvimento-de-agentes-guiado.html"><small>Próximo →</small><b>F14.30 · Desenvolvimento de agentes guiado por avaliação</b></a></nav>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'ia-f14-29-execucao-em-producao-fila-eventos-e-cron'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

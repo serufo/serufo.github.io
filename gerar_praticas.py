@@ -543,6 +543,24 @@ def card_nb(m):
             f'<a class="colab" href="{url_colab(m["slug"])}" target="_blank" rel="noopener">Abrir no Colab</a></div></article>')
 
 
+def cards_fases_iaz(ms):
+    """Um card por fase traduzida do curso IA do zero, em vez de um card por aula."""
+    traduzidas = _iaz_slug_map(ms)
+    html = ""
+    for i, (pasta, nome, ic, desc, titulos) in enumerate(IAZ.FASES):
+        aulas = sorted((nb for (f, _), nb in traduzidas.items() if f == i), key=lambda m: m["ordem"])
+        if not aulas:
+            continue
+        exemplos = "".join(f"<li>{e(t)}</li>" for t in titulos[:4])
+        html += (f'<article class="pr-card"><div class="pr-topo"><span class="pr-num"><i class="fas {ic}" aria-hidden="true"></i></span>'
+                 f'<span class="tag">Fase {i}</span><span class="pr-tempo">{len(aulas)} aulas</span></div>'
+                 f'<h3><a href="ia-do-zero.html#fase-{i}">{e(nome)}</a></h3><p>{e(desc)}</p>'
+                 f'<ul class="pr-topicos">{exemplos}</ul>'
+                 f'<div class="pr-acoes"><a href="ia-do-zero.html#fase-{i}">Ver as aulas →</a>'
+                 f'<a class="colab" href="{aulas[0]["slug"]}.html">Começar pela F{i}.01</a></div></article>')
+    return html
+
+
 def card_app(a, por_slug):
     if a["tipo"] == "externo":
         botao = f'<a class="btn btn-primary" href="{e(a["url"])}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>Abrir o app</span></a>'
@@ -581,11 +599,16 @@ def pagina_index(lista):
     def secao_trilha(chave, alt):
         tr = TRILHAS[chave]
         ms = [m for m in lista if m["trilha"] == chave]
-        conteudo = blocos_base if chave == "base" else f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
+        if chave == "base":
+            conteudo = blocos_base
+        elif chave == "ia-do-zero":
+            conteudo = f'<div class="pr-grade">{cards_fases_iaz(ms)}</div>'
+        else:
+            conteudo = f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
         pre = ""
         if chave == "ia-do-zero":
-            pre = ('<p class="sub">Tradução e adaptação do curso de Rohit Ghumare (licença MIT), com figuras novas em cada aula. '
-                   '<a href="ia-do-zero.html">Veja o catálogo das 20 fases e 453 aulas</a>.</p>')
+            pre = (f'<p class="sub">Tradução e adaptação do curso de Rohit Ghumare (licença MIT), com figuras novas em cada aula: {len(ms)} aulas em português, '
+                   'em seis fases. <a href="ia-do-zero.html">Veja o catálogo das 20 fases e 453 aulas</a>.</p>')
         elif chave == "r":
             pre = '<p class="sub">Notebooks em R, que abrem no Colab com o ambiente de execução R. Não exigem a trilha base. Todos usam dados públicos ou sintéticos.</p>'
         elif chave != "base":
@@ -903,7 +926,7 @@ def pagina_ia_do_zero(lista):
                 linhas += (f'<li><span class="cd-tit">{num} · {e(titulo)}</span><span class="cd-tipo">Original em inglês</span>'
                            f'<span class="cd-links"><a class="gh" href="{url}" target="_blank" rel="noopener">Ver no GitHub</a></span></li>')
         cont = f"{len(titulos)} aulas" + (f" · {n_pt} em português" if n_pt else "")
-        aberto = " open" if n_pt else ""
+        aberto = " open" if n_pt and i == 1 else ""
         fases_html += (f'<details class="iaz-fase" id="fase-{i}"{aberto}><summary><span class="ic" aria-hidden="true"><i class="fas {ic}"></i></span>'
                        f'<div><h2><span>{i:02d}</span>{e(nome)}</h2><p>{e(desc)}</p></div><span class="cont">{cont}</span></summary>'
                        f'<ul class="cd-lista">{linhas}</ul></details>')

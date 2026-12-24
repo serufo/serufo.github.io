@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Teste de layout no celular</title>
+<style>body{font:13px monospace;margin:8px;background:#fff;color:#000} iframe{border:1px solid #999;margin:4px;vertical-align:top} pre{white-space:pre-wrap}</style>
+</head><body>
+<h1>Teste de layout</h1>
+<div id="estado">rodando...</div>
+<pre id="out"></pre>
+<div id="vis"></div>
+<script>
+const params = new URLSearchParams(location.search);
+const PAGINAS = (params.get("p") || [
+ "praticas/index.html#ia-do-zero", "praticas/ia-do-zero.html#fases", "praticas/curso-ciencia-de-dados.html#mod-1",
+ "praticas/r1-analise-exploratoria-em-r.html#o-que-voce-vai-aprender",
+ "praticas/ia-f01-01-intuicao-de-algebra-linear.html#6-projecao",
+ "praticas/ia-f14-01-o-laco-do-agente-observar-pensar-agir.html#construa-o-laco-do-zero",
+ "praticas/ia-f10-11-quantizacao-fazendo-modelos-caberem.html", "praticas/ia-f02-09-avaliacao-de-modelos.html",
+ "praticas/01-python-para-dados.html", "praticas/e1-bi-painel-de-vendas.html",
+ "praticas/apps/recursos-streamlit.html", "aulas/index.html", "aulas/conceitos-de-ia/aula-01.html",
+ "series/index.html", "series/do-modelo-ao-agente-ep12.html", "series/alem-do-prompt.html",
+ "novidades/index.html", "novidades/10-termos-novos-de-ia.html", "index.html", "consultoria/index.html",
+ "videos/index.html", "ia-sem-complicacao/index.html", "portfolio/index.html"
+].join(",")).split(",");
+const LARGURAS = (params.get("w") || "360,390,414,768").split(",").map(Number);
+const out = document.getElementById("out");
+function nome(el){let s=el.tagName.toLowerCase(); if(el.id) s+="#"+el.id; if(el.className && typeof el.className==="string") s+="."+el.className.trim().split(/\s+/).slice(0,3).join("."); return s;}
+function caminho(el){const p=[];let e=el;for(let i=0;i<4&&e&&e.tagName!=="BODY";i++){p.unshift(nome(e));e=e.parentElement;}return p.join(" > ");}
+function rolavel(el,win){let e=el.parentElement;while(e&&e.tagName!=="HTML"){const cs=win.getComputedStyle(e);if(/(auto|scroll|hidden|clip)/.test(cs.overflowX))return true;e=e.parentElement;}return false;}
+function analisar(fr, url, w){
+  const win=fr.contentWindow, d=fr.contentDocument; const de=d.documentElement;
+  const cw=de.clientWidth, sw=Math.max(de.scrollWidth,d.body.scrollWidth);
+  const linhas=[`== ${url} @${w}px  clientWidth=${cw} scrollWidth=${sw} ${sw>cw+1?"ESTOURA":"ok"}`];
+  const ofens=[];
+  for(const el of d.body.querySelectorAll("*")){
+    const r=el.getBoundingClientRect(); if(r.width===0||r.height===0) continue;
+    const cs=win.getComputedStyle(el); if(cs.position==="fixed") continue;
+    if((r.right>cw+1||r.left<-1)&&!rolavel(el,win)) ofens.push([el,r]);
+  }
+  // mantém só os mais externos
+  const externos=ofens.filter(([el])=>!ofens.some(([o])=>o!==el&&o.contains(el)));
+  for(const [el,r] of externos.slice(0,10)) linhas.push(`   estoura: ${caminho(el)}  left=${r.left.toFixed(0)} right=${r.right.toFixed(0)} w=${r.width.toFixed(0)}`);
+  // elementos fixos / sticky
+  const hdr=d.querySelector("header, .site-header, nav"); const hb=hdr?hdr.getBoundingClientRect().bottom:0;
+  for(const el of d.body.querySelectorAll("*")){
+    const cs=win.getComputedStyle(el);
+    if(cs.position==="fixed"||cs.position==="sticky"){const r=el.getBoundingClientRect(); if(r.width>0&&r.height>0) linhas.push(`   ${cs.position}: ${caminho(el)} top=${r.top.toFixed(0)} bottom=${r.bottom.toFixed(0)} left=${r.left.toFixed(0)} w=${r.width.toFixed(0)} h=${r.height.toFixed(0)} z=${cs.zIndex}`);}
+  }
+  const hash=url.split("#")[1];
+  if(hash){const t=d.getElementById(hash); if(t){const tr=t.getBoundingClientRect(); linhas.push(`   âncora #${hash}: topo do alvo=${tr.top.toFixed(0)} fundo do cabeçalho=${hb.toFixed(0)} ${tr.top<hb-1?"COBERTO PELO MENU":"ok"}`);} else linhas.push(`   âncora #${hash}: não encontrada`);}
+  return linhas.join("\n");
+}
+async function rodar(){
+  const vis=document.getElementById("vis");
+  for(const url of PAGINAS){ for(const w of LARGURAS){
+    const fr=document.createElement("iframe"); fr.width=w; fr.height=780; vis.appendChild(fr);
+    await new Promise(res=>{fr.onload=res; fr.src=url;});
+    await new Promise(res=>setTimeout(res,1200));
+    try{ out.textContent+=analisar(fr,url,w)+"\n"; }catch(e){ out.textContent+=`== ${url} @${w}: erro ${e}\n`; }
+    if(!params.get("ver")) fr.remove();
+  }}
+  document.getElementById("estado").textContent="FIM";
+}
+rodar();
+</script>
+</body></html>

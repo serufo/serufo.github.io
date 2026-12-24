@@ -29,7 +29,7 @@ import nbformat
 from nbconvert.filters.markdown import markdown2html
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from pygments.lexers import PythonLexer
+from pygments.lexers import PythonLexer, get_lexer_by_name
 
 from gerar_portfolio import moldura, CSS_COMUM
 
@@ -50,6 +50,8 @@ TRILHAS = {
               "desc": "Tratamento de dados, dados sintéticos, IA responsável e experimentos bem feitos: k-fold, todas as métricas, desbalanceamento, imputação, seleção de variáveis e busca de algoritmos, sem vazamento de dados."},
     "empresarial": {"nome": "Empresarial", "ic": "fa-briefcase",
                     "desc": "As dores mais comuns das empresas: business intelligence, atendimento ao cliente, classificação, padrões de clientes, recomendação e previsão."},
+    "r": {"nome": "Em R", "ic": "fa-chart-area",
+          "desc": "Os mesmos conceitos na linguagem R, com ggplot2 e dplyr, a partir das aulas de ciência de dados para engenharia de produção."},
 }
 NIVEIS = ["Básico", "Intermediário", "Avançado"]
 
@@ -125,7 +127,7 @@ def carregar():
                 break
         m["num"] = h1.split("·")[0].strip() if "·" in h1 else str(m.get("ordem", ""))
         lista.append(m)
-    ordem_trilha = {"base": 0, "saude": 1, "empresarial": 2}
+    ordem_trilha = {"base": 0, "saude": 1, "empresarial": 2, "r": 3}
     lista.sort(key=lambda m: (ordem_trilha.get(m["trilha"], 9), m["ordem"]))
     return lista
 
@@ -375,6 +377,8 @@ JS_KATEX = (f'<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/lib
 
 def pagina_notebook(m, anterior, proximo):
     nb, slug = m["nb"], m["slug"]
+    linguagem = nb.metadata.get("kernelspec", {}).get("language", "python").lower()
+    lexer = get_lexer_by_name("r") if linguagem == "r" else LEXER
     pasta_img = os.path.join(IMGS, slug)
     if os.path.isdir(pasta_img):
         shutil.rmtree(pasta_img)
@@ -415,7 +419,7 @@ def pagina_notebook(m, anterior, proximo):
             partes.append(f'<div class="nb-md">{h}</div>')
         elif c.cell_type == "code":
             n_cod += 1
-            cod = highlight(c.source, LEXER, FORMATADOR)
+            cod = highlight(c.source, lexer, FORMATADOR)
             num = c.get("execution_count") or n_cod
             partes.append(f'<div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[{num}]</span>'
                           f'<button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button>'
@@ -577,7 +581,9 @@ def pagina_index(lista):
         ms = [m for m in lista if m["trilha"] == chave]
         conteudo = blocos_base if chave == "base" else f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
         pre = ""
-        if chave != "base":
+        if chave == "r":
+            pre = '<p class="sub">Notebooks em R, que abrem no Colab com o ambiente de execução R. Não exigem a trilha base. Todos usam dados públicos ou sintéticos.</p>'
+        elif chave != "base":
             pre = '<p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base. Todos usam dados públicos ou sintéticos.</p>'
         return (f'<section class="pg-secao{" alt" if alt else ""}" id="{chave}"><div class="container">'
                 f'<div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas {tr["ic"]}"></i></span>'
@@ -593,7 +599,7 @@ def pagina_index(lista):
   <div class="container">
     <span class="badge"><i class="fas fa-laptop-code" aria-hidden="true"></i>Práticas</span>
     <h1>Ciência de dados e IA <span>na prática</span></h1>
-    <p class="lead">{n} notebooks em Python, do primeiro comando ao modelo avaliado e ao painel interativo, com explicação em português a cada passo. Leia aqui com o código já executado ou abra no Google Colab e rode você mesmo, de graça.</p>
+    <p class="lead">{n} notebooks em Python e R, do primeiro comando ao modelo avaliado e ao painel interativo, com explicação em português a cada passo. Leia aqui com o código já executado ou abra no Google Colab e rode você mesmo, de graça.</p>
     <div class="pg-acoes">
       <a class="btn btn-primary" href="{primeiro}.html"><i class="fas fa-flag-checkered" aria-hidden="true"></i><span>Começar pelo 01</span></a>
       <a class="btn btn-outline" href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i><span>Ver os apps</span></a>
@@ -608,6 +614,7 @@ def pagina_index(lista):
       <a href="#base"><i class="fas fa-route" aria-hidden="true"></i>Trilha base</a>
       <a href="#saude"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Saúde</a>
       <a href="#empresarial"><i class="fas fa-briefcase" aria-hidden="true"></i>Empresarial</a>
+      <a href="#r"><i class="fas fa-chart-area" aria-hidden="true"></i>Em R</a>
       <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
       <a href="curso-ciencia-de-dados.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Curso completo</a>
     </nav>
@@ -634,7 +641,8 @@ def pagina_index(lista):
 {secao_trilha("base", True)}
 {secao_trilha("saude", False)}
 {secao_trilha("empresarial", True)}
-<section class="pg-secao" id="apps">
+{secao_trilha("r", False)}
+<section class="pg-secao alt" id="apps">
   <div class="container">
     <div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-window-maximize"></i></span>
       <div><h2>Apps</h2><p class="sub">Interfaces em Streamlit construídas com o que se aprende nos notebooks. Abra, mexa nos filtros e veja o código.</p></div></div>
@@ -652,7 +660,7 @@ def pagina_index(lista):
 </section>
 """
     pg = moldura("Práticas: ciência de dados e IA em notebooks | Serufo",
-                 f"{n} notebooks em Python, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.",
+                 f"{n} notebooks em Python e R, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.",
                  "praticas/", "praticas", corpo, CSS_INDEX, "")
     with open(os.path.join(PASTA, "index.html"), "w", encoding="utf-8") as f:
         f.write(pg)

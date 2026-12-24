@@ -34,7 +34,7 @@ MODULOS = [
     {
         "id": "eda-estatistica", "curto": "Estatística univariada", "num": "01", "nome": "Python, análise exploratória e estatística univariada", "ic": "fa-chart-simple",
         "desc": "Medidas de centralidade e dispersão, pandas, probabilidade, distribuições, inferência, testes A/B e ANOVA, e SQL integrado ao pandas.",
-        "praticas": ["02-numpy-e-pandas", "03-visualizacao-de-dados", "05-estatistica-para-dados"],
+        "praticas": ["02-numpy-e-pandas", "03-visualizacao-de-dados", "05-estatistica-para-dados", "r1-analise-exploratoria-em-r"],
         "grupos": [
             ("Descrever os dados", [
                 ("01-python-EDA-stat-univariada/01 Centralidade/aula_centralidade.ipynb", "Introdução à ciência de dados e medidas de centralidade", "aula"),

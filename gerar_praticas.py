@@ -899,7 +899,7 @@ def pagina_ia_do_zero(lista):
                            f'<span class="cd-links"><a href="{nb["slug"]}.html">Ver a aula</a>'
                            f'<a class="gh" href="{url_colab(nb["slug"])}" target="_blank" rel="noopener">Abrir no Colab</a></span></li>')
             else:
-                url = f"https://github.com/{IAZ.REPO}/tree/{IAZ.RAMO}/phases/{pasta}"
+                url = f"https://github.com/{IAZ.REPO}/blob/{IAZ.RAMO}/phases/{pasta}/{IAZ.PASTAS[pasta][j - 1]}/docs/en.md"
                 linhas += (f'<li><span class="cd-tit">{num} · {e(titulo)}</span><span class="cd-tipo">Original em inglês</span>'
                            f'<span class="cd-links"><a class="gh" href="{url}" target="_blank" rel="noopener">Ver no GitHub</a></span></li>')
         cont = f"{len(titulos)} aulas" + (f" · {n_pt} em português" if n_pt else "")

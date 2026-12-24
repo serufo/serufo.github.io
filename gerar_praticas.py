@@ -433,19 +433,19 @@ def pagina_notebook(m, anterior, proximo):
             f'<li><i class="fas fa-signal" aria-hidden="true"></i>{e(m["nivel"])}</li>']
     if prereq:
         meta.append(f'<li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: {e(re.sub(r"[*_`]", "", prereq))}</li>')
-    nav = '<nav class="nb-navega" aria-label="Notebooks da trilha">'
+    nav = '<div class="nb-navega" role="navigation" aria-label="Notebooks da trilha">'
     if anterior:
         nav += f'<a href="{anterior["slug"]}.html"><small>← Anterior</small><b>{e(anterior["num"])} · {e(anterior["titulo"])}</b></a>'
     if proximo:
         nav += f'<a class="prox" href="{proximo["slug"]}.html"><small>Próximo →</small><b>{e(proximo["num"])} · {e(proximo["titulo"])}</b></a>'
     else:
         nav += f'<a class="prox" href="./#{m["trilha"]}"><small>Fim da trilha →</small><b>Voltar a Práticas</b></a>'
-    nav += "</nav>"
+    nav += "</div>"
     ind = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in indice)
     corpo = f"""
 <section class="pg-hero nb-hero">
   <div class="container">
-    <nav class="nb-migalha" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#{m['trilha']}">{e(tr['nome'])}</a></nav>
+    <div class="nb-migalha" role="navigation" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#{m['trilha']}">{e(tr['nome'])}</a></div>
     <span class="badge"><i class="fas {tr['ic']}" aria-hidden="true"></i>Notebook {e(m['num'])}</span>
     <h1>{e(m['num'])} · <span>{e(m['titulo'])}</span></h1>
     <p class="lead">{e(m.get('resumo', ''))}</p>
@@ -638,7 +638,7 @@ def pagina_index(lista):
       <div class="numero"><b>{len([m for m in lista if m["trilha"] == "empresarial"])}</b><span>estudos de caso em empresas</span></div>
       <div class="numero"><b>{len(APPS)}</b><span>apps em Streamlit</span></div>
     </div>
-    <nav class="pr-ir" aria-label="Ir para">
+    <div class="pr-ir" role="navigation" aria-label="Ir para">
       <a href="#base"><i class="fas fa-route" aria-hidden="true"></i>Trilha base</a>
       <a href="#saude"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Saúde</a>
       <a href="#empresarial"><i class="fas fa-briefcase" aria-hidden="true"></i>Empresarial</a>
@@ -646,7 +646,7 @@ def pagina_index(lista):
       <a href="#ia-do-zero"><i class="fas fa-microchip" aria-hidden="true"></i>IA do zero</a>
       <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
       <a href="curso-ciencia-de-dados.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Curso completo</a>
-    </nav>
+    </div>
   </div>
 </section>
 <section class="pg-secao" id="como">
@@ -838,7 +838,7 @@ def pagina_curso(lista):
       <div class="numero"><b>{total}</b><span>notebooks</span></div>
       <div class="numero"><b>{len(lista)}</b><span>notebooks atuais em Práticas</span></div>
     </div>
-    <nav class="pr-ir" aria-label="Módulos do curso">{nav}</nav>
+    <div class="pr-ir" role="navigation" aria-label="Módulos do curso">{nav}</div>
   </div>
 </section>
 <section class="pg-secao" id="como">
@@ -881,8 +881,8 @@ def pagina_curso(lista):
 import ia_do_zero_catalogo as IAZ
 
 CSS_IAZ = CSS_CURSO + r"""
-.iaz-fases{display:grid;gap:14px}
-.iaz-fase{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.iaz-fases{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.iaz-fase{min-width:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
 .iaz-fase summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px 18px}
 .iaz-fase summary::-webkit-details-marker{display:none}
 .iaz-fase summary .ic{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--secondary);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.2)}
@@ -891,6 +891,9 @@ CSS_IAZ = CSS_CURSO + r"""
 .iaz-fase summary p{margin:2px 0 0;font-size:.88rem;color:var(--text-muted)}
 .iaz-fase summary .cont{margin-left:auto;font-size:.8rem;color:var(--text-muted);white-space:nowrap}
 .iaz-fase .cd-lista{margin:0 18px 16px}
+.iaz-fase summary>div{min-width:0;flex:1 1 auto}
+.cd-tit{overflow-wrap:anywhere}
+@media (max-width:560px){.iaz-fase summary{flex-wrap:wrap;padding:14px}.iaz-fase summary .cont{margin-left:0;flex:1 0 100%;padding-left:58px}.iaz-fase .cd-lista{margin:0 14px 14px}.cd-links{white-space:normal;flex-wrap:wrap}}
 .cd-tipo.pt{border-color:rgba(var(--tint),.45);color:var(--secondary)}
 """
 

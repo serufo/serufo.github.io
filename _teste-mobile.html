@@ -42,7 +42,7 @@ function analisar(fr, url, w){
   const hdr=d.querySelector("header, .site-header, nav"); const hb=hdr?hdr.getBoundingClientRect().bottom:0;
   for(const el of d.body.querySelectorAll("*")){
     const cs=win.getComputedStyle(el);
-    if(cs.position==="fixed"||cs.position==="sticky"){const r=el.getBoundingClientRect(); if(r.width>0&&r.height>0) linhas.push(`   ${cs.position}: ${caminho(el)} top=${r.top.toFixed(0)} bottom=${r.bottom.toFixed(0)} left=${r.left.toFixed(0)} w=${r.width.toFixed(0)} h=${r.height.toFixed(0)} z=${cs.zIndex}`);}
+    if(cs.position==="fixed"||cs.position==="sticky"||(cs.position==="absolute"&&el.tagName==="NAV"&&cs.display!=="none")){const r=el.getBoundingClientRect(); if(r.width>0&&r.height>0) linhas.push(`   ${cs.position}: ${caminho(el)} top=${r.top.toFixed(0)} bottom=${r.bottom.toFixed(0)} left=${r.left.toFixed(0)} w=${r.width.toFixed(0)} h=${r.height.toFixed(0)} z=${cs.zIndex}`);}
   }
   const hash=url.split("#")[1];
   if(hash){const t=d.getElementById(hash); if(t){const tr=t.getBoundingClientRect(); linhas.push(`   âncora #${hash}: topo do alvo=${tr.top.toFixed(0)} fundo do cabeçalho=${hb.toFixed(0)} ${tr.top<hb-1?"COBERTO PELO MENU":"ok"}`);} else linhas.push(`   âncora #${hash}: não encontrada`);}

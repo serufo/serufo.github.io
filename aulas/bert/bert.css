@@ -23,3 +23,5 @@
 .colab p { flex: 1 1 18rem; margin: 0 !important; }
 .caixa.atencao { background: rgba(231, 102, 36, 0.12); border-color: rgba(231, 102, 36, 0.45); }
 .creditos p, .creditos li { font-size: 0.92rem; color: var(--text-muted); }
+.aula [id] { scroll-margin-top: calc(var(--navbar-h, 64px) + 1rem); }
+.aula pre { scrollbar-color: #334155 #020617; }

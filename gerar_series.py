@@ -69,8 +69,7 @@ SERIES = [
       (5, "MCP: produção e dados", "serie-engenharia-profundidade/episodio-05", "dez/2026"),
       (6, "Blue-Green: deploy sem downtime", "serie-engenharia-profundidade/episodio-06", "dez/2026"),
       (7, "Canary: testar em produção, com rede", "serie-engenharia-profundidade/episodio-07", "dez/2026"),
-      (8, "Rolling: trocar o avião em voo", "serie-engenharia-profundidade/episodio-08", "dez/2026"),
-      (9, "Blue-green, canary ou rolling?", "serie-engenharia-profundidade/episodio-09", "dez/2026")]),
+      (8, "Rolling: trocar o avião em voo", "serie-engenharia-profundidade/episodio-08", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -83,8 +82,7 @@ SERIES = [
       (5, "Descentralizar a IA: gerentes de linha", "serie-novos-cargos-ia/episodio-05", "dez/2026"),
       (6, "Engenheiro de Prompt: do pedido ao workflow", "serie-novos-cargos-ia/episodio-06", "dez/2026"),
       (7, "Guardrails: limites da IA", "serie-novos-cargos-ia/episodio-07", "dez/2026"),
-      (8, "Engenharia de Contexto", "serie-novos-cargos-ia/episodio-08", "dez/2026"),
-      (9, "Tokens: a conta da IA", "serie-novos-cargos-ia/episodio-09", "dez/2026")]),
+      (8, "Engenharia de Contexto", "serie-novos-cargos-ia/episodio-08", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -97,8 +95,7 @@ SERIES = [
       (4, "Por onde começar a conferência: o maior dano primeiro", "serie-antes-de-assinar/episodio-04", "dez/2026"),
       (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026"),
       (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
-      (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026"),
-      (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026")]),
+      (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -109,8 +106,7 @@ SERIES = [
       (4, "Tutorial: 14 casos de uso de IA nos negócios", "serie-ia-que-da-resultado/episodio-04-identidade3", "dez/2026"),
       (5, "Tutorial: 7 benefícios da IA empresarial", "serie-ia-que-da-resultado/episodio-beneficios-ia-empresarial", "dez/2026"),
       (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026"),
-      (7, "Por que a IA empresarial importa agora", "serie-ia-que-da-resultado/episodio-ibm-02-por-que-importa", "dez/2026"),
-      (8, "Ferramentas da IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-03-ferramentas", "dez/2026")]),
+      (7, "Por que a IA empresarial importa agora", "serie-ia-que-da-resultado/episodio-ibm-02-por-que-importa", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -121,7 +117,8 @@ SERIES = [
       (3, "O mesmo sintoma, outro país", "serie-ia-dados/carrossel-3", "dez/2026"),
       (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026"),
       (5, "Dataset shift", "serie-ia-dados/carrossel-5", "dez/2026"),
-      (6, "Testar só \u201cem casa\u201d", "serie-ia-dados/carrossel-6", "dez/2026")]),
+      (6, "Testar só \u201cem casa\u201d", "serie-ia-dados/carrossel-6", "dez/2026"),
+      (7, "O silêncio dos dados faltantes", "serie-ia-dados/carrossel-7", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -148,14 +145,14 @@ SERIES = [
      "resultados em fluxos de trabalho e engajamento de clientes, integração com nuvem, APIs "
      "e plataformas, avaliação de fornecedores, agentes em etapas, governança e um roteiro "
      "estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.",
-     [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026"),
-      (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026")]),
+     [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-agentica-na-empresa": [
+        (2, "Arquiteturas de agentes e casos de uso", "24/12/2026"),
         (3, "IA nos fluxos de trabalho: onde o resultado aparece", "25/12/2026"),
         (4, "Engajamento de clientes com agentes", "26/12/2026"),
         (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
@@ -170,6 +167,7 @@ PROXIMOS = {
         (14, "Plano acionável: apresentação executiva", "05/01/2027"),
     ],
     "ia-que-da-resultado": [
+        (8, "Ferramentas da IA empresarial: as 10 (IBM Think)", "24/12/2026"),
         (9, "Como implementar IA empresarial: 10 componentes (IBM Think)", "25/12/2026"),
         (10, "Desafios da IA empresarial (IBM Think)", "26/12/2026"),
         (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "27/12/2026"),
@@ -177,8 +175,11 @@ PROXIMOS = {
         (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "29/12/2026"),
         (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
     ],
-    "antes-de-assinar": [],
+    "antes-de-assinar": [
+        (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
+    ],
     "novos-cargos-da-ia": [
+        (9, "Tokens: a conta da IA", "24/12/2026"),
         (10, "Engenheiro de AI Evals", "25/12/2026"),
         (11, "Forward Deployed Engineer", "26/12/2026"),
         (12, "Agentes de IA no organograma", "27/12/2026"),
@@ -192,12 +193,12 @@ PROXIMOS = {
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "o-que-a-ia-aprende-com-os-dados": [
-        (7, "O silêncio dos dados faltantes", "25/12/2026"),
         (8, "Imputar sem pensar", "26/12/2026"),
         (9, "Relógios vs. nuvens", "27/12/2026"),
         (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
+        (9, "Blue-green, canary ou rolling?", "24/12/2026"),
         (10, "Replicação e sharding", "25/12/2026"),
         (11, "Hash consistente", "26/12/2026"),
         (12, "PubSub: publicar e assinar", "27/12/2026"),

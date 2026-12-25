@@ -26,10 +26,12 @@ PT = {'html': 'pt-BR', 'og': 'pt_BR', 'nome': 'Português', 'sigla': 'PT'}
 # consultoria têm versão en/es/it. Séries, Novidades e IA sem complicação
 # ficam só em português; as URLs antigas traduzidas viram redirecionamento
 # para a versão pt (arquivos en|es|it/series|novidades|ia-sem-complicacao).
+# Exceção pedida por Serufo em 25/12/2026: o guia de prompts também em en/es/it.
 PAGINAS = [
     'index.html',
     'aulas/index.html',
     'consultoria/index.html',
+    'novidades/prompts-que-acertam-e-gastam-menos.html',
 ]
 # scripts locais que também ganham cópia traduzida
 SCRIPTS = ['aulas/app.js']
@@ -403,6 +405,19 @@ def traduzir_pagina(caminho, lang, dic, faltas):
                         faltas.setdefault('mailto: ' + v[:80], set()).add(caminho)
                 novos.append(k + '=' + q(v, safe=''))
             el[a] = dest + '?' + '&'.join(novos)
+    # blocos opacos com tradução própria: código (pre) e rótulos de desenhos (svg)
+    PRE = dic.get('pre', {})
+    for el in sopa.find_all('pre'):
+        k = el.get_text()
+        if k in PRE and PRE[k] is not None:
+            (el.find('code') or el).string = PRE[k]
+    SVG = dic.get('svg', {})
+    for el in sopa.select('svg text, svg title, svg tspan'):
+        if el.find(True):
+            continue
+        k = norm(el.get_text())
+        if k in SVG and SVG[k] is not None:
+            el.string = SVG[k]
     # scripts embutidos
     for s in sopa.find_all('script'):
         if s.string:

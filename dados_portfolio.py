@@ -365,6 +365,6 @@ PUBLICACOES = [
 
 # Estudos de caso do site ligados a publicações. Deixe a URL vazia até a página existir.
 ESTUDOS_DE_CASO = {
-    "plantao": ("Estudo de caso: passagem de plantão", ""),
+    "plantao": ("Aula: passagem de plantão", "../aulas/informatica-em-saude/passagem-de-plantao.html"),
     "globin": ("Estudo de caso: o app GLOBIN", "../globin/"),
 }

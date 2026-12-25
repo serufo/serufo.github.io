@@ -164,6 +164,13 @@ EDICOES = [
 # (gerar_guia_agentes.py). Aqui só entram os dados do card no índice.
 GUIAS = [
     {
+        "slug": "prompts-que-acertam-e-gastam-menos",
+        "titulo": "Prompts que acertam e gastam menos: guias oficiais de Anthropic, OpenAI e Google",
+        "publicada": "25/12/2026",
+        "resumo": "Estrutura do prompt, como reduzir invenções, cache, lote e modelo menor, com 8 prompts prontos "
+                  "para saúde e empresas e dicas de vídeo para Veo, Flow e Kling.",
+    },
+    {
         "slug": "da-especificacao-a-investigacao-de-incidentes",
         "titulo": "Da especificação à investigação de incidentes: agentes de IA do código à produção",
         "publicada": "23/12/2026",

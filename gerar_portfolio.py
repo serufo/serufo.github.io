@@ -14,7 +14,8 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from dados_portfolio import CERTIFICADOS, TIPOS, LINHA_DO_TEMPO, CATEGORIAS, PUBLICACOES
+from dados_portfolio import (CERTIFICADOS, TIPOS, LINHA_DO_TEMPO, CATEGORIAS, PUBLICACOES,
+                             LINHAS_PESQUISA, TIPOS_PUB, ESTUDOS_DE_CASO)
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://serufo.github.io"
@@ -294,6 +295,43 @@ def pagina_certificados():
     return len(itens), cont, horas
 
 
+def autores_html(lista):
+    """Autores em ordem, com o nome do Serufo em destaque."""
+    partes = []
+    for a in lista:
+        partes.append(f"<strong>{e(a)}</strong>" if a == "José Carlos Serufo Filho" else e(a))
+    return ", ".join(partes)
+
+
+def blocos_publicacoes():
+    """Mapa das linhas (anos e quantidade) e um bloco por linha, do mais novo ao mais antigo."""
+    mapa, blocos = [], []
+    for ln in LINHAS_PESQUISA:
+        itens = sorted((p for p in PUBLICACOES if p["linha"] == ln["id"]), key=lambda p: p["ano"], reverse=True)
+        if not itens:
+            continue
+        anos = sorted({p["ano"] for p in itens})
+        periodo = anos[0] if len(anos) == 1 else f"{anos[0]}–{anos[-1]}"
+        mapa.append(f'<a class="pub-mapa-item" href="#linha-{ln["id"]}"><i class="fas {ln["ic"]}" aria-hidden="true"></i>'
+                    f'<span><b>{e(ln["nome"])}</b><small>{periodo} · {len(itens)} {"trabalho" if len(itens) == 1 else "trabalhos"}</small></span></a>')
+        lis = []
+        for p in itens:
+            aut = f'<p class="pub-autores">{autores_html(p["autores"])}</p>' if p.get("autores") else ""
+            res = f'<p class="pub-resumo">{e(p["resumo"])}</p>' if p.get("resumo") else ""
+            botoes = [f'<a class="pub-btn" href="{e(u)}" target="_blank" rel="noopener">{e(r)} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>'
+                      for r, u in p.get("links", [])]
+            caso = ESTUDOS_DE_CASO.get(p.get("caso") or "")
+            if caso and caso[1]:
+                botoes.insert(0, f'<a class="pub-btn pub-btn-caso" href="{e(caso[1])}">{e(caso[0])} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>')
+            bt = f'<div class="pub-acoes">{"".join(botoes)}</div>' if botoes else ""
+            lis.append(f'<li class="pub"><div class="pub-topo"><span class="mini-ano">{p["ano"]}</span>'
+                       f'<span class="pub-tipo t-{p["tipo"]}">{e(TIPOS_PUB[p["tipo"]])}</span></div>'
+                       f'<h4>{e(p["titulo"])}</h4>{aut}<p class="pub-onde">{e(p["onde"])}</p>{res}{bt}</li>')
+        blocos.append(f'<article class="pub-linha" id="linha-{ln["id"]}"><div class="pub-linha-topo"><div class="pilar-ic"><i class="fas {ln["ic"]}" aria-hidden="true"></i></div>'
+                      f'<div><h3>{e(ln["nome"])}</h3><p>{e(ln["texto"])}</p></div></div><ol class="pub-lista">{"".join(lis)}</ol></article>')
+    return "".join(blocos), "".join(mapa)
+
+
 # ---------------------------------------------------------------- portfólio
 def pagina_portfolio(n_cert, cont, horas):
     n_series, n_guias = contar_conteudo()
@@ -301,7 +339,7 @@ def pagina_portfolio(n_cert, cont, horas):
 
     pilares = [
         ("fa-flask", "Pesquisa", "IA para predição de desfechos clínicos, qualidade e imputação de dados clínicos, registro eletrônico de saúde.",
-         "#academico", "Palestras e bancas"),
+         "#publicacoes", "Publicações e projetos"),
         ("fa-chalkboard-user", "Docência", "Professor voluntário na pós da Medicina UFMG, aulas e materiais abertos, bancas de mestrado e doutorado.",
          "../aulas/", "Aulas e materiais"),
         ("fa-diagram-project", "Produtos de dados", "Diretor de tecnologia em saúde: BI, modelos preditivos e governança, da arquitetura ao uso no dia a dia.",
@@ -352,8 +390,7 @@ def pagina_portfolio(n_cert, cont, horas):
         return (f'<li><span class="mini-ano">{c["data"][:4]}</span><div><b>{e(c["titulo"])}</b>'
                 f'<small>{e(c["inst"])}{nota}</small></div></li>')
 
-    pubs = "".join(f'<li><span class="mini-ano">{p["ano"]}</span><div><b>{e(p["titulo"])}</b><small>{e(p["onde"])}</small></div></li>'
-                   for p in PUBLICACOES)
+    pubs_html, mapa_html = blocos_publicacoes()
 
     corpo = f"""
 <section class="pg-hero">
@@ -426,11 +463,16 @@ def pagina_portfolio(n_cert, cont, horas):
         <ul class="mini">{''.join(mini(c) for c in bancas)}</ul>
       </div>
     </div>
-    <div class="pubs">
-      <h2>Publicações selecionadas</h2>
-      <ul class="mini">{pubs}</ul>
-      <p><a class="link" href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener">Ver todas no ORCID <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
-    </div>
+  </div>
+</section>
+
+<section class="pg-secao" id="publicacoes">
+  <div class="container">
+    <h2>Publicações e projetos</h2>
+    <p class="sub">{len(PUBLICACOES)} trabalhos em {len(LINHAS_PESQUISA)} linhas de pesquisa, do mestrado ao pós-doutorado. Toque numa linha para ir direto a ela.</p>
+    <div class="pub-mapa" role="navigation" aria-label="Linhas de pesquisa">{mapa_html}</div>
+    <div class="pub-linhas">{pubs_html}</div>
+    <p class="pub-mais"><a class="link" href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener">Ver a lista completa no ORCID <i class="fas fa-arrow-right" aria-hidden="true"></i></a> <a class="link" href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Currículo Lattes <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
   </div>
 </section>
 
@@ -488,9 +530,38 @@ def pagina_portfolio(n_cert, cont, horas):
 .mini b{display:block;font-size:.95rem;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
 .mini small{display:block;font-size:.83rem;color:var(--text-muted);line-height:1.45;margin-top:2px}
 .pubs p{margin-top:12px}
+.pub-mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin:6px 0 26px}
+.pub-mapa-item{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);text-decoration:none;color:var(--text);transition:var(--transition)}
+.pub-mapa-item:hover{border-color:var(--secondary);transform:translateY(-2px)}
+.pub-mapa-item>i{color:var(--secondary);font-size:1.1rem;width:22px;text-align:center}
+.pub-mapa-item b{display:block;font-size:.92rem;line-height:1.3}
+.pub-mapa-item small{display:block;font-size:.8rem;color:var(--text-muted)}
+.pub-linhas{display:grid;gap:22px}
+.pub-linha{border:1px solid var(--border);border-radius:calc(var(--radius) + 2px);background:var(--bg-card);padding:20px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.pub-linha-topo{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.pub-linha-topo .pilar-ic{flex:0 0 auto}
+.pub-linha h3{font-size:1.15rem;color:var(--text);line-height:1.3}
+.pub-linha-topo p{font-size:.9rem;color:var(--text-muted);margin-top:3px}
+.pub-lista{list-style:none;display:grid;gap:12px;position:relative;padding-left:18px;border-left:2px solid rgba(var(--tint),.25);margin-left:22px}
+.pub{position:relative;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+.pub::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--secondary);border:2px solid var(--bg-card)}
+.pub-topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pub-tipo{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted)}
+.pub h4{font-size:1rem;line-height:1.4;margin:8px 0 4px;color:var(--text);overflow-wrap:anywhere}
+.pub-autores,.pub-onde{font-size:.85rem;color:var(--text-muted);line-height:1.45;overflow-wrap:anywhere}
+.pub-autores strong{color:var(--text)}
+.pub-onde{font-style:italic}
+.pub-resumo{font-size:.9rem;color:var(--text);line-height:1.55;margin-top:8px}
+.pub-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pub-btn{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--border);color:var(--secondary);text-decoration:none;background:var(--bg-card)}
+.pub-btn:hover{border-color:var(--secondary)}
+.pub-btn-caso{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff;border:0}
+[data-theme="terminal"] .pub-btn-caso{color:#031a07}
+.pub-btn i{font-size:.75rem}
+.pub-mais{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px}
 [hidden]{display:none!important}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
-@media (max-width:560px){.lt::before{left:6px}.lt-ano{grid-template-columns:1fr;padding-left:22px}.lt-marca{margin:0 0 8px -22px}.lt-marca span{min-width:0;padding:4px 14px}.cartao-id{padding:18px}}
+@media (max-width:560px){.pub-linha{padding:16px}.pub-lista{margin-left:6px;padding-left:14px}.pub::before{left:-22px}.lt::before{left:6px}.lt-ano{grid-template-columns:1fr;padding-left:22px}.lt-marca{margin:0 0 8px -22px}.lt-marca span{min-width:0;padding:4px 14px}.cartao-id{padding:18px}}
 """
     js = r"""
 (function(){

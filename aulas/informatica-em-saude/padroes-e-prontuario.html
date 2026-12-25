@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 3: Padrões e prontuário eletrônico | Informática em saúde | Serufo</title>
+  <meta name="description" content="Aula 3 de Informática em saúde, do Prof. Serufo: CID, LOINC, SNOMED CT, HL7 FHIR e os níveis de prontuário, com o caminho de um exame até o Meu SUS Digital." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/informatica-em-saude/padroes-e-prontuario.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 3: Padrões e prontuário eletrônico | Informática em saúde | Serufo" />
+  <meta property="og:description" content="Aula 3 de Informática em saúde, do Prof. Serufo: CID, LOINC, SNOMED CT, HL7 FHIR e os níveis de prontuário, com o caminho de um exame até o Meu SUS Digital." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=menu1" />
+  <link rel="stylesheet" href="../conceitos-de-ia/conceitos.css?v=2" />
+  <link rel="stylesheet" href="informatica.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Informática em saúde</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos hero-info">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 3 · Informática em saúde</p>
+        <h1 class="hero-title hero-title-sm">Padrões e prontuário eletrônico</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Interoperabilidade · atualizado em dezembro de 2026 · leitura de cerca de 11 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Informática em saúde</a> › Aula 3</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Entender por que o prontuário eletrônico precisa de padrões para conversar com outros sistemas.</li><li>Saber para que servem a CID, o LOINC, o SNOMED CT, o HL7 FHIR, o DICOM e o TISS.</li><li>Acompanhar o caminho de um exame do laboratório até o celular do paciente e conhecer as regras brasileiras do prontuário eletrônico.</li></ul></div>
+
+<h2>Por que padrões</h2>
+<p>Um mesmo exame pode ser escrito de muitos jeitos: "glicemia de jejum", "glicose", "GLI", "glucose sérica". Para uma pessoa, é tudo igual. Para um computador, são quatro coisas diferentes. Sem um código comum, o sistema do laboratório não consegue avisar o sistema do hospital, o gráfico de evolução não junta os resultados e a estatística de saúde pública conta errado.</p>
+<p>Padrões são acordos sobre <strong>o que</strong> se registra e <strong>como</strong> se transmite. Eles permitem a <strong>interoperabilidade</strong>: sistemas diferentes trocam informação e cada um entende o que recebeu. Há dois níveis. A interoperabilidade <strong>sintática</strong> garante que a mensagem chega no formato certo. A <strong>semântica</strong> garante que o significado é o mesmo dos dois lados.</p>
+
+<h2>Um mapa dos padrões</h2>
+<p>Ajuda separar os padrões pela pergunta que cada um responde:</p>
+<figure class="figura">
+  <div class="camadas">
+    <div style="--c:#60a5fa"><b>Quem é</b><span>Identificação do paciente e do profissional.<small>Cartão Nacional de Saúde (CNS) ou CPF; registro no conselho profissional.</small></span></div>
+    <div style="--c:#a78bfa"><b>Do que se trata</b><span>Terminologias e classificações: dão um código para cada conceito.<small>CID (doenças), LOINC (exames e observações), SNOMED CT (conceitos clínicos em geral), ATC (medicamentos).</small></span></div>
+    <div style="--c:#2dd4bf"><b>Como se organiza</b><span>Modelos de informação: como montar um registro clínico com essas peças.<small>openEHR (arquétipos), perfis FHIR, documentos clínicos.</small></span></div>
+    <div style="--c:#4ade80"><b>Como se transmite</b><span>Mensagens e interfaces entre sistemas.<small>HL7 versão 2 (mensagens dentro do hospital), HL7 FHIR (interfaces web), DICOM (imagens).</small></span></div>
+    <div style="--c:#fbbf24"><b>Como se cobra</b><span>Troca administrativa entre prestadores e quem paga.<small>TISS e TUSS na saúde suplementar (ANS); tabela de procedimentos e AIH no SUS.</small></span></div>
+    <div style="--c:#f87171"><b>Como se protege</b><span>Autenticidade, integridade e sigilo.<small>Certificado digital ICP-Brasil, controle de acesso, trilha de auditoria, certificação SBIS/CFM, LGPD.</small></span></div>
+  </div>
+  <figcaption><b>Figura 1.</b> Seis perguntas e os padrões que respondem a cada uma. A divisão segue a classificação de Blois usada no capítulo de origem, atualizada.</figcaption>
+</figure>
+
+<h2>Os principais, um por um</h2>
+<h3>CID: a classificação de doenças</h3>
+<p>A <strong>Classificação Internacional de Doenças</strong>, da Organização Mundial da Saúde, agrupa doenças e problemas de saúde para estatística, vigilância e faturamento. O Brasil usa a CID-10. A <strong>CID-11</strong> entrou em vigor na OMS em 1º de janeiro de 2022, é totalmente digital e tem tradução para o português feita com participação da UFMG. O cronograma do Ministério da Saúde prevê a entrada da CID-11 nos sistemas de vigilância a partir de 2027.</p>
+<p>A CID é uma classificação: ela agrupa. Diabetes tipo 2 é <code>E11</code> na CID-10 e <code>5A11</code> na CID-11. Para estatística isso basta, mas para o detalhe clínico do dia a dia ela é grossa demais.</p>
+
+<h3>LOINC: o nome universal dos exames</h3>
+<p>O <strong>LOINC</strong> (<em>Logical Observation Identifiers Names and Codes</em>) dá um código único para cada exame e observação clínica. É mantido pelo Regenstrief Institute, nos Estados Unidos, e é gratuito. A glicose medida no soro ou plasma, por exemplo, é <code>2345-7</code>, não importa como cada laboratório chame o exame. No Brasil, o LOINC é o padrão usado pela Rede Nacional de Dados em Saúde para resultados de exames de laboratório.</p>
+
+<h3>SNOMED CT: a linguagem clínica detalhada</h3>
+<p>O <strong>SNOMED CT</strong> é a terminologia clínica mais completa: centenas de milhares de conceitos, ligados entre si por relações ("é um tipo de", "localização", "causado por"). Diabetes tipo 2 é o conceito <code>44054006</code>, que "é um tipo de" diabetes, que "é um tipo de" doença endócrina. Essa rede permite buscas e regras de apoio à decisão. O Brasil é membro da SNOMED International desde 2018.</p>
+
+<h3>HL7 FHIR: como os sistemas conversam</h3>
+<p>O <strong>HL7</strong> é a família de padrões de troca de mensagens em saúde. A versão 2 ainda liga muitos sistemas dentro dos hospitais. O <strong>FHIR</strong> (<em>Fast Healthcare Interoperability Resources</em>) é a geração atual: organiza a informação em "recursos", como Paciente, Observação e Medicamento, trocados pela web no mesmo estilo dos aplicativos modernos. A versão publicada mais recente é a R5; a R6 está em votação. A RNDS brasileira é modelada em FHIR.</p>
+
+<h3>Outros que você vai encontrar</h3>
+<ul>
+  <li><strong>DICOM:</strong> padrão das imagens médicas e da comunicação entre equipamentos e o PACS, o sistema que guarda as imagens.</li>
+  <li><strong>openEHR:</strong> especificação aberta que separa o modelo técnico do conteúdo clínico, descrito em <em>arquétipos</em> (por exemplo, "pressão arterial") criados por profissionais de saúde.</li>
+  <li><strong>TISS e TUSS:</strong> padrão obrigatório de troca de informações entre operadoras e prestadores na saúde suplementar, e sua terminologia unificada de procedimentos, materiais e medicamentos, mantidos pela ANS.</li>
+</ul>
+
+<h2>O caminho de um exame</h2>
+<p>Juntando as peças, veja o que acontece com um resultado de glicemia de um paciente com diabetes tipo 2:</p>
+<figure class="figura">
+  <ol class="fluxo">
+    <li><b>O laboratório mede</b><span>O analisador registra a glicose. O sistema do laboratório marca o exame com o código LOINC <code>2345-7</code>, o valor e a unidade.</span></li>
+    <li><b>O prontuário registra o contexto</b><span>O diagnóstico do paciente está codificado: CID-10 <code>E11</code> para a estatística e SNOMED CT <code>44054006</code> para o detalhe clínico.</span></li>
+    <li><b>O resultado vira um recurso FHIR</b><span>O sistema monta uma Observação FHIR, com paciente, código, valor, data e quem liberou o laudo.</span></li>
+    <li><b>A RNDS recebe</b><span>O resultado é enviado à Rede Nacional de Dados em Saúde, a plataforma nacional de interoperabilidade do SUS, com o perfil de resultado de exame laboratorial.</span></li>
+    <li><b>Quem tem direito vê</b><span>O paciente consulta pelo aplicativo Meu SUS Digital; o profissional que o atende, pelo sistema do serviço. Cada acesso fica registrado.</span></li>
+  </ol>
+  <figcaption><b>Figura 2.</b> O caminho de um exame, do laboratório ao celular. Os códigos são reais; o paciente é fictício.</figcaption>
+</figure>
+<p>Se um elo falhar, o resto não funciona. Um laboratório que não usa LOINC obriga alguém a traduzir à mão. Um prontuário com diagnóstico só em texto livre não alimenta a estatística. Padrão bem usado é o que permite, por exemplo, ver numa só tela a glicemia feita no posto de saúde e a feita no hospital.</p>
+
+<h2>Níveis de prontuário eletrônico</h2>
+<p>Ter um computador na recepção não é ter prontuário eletrônico. Dois modelos ajudam a medir onde um serviço está.</p>
+<div class="tabela-wrap"><table>
+  <thead><tr><th>Modelo</th><th>Como divide</th><th>Do primeiro ao último nível</th></tr></thead>
+  <tbody>
+    <tr><td>Waegemann (Medical Records Institute, 1996)</td><td>5 níveis</td><td>De um registro em papel com partes impressas por computador até um registro de saúde centrado no paciente, compartilhado por toda a rede de cuidado.</td></tr>
+    <tr><td>EMRAM, da HIMSS</td><td>8 estágios, de 0 a 7</td><td>De um hospital sem os sistemas clínicos básicos até um hospital sem papel, com dados integrados e usados para melhorar o cuidado. É o modelo mais usado hoje para avaliar hospitais.</td></tr>
+  </tbody>
+</table></div>
+<p>O capítulo de origem usa os cinco níveis de Waegemann. O salto mais difícil está entre o nível 3, um prontuário eletrônico dentro de uma instituição, e o nível 4, que vai além dela. Para isso é preciso um identificador único do paciente e padrões comuns, exatamente o que a RNDS tenta oferecer em escala nacional.</p>
+
+<h2>As regras no Brasil</h2>
+<div class="linha-tempo" role="list" aria-label="Linha do tempo das regras do prontuário eletrônico no Brasil">
+  <div role="listitem"><b>2002</b><span>Resolução CFM 1.638 define o prontuário como documento único, legal, sigiloso e científico</span></div>
+  <div role="listitem"><b>2007</b><span>Resolução CFM 1.821 cria a certificação de sistemas com a SBIS; o nível NGS2 permite dispensar o papel</span></div>
+  <div role="listitem"><b>2018</b><span>Lei 13.787 autoriza a digitalização e a guarda eletrônica, com prazo mínimo de 20 anos; LGPD (Lei 13.709) define dado de saúde como dado sensível</span></div>
+  <div role="listitem"><b>2020</b><span>Portaria GM/MS 1.434 institui o Conecte SUS e a Rede Nacional de Dados em Saúde</span></div>
+  <div role="listitem"><b>2022</b><span>CID-11 entra em vigor na OMS</span></div>
+</div>
+<ul>
+  <li><strong>Prontuário só eletrônico, sem papel,</strong> exige assinatura com certificado digital e um sistema que atenda ao nível de segurança NGS2 da certificação SBIS/CFM.</li>
+  <li><strong>Digitalizar o papel</strong> é permitido pela Lei 13.787/2018, desde que se garanta integridade, autenticidade e sigilo. O documento digitalizado tem o mesmo valor do original.</li>
+  <li><strong>Dado de saúde é sensível</strong> pela LGPD: só pode ser tratado em hipóteses previstas na lei, como a tutela da saúde por profissionais e serviços de saúde, e não pode ser compartilhado para obter vantagem econômica, salvo exceções da própria lei.</li>
+</ul>
+
+<div class="caixa saude"><h2>Na prática</h2>
+<ul>
+  <li><strong>Ao comprar ou contratar um sistema,</strong> pergunte se ele usa CID, LOINC e FHIR, se envia dados à RNDS e se tem certificação SBIS.</li>
+  <li><strong>Codifique na origem.</strong> Diagnóstico e exame codificados no momento do registro valem muito mais que texto livre traduzido depois.</li>
+  <li><strong>Para projetos de IA,</strong> dados padronizados são o ponto de partida: um modelo treinado com exames sem código comum aprende a confusão dos nomes.</li>
+  <li><strong>Prepare-se para a CID-11.</strong> Mapeie onde a CID-10 aparece nos seus sistemas, relatórios e regras.</li>
+</ul></div>
+
+<p class="nota-atualizacao">Esta aula foi escrita a partir de um capítulo de 2014 e conferida em fontes oficiais em dezembro de 2026. Desde o capítulo, a Resolução CFM 1.639/2002 foi substituída pela 1.821/2007, surgiram a Lei 13.787, a LGPD, o FHIR e a RNDS, e a CID-11 entrou em vigor na OMS.</p>
+
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Prontuário eletrônico só cumpre o que promete quando usa códigos comuns para dizer do que se trata e padrões comuns para dizer como se transmite, com segurança e respeito à LGPD.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p>
+          <details><summary>Qual a diferença entre a CID e o SNOMED CT?</summary><p>A CID é uma classificação que agrupa doenças para estatística e faturamento; o SNOMED CT é uma terminologia clínica detalhada, com conceitos ligados por relações, para registrar e raciocinar sobre o cuidado.</p></details>
+          <details><summary>Qual padrão dá um código único para cada exame de laboratório?</summary><p>O LOINC, usado também pela Rede Nacional de Dados em Saúde.</p></details>
+          <details><summary>O que é preciso para um serviço deixar de usar papel no prontuário?</summary><p>Assinatura com certificado digital e um sistema que atenda ao nível NGS2 da certificação SBIS/CFM, além das regras de guarda da Lei 13.787/2018.</p></details>
+        </section>
+
+        <section class="fontes"><h2>Fontes</h2><ol>
+          <li>SERUFO FILHO, J. C.; SERUFO, A. V.; SERUFO, C. V.; SERUFO, J. C. Uso da tecnologia da informação em saúde. Capítulo 65, 2014.</li>
+          <li>Organização Mundial da Saúde. ICD-11 implementation. <a href="https://www.who.int/standards/classifications/frequently-asked-questions/icd-11-implementation">who.int</a></li>
+          <li>OPAS. OMS disponibiliza versão em português da Classificação Internacional de Doenças, 15/02/2024. <a href="https://www.paho.org/pt/noticias/15-2-2024-oms-disponibiliza-versao-em-portugues-da-classificacao-internacional-doencas-cid">paho.org</a></li>
+          <li>Ministério da Saúde. Rede Nacional de Dados em Saúde: estrutura do projeto. <a href="https://www.gov.br/saude/pt-br/composicao/seidigi/rnds/estrutura-do-projeto">gov.br/saude</a></li>
+          <li>HL7 International. FHIR, versão publicada atual. <a href="https://hl7.org/fhir/">hl7.org/fhir</a></li>
+          <li>Regenstrief Institute. LOINC. <a href="https://loinc.org/">loinc.org</a></li>
+          <li>HIMSS. Electronic Medical Record Adoption Model (EMRAM). <a href="https://www.himss.org/what-we-do-solutions/maturity-models-emram">himss.org</a></li>
+          <li>Brasil. Lei nº 13.787, de 27 de dezembro de 2018. <a href="https://planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Lei/L13787.htm">planalto.gov.br</a></li>
+          <li>Brasil. Lei nº 13.709, de 14 de agosto de 2018 (LGPD), arts. 5º e 11. <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">planalto.gov.br</a></li>
+          <li>Conselho Federal de Medicina. Resolução nº 1.821/2007. <a href="https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2007/1821_2007.pdf">cfm.org.br</a></li>
+        </ol></section>
+
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="index.html"><small>← Voltar</small>Todas as aulas</a><a class="prox" href="../conceitos-de-ia/"><small>Continue →</small>Conceitos de IA em 18 aulas</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

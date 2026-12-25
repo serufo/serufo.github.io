@@ -744,7 +744,13 @@
   "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (15/10/2025), <4>Best practices for Veo on Vertex AI</4>": "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (15/10/2025), <4>Best practices for Veo on Vertex AI</4>",
   "Google Flow (ajuda): <1>créditos</1>, <2>criar vídeos</2>, <3>editar e montar cenas</3>, <4>avatar</4>": "Google Flow (guida): <1>crediti</1>, <2>creare video</2>, <3>modificare e montare scene</3>, <4>avatar</4>",
   "Kling: <1>Text to video prompt guide</1>": "Kling: <1>Text to video prompt guide</1>",
-  "← Voltar para Novidades": "← Torna a Novità (in portoghese)"
+  "← Voltar para Novidades": "← Torna a Novità (in portoghese)",
+  "Informática em saúde em 3 aulas": "Informatica sanitaria in 3 lezioni",
+  "Passagem de plantão eletrônica, DRG e produtividade hospitalar, e padrões de prontuário, a partir da tese e do mestrado.": "Passaggio di consegne elettronico, DRG e produttività ospedaliera, e standard della cartella clinica, dalla ricerca di dottorato e di master (in portoghese).",
+  "Informática em saúde, da pesquisa à prática": "Informatica sanitaria, dalla ricerca alla pratica",
+  "Três aulas com fluxos e exemplos: passagem de plantão eletrônica com SBAR, DRG e produtividade do leito, e padrões de prontuário eletrônico como CID, LOINC, SNOMED CT e FHIR.": "Tre lezioni con diagrammi ed esempi (in portoghese): passaggio di consegne elettronico con SBAR, DRG e produttività del posto letto, e standard della cartella clinica elettronica come ICD, LOINC, SNOMED CT e FHIR.",
+  "Estudo de caso: passagem de plantão": "Caso di studio: passaggio di consegne",
+  "<1>Fazer as aulas</1> <2>Estudo de caso: passagem de plantão</2>": "<1>Segui le lezioni</1> <2>Caso di studio: passaggio di consegne</2>"
  },
  "js": {
   "'Link copiado!'": "'Link copiato!'",

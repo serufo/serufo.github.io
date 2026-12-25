@@ -744,7 +744,13 @@
   "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (15/10/2025), <4>Best practices for Veo on Vertex AI</4>": "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (Oct 15, 2025), <4>Best practices for Veo on Vertex AI</4>",
   "Google Flow (ajuda): <1>créditos</1>, <2>criar vídeos</2>, <3>editar e montar cenas</3>, <4>avatar</4>": "Google Flow (help): <1>credits</1>, <2>create videos</2>, <3>edit and build scenes</3>, <4>avatar</4>",
   "Kling: <1>Text to video prompt guide</1>": "Kling: <1>Text to video prompt guide</1>",
-  "← Voltar para Novidades": "← Back to News (in Portuguese)"
+  "← Voltar para Novidades": "← Back to News (in Portuguese)",
+  "Informática em saúde em 3 aulas": "Health informatics in 3 lessons",
+  "Passagem de plantão eletrônica, DRG e produtividade hospitalar, e padrões de prontuário, a partir da tese e do mestrado.": "Electronic shift handover, DRG and hospital productivity, and health record standards, based on the PhD and master's research (in Portuguese).",
+  "Informática em saúde, da pesquisa à prática": "Health informatics, from research to practice",
+  "Três aulas com fluxos e exemplos: passagem de plantão eletrônica com SBAR, DRG e produtividade do leito, e padrões de prontuário eletrônico como CID, LOINC, SNOMED CT e FHIR.": "Three lessons with flowcharts and examples (in Portuguese): electronic shift handover with SBAR, DRG and bed productivity, and electronic health record standards such as ICD, LOINC, SNOMED CT and FHIR.",
+  "Estudo de caso: passagem de plantão": "Case study: shift handover",
+  "<1>Fazer as aulas</1> <2>Estudo de caso: passagem de plantão</2>": "<1>Take the lessons</1> <2>Case study: shift handover</2>"
  },
  "js": {
   "'Link copiado!'": "'Link copied!'",

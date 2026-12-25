@@ -744,7 +744,13 @@
   "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (15/10/2025), <4>Best practices for Veo on Vertex AI</4>": "Google: <1>Prompt design strategies</1>, <2>Gemini API optimization</2>, <3>Ultimate prompting guide for Veo 3.1</3> (15/10/2025), <4>Best practices for Veo on Vertex AI</4>",
   "Google Flow (ajuda): <1>créditos</1>, <2>criar vídeos</2>, <3>editar e montar cenas</3>, <4>avatar</4>": "Google Flow (ayuda): <1>créditos</1>, <2>crear vídeos</2>, <3>editar y montar escenas</3>, <4>avatar</4>",
   "Kling: <1>Text to video prompt guide</1>": "Kling: <1>Text to video prompt guide</1>",
-  "← Voltar para Novidades": "← Volver a Novedades (en portugués)"
+  "← Voltar para Novidades": "← Volver a Novedades (en portugués)",
+  "Informática em saúde em 3 aulas": "Informática en salud en 3 clases",
+  "Passagem de plantão eletrônica, DRG e produtividade hospitalar, e padrões de prontuário, a partir da tese e do mestrado.": "Traspaso de turno electrónico, GRD y productividad hospitalaria, y estándares de historia clínica, a partir del doctorado y la maestría (en portugués).",
+  "Informática em saúde, da pesquisa à prática": "Informática en salud, de la investigación a la práctica",
+  "Três aulas com fluxos e exemplos: passagem de plantão eletrônica com SBAR, DRG e produtividade do leito, e padrões de prontuário eletrônico como CID, LOINC, SNOMED CT e FHIR.": "Tres clases con diagramas y ejemplos (en portugués): traspaso de turno electrónico con SBAR, GRD y productividad de la cama, y estándares de historia clínica electrónica como CIE, LOINC, SNOMED CT y FHIR.",
+  "Estudo de caso: passagem de plantão": "Estudio de caso: traspaso de turno",
+  "<1>Fazer as aulas</1> <2>Estudo de caso: passagem de plantão</2>": "<1>Hacer las clases</1> <2>Estudio de caso: traspaso de turno</2>"
  },
  "js": {
   "'Link copiado!'": "'¡Enlace copiado!'",

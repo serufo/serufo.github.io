@@ -1,0 +1,69 @@
+/* Aulas "Informática em saúde" — complementa ../styles.css e ../conceitos-de-ia/conceitos.css */
+.hero-info { background: linear-gradient(135deg, #134e4a 0%, #0f172a 70%); }
+
+.figura { margin: 1.75rem 0; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.figura figcaption { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.9rem; line-height: 1.45; }
+.figura figcaption b { color: var(--text); }
+.figura svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+.figura svg text { font-family: Inter, system-ui, sans-serif; }
+
+/* SBAR */
+.sbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0.75rem; }
+.sbar div { border-radius: 10px; padding: 0.9rem 1rem; background: #0f172a; border-top: 4px solid var(--c); }
+.sbar b { display: block; font-size: 1.6rem; line-height: 1; color: var(--c); }
+.sbar strong { display: block; margin: 0.35rem 0 0.25rem; color: var(--text); font-size: 0.98rem; }
+.sbar span { display: block; color: #cbd5e1; font-size: 0.9rem; line-height: 1.4; }
+.sbar em { display: block; margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem; font-style: normal; border-top: 1px dashed var(--border); padding-top: 0.45rem; }
+
+/* Fluxo vertical em passos */
+.fluxo { list-style: none; margin: 0 !important; padding: 0; display: grid; gap: 0; counter-reset: passo; }
+.fluxo li { position: relative; margin: 0 !important; padding: 0.8rem 1rem 0.8rem 3.4rem; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; counter-increment: passo; }
+.fluxo li + li { margin-top: 1.6rem !important; }
+.fluxo li + li::before { content: ""; position: absolute; left: 1.55rem; top: -1.55rem; height: 1.45rem; border-left: 2px solid var(--primary-light); }
+.fluxo li + li::after { content: ""; position: absolute; left: calc(1.55rem - 5px); top: -0.45rem; border: 6px solid transparent; border-top-color: var(--primary-light); border-bottom: 0; }
+.fluxo li > b:first-child::before { content: counter(passo); position: absolute; left: 0.8rem; top: 0.75rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 0.85rem; }
+.fluxo b { color: var(--text); display: block; }
+.fluxo span { color: #cbd5e1; font-size: 0.93rem; display: block; margin-top: 0.15rem; }
+.fluxo li.futuro { border-style: dashed; opacity: 0.8; }
+.fluxo li.futuro > b:first-child::before { background: #334155; }
+.aula code { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #fde68a; background: rgba(250, 204, 21, 0.08); padding: 0.05rem 0.35rem; border-radius: 4px; }
+
+/* Barras horizontais */
+.barras { display: grid; gap: 0.55rem; }
+.barra { display: grid; grid-template-columns: minmax(7rem, 38%) 1fr; gap: 0.75rem; align-items: center; }
+.barra > span:first-child { color: #cbd5e1; font-size: 0.9rem; line-height: 1.3; }
+.barra .trilho { background: #0f172a; border-radius: 6px; height: 1.6rem; position: relative; overflow: hidden; border: 1px solid var(--border); }
+.barra .valor { position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--cor, var(--primary)); border-radius: 5px 0 0 5px; }
+.barra .rotulo { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); font-size: 0.82rem; font-weight: 600; color: var(--text); }
+.barra.alerta .valor { --cor: #b45309; }
+.barra.perigo .valor { --cor: #b91c1c; }
+@media (max-width: 480px) { .barra { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+/* Barra empilhada 100% */
+.pilha { display: grid; gap: 0.9rem; }
+.pilha > div > span { display: block; color: var(--text); font-size: 0.92rem; font-weight: 600; margin-bottom: 0.3rem; }
+.pilha .faixas { display: flex; height: 2rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+.pilha .faixas i { display: grid; place-items: center; font-style: normal; font-size: 0.8rem; font-weight: 700; color: #fff; width: var(--v); white-space: nowrap; overflow: hidden; }
+.f-bom { background: #15803d; } .f-igual { background: #475569; } .f-ruim { background: #b45309; } .f-bio { background: #1d4ed8; } .f-outros { background: #7c2d12; }
+.legenda { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.75rem; font-size: 0.82rem; color: var(--text-muted); }
+.legenda i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; vertical-align: -0.1rem; margin-right: 0.3rem; }
+
+/* Mapa de camadas */
+.camadas { display: grid; gap: 0.6rem; }
+.camadas > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0.9rem; align-items: start; background: #0f172a; border-left: 4px solid var(--c); border-radius: 8px; padding: 0.7rem 0.9rem; }
+.camadas b { color: var(--c); font-size: 0.95rem; }
+.camadas span { color: #cbd5e1; font-size: 0.9rem; line-height: 1.45; }
+.camadas small { display: block; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.2rem; }
+@media (max-width: 520px) { .camadas > div { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+/* Calculadora */
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0.75rem; align-items: end; }
+.calc label { display: grid; gap: 0.3rem; color: #cbd5e1; font-size: 0.9rem; }
+.calc input { background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 1rem; font-family: inherit; min-height: 44px; }
+.calc input:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+.calc-saida { margin-top: 1rem !important; padding: 0.8rem 1rem; border-radius: 8px; background: #0f172a; border: 1px solid var(--border); color: var(--text) !important; font-weight: 600; }
+
+.fontes { font-size: 0.9rem; }
+.fontes li { font-size: 0.9rem !important; color: var(--text-muted) !important; }
+.fontes a { color: var(--primary-light); word-break: break-word; }
+.nota-atualizacao { font-size: 0.88rem !important; color: var(--text-muted) !important; border-left: 3px solid var(--primary); padding-left: 0.75rem; }

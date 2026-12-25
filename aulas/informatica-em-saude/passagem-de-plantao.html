@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 1: Passagem de plantão eletrônica | Informática em saúde | Serufo</title>
+  <meta name="description" content="Aula 1 de Informática em saúde, do Prof. Serufo: O que a pesquisa de doutorado mostrou sobre o passômetro em papel e como desenhar um módulo SBAR ligado ao prontuário." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/informatica-em-saude/passagem-de-plantao.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 1: Passagem de plantão eletrônica | Informática em saúde | Serufo" />
+  <meta property="og:description" content="Aula 1 de Informática em saúde, do Prof. Serufo: O que a pesquisa de doutorado mostrou sobre o passômetro em papel e como desenhar um módulo SBAR ligado ao prontuário." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=menu1" />
+  <link rel="stylesheet" href="../conceitos-de-ia/conceitos.css?v=2" />
+  <link rel="stylesheet" href="informatica.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Informática em saúde</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos hero-info">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 1 · Informática em saúde</p>
+        <h1 class="hero-title hero-title-sm">Passagem de plantão eletrônica: do SBAR ao prontuário</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Estudo de caso · tese de doutorado · leitura de cerca de 10 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Informática em saúde</a> › Aula 1</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Entender por que a troca de turno é um momento de risco para o paciente.</li><li>Usar o SBAR como roteiro e como régua para avaliar um passômetro.</li><li>Ver o que uma pesquisa encontrou nos passômetros em papel e como foi desenhado um módulo de passagem dentro do prontuário.</li></ul></div>
+
+<h2>Um momento curto em que muita coisa pode se perder</h2>
+<p>Duas vezes por dia, a equipe que sai do plantão conta para a equipe que entra como está cada paciente. É a <strong>passagem de plantão</strong>. Ela garante a continuidade do cuidado, mas também é a hora em que informações importantes se perdem com facilidade: um exame pendente, um sinal de alerta, um plano que mudou à tarde.</p>
+<p>A literatura que fundamenta esta aula dá a dimensão do problema. Em hospitais americanos, com internação média de cerca de 4,8 dias e uma ou duas trocas de turno por dia, o mesmo paciente passa de uma equipe para outra de 5 a 10 vezes numa só internação. Cada passagem é uma chance de falha de comunicação, e falhas de comunicação atrasam diagnósticos e tratamentos e favorecem erros.</p>
+<p>Em muitos serviços, a passagem ainda depende do <strong>passômetro</strong>: uma folha, um quadro branco ou um arquivo de texto com o resumo de cada paciente, que cada equipe monta do seu jeito. É informal, fácil de começar e difícil de padronizar.</p>
+
+<h2>SBAR: um roteiro com quatro partes</h2>
+<p>O mnemônico mais usado para organizar a passagem é o <strong>SBAR</strong>, do inglês <em>Situation, Background, Assessment, Recommendation</em>. Em português: situação, histórico, avaliação e recomendação. A ideia é simples: toda história de paciente responde às mesmas quatro perguntas, na mesma ordem.</p>
+
+<figure class="figura">
+  <div class="sbar">
+    <div style="--c:#60a5fa"><b>S</b><strong>Situação</strong><span>Quem é, onde está e qual o problema agora.</span><em>Ex.: gestante de 34 semanas, leito 12, internada por pressão alta.</em></div>
+    <div style="--c:#a78bfa"><b>B</b><strong>Histórico</strong><span>O que aconteceu desde a admissão, doenças prévias e história obstétrica.</span><em>Ex.: segunda gestação; sem doenças prévias; iniciou anti-hipertensivo ontem.</em></div>
+    <div style="--c:#fbbf24"><b>A</b><strong>Avaliação</strong><span>Gravidade, valores críticos e risco clínico.</span><em>Ex.: pressão controlada há 12 h; exames de hoje sem alteração grave.</em></div>
+    <div style="--c:#4ade80"><b>R</b><strong>Recomendação</strong><span>O plano para o próximo turno.</span><em>Ex.: medir a pressão de 4 em 4 h; reavaliar exames às 7h.</em></div>
+  </div>
+  <figcaption><b>Figura 1.</b> As quatro partes do SBAR, com um exemplo fictício de maternidade.</figcaption>
+</figure>
+
+<p>O SBAR serve para duas coisas diferentes, e a pesquisa desta aula usou as duas. Ele é um <strong>roteiro</strong> para quem escreve e fala, e é uma <strong>régua</strong> para quem quer medir a qualidade do que foi escrito: basta conferir, item por item, se cada parte está presente.</p>
+
+<h2>O estudo: medir antes de informatizar</h2>
+<p>A tese de doutorado do Prof. Serufo, defendida na Faculdade de Medicina da UFMG em 2019, estudou a passagem de plantão entre obstetras numa maternidade de um hospital universitário público de Belo Horizonte, com cerca de 2.900 partos por ano. A pergunta era prática: antes de colocar um sistema novo, como está a informação escrita hoje, e o que o sistema precisa ter para ser aceito?</p>
+
+<figure class="figura">
+  <ol class="fluxo">
+    <li><b>Explorar o problema</b><span>Revisão integrativa da literatura (85 artigos encontrados, 10 incluídos), visitas à TI, à diretoria clínica e à gestão da qualidade e risco, e reunião com os médicos.</span></li>
+    <li><b>Definir os requisitos</b><span>Juntar o que cada grupo precisa, resolver conflitos e priorizar, com o método de pontos de vista de Sommerville.</span></li>
+    <li><b>Medir a situação atual</b><span>Sessões de passagem sorteadas em três meses de 2018, cronometradas por observadores treinados. Os passômetros em papel foram avaliados item a item pelo SBAR e por critérios de segurança.</span></li>
+    <li><b>Testar o protótipo</b><span>Sete médicos avaliaram, cada um sozinho, três telas de um protótipo com um caso fictício e responderam a um questionário.</span></li>
+    <li class="futuro"><b>Implantar e medir de novo</b><span>Etapa planejada para depois: repetir as mesmas medidas três meses após a implantação e comparar.</span></li>
+  </ol>
+  <figcaption><b>Figura 2.</b> As etapas do estudo. A tese cobre as quatro primeiras; a quinta ficou como próximo passo, com as métricas já prontas.</figcaption>
+</figure>
+
+<p>O desenho é um ensaio não randomizado, de braço único, com medida antes e depois. A força dele está em deixar uma linha de base clara: o que for medido depois da implantação pode ser comparado com o que foi medido antes, com o mesmo instrumento.</p>
+
+<h2>O que os passômetros em papel mostraram</h2>
+<p>Foram analisadas <strong>251 histórias</strong> de pacientes nos passômetros, cerca de 41% das 615 mulheres internadas no período. Em média, cada sessão tinha 14 histórias e durou 17,4 minutos (desvio-padrão de 7,3).</p>
+
+<figure class="figura">
+  <div class="barras" role="list" aria-label="Completude dos itens nos passômetros em papel">
+    <div class="barra" role="listitem"><span>B · Fatos desde a admissão</span><span class="trilho"><span class="valor" style="--v:99.6%"></span><span class="rotulo">99,6%</span></span></div>
+    <div class="barra" role="listitem"><span>R · Plano de cuidados</span><span class="trilho"><span class="valor" style="--v:86.1%"></span><span class="rotulo">86,1%</span></span></div>
+    <div class="barra" role="listitem"><span>B · História obstétrica</span><span class="trilho"><span class="valor" style="--v:82%"></span><span class="rotulo">82,0%</span></span></div>
+    <div class="barra" role="listitem"><span>S · Problema atual</span><span class="trilho"><span class="valor" style="--v:81.2%"></span><span class="rotulo">81,2%</span></span></div>
+    <div class="barra alerta" role="listitem"><span>A · Avaliação de risco clínico</span><span class="trilho"><span class="valor" style="--v:57.6%"></span><span class="rotulo">57,6%</span></span></div>
+    <div class="barra alerta" role="listitem"><span>A · Valores críticos</span><span class="trilho"><span class="valor" style="--v:53.3%"></span><span class="rotulo">53,3%</span></span></div>
+    <div class="barra alerta" role="listitem"><span>B · Doenças prévias</span><span class="trilho"><span class="valor" style="--v:47.6%"></span><span class="rotulo">47,6%</span></span></div>
+    <div class="barra perigo" role="listitem"><span>Quem escreveu o passômetro</span><span class="trilho"><span class="valor" style="--v:0%"></span><span class="rotulo">0%</span></span></div>
+  </div>
+  <figcaption><b>Figura 3.</b> Porcentagem de histórias em que cada item estava presente nos passômetros em papel. Fonte: artigo no Journal of Health Informatics (2022) e tese (2019).</figcaption>
+</figure>
+
+<p>Três achados se destacam:</p>
+<ul>
+  <li><strong>O histórico estava quase sempre lá; a avaliação, não.</strong> Os fatos da internação apareciam em quase todas as histórias, mas valores críticos e avaliação de risco faltavam em cerca de metade. Justamente a parte que diz ao próximo plantão o que pode dar errado.</li>
+  <li><strong>Ninguém assinava.</strong> Nenhuma das 251 histórias identificava o médico que escreveu. Como o passômetro faz parte do registro do cuidado, a falta de autoria é um problema de segurança e também legal.</li>
+  <li><strong>O papel não distingue ausente de negativo.</strong> Quando um item não está escrito, não dá para saber se não havia nada a relatar ou se esqueceram de anotar.</li>
+</ul>
+
+<h2>O desenho do sistema: um módulo dentro do prontuário</h2>
+<p>A decisão mais importante veio das entrevistas e da literatura: o novo passômetro não deveria ser mais um sistema. Ele seria um <strong>módulo dentro do prontuário eletrônico que a maternidade já usava</strong>, com o mesmo login, o mesmo controle de acesso e os dados que já estavam registrados.</p>
+
+<figure class="figura">
+  <svg viewBox="0 0 400 470" role="img" aria-labelledby="f4t f4d">
+    <title id="f4t">Fluxo do passômetro eletrônico ligado ao prontuário</title>
+    <desc id="f4d">O prontuário alimenta o módulo de passagem. O médico que sai revisa a lista e completa os campos SBAR pré-preenchidos. O sistema gera a lista ordenada por risco, que a equipe lê no telão, no computador ou no celular, com registro de data e autor.</desc>
+    <defs><marker id="seta1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#86efac"/></marker></defs>
+    <rect x="70" y="10" width="260" height="58" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+    <text x="200" y="35" text-anchor="middle" fill="#f1f5f9" font-size="15" font-weight="700">Prontuário eletrônico</text>
+    <text x="200" y="55" text-anchor="middle" fill="#94a3b8" font-size="12.5">mesmo login, mesmo perfil de acesso</text>
+    <line x1="200" y1="68" x2="200" y2="98" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <rect x="40" y="100" width="320" height="58" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="200" y="125" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">1. Painel com as pacientes internadas</text>
+    <text x="200" y="145" text-anchor="middle" fill="#94a3b8" font-size="12.5">dados vindos do prontuário e sinais de risco</text>
+    <line x1="200" y1="158" x2="200" y2="188" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <rect x="40" y="190" width="320" height="58" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="200" y="215" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">2. História SBAR pré-preenchida</text>
+    <text x="200" y="235" text-anchor="middle" fill="#94a3b8" font-size="12.5">o médico que sai revisa e edita os campos</text>
+    <line x1="200" y1="248" x2="200" y2="278" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <rect x="40" y="280" width="320" height="58" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="200" y="305" text-anchor="middle" fill="#f1f5f9" font-size="14.5" font-weight="700">3. Lista de passagem por risco</text>
+    <text x="200" y="325" text-anchor="middle" fill="#94a3b8" font-size="12.5">mostra o que veio do prontuário e o que foi editado</text>
+    <line x1="200" y1="338" x2="70" y2="378" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <line x1="200" y1="338" x2="200" y2="378" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <line x1="200" y1="338" x2="330" y2="378" stroke="#86efac" stroke-width="2" marker-end="url(#seta1)"/>
+    <rect x="10" y="380" width="120" height="44" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="70" y="407" text-anchor="middle" fill="#f1f5f9" font-size="13.5" font-weight="600">Telão na sessão</text>
+    <rect x="140" y="380" width="120" height="44" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="200" y="407" text-anchor="middle" fill="#f1f5f9" font-size="13.5" font-weight="600">Computador</text>
+    <rect x="270" y="380" width="120" height="44" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="330" y="407" text-anchor="middle" fill="#f1f5f9" font-size="13.5" font-weight="600">Celular</text>
+    <text x="200" y="455" text-anchor="middle" fill="#fde68a" font-size="12.5">cada passagem guarda data e autor</text>
+  </svg>
+  <figcaption><b>Figura 4.</b> O fluxo do passômetro eletrônico proposto na tese: o prontuário preenche, o médico revisa, a equipe lê em três telas. Redesenho próprio a partir do protótipo descrito no estudo.</figcaption>
+</figure>
+
+<p>Os requisitos que saíram dessa etapa valem para qualquer serviço:</p>
+<ul>
+  <li><strong>Campos pré-preenchidos, mas editáveis.</strong> Boa parte do que vai no passômetro já está no prontuário. O sistema traz esses dados, e o médico corrige o que mudou, porque a situação de uma paciente obstétrica muda rápido.</li>
+  <li><strong>Três formas de ver.</strong> Telão na sala da passagem, para a equipe discutir junta; computadores da unidade; e celular. A chefia, mesmo fora da sala, poderia acompanhar.</li>
+  <li><strong>Lista ordenada por risco.</strong> Quem precisa de mais atenção aparece primeiro.</li>
+  <li><strong>Autoria e guarda.</strong> Cada passagem registra quem escreveu e quando, e fica guardada com segurança, em vez de numa pasta de rede aberta.</li>
+</ul>
+
+<h2>O que os médicos acharam do protótipo</h2>
+<p>Sete médicos avaliaram três telas. A lista de passagem, com o essencial de cada paciente e a marcação do que veio do prontuário, teve aprovação de todos. Os campos pré-preenchidos com entrada estruturada foram aprovados por seis dos sete. A única tela com problema foi a primeira: só dois dos sete entenderam rapidamente os <strong>símbolos de risco</strong> abaixo do nome das pacientes.</p>
+
+<div class="tabela-wrap"><table>
+  <thead><tr><th>Tela</th><th>Pergunta</th><th>Concordaram</th></tr></thead>
+  <tbody>
+    <tr><td>Painel</td><td>Fácil achar o nome da paciente</td><td>5 de 7</td></tr>
+    <tr><td>Painel</td><td>Rápido entender os sinais de risco</td><td><strong>2 de 7</strong></td></tr>
+    <tr><td>História SBAR</td><td>Fácil preencher com entrada estruturada</td><td>6 de 7</td></tr>
+    <tr><td>Lista de passagem</td><td>Fácil ver o essencial de cada paciente</td><td>7 de 7</td></tr>
+    <tr><td>Lista de passagem</td><td>Útil ordenar por risco obstétrico</td><td>6 de 7</td></tr>
+  </tbody>
+</table></div>
+
+<p>A lição é de usabilidade: um ícone que parece óbvio para quem desenhou pode não dizer nada para quem usa. Testar com cinco a sete usuários, como fez o estudo, já revela esse tipo de problema antes de o sistema ir para o plantão.</p>
+
+<div class="caixa saude"><h2>Na prática</h2>
+<ul>
+  <li><strong>Meça antes de implantar.</strong> Avalie uma amostra de passômetros pelo SBAR e anote autoria e tempo da sessão. Sem linha de base, não dá para provar melhora.</li>
+  <li><strong>Integre ao prontuário que já existe.</strong> Mesmo login e dados reaproveitados foram o requisito número um, na tese e na literatura.</li>
+  <li><strong>Não crie trabalho extra.</strong> Se o sistema exigir redigitar tudo, a equipe volta para o papel.</li>
+  <li><strong>Teste os ícones com quem vai usar.</strong> Troque símbolos ambíguos por texto curto ou cores com legenda.</li>
+  <li><strong>O sistema apoia a conversa, não a substitui.</strong> A troca direta entre quem sai e quem entra continua essencial.</li>
+</ul></div>
+
+<h2>Limites do estudo</h2>
+<p>O estudo foi feito num só setor de um hospital, sem randomização. Durante a coleta, o hospital estava implantando o SBAR em papel, o que pode fazer o efeito da informatização parecer maior depois. A avaliação das telas foi feita com um protótipo, e não com o sistema em uso real. A fase depois da implantação ficou como próximo passo. São limites declarados pelo próprio autor, e não diminuem a principal contribuição: um método para medir a passagem de plantão antes e depois.</p>
+
+        <div class="caixa frase"><h2>Em uma frase</h2><p>Passagem de plantão segura começa com um roteiro comum, o SBAR, e melhora quando o sistema puxa os dados do prontuário, registra quem escreveu e é testado com quem vai usar.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p>
+          <details><summary>O que significa cada letra do SBAR?</summary><p>Situação, histórico (Background), avaliação (Assessment) e recomendação.</p></details>
+          <details><summary>Qual parte do SBAR mais faltava nos passômetros em papel?</summary><p>A avaliação: valores críticos e avaliação de risco apareciam em pouco mais da metade das histórias.</p></details>
+          <details><summary>Por que o módulo foi desenhado dentro do prontuário, e não como sistema separado?</summary><p>Para reaproveitar o login, o controle de acesso e os dados já registrados, sem criar trabalho extra para a equipe.</p></details>
+        </section>
+
+        <section class="fontes"><h2>Fontes</h2><ol>
+          <li>SERUFO FILHO, J. C. <em>Registro eletrônico para a continuidade do cuidado ao paciente: um caso de uso para a passagem de plantão.</em> Tese (Doutorado em Ciências da Saúde: Infectologia e Medicina Tropical), Faculdade de Medicina, UFMG, 2019. Orientação: Profa. Zilma Silveira Nogueira Reis.</li>
+          <li>SERUFO FILHO, J. C.; COIMBRA, B. B.; GONÇALVES, D. U.; ABRANTES, V. B.; REIS, Z. S. N. A feasibility analysis of digital interface to transfer information during doctors' handovers. <em>Journal of Health Informatics</em>, v. 14, n. 1, p. 35-40, 2022.</li>
+          <li>RIESENBERG, L. A. et al. Residents' and attending physicians' handoffs: a systematic review of the literature. <em>Academic Medicine</em>, v. 84, n. 12, p. 1775-1787, 2009.</li>
+          <li>SUTCLIFFE, K. M.; LEWTON, E.; ROSENTHAL, M. M. Communication failures: an insidious contributor to medical mishaps. <em>Academic Medicine</em>, v. 79, n. 2, p. 186-194, 2004.</li>
+        </ol></section>
+
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="index.html"><small>← Voltar</small>Todas as aulas</a><a class="prox" href="drg-e-produtividade.html"><small>Próxima aula →</small>DRG e produtividade hospitalar</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+</body>
+</html>

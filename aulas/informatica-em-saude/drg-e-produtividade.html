@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 2: DRG e produtividade hospitalar | Informática em saúde | Serufo</title>
+  <meta name="description" content="Aula 2 de Informática em saúde, do Prof. Serufo: Como o DRG agrupa internações, como medir a produtividade do leito e o que 145.710 altas mostraram." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/informatica-em-saude/drg-e-produtividade.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Aula 2: DRG e produtividade hospitalar | Informática em saúde | Serufo" />
+  <meta property="og:description" content="Aula 2 de Informática em saúde, do Prof. Serufo: Como o DRG agrupa internações, como medir a produtividade do leito e o que 145.710 altas mostraram." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=menu1" />
+  <link rel="stylesheet" href="../conceitos-de-ia/conceitos.css?v=2" />
+  <link rel="stylesheet" href="informatica.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../#ia-saude" class="nav-link">IA e saúde</a>
+        <a href="index.html" class="nav-link active">Informática em saúde</a>
+        <a href="../#outros" class="nav-link">Todos os materiais</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos hero-info">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula 2 · Informática em saúde</p>
+        <h1 class="hero-title hero-title-sm">DRG e produtividade hospitalar em linguagem simples</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Gestão em saúde · dissertação de mestrado · leitura de cerca de 10 minutos</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › <a href="index.html">Informática em saúde</a> › Aula 2</p>
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul><li>Entender o que é um DRG e por que ele permite comparar hospitais diferentes.</li><li>Calcular a produtividade do leito comparando a permanência observada com uma referência.</li><li>Ver o que 145.710 altas de 116 hospitais brasileiros mostraram, e o que esses números não dizem.</li></ul></div>
+
+<h2>O problema: comparar o que não é igual</h2>
+<p>Dizer que um hospital tem internação média de 6 dias e outro de 4 não diz quem trabalha melhor. Um pode atender mais cirurgias grandes e pacientes idosos com várias doenças; o outro, mais partos e cirurgias simples. Para comparar, é preciso primeiro separar os pacientes em grupos parecidos. É isso que o <strong>DRG</strong> faz.</p>
+<p>DRG vem do inglês <em>Diagnosis Related Groups</em>, grupos de diagnósticos relacionados. É um sistema que classifica cada internação de um hospital de casos agudos num grupo de pacientes semelhantes na clínica e no consumo de recursos. Cada grupo funciona como um "produto" do hospital: uma colecistectomia sem complicação, uma pneumonia com comorbidade grave, um parto cesáreo.</p>
+
+<div class="linha-tempo" role="list" aria-label="Linha do tempo do DRG">
+  <div role="listitem"><b>Fim dos anos 1960</b><span>Robert Fetter e colegas começam o DRG na Universidade de Yale</span></div>
+  <div role="listitem"><b>1980</b><span>Fetter e colaboradores publicam o sistema e o conceito de casemix</span></div>
+  <div role="listitem"><b>1983</b><span>O Medicare, nos EUA, passa a pagar hospitais por DRG</span></div>
+  <div role="listitem"><b>Anos 1990 e 2000</b><span>Versões nacionais na Europa e na Austrália, como o G-DRG alemão</span></div>
+  <div role="listitem"><b>2008</b><span>Nasce o MS-DRG, versão americana usada na dissertação (versão 31)</span></div>
+</div>
+
+<h2>Da alta ao DRG</h2>
+<p>O DRG só existe depois da alta, porque depende de tudo o que aconteceu na internação. O caminho é este:</p>
+
+<figure class="figura">
+  <ol class="fluxo">
+    <li><b>Alta hospitalar</b><span>A internação termina e o prontuário está completo.</span></li>
+    <li><b>Codificação</b><span>Profissionais treinados leem o prontuário e registram o diagnóstico principal, os diagnósticos secundários (comorbidades e complicações) e os procedimentos.</span></li>
+    <li><b>Grande categoria</b><span>O diagnóstico principal leva a uma das 25 grandes categorias, quase todas por sistema do corpo: circulatório, respiratório, gravidez e parto.</span></li>
+    <li><b>Cirúrgico ou clínico</b><span>Se houve procedimento em centro cirúrgico, a internação vai para um ramo cirúrgico; se não, para um ramo clínico.</span></li>
+    <li><b>Ajuste por gravidade</b><span>Idade, comorbidades e complicações movem o caso para um DRG mais ou menos complexo.</span></li>
+    <li><b>DRG e peso</b><span>O resultado é um DRG com um <strong>peso relativo</strong>: quanto aquele tipo de internação costuma consumir de recursos.</span></li>
+  </ol>
+  <figcaption><b>Figura 1.</b> Como uma internação vira um DRG. O agrupador é um programa que aplica essas regras de forma automática.</figcaption>
+</figure>
+
+<p>A média dos pesos de todas as altas de um hospital mostra o seu <strong>casemix</strong>, a mistura de casos que ele atende. Um hospital com casemix alto trata casos mais complexos, e é esperado que eles fiquem mais tempo internados.</p>
+<p>Um detalhe importante: complicações causadas pelo próprio cuidado, como uma infecção hospitalar, não deveriam ser usadas para empurrar o paciente para um DRG mais pesado. Se fossem, o hospital ganharia por errar.</p>
+
+<h2>Como medir a produtividade do leito</h2>
+<p>Num hospital, a maior parte do custo do leito é fixa: equipe, estrutura, equipamentos. A dissertação cita um levantamento da Anahp em que os custos fixos somavam cerca de 74% do custo total. Por isso, cada dia a mais de internação sem necessidade clínica consome um leito que poderia atender outro paciente. Uma forma simples de medir a produtividade é comparar o tempo de internação com uma referência, <strong>dentro do mesmo DRG</strong>:</p>
+<p class="formula">produtividade = permanência observada ÷ permanência de referência</p>
+<ul>
+  <li><strong>Menor que 1:</strong> os pacientes ficaram menos tempo que a referência. Ganho de produtividade.</li>
+  <li><strong>Igual a 1:</strong> igual à referência.</li>
+  <li><strong>Maior que 1:</strong> quantas vezes a internação durou mais que a referência.</li>
+</ul>
+<p>A dissertação usou como régua os <strong>percentis de permanência dos hospitais americanos</strong> para cada MS-DRG. O percentil 50 (P50) é a mediana: metade dos pacientes americanos naquele DRG ficou menos tempo que isso, e metade ficou mais.</p>
+
+<figure class="figura">
+  <svg viewBox="0 0 400 230" role="img" aria-labelledby="f2t f2d">
+    <title id="f2t">Régua de percentis de permanência</title>
+    <desc id="f2d">Exemplo fictício: num DRG, a referência americana é P10 de 2 dias, P25 de 3, P50 de 4, P75 de 6 e P90 de 9 dias. O hospital A tem mediana de 3 dias, abaixo do P50; o hospital B tem 7 dias, entre o P75 e o P90.</desc>
+    <text x="200" y="22" text-anchor="middle" fill="#94a3b8" font-size="12.5">Referência americana para um DRG (dias de internação)</text>
+    <rect x="30" y="80" width="340" height="12" rx="6" fill="#334155"/>
+    <rect x="30" y="80" width="113" height="12" rx="6" fill="#15803d"/>
+    <rect x="143" y="80" width="227" height="12" fill="#b45309"/>
+    <rect x="365" y="80" width="5" height="12" rx="3" fill="#b45309"/>
+    <g fill="#f1f5f9" font-size="13" text-anchor="middle">
+      <line x1="57" y1="72" x2="57" y2="100" stroke="#f1f5f9" stroke-width="1.5"/><text x="57" y="66">P10</text><text x="57" y="116" fill="#94a3b8">2</text>
+      <line x1="100" y1="72" x2="100" y2="100" stroke="#f1f5f9" stroke-width="1.5"/><text x="100" y="66">P25</text><text x="100" y="116" fill="#94a3b8">3</text>
+      <line x1="143" y1="68" x2="143" y2="104" stroke="#fde68a" stroke-width="2.5"/><text x="143" y="60" fill="#fde68a" font-weight="700">P50</text><text x="143" y="120" fill="#fde68a">4</text>
+      <line x1="229" y1="72" x2="229" y2="100" stroke="#f1f5f9" stroke-width="1.5"/><text x="229" y="66">P75</text><text x="229" y="116" fill="#94a3b8">6</text>
+      <line x1="357" y1="72" x2="357" y2="100" stroke="#f1f5f9" stroke-width="1.5"/><text x="357" y="66">P90</text><text x="357" y="116" fill="#94a3b8">9</text>
+    </g>
+    <circle cx="100" cy="150" r="7" fill="#4ade80"/>
+    <text x="114" y="155" fill="#f1f5f9" font-size="13">Hospital A: 3 dias → 3 ÷ 4 = 0,75</text>
+    <circle cx="272" cy="186" r="7" fill="#fbbf24"/>
+    <text x="258" y="191" text-anchor="end" fill="#f1f5f9" font-size="13">Hospital B: 7 dias → 7 ÷ 4 = 1,75</text>
+    <text x="200" y="222" text-anchor="middle" fill="#94a3b8" font-size="12">Números fictícios, só para explicar a régua</text>
+  </svg>
+  <figcaption><b>Figura 2.</b> A régua de percentis. Em relação ao P50, o hospital A tem produtividade 0,75 (ganho) e o hospital B, 1,75 (seus pacientes ficaram 75% mais tempo).</figcaption>
+</figure>
+
+<div class="demo">
+  <p class="demo-titulo"><strong>Faça a conta.</strong> Digite a permanência do seu serviço e a referência para o mesmo DRG.</p>
+  <div class="calc">
+    <label>Permanência observada (dias)<input id="obs" type="number" min="0" step="0.1" value="7" inputmode="decimal" /></label>
+    <label>Referência no mesmo DRG (dias)<input id="ref" type="number" min="0.1" step="0.1" value="4" inputmode="decimal" /></label>
+  </div>
+  <p class="calc-saida" id="calcSaida" aria-live="polite"></p>
+</div>
+
+<h2>O estudo: 145.710 altas em 116 hospitais</h2>
+<p>A dissertação de mestrado do Prof. Serufo, defendida na Faculdade de Medicina da UFMG em 2014, aplicou essa régua a uma base grande: <strong>145.710 altas de 116 hospitais</strong>, de 2012 a 2014, a maioria em Goiás e uma parte em Minas Gerais. As altas foram codificadas por profissionais dedicados, com leitura do prontuário inteiro, e agrupadas no MS-DRG versão 31 por um software que traduz os códigos brasileiros (a CID-10 e as tabelas de procedimentos) para a lógica americana.</p>
+<p>Depois de retirar os DRG com menos de 20 pacientes, ficaram <strong>424 DRG</strong>: 187 cirúrgicos e 237 clínicos. Das altas, 62,4% eram cirúrgicas e 37,6% clínicas. Para cada DRG, o estudo comparou a permanência brasileira com os percentis americanos.</p>
+
+<h2>O que os números mostraram</h2>
+<h3>Cirurgias perto da referência, internações clínicas mais longas</h3>
+<figure class="figura">
+  <div class="pilha">
+    <div><span>DRG cirúrgicos (187)</span><div class="faixas"><i class="f-bom" style="--v:50.8%">50,8%</i><i class="f-igual" style="--v:15%">15%</i><i class="f-ruim" style="--v:34.2%">34,2%</i></div></div>
+    <div><span>DRG clínicos (237)</span><div class="faixas"><i class="f-bom" style="--v:20.3%">20,3%</i><i class="f-igual" style="--v:16%">16%</i><i class="f-ruim" style="--v:63.7%">63,7%</i></div></div>
+  </div>
+  <p class="legenda"><span><i class="f-bom"></i>Mediana brasileira abaixo do P50 americano</span><span><i class="f-igual"></i>Igual ao P50</span><span><i class="f-ruim"></i>Acima do P50</span></p>
+  <figcaption><b>Figura 3.</b> Em que lugar da régua americana caiu a mediana de permanência de cada DRG. Fonte: dissertação de mestrado (2014), tabela de comparação com o P50.</figcaption>
+</figure>
+<p>Nos DRG cirúrgicos, dois em cada três ficaram iguais ou melhores que a mediana americana. Nos clínicos, quase dois em cada três ficaram acima. Um DRG cirúrgico teve 3,4 vezes mais chance de ficar no P50 americano ou abaixo dele do que um clínico.</p>
+
+<h3>Os dias que sobraram</h3>
+<figure class="figura">
+  <div class="barras" role="list" aria-label="Dias de internação reais e previstos pelo P50 americano">
+    <div class="barra" role="listitem"><span>Dias previstos pelo P50</span><span class="trilho"><span class="valor" style="--v:71.6%"></span><span class="rotulo">464.977</span></span></div>
+    <div class="barra alerta" role="listitem"><span>Dias reais</span><span class="trilho"><span class="valor" style="--v:100%"></span><span class="rotulo">649.245</span></span></div>
+  </div>
+  <figcaption><b>Figura 4.</b> Soma dos dias de internação das 145.710 altas e o que seria esperado se cada DRG tivesse a permanência mediana americana. A diferença é de cerca de 184 mil dias, 39,6% a mais que o previsto. Nos cirúrgicos, o excesso foi de 3,8%; nos clínicos, de 86,3%. Fonte: dissertação de mestrado (2014).</figcaption>
+</figure>
+
+<h3>Quanto a complexidade explica</h3>
+<p>Se o tempo de internação dependesse só da doença, DRG mais pesados teriam internações proporcionalmente mais longas, e o peso explicaria quase toda a variação. O estudo mediu essa relação com o coeficiente de determinação, o R².</p>
+<figure class="figura">
+  <div class="pilha">
+    <div><span>DRG cirúrgicos</span><div class="faixas"><i class="f-bio" style="--v:49.6%">49,6%</i><i class="f-outros" style="--v:50.4%">50,4%</i></div></div>
+    <div><span>DRG clínicos</span><div class="faixas"><i class="f-bio" style="--v:28.2%">28,2%</i><i class="f-outros" style="--v:71.8%">71,8%</i></div></div>
+  </div>
+  <p class="legenda"><span><i class="f-bio"></i>Explicado pelo peso do DRG (R²)</span><span><i class="f-outros"></i>Outros fatores</span></p>
+  <figcaption><b>Figura 5.</b> Parte da variação da permanência explicada pela complexidade do DRG. Fonte: dissertação de mestrado (2014).</figcaption>
+</figure>
+<p>Nas internações clínicas, a complexidade biológica explicou menos de um terço da permanência. O restante depende de outros fatores, que o estudo não mediu, mas que a literatura citada na dissertação aponta: espera por exames e procedimentos, falta de leito ou de vaga para onde o paciente deveria ir, alta adiada no fim de semana, internações por motivo social. São problemas de processo, e processos podem ser melhorados.</p>
+
+<div class="caixa saude"><h2>Na prática</h2>
+<ul>
+  <li><strong>Compare dentro do DRG.</strong> Média geral de permanência engana; a mesma régua só vale para pacientes do mesmo grupo.</li>
+  <li><strong>Comece pelos clínicos.</strong> No estudo, foi ali que os dias excedentes se concentraram.</li>
+  <li><strong>Codifique bem.</strong> Se as comorbidades não forem registradas, o DRG fica mais leve do que o caso real, e o hospital parece pior do que é.</li>
+  <li><strong>Investigue o que não é biológico.</strong> Liste por que cada paciente com alta clínica ainda está internado: exame, vaga, transporte, família. É aí que estão os dias.</li>
+  <li><strong>Olhe a qualidade junto.</strong> Alta mais rápida só é ganho se não aumentar readmissões e complicações.</li>
+</ul></div>
+
+<h2>O que os números não dizem</h2>
+<p>A amostra foi de conveniência, em hospitais que já usavam a metodologia, e a maior parte das internações era da saúde suplementar. O estudo não avaliou qualidade nem desfechos, só tempo de internação. Usar os Estados Unidos como referência é discutível: o autor argumenta que a evidência clínica é a mesma e o que muda são os processos, mas sistemas de saúde diferentes têm pressões diferentes. A dissertação também apresentou uma estimativa de economia, que depende de premissas fortes, como custos iguais entre os casos. O ponto firme é outro: a mesma doença ficou mais tempo no leito, e a doença sozinha não explica a diferença.</p>
+<p class="nota-atualizacao">Desde 2014, o MS-DRG ganhou uma versão nova a cada ano, e o uso do DRG no Brasil cresceu em hospitais e operadoras. O SUS continua pagando a maior parte das internações pela tabela de procedimentos, por meio da AIH. Os números desta aula são os do período estudado, 2012 a 2014.</p>
+
+        <div class="caixa frase"><h2>Em uma frase</h2><p>O DRG põe pacientes parecidos no mesmo grupo, e só assim dá para comparar o tempo de internação entre hospitais e descobrir que boa parte dos dias a mais não vem da doença.</p></div>
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p>
+          <details><summary>Por que o DRG só é definido na alta?</summary><p>Porque depende do diagnóstico principal, das comorbidades, das complicações e dos procedimentos, que só estão completos quando a internação termina.</p></details>
+          <details><summary>Um DRG tem permanência observada de 6 dias e referência de 4. Qual a produtividade e o que ela significa?</summary><p>6 ÷ 4 = 1,5. Os pacientes ficaram 50% mais tempo que a referência.</p></details>
+          <details><summary>O que significa um R² de 28,2% nos DRG clínicos?</summary><p>Que a complexidade do DRG explicou só 28,2% da variação da permanência; o restante depende de outros fatores, como processos e espera.</p></details>
+        </section>
+
+        <section class="fontes"><h2>Fontes</h2><ol>
+          <li>SERUFO FILHO, J. C. <em>Avaliação da produtividade de hospitais brasileiros pela metodologia do Diagnosis Related Groups: 145.710 altas em 116 hospitais.</em> Dissertação (Mestrado em Ciências da Saúde: Infectologia e Medicina Tropical), Faculdade de Medicina, UFMG, 2014. Orientação: Prof. Renato Camargos Couto.</li>
+          <li>SERUFO FILHO, J. C.; COUTO, R. C.; GRILLO, T. M. Avaliação da produtividade de hospitais brasileiros pela metodologia do diagnosis related group (DRG). arXiv:1412.3801, 2014. <a href="https://arxiv.org/abs/1412.3801">arxiv.org/abs/1412.3801</a></li>
+          <li>SERUFO FILHO, J. C.; COUTO, R. C. Avaliação da produtividade de hospitais brasileiros pela metodologia do Diagnosis Related Group (DRG). XV Congresso Brasileiro de Informática em Saúde (CBIS), Goiânia, 2016.</li>
+          <li>SERUFO FILHO, J. C.; PENTEADO, A. P. <em>A produtividade de hospitais pela metodologia do Diagnosis Related Groups: uma revisão.</em> Trabalho de conclusão de curso, Informática em Saúde, UNIFESP.</li>
+          <li>FETTER, R. B. et al. Case mix definition by diagnosis-related groups. <em>Medical Care</em>, v. 18, n. 2 (suplemento), p. 1-53, 1980.</li>
+        </ol></section>
+
+        <nav class="aula-nav" aria-label="Outras aulas"><a href="index.html"><small>← Voltar</small>Todas as aulas</a><a class="prox" href="padroes-e-prontuario.html"><small>Próxima aula →</small>Padrões e prontuário eletrônico</a></nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+
+  <script>
+  {
+    const o = document.getElementById('obs'), r = document.getElementById('ref'), s = document.getElementById('calcSaida');
+    const f = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    function calc() {
+      const a = parseFloat(o.value), b = parseFloat(r.value);
+      if (!(a >= 0) || !(b > 0)) { s.textContent = 'Digite dois números, com a referência maior que zero.'; return; }
+      const p = a / b, d = Math.round(Math.abs(p - 1) * 100);
+      let t = 'Produtividade = ' + f(a) + ' ÷ ' + f(b) + ' = ' + f(p) + '. ';
+      if (Math.abs(p - 1) < 0.005) t += 'Igual à referência.';
+      else if (p < 1) t += 'Os pacientes ficaram ' + d + '% menos tempo que a referência: ganho de produtividade.';
+      else t += 'Os pacientes ficaram ' + d + '% mais tempo que a referência.';
+      s.textContent = t;
+    }
+    o.addEventListener('input', calc); r.addEventListener('input', calc); calc();
+  }
+  </script>
+
+</body>
+</html>

@@ -84,7 +84,9 @@ SERIES = [
       (5, "Descentralizar a IA: gerentes de linha", "serie-novos-cargos-ia/episodio-05", "dez/2026"),
       (6, "Engenheiro de Prompt: do pedido ao workflow", "serie-novos-cargos-ia/episodio-06", "dez/2026"),
       (7, "Guardrails: limites da IA", "serie-novos-cargos-ia/episodio-07", "dez/2026"),
-      (8, "Engenharia de Contexto", "serie-novos-cargos-ia/episodio-08", "dez/2026")]),
+      (8, "Engenharia de Contexto", "serie-novos-cargos-ia/episodio-08", "dez/2026"),
+      (9, "Tokens: a conta da IA", "serie-novos-cargos-ia/episodio-09", "dez/2026"),
+      (10, "Engenheiro de AI Evals", "serie-novos-cargos-ia/episodio-10", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -181,8 +183,6 @@ PROXIMOS = {
         (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [
-        (9, "Tokens: a conta da IA", "24/12/2026"),
-        (10, "Engenheiro de AI Evals", "25/12/2026"),
         (11, "Forward Deployed Engineer", "26/12/2026"),
         (12, "Agentes de IA no organograma", "27/12/2026"),
         (13, "AI Workforce Manager", "28/12/2026"),

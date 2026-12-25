@@ -503,7 +503,7 @@ CSS = CSS_COMUM + r"""
 .fx-ponta{fill:var(--secondary)}
 .fluxo-leg{margin-top:12px;color:var(--text-muted);font-size:.92rem}
 @media (prefers-reduced-motion:reduce){.ap-ganho.voa,.celular.dica .hot{animation:none}.b-barra,.ap-meta-barra{transition:none}}
-@media (max-width:960px){.hero-gl,.duas,.demo{grid-template-columns:1fr}.hero-arte{max-width:300px}.etapas{grid-template-columns:repeat(2,1fr)}.demo-celular{position:static;order:-1}.demo-lado{order:1}}
+@media (max-width:960px){.hero-gl,.duas,.demo{grid-template-columns:minmax(0,1fr)}.hero-arte{max-width:300px}.etapas{grid-template-columns:repeat(2,1fr)}.demo-celular{position:static;order:-1}.demo-lado{order:1}}
 @media (max-width:640px){.etapas,.personagens{grid-template-columns:1fr}.lapis{grid-template-columns:1fr;max-width:360px}.lapis-seta{transform:rotate(90deg);justify-self:center}.lapis-3{grid-template-columns:1fr 1fr}.lapis-3 figure:first-child{grid-column:1/-1;max-width:220px;justify-self:center}.barras li{grid-template-columns:1fr auto}.b-trilho{grid-column:1/-1;grid-row:2}.celular{max-width:290px}}
 """
 

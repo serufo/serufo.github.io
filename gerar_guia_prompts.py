@@ -69,6 +69,7 @@ CSS_PROMPTS = """
   .parte pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
   .parte h2 + p strong:first-child{color:var(--ink)}
   .harness .losango{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .fluxo-seta{fill:none;stroke:var(--muted);stroke-width:1.4}
 """
 
 
@@ -89,7 +90,7 @@ def svg_fluxo():
     c += caixa(c3, ya, "Fixar o modelo", "fixo no início")
     c += caixa(c3, yb, "Escalar", "cache e lote", destaque=True)
     c += caixa(cd, yb, "Ajustar", "exemplo ou contexto")
-    setas = "".join(f'<path class="seta" d="{d}" marker-end="url(#promptSeta)"/>' for d in (
+    setas = "".join(f'<path class="fluxo-seta" d="{d}" marker-end="url(#promptSeta)"/>' for d in (
         f"M{c1 + W / 2} {ya}H{c2 - W / 2}", f"M{c2 + W / 2} {ya}H{cd - 66}", f"M{cd + 66} {ya}H{c3 - W / 2}",
         f"M{cd} {ya + 42}V{yb - H / 2}", f"M{c3} {ya + H / 2}V{yb - H / 2}", f"M{cd - W / 2} {yb}H{c2}V{ya + H / 2}"))
     return f'''<svg class="harness" viewBox="0 0 760 276" role="img" aria-labelledby="fluxoTit">

@@ -56,6 +56,11 @@ TRILHAS = {
           "desc": "Os mesmos conceitos na linguagem R, com ggplot2 e dplyr, a partir das aulas de ciência de dados para engenharia de produção."},
 }
 NIVEIS = ["Básico", "Intermediário", "Avançado"]
+GRUPOS_SAUDE = [
+    ("Estudos de caso", "dados, métricas e experimentos bem feitos", (1, 7)),
+    ("Laboratórios de IA generativa na pesquisa clínica", "da disciplina da pós-graduação da Faculdade de Medicina da UFMG", (8, 12)),
+    ("Das aulas de Sistemas de Informação Biomédicos e da pós em computação", "dados públicos, apoio à decisão e modelos de fundação", (13, 15)),
+]
 
 APPS = [
     {"id": "conectecsus", "nome": "ConecteCSUS", "tipo": "externo",
@@ -297,6 +302,7 @@ CSS_NB = CSS_COMUM + r"""
 .nb-copiar:hover{background:rgba(255,255,255,.18)}
 .nb-copiar:focus-visible{outline:2px solid #f59e0b}
 .nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-dados .nb-entrada pre{max-height:320px;overflow:auto}
 .nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
 .nb-saidas:empty{display:none}
 .nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
@@ -423,7 +429,8 @@ def pagina_notebook(m, anterior, proximo):
             n_cod += 1
             cod = highlight(c.source, lexer, FORMATADOR)
             num = c.get("execution_count") or n_cod
-            partes.append(f'<div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[{num}]</span>'
+            extra_cls = " nb-dados" if "dados" in c.metadata.get("tags", []) else ""
+            partes.append(f'<div class="nb-cod{extra_cls}"><div class="nb-entrada"><span class="nb-rot">[{num}]</span>'
                           f'<button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button>'
                           f'<pre><code>{cod}</code></pre></div>'
                           f'<div class="nb-saidas">{render_saidas(c, slug, cont)}</div></div>')
@@ -603,6 +610,13 @@ def pagina_index(lista):
             conteudo = blocos_base
         elif chave == "ia-do-zero":
             conteudo = f'<div class="pr-grade">{cards_fases_iaz(ms)}</div>'
+        elif chave == "saude":
+            conteudo = ""
+            for rot, nota, faixa in GRUPOS_SAUDE:
+                gm = [m for m in ms if faixa[0] <= m["ordem"] <= faixa[1]]
+                if gm:
+                    conteudo += (f'<h3 class="pr-nivel">{e(rot)} <span>{e(nota)}</span></h3>'
+                                 f'<div class="pr-grade">{"".join(card_nb(m) for m in gm)}</div>')
         else:
             conteudo = f'<div class="pr-grade">{"".join(card_nb(m) for m in ms)}</div>'
         pre = ""
@@ -611,6 +625,9 @@ def pagina_index(lista):
                    'em seis fases. <a href="ia-do-zero.html">Veja o catálogo das 20 fases e 453 aulas</a>.</p>')
         elif chave == "r":
             pre = '<p class="sub">Notebooks em R, que abrem no Colab com o ambiente de execução R. Não exigem a trilha base. Todos usam dados públicos ou sintéticos.</p>'
+        elif chave == "saude":
+            pre = ('<p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base, laboratórios de IA generativa e práticas das disciplinas do professor. '
+                   'Todos usam dados públicos ou sintéticos. Para quem ensina, há um <a href="avaliacao-final.html">modelo de avaliação final</a> com rubrica.</p>')
         elif chave != "base":
             pre = '<p class="sub">Estudos de caso para fazer depois do notebook 08 da trilha base. Todos usam dados públicos ou sintéticos.</p>'
         return (f'<section class="pg-secao{" alt" if alt else ""}" id="{chave}"><div class="container">'
@@ -634,7 +651,7 @@ def pagina_index(lista):
     </div>
     <div class="numeros">
       <div class="numero"><b>{len(base)}</b><span>notebooks na trilha base</span></div>
-      <div class="numero"><b>{len([m for m in lista if m["trilha"] == "saude"])}</b><span>estudos de caso em saúde</span></div>
+      <div class="numero"><b>{len([m for m in lista if m["trilha"] == "saude"])}</b><span>notebooks de saúde</span></div>
       <div class="numero"><b>{len([m for m in lista if m["trilha"] == "empresarial"])}</b><span>estudos de caso em empresas</span></div>
       <div class="numero"><b>{len(APPS)}</b><span>apps em Streamlit</span></div>
     </div>
@@ -645,6 +662,7 @@ def pagina_index(lista):
       <a href="#r"><i class="fas fa-chart-area" aria-hidden="true"></i>Em R</a>
       <a href="#ia-do-zero"><i class="fas fa-microchip" aria-hidden="true"></i>IA do zero</a>
       <a href="#apps"><i class="fas fa-window-maximize" aria-hidden="true"></i>Apps</a>
+      <a href="#professores"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Para professores</a>
       <a href="curso-ciencia-de-dados.html"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Curso completo</a>
     </div>
   </div>
@@ -678,6 +696,19 @@ def pagina_index(lista):
       <div><h2>Apps</h2><p class="sub">Interfaces em Streamlit construídas com o que se aprende nos notebooks. Abra, mexa nos filtros e veja o código.</p></div></div>
     <div class="pr-grade">{apps_html}</div>
     <p class="pr-explica"><b>Por que o Streamlit não abre direto no Colab?</b> O Streamlit precisa de um servidor rodando o app. Nos notebooks, o app é escrito e testado ali mesmo, e há três formas de abrir a interface: no seu computador (<code>streamlit run app.py</code>), publicado de graça no Streamlit Community Cloud, ou no navegador sem servidor com o stlite, que é como os painéis desta página funcionam. O notebook 14 explica as três.</p>
+  </div>
+</section>
+<section class="pg-secao alt" id="professores">
+  <div class="container">
+    <div class="pr-trilha-cab"><span class="ic" aria-hidden="true"><i class="fas fa-clipboard-check"></i></span>
+      <div><h2>Para professores</h2><p class="sub">Material para quem ensina IA na saúde: uma avaliação que pontua o processo crítico com a IA, não só o resultado.</p></div></div>
+    <div class="pr-grade">
+      <article class="pr-card"><div class="pr-topo"><span class="pr-num"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><span class="tag">Modelo</span><span class="pr-tempo">100 pontos</span></div>
+        <h3><a href="avaliacao-final.html">Modelo de avaliação final: IA na pesquisa em saúde</a></h3>
+        <p>Portfólio com diário de prompts, revisão da literatura com IA e um experimento no Colab, com rubrica de 100 pontos. Pronto para adaptar.</p>
+        <ul class="pr-topicos"><li>diário de prompts</li><li>PRISMA</li><li>dados sintéticos</li><li>rubrica</li></ul>
+        <div class="pr-acoes"><a href="avaliacao-final.html">Ver o modelo →</a><a class="colab" href="modelos/avaliacao-final-modelo.md" download>Baixar (.md)</a></div></article>
+    </div>
   </div>
 </section>
 <section class="cta-final">
@@ -879,6 +910,7 @@ def pagina_curso(lista):
 
 # ---------------------------------------------------------------- catálogo "Engenharia de IA do zero"
 import ia_do_zero_catalogo as IAZ
+import praticas_avaliacao as AVAL
 
 CSS_IAZ = CSS_CURSO + r"""
 .iaz-fases{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -1006,6 +1038,7 @@ def gerar():
     n_curso = pagina_curso(lista)
     pagina_ia_do_zero(lista)
     gerar_apps()
+    AVAL.gerar(PASTA, moldura, CSS_NB)
     print(f"praticas/: {len(lista)} notebooks, {imgs} imagens, {figs} gráficos interativos, {len(APPS)} apps, curso com {n_curso} notebooks")
 
 

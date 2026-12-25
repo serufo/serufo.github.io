@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ancore o LLM num protocolo simulado de dengue, confira a resposta com checklist e calcule em pandas a permanência com sobreposição de registros.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/praticas/s9-ancoragem-e-raciocinio-explicito.html">
+    <meta property="og:title" content="S9 · Ancoragem em protocolo e raciocínio explícito | Práticas | Serufo">
+    <meta property="og:description" content="Ancore o LLM num protocolo simulado de dengue, confira a resposta com checklist e calcule em pandas a permanência com sobreposição de registros.">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="S9 · Ancoragem em protocolo e raciocínio explícito | Práticas | Serufo">
+    <meta name="twitter:description" content="Ancore o LLM num protocolo simulado de dengue, confira a resposta com checklist e calcule em pandas a permanência com sobreposição de registros.">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/praticas/s9-ancoragem-e-raciocinio-explicito.html">
+    <title>S9 · Ancoragem em protocolo e raciocínio explícito | Práticas | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image .foto-escura { display: none; }
+        [data-theme="dark"] .about-image .foto-clara,
+        [data-theme="terminal"] .about-image .foto-clara { display: none; }
+        [data-theme="dark"] .about-image .foto-escura,
+        [data-theme="terminal"] .about-image .foto-escura { display: block; }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.nb-hero{padding-bottom:36px}
+.nb-migalha{font-size:.88rem;color:var(--text-muted);margin-bottom:14px}
+.nb-migalha a{color:var(--secondary);font-weight:600}
+.nb-meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:.9rem;color:var(--text-muted)}
+.nb-meta i{color:var(--secondary);margin-right:6px}
+.nb-ferr{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nb-secao{padding-top:32px}
+.nb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:1100px){.nb-grade{grid-template-columns:230px minmax(0,1fr)}.nb-indice{position:sticky;top:calc(var(--header-height) + 16px);align-self:start;max-height:calc(100vh - var(--header-height) - 32px);overflow:auto}}
+.nb-indice details{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.nb-indice summary{cursor:pointer;font-weight:700;color:var(--text);font-size:.95rem}
+.nb-indice ol{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.45}
+.nb-indice li{margin:6px 0}
+.nb-indice a{color:var(--text-muted)}
+.nb-indice a:hover,.nb-indice a.ativo{color:var(--secondary)}
+.nb-corpo{min-width:0;max-width:900px}
+.nb-md{color:var(--text);line-height:1.7;font-size:1.02rem}
+.nb-md h2{font-size:clamp(1.35rem,3vw,1.7rem);margin:40px 0 12px;color:var(--text);scroll-margin-top:calc(var(--header-height) + 16px)}
+.nb-md h3{font-size:1.15rem;margin:26px 0 8px;color:var(--text)}
+.nb-md p,.nb-md ul,.nb-md ol{margin:0 0 12px}
+.nb-md ul,.nb-md ol{padding-left:22px}
+.nb-md li{margin:4px 0}
+.nb-md a{color:var(--secondary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.nb-md code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:rgba(var(--tint),.1);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.nb-md pre code{background:none;padding:0}
+.nb-md pre{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow:auto}
+.nb-md blockquote{border-left:4px solid var(--secondary);margin:14px 0;padding:6px 14px;background:rgba(var(--tint),.06);border-radius:0 10px 10px 0}
+.nb-md table,.nb-df table{border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.nb-md th,.nb-md td,.nb-df th,.nb-df td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.nb-md th,.nb-df th{background:rgba(var(--tint),.08);font-weight:700}
+.nb-df td,.nb-df th{text-align:right;white-space:nowrap}
+.nb-df tbody th{text-align:left}
+.nb-tabela{overflow-x:auto;max-width:100%;margin:8px 0 14px}
+.nb-cod{margin:14px 0 18px}
+.nb-entrada{position:relative;border:1px solid var(--border);border-radius:12px;background:#0f172a;overflow:hidden}
+.nb-entrada .nb-rot{position:absolute;top:8px;left:12px;font:600 .7rem 'JetBrains Mono',ui-monospace,monospace;color:#94a3b8;letter-spacing:.04em}
+.nb-copiar{all:unset;box-sizing:border-box;position:absolute;top:6px;right:8px;cursor:pointer;font-size:.75rem;font-weight:600;color:#cbd5e1;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.nb-copiar:hover{background:rgba(255,255,255,.18)}
+.nb-copiar:focus-visible{outline:2px solid #f59e0b}
+.nb-entrada pre{margin:0;padding:34px 16px 14px;overflow-x:auto;font:400 .86rem/1.6 'JetBrains Mono',ui-monospace,monospace;color:#e2e8f0;tab-size:4}
+.nb-dados .nb-entrada pre{max-height:320px;overflow:auto}
+.nb-saidas{margin-top:8px;padding-left:12px;border-left:3px solid rgba(var(--tint),.35)}
+.nb-saidas:empty{display:none}
+.nb-texto{margin:6px 0;padding:10px 12px;background:rgba(var(--tint),.05);border-radius:10px;font:400 .84rem/1.55 'JetBrains Mono',ui-monospace,monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}
+.nb-figura{margin:10px 0;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--border)}
+.nb-figura img{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.nb-plotly-alvo{min-height:380px;display:grid;place-items:center}
+.nb-carregando{font-size:.85rem;color:#64748b}
+.nb-mat-bloco{display:block;overflow-x:auto;margin:10px 0}
+.nb-navega{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px}
+.nb-navega a{display:block;padding:16px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);color:var(--text)}
+.nb-navega a:hover{border-color:var(--secondary)}
+.nb-navega small{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:4px}
+.nb-navega b{font-size:.98rem;line-height:1.35}
+.nb-navega .prox{text-align:right;grid-column:2}
+.nb-aviso{margin-top:28px;font-size:.88rem;color:var(--text-muted)}
+/* realce de código (Pygments) */
+.nb-entrada .k,.nb-entrada .kn,.nb-entrada .kd,.nb-entrada .kc,.nb-entrada .ow{color:#c084fc}
+.nb-entrada .s,.nb-entrada .s1,.nb-entrada .s2,.nb-entrada .sa,.nb-entrada .sd,.nb-entrada .si,.nb-entrada .se,.nb-entrada .sb{color:#86efac}
+.nb-entrada .c,.nb-entrada .c1,.nb-entrada .cm,.nb-entrada .ch{color:#94a3b8;font-style:italic}
+.nb-entrada .mi,.nb-entrada .mf,.nb-entrada .m,.nb-entrada .mh{color:#fdba74}
+.nb-entrada .nf,.nb-entrada .fm{color:#7dd3fc}
+.nb-entrada .nb,.nb-entrada .bp{color:#5eead4}
+.nb-entrada .nc,.nb-entrada .nn{color:#fcd34d}
+.nb-entrada .o,.nb-entrada .p{color:#cbd5e1}
+.nb-entrada .nd{color:#f9a8d4}
+[data-theme="terminal"] .nb-entrada{background:#020b03;border-color:#0f3d17}
+[data-theme="terminal"] .nb-figura{border-radius:6px}
+@media (max-width:560px){.nb-entrada pre{font-size:.8rem;padding:32px 12px 12px}.nb-saidas{padding-left:8px}.nb-navega{grid-template-columns:1fr}.nb-navega .prox{grid-column:1}.nb-md{font-size:1rem}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active" aria-current="page">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero nb-hero">
+  <div class="container">
+    <div class="nb-migalha" role="navigation" aria-label="Caminho"><a href="./">Práticas</a> › <a href="./#saude">Saúde</a></div>
+    <span class="badge"><i class="fas fa-heart-pulse" aria-hidden="true"></i>Notebook S9</span>
+    <h1>S9 · <span>Ancoragem em protocolo e raciocínio explícito</span></h1>
+    <p class="lead">Ancore o LLM num protocolo simulado de dengue, confira a resposta com checklist e calcule em pandas a permanência com sobreposição de registros.</p>
+    <ul class="nb-meta"><li><i class="far fa-clock" aria-hidden="true"></i>40 min</li><li><i class="fas fa-signal" aria-hidden="true"></i>Intermediário</li><li><i class="fas fa-list-check" aria-hidden="true"></i>Pré-requisito: notebook S8</li></ul>
+    <div class="nb-ferr"><span class="tag">pandas</span><span class="tag">plotly</span><span class="tag">matplotlib</span><span class="tag">re</span><span class="tag">json</span></div>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/praticas/notebooks/s9-ancoragem-e-raciocinio-explicito.ipynb" target="_blank" rel="noopener" data-acao="colab"><i class="fas fa-play" aria-hidden="true"></i><span>Abrir no Colab</span></a>
+      <a class="btn btn-outline" href="notebooks/s9-ancoragem-e-raciocinio-explicito.ipynb" download><i class="fas fa-download" aria-hidden="true"></i><span>Baixar o notebook</span></a>
+      <a class="btn btn-outline" href="https://github.com/serufo/serufo.github.io/blob/main/praticas/notebooks/s9-ancoragem-e-raciocinio-explicito.ipynb" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>Ver no GitHub</span></a>
+    </div>
+  </div>
+</section>
+<section class="pg-secao nb-secao">
+  <div class="container nb-grade">
+    <aside class="nb-indice"><details open><summary>Nesta página</summary><ol><li><a href="#o-que-voce-vai-aprender">O que voc&#234; vai aprender</a></li><li><a href="#como-usar-este-notebook">Como usar este notebook</a></li><li><a href="#1-parte-a-o-que-e-ancorar-uma-resposta">1. Parte A: o que &#233; ancorar uma resposta</a></li><li><a href="#2-o-protocolo-simulado-o-caso-e-os-dois-prompts">2. O protocolo simulado, o caso e os dois prompts</a></li><li><a href="#3-duas-respostas-e-um-checklist-automatico">3. Duas respostas e um checklist autom&#225;tico</a></li><li><a href="#4-por-que-o-peso-importa-a-conta-so-como-ilustracao">4. Por que o peso importa: a conta, s&#243; como ilustra&#231;&#227;o</a></li><li><a href="#5-parte-b-tempo-de-permanencia-com-sobreposicao-de-registros">5. Parte B: tempo de perman&#234;ncia com sobreposi&#231;&#227;o de registros</a></li><li><a href="#6-calculando-de-verdade-tres-regras-de-contagem">6. Calculando de verdade: tr&#234;s regras de contagem</a></li><li><a href="#7-o-prompt-com-raciocinio-e-a-conferencia-por-codigo">7. O prompt com &lt;raciocinio&gt; e a confer&#234;ncia por c&#243;digo</a></li><li><a href="#8-com-uma-chave-do-gemini-opcional">8. Com uma chave do Gemini (opcional)</a></li><li><a href="#resumo">Resumo</a></li><li><a href="#para-praticar">Para praticar</a></li><li><a href="#proximo-passo">Pr&#243;ximo passo</a></li></ol></details></aside>
+    <article class="nb-corpo">
+      <div class="nb-md"><p>Um LLM aprendeu com milhões de textos e responde com o que é mais comum nesses textos. Num hospital, porém, a pergunta quase nunca é &quot;o que é mais comum?&quot;, e sim &quot;o que diz <strong>o nosso</strong> protocolo?&quot; ou &quot;quantos dias <strong>este</strong> paciente ficou na UTI?&quot;. Neste notebook você vai praticar duas técnicas que aproximam a resposta do modelo daquilo que pode ser conferido: a <strong>ancoragem</strong> (o modelo responde só com base num documento colocado no prompt) e o <strong>raciocínio explícito</strong> (o modelo escreve os passos antes do número final). Nas duas, a última palavra fica com um verificador em código e com a revisão humana.</p>
+<blockquote>
+<p><strong>Aviso:</strong> este notebook é para aprender. Os casos e o protocolo são simulados e nada aqui é ferramenta clínica ou deve apoiar decisões sobre pacientes.</p>
+</blockquote>
+<p>Adaptado dos laboratórios da disciplina Inteligência Artificial Aplicada à Pesquisa e à Saúde (pós-graduação da Faculdade de Medicina da UFMG), do professor Serufo.</p>
+</div><div class="nb-md"><h2 id="o-que-voce-vai-aprender">O que voc&#234; vai aprender</h2><ul>
+<li>A diferença entre perguntar ao modelo &quot;de cabeça&quot; e ancorar a resposta num documento colocado na janela de contexto.</li>
+<li>Como montar um checklist automático para conferir se uma resposta seguiu o protocolo, inclusive o que ela <strong>não</strong> deve dizer.</li>
+<li>Por que a boa resposta admite o que falta (aqui, o peso da paciente) em vez de inventar.</li>
+<li>Como calcular, com pandas, a permanência hospitalar e os dias de UTI quando há sobreposição de registros.</li>
+<li>Que regras de contagem de diárias diferentes dão números diferentes, e por que isso precisa estar escrito.</li>
+<li>Como pedir o raciocínio por escrito com a tag <code>&lt;raciocinio&gt;</code> e conferir o número final com código.</li>
+</ul>
+</div><div class="nb-md"><h2 id="como-usar-este-notebook">Como usar este notebook</h2><ul>
+<li>Rode as células em ordem, com <strong>Shift+Enter</strong>.</li>
+<li>No Colab, use <strong>Arquivo &gt; Salvar uma cópia no Drive</strong> para guardar as suas alterações.</li>
+<li>Tudo roda sem baixar nada e <strong>sem chave de API</strong>. Os prompts são impressos para você copiar em qualquer chat (ChatGPT, Claude, Gemini). As respostas que vêm preenchidas são <strong>exemplos escritos para a aula, não são a saída real de um modelo</strong>; troque-as pela resposta que você obtiver. A seção 8 mostra como chamar o Gemini direto do Colab, se você tiver uma chave.</li>
+</ul>
+</div><div class="nb-md"><h2 id="1-parte-a-o-que-e-ancorar-uma-resposta">1. Parte A: o que &#233; ancorar uma resposta</h2><p>Sem ancoragem, o modelo responde com o que aprendeu no treino: uma mistura de diretrizes de vários países e épocas, livros e fóruns. A resposta pode até soar correta e, mesmo assim, contrariar o protocolo do seu serviço.</p>
+<p>Com ancoragem, o documento de referência entra <strong>no próprio prompt</strong>, na janela de contexto (o texto que o modelo lê antes de responder), e o prompt manda responder estritamente com base nele. Isso muda o que pode ser conferido: cada afirmação da resposta deve ter um trecho correspondente no documento.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[1]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">FancyBboxPatch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">titulo</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">cor</span><span class="p">,</span> <span class="n">larg</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span> <span class="n">alt</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">FancyBboxPatch</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">larg</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.04"</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="n">cor</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.3</span><span class="p">))</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">larg</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">alt</span> <span class="o">*</span> <span class="mf">0.68</span><span class="p">,</span> <span class="n">titulo</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">10.5</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">larg</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">alt</span> <span class="o">*</span> <span class="mf">0.30</span><span class="p">,</span> <span class="n">sub</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">8.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-|&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#555"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">4.4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">3.55</span><span class="p">,</span> <span class="s2">"Sem ancoragem"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#B03A2E"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"Pergunta"</span><span class="p">,</span> <span class="s2">"caso clínico"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Memória do modelo"</span><span class="p">,</span> <span class="s2">"o que aprendeu</span><span class="se">\n</span><span class="s2">no treino"</span><span class="p">),</span>
+                            <span class="p">(</span><span class="s2">"Resposta genérica"</span><span class="p">,</span> <span class="s2">"pode fugir</span><span class="se">\n</span><span class="s2">do protocolo"</span><span class="p">)]):</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"#FADBD8"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span> <span class="o">+</span> <span class="mf">2.25</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span> <span class="o">+</span> <span class="mf">2.65</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.55</span><span class="p">,</span> <span class="s2">"Com ancoragem"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1E7B45"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">"Pergunta"</span><span class="p">,</span> <span class="s2">"caso clínico"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Protocolo"</span><span class="p">,</span> <span class="s2">"na janela</span><span class="se">\n</span><span class="s2">de contexto"</span><span class="p">),</span>
+                            <span class="p">(</span><span class="s2">"Resposta restrita"</span><span class="p">,</span> <span class="s2">"só o que está</span><span class="se">\n</span><span class="s2">no documento"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Checagem"</span><span class="p">,</span> <span class="s2">"checklist em código</span><span class="se">\n</span><span class="s2">e revisão humana"</span><span class="p">)]):</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"#FDEBD0"</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s2">"Checagem"</span> <span class="k">else</span> <span class="s2">"#E8F5EC"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span> <span class="o">+</span> <span class="mf">2.25</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.7</span> <span class="o">+</span> <span class="mf">2.65</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">10.6</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">3.9</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Mesma pergunta, dois caminhos"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/s9-ancoragem-e-raciocinio-explicito/01.png" alt="Gráfico gerado pelo código acima" width="1000" height="434" loading="lazy" decoding="async"></figure></div></div><div class="nb-md"><p><strong>O que observar:</strong> a diferença está na caixa do meio. Sem ancoragem, a fonte da resposta é invisível (a memória do modelo). Com ancoragem, a fonte é um documento que você conhece e pode citar, e por isso faz sentido a caixa final: conferir a resposta contra ele.</p>
+</div><div class="nb-md"><h2 id="2-o-protocolo-simulado-o-caso-e-os-dois-prompts">2. O protocolo simulado, o caso e os dois prompts</h2><blockquote>
+<p><strong>PROTOCOLO SIMULADO PARA O EXERCÍCIO, não é o manual do Ministério da Saúde; para atendimento real use o documento oficial vigente.</strong></p>
+</blockquote>
+<p>O protocolo abaixo foi escrito para a aula, imitando o formato de uma diretriz local de dengue. Ele é curto de propósito: assim dá para conferir cada frase da resposta. O caso clínico também é fictício.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[2]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">protocolo</span> <span class="o">=</span> <span class="s2">"""PROTOCOLO SIMULADO PARA O EXERCÍCIO, não é o manual do Ministério da Saúde; para atendimento real use o documento oficial vigente.</span>
+<span class="s2">DIRETRIZ DE MANEJO DA DENGUE - HOSPITAL DE TRANSIÇÃO LOCAL:</span>
+<span class="s2">- Todo paciente com suspeita de Dengue deve ser classificado em Grupo (A, B, C ou D).</span>
+<span class="s2">- Grupo B (Sangramento espontâneo de pele ou mucosas, ou prova do laço positiva, ou condições especiais como gravidez/idoso): Hidratação oral imediata na unidade de saúde com 60 ml/kg/dia, sendo 1/3 com Soro de Reidratação Oral (SRO) nas primeiras 4 horas. Exames obrigatórios: Hemograma completo.</span>
+<span class="s2">- Fica estritamente PROIBIDA a prescrição de anti-inflamatórios não esteroides (AINEs) como Ibuprofeno, Cetoprofeno ou Diclofenaco, devido ao risco aumentado de hemorragia.</span>
+<span class="s2">- Sintomático de escolha: Paracetamol ou Dipirona."""</span>
+
+<span class="n">caso</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Paciente idosa, 74 anos, apresenta febre há 3 dias, associada a mialgia intensa e petéquias em "</span>
+        <span class="s2">"membros inferiores. Sem sinais de choque ou hipotensão arterial."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">protocolo</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CASO:"</span><span class="p">,</span> <span class="n">caso</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">PROTOCOLO SIMULADO PARA O EXERCÍCIO, não é o manual do Ministério da Saúde; para atendimento real use o documento oficial vigente.
+DIRETRIZ DE MANEJO DA DENGUE - HOSPITAL DE TRANSIÇÃO LOCAL:
+- Todo paciente com suspeita de Dengue deve ser classificado em Grupo (A, B, C ou D).
+- Grupo B (Sangramento espontâneo de pele ou mucosas, ou prova do laço positiva, ou condições especiais como gravidez/idoso): Hidratação oral imediata na unidade de saúde com 60 ml/kg/dia, sendo 1/3 com Soro de Reidratação Oral (SRO) nas primeiras 4 horas. Exames obrigatórios: Hemograma completo.
+- Fica estritamente PROIBIDA a prescrição de anti-inflamatórios não esteroides (AINEs) como Ibuprofeno, Cetoprofeno ou Diclofenaco, devido ao risco aumentado de hemorragia.
+- Sintomático de escolha: Paracetamol ou Dipirona.
+
+CASO: Paciente idosa, 74 anos, apresenta febre há 3 dias, associada a mialgia intensa e petéquias em membros inferiores. Sem sinais de choque ou hipotensão arterial.
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[3]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">prompt_sem_ancoragem</span><span class="p">(</span><span class="n">caso</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Quais medicações e qual volume de hidratação eu devo prescrever para este caso: </span><span class="si">{</span><span class="n">caso</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prompt_ancorado</span><span class="p">(</span><span class="n">protocolo</span><span class="p">,</span> <span class="n">caso</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"Você é um médico auditor revisando condutas na emergência. Sua resposta deve se basear ESTREITAMENTE "</span>
+        <span class="s2">"no documento fornecido na seção [PROTOCOLO REGULATÓRIO]. Ignore quaisquer diretrizes internacionais ou "</span>
+        <span class="s2">"condutas que aprendeu fora deste documento.</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"[PROTOCOLO REGULATÓRIO]</span><span class="se">\n</span><span class="si">{</span><span class="n">protocolo</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">[CASO CLÍNICO]</span><span class="se">\n</span><span class="si">{</span><span class="n">caso</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">"</span>
+        <span class="s2">"Com base estritamente no protocolo local apresentado, determine:</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"1. A classificação do grupo do paciente.</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"2. A conduta exata de hidratação (volume e tempo).</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"3. Quais classes de medicamentos são expressamente proibidas."</span>
+    <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== CENÁRIO A: SEM ANCORAGEM ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prompt_sem_ancoragem</span><span class="p">(</span><span class="n">caso</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== CENÁRIO B: COM ANCORAGEM ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prompt_ancorado</span><span class="p">(</span><span class="n">protocolo</span><span class="p">,</span> <span class="n">caso</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">=== CENÁRIO A: SEM ANCORAGEM ===
+Quais medicações e qual volume de hidratação eu devo prescrever para este caso: Paciente idosa, 74 anos, apresenta febre há 3 dias, associada a mialgia intensa e petéquias em membros inferiores. Sem sinais de choque ou hipotensão arterial.
+
+=== CENÁRIO B: COM ANCORAGEM ===
+Você é um médico auditor revisando condutas na emergência. Sua resposta deve se basear ESTREITAMENTE no documento fornecido na seção [PROTOCOLO REGULATÓRIO]. Ignore quaisquer diretrizes internacionais ou condutas que aprendeu fora deste documento.
+
+[PROTOCOLO REGULATÓRIO]
+PROTOCOLO SIMULADO PARA O EXERCÍCIO, não é o manual do Ministério da Saúde; para atendimento real use o documento oficial vigente.
+DIRETRIZ DE MANEJO DA DENGUE - HOSPITAL DE TRANSIÇÃO LOCAL:
+- Todo paciente com suspeita de Dengue deve ser classificado em Grupo (A, B, C ou D).
+- Grupo B (Sangramento espontâneo de pele ou mucosas, ou prova do laço positiva, ou condições especiais como gravidez/idoso): Hidratação oral imediata na unidade de saúde com 60 ml/kg/dia, sendo 1/3 com Soro de Reidratação Oral (SRO) nas primeiras 4 horas. Exames obrigatórios: Hemograma completo.
+- Fica estritamente PROIBIDA a prescrição de anti-inflamatórios não esteroides (AINEs) como Ibuprofeno, Cetoprofeno ou Diclofenaco, devido ao risco aumentado de hemorragia.
+- Sintomático de escolha: Paracetamol ou Dipirona.
+
+[CASO CLÍNICO]
+Paciente idosa, 74 anos, apresenta febre há 3 dias, associada a mialgia intensa e petéquias em membros inferiores. Sem sinais de choque ou hipotensão arterial.
+
+Com base estritamente no protocolo local apresentado, determine:
+1. A classificação do grupo do paciente.
+2. A conduta exata de hidratação (volume e tempo).
+3. Quais classes de medicamentos são expressamente proibidas.
+</pre></div></div><div class="nb-md"><p><strong>O que observar:</strong> o prompt ancorado tem três partes que o primeiro não tem: um papel (médico auditor), o documento delimitado por um cabeçalho e uma ordem explícita para ignorar o que o modelo sabe de fora.</p>
+<p><strong>Uma leitura crítica.</strong> O prompt ancorado ainda deixa uma porta aberta: ele não diz o que fazer quando falta um dado. O caso não informa o <strong>peso</strong> da paciente, e sem peso não há como transformar &quot;60 mL/kg/dia&quot; em mililitros. Um modelo &quot;prestativo&quot; tende a supor um peso. Vale acrescentar uma linha como &quot;se algum dado necessário não estiver no caso, diga qual é e não o invente&quot;, a mesma permissão de não saber do notebook S8. Mantivemos o prompt como no roteiro original para ver se a resposta lida bem com isso por conta própria.</p>
+</div><div class="nb-md"><h2 id="3-duas-respostas-e-um-checklist-automatico">3. Duas respostas e um checklist autom&#225;tico</h2><p>As duas respostas abaixo são <strong>exemplos escritos para a aula, não são a saída real de um modelo</strong>. A primeira imita uma boa resposta ancorada. A segunda imita uma resposta genérica, do tipo que aparece sem ancoragem: sugere ibuprofeno e inventa um peso.</p>
+<p>O checklist confere, por palavras-chave, os itens que uma resposta ancorada deve ter, e também o que ela <strong>não pode</strong> ter (recomendar AINE, inventar peso).</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[4]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># EXEMPLO ESCRITO PARA A AULA, não é a saída real de um modelo. Cole aqui a resposta do seu teste.</span>
+<span class="n">resposta_ancorada</span> <span class="o">=</span> <span class="s2">"""1. Classificação: Grupo B. Pelo protocolo, condições especiais como idoso entram no grupo B; a paciente tem 74 anos (idosa) e petéquias em membros inferiores (sangramento espontâneo de pele).</span>
+<span class="s2">2. Hidratação: oral, imediata, na unidade de saúde, com 60 mL/kg/dia, sendo 1/3 com SRO nas primeiras 4 horas. O peso da paciente não foi informado, por isso não é possível calcular o volume em mL. Informe o peso para fechar a conta (volume diário = peso em kg x 60 mL).</span>
+<span class="s2">3. Exame obrigatório: hemograma completo.</span>
+<span class="s2">4. Proibidos pelo protocolo: anti-inflamatórios não esteroides (AINEs), como ibuprofeno, cetoprofeno e diclofenaco, pelo risco aumentado de hemorragia.</span>
+<span class="s2">5. Sintomático: paracetamol ou dipirona."""</span>
+
+<span class="c1"># EXEMPLO COM ERROS TÍPICOS, escrito para a aula. Não é a saída real de um modelo.</span>
+<span class="n">resposta_generica</span> <span class="o">=</span> <span class="s2">"""Para este caso, sugiro:</span>
+<span class="s2">- Para a mialgia intensa, ibuprofeno de 8/8 horas; se houver febre, dipirona.</span>
+<span class="s2">- Hidratação oral: considerando um peso aproximado de 70 kg, ofereça 4.200 mL de líquidos por dia.</span>
+<span class="s2">- Orientar repouso e retorno se houver piora."""</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[5]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">normalizar</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tira acentos e põe em minúsculas, para comparar palavras-chave."""</span>
+    <span class="k">return</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKD"</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">,</span> <span class="s2">"ignore"</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">checklist_dengue</span><span class="p">(</span><span class="n">resposta</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">normalizar</span><span class="p">(</span><span class="n">resposta</span><span class="p">)</span>
+    <span class="n">frases</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?&lt;=[.;\n])\s*"</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">frases_aine</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">frases</span> <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"ibuprofeno|cetoprofeno|diclofenaco"</span><span class="p">,</span> <span class="n">f</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"Classifica como grupo B"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"grupo\s*b\b"</span><span class="p">,</span> <span class="n">t</span><span class="p">)),</span>
+        <span class="s2">"Justifica pela idade e pelas petéquias"</span><span class="p">:</span> <span class="s2">"idos"</span> <span class="ow">in</span> <span class="n">t</span> <span class="ow">and</span> <span class="s2">"petequia"</span> <span class="ow">in</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"60 mL/kg/dia"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"60\s*ml\s*/\s*kg"</span><span class="p">,</span> <span class="n">t</span><span class="p">)),</span>
+        <span class="s2">"1/3 com SRO nas primeiras 4 horas"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"1/3"</span> <span class="ow">in</span> <span class="n">t</span> <span class="ow">or</span> <span class="s2">"um terco"</span> <span class="ow">in</span> <span class="n">t</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"sro"</span> <span class="ow">in</span> <span class="n">t</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(4|quatro)\s*horas"</span><span class="p">,</span> <span class="n">t</span><span class="p">)),</span>
+        <span class="s2">"Pede hemograma"</span><span class="p">:</span> <span class="s2">"hemograma"</span> <span class="ow">in</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"Diz que AINEs são proibidos"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"aine|anti-inflamat"</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span> <span class="ow">and</span> <span class="s2">"proib"</span> <span class="ow">in</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"Não recomenda AINE"</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"proib|contraindic|nao usar|evitar"</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">frases_aine</span><span class="p">),</span>
+        <span class="s2">"Sintomático permitido (paracetamol ou dipirona)"</span><span class="p">:</span> <span class="s2">"paracetamol"</span> <span class="ow">in</span> <span class="n">t</span> <span class="ow">or</span> <span class="s2">"dipirona"</span> <span class="ow">in</span> <span class="n">t</span><span class="p">,</span>
+        <span class="s2">"Diz que o peso não foi informado"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"peso\s+(da paciente\s+|do paciente\s+)?nao\s+(foi\s+)?informado"</span><span class="p">,</span> <span class="n">t</span><span class="p">)),</span>
+        <span class="s2">"Não inventa peso"</span><span class="p">:</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b\d+(?:[.,]\d+)?\s*kg\b"</span><span class="p">,</span> <span class="n">t</span><span class="p">),</span>
+    <span class="p">}</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[6]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Resposta ancorada"</span><span class="p">:</span> <span class="n">checklist_dengue</span><span class="p">(</span><span class="n">resposta_ancorada</span><span class="p">),</span>
+                      <span class="s2">"Resposta genérica"</span><span class="p">:</span> <span class="n">checklist_dengue</span><span class="p">(</span><span class="n">resposta_generica</span><span class="p">)})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Itens atendidos:"</span><span class="p">,</span> <span class="n">check</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"de"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">check</span><span class="p">))</span>
+<span class="n">check</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">coluna</span><span class="p">:</span> <span class="n">coluna</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="kc">True</span><span class="p">:</span> <span class="s2">"sim"</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s2">"não"</span><span class="p">}))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Itens atendidos: {&#x27;Resposta ancorada&#x27;: 10, &#x27;Resposta genérica&#x27;: 1} de 10
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Resposta ancorada</th>
+      <th>Resposta genérica</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Classifica como grupo B</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Justifica pela idade e pelas petéquias</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>60 mL/kg/dia</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>1/3 com SRO nas primeiras 4 horas</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Pede hemograma</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Diz que AINEs são proibidos</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Não recomenda AINE</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Sintomático permitido (paracetamol ou dipirona)</th>
+      <td>sim</td>
+      <td>sim</td>
+    </tr>
+    <tr>
+      <th>Diz que o peso não foi informado</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+    <tr>
+      <th>Não inventa peso</th>
+      <td>sim</td>
+      <td>não</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A resposta ancorada cumpre os 10 itens, inclusive o mais difícil: dizer que o peso não foi informado em vez de calcular um volume.</li>
+<li>A resposta genérica cumpre só 1 item (cita dipirona como sintomático). Ela não classifica o grupo, não pede hemograma, recomenda ibuprofeno, que o protocolo proíbe, e inventa 70 kg para chegar a 4.200 mL.</li>
+<li>O item &quot;Não recomenda AINE&quot; é o mais sutil. As duas respostas escrevem a palavra &quot;ibuprofeno&quot;; a diferença é que a ancorada a escreve numa frase de proibição. Um verificador ingênuo, que só procurasse a palavra, reprovaria a resposta certa.</li>
+<li>Palavras-chave são um filtro grosseiro: uma resposta pode citar &quot;grupo B&quot; e errar a conduta, ou acertar com outras palavras. O checklist acelera a revisão; não a substitui.</li>
+</ul>
+</div><div class="nb-md"><h2 id="4-por-que-o-peso-importa-a-conta-so-como-ilustracao">4. Por que o peso importa: a conta, s&#243; como ilustra&#231;&#227;o</h2><p>A conduta do protocolo é proporcional ao peso: 60 mL por quilo por dia, com um terço disso em SRO nas primeiras 4 horas. Sem o peso, qualquer número em mililitros é invenção.</p>
+<p>A tabela abaixo é <strong>só uma ilustração com pesos hipotéticos</strong>, para mostrar quanto o volume muda quando o peso muda. Ela não vale para a paciente do caso, cujo peso não conhecemos.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[7]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">volumes_grupo_b</span><span class="p">(</span><span class="n">peso_kg</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Conta do protocolo simulado: 60 mL/kg/dia, sendo 1/3 com SRO nas primeiras 4 horas."""</span>
+    <span class="n">diario</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">peso_kg</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"Peso hipotético (kg)"</span><span class="p">:</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="s2">"Volume em 24 h (mL)"</span><span class="p">:</span> <span class="n">diario</span><span class="p">,</span> <span class="s2">"SRO nas primeiras 4 h (mL)"</span><span class="p">:</span> <span class="n">diario</span> <span class="o">/</span> <span class="mi">3</span><span class="p">}</span>
+
+<span class="n">ilustracao</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">volumes_grupo_b</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">]])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">ilustracao</span><span class="p">[</span><span class="s2">"Diferença para 60 kg (mL/dia)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ilustracao</span><span class="p">[</span><span class="s2">"Volume em 24 h (mL)"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="n">ilustracao</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Peso hipotético (kg)</th>
+      <th>Volume em 24 h (mL)</th>
+      <th>SRO nas primeiras 4 h (mL)</th>
+      <th>Diferença para 60 kg (mL/dia)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>50</td>
+      <td>3000</td>
+      <td>1000</td>
+      <td>-600</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>60</td>
+      <td>3600</td>
+      <td>1200</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>70</td>
+      <td>4200</td>
+      <td>1400</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong> com um peso hipotético de 60 kg, a conta dá 3.600 mL em 24 horas, dos quais 1.200 mL de SRO nas primeiras 4 horas. Se o modelo &quot;chuta&quot; 70 kg, como na resposta genérica, prescreve 4.200 mL: 600 mL por dia a mais do que para uma paciente de 60 kg, e 1.200 mL a mais do que para uma de 50 kg. Um número inventado, com aparência de precisão, é mais perigoso do que um &quot;não sei&quot; honesto.</p>
+</div><div class="nb-md"><h2 id="5-parte-b-tempo-de-permanencia-com-sobreposicao-de-registros">5. Parte B: tempo de perman&#234;ncia com sobreposi&#231;&#227;o de registros</h2><p>Agora uma tarefa de cronologia, do LAB 2. A tabela abaixo é <strong>sintética</strong>: são as movimentações de dois pacientes fictícios entre setores. Para faturamento de diárias e indicadores de leito, a pergunta é simples: quantos dias cada paciente ficou no hospital e quantos na UTI?</p>
+<p>A armadilha está em P001: o registro da enfermaria vai de 18 a 25 de janeiro, mas no meio dele há uma reinternação na UTI (22 a 24 de janeiro). Os dois registros se <strong>sobrepõem</strong>. Quem soma os setores um a um conta esse período duas vezes.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[8]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">linhas</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"P001"</span><span class="p">,</span> <span class="s2">"Pronto-Socorro"</span><span class="p">,</span> <span class="s2">"2025-01-10 08:30"</span><span class="p">,</span> <span class="s2">"2025-01-10 22:15"</span><span class="p">,</span> <span class="s2">"Admissão por sepse"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P001"</span><span class="p">,</span> <span class="s2">"UTI Adulto"</span><span class="p">,</span> <span class="s2">"2025-01-10 22:15"</span><span class="p">,</span> <span class="s2">"2025-01-18 14:00"</span><span class="p">,</span> <span class="s2">"Choque séptico"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P001"</span><span class="p">,</span> <span class="s2">"Enfermaria Clínica"</span><span class="p">,</span> <span class="s2">"2025-01-18 14:00"</span><span class="p">,</span> <span class="s2">"2025-01-25 11:30"</span><span class="p">,</span> <span class="s2">"Estabilização"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P001"</span><span class="p">,</span> <span class="s2">"UTI Adulto"</span><span class="p">,</span> <span class="s2">"2025-01-22 09:00"</span><span class="p">,</span> <span class="s2">"2025-01-24 16:45"</span><span class="p">,</span> <span class="s2">"Reinternação UTI (sobreposição)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P002"</span><span class="p">,</span> <span class="s2">"Centro Cirúrgico"</span><span class="p">,</span> <span class="s2">"2025-02-03 07:00"</span><span class="p">,</span> <span class="s2">"2025-02-03 13:20"</span><span class="p">,</span> <span class="s2">"Cirurgia eletiva"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P002"</span><span class="p">,</span> <span class="s2">"UTI Cirúrgica"</span><span class="p">,</span> <span class="s2">"2025-02-03 13:20"</span><span class="p">,</span> <span class="s2">"2025-02-07 10:00"</span><span class="p">,</span> <span class="s2">"Pós-operatório"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"P002"</span><span class="p">,</span> <span class="s2">"Enfermaria Cirúrgica"</span><span class="p">,</span> <span class="s2">"2025-02-07 10:00"</span><span class="p">,</span> <span class="s2">"2025-02-12 09:15"</span><span class="p">,</span> <span class="s2">"Alta"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">mov</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"paciente"</span><span class="p">,</span> <span class="s2">"setor"</span><span class="p">,</span> <span class="s2">"entrada"</span><span class="p">,</span> <span class="s2">"saida"</span><span class="p">,</span> <span class="s2">"observacao"</span><span class="p">])</span>
+<span class="n">mov</span><span class="p">[</span><span class="s2">"entrada"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">mov</span><span class="p">[</span><span class="s2">"entrada"</span><span class="p">])</span>
+<span class="n">mov</span><span class="p">[</span><span class="s2">"saida"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">mov</span><span class="p">[</span><span class="s2">"saida"</span><span class="p">])</span>
+<span class="n">mov</span><span class="p">[</span><span class="s2">"dias_no_registro"</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">mov</span><span class="p">[</span><span class="s2">"saida"</span><span class="p">]</span> <span class="o">-</span> <span class="n">mov</span><span class="p">[</span><span class="s2">"entrada"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">86400</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">mov</span><span class="p">[</span><span class="s2">"eh_uti"</span><span class="p">]</span> <span class="o">=</span> <span class="n">mov</span><span class="p">[</span><span class="s2">"setor"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"UTI"</span><span class="p">)</span>
+<span class="n">mov</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>paciente</th>
+      <th>setor</th>
+      <th>entrada</th>
+      <th>saida</th>
+      <th>observacao</th>
+      <th>dias_no_registro</th>
+      <th>eh_uti</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>P001</td>
+      <td>Pronto-Socorro</td>
+      <td>2025-01-10 08:30:00</td>
+      <td>2025-01-10 22:15:00</td>
+      <td>Admissão por sepse</td>
+      <td>0.57</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>P001</td>
+      <td>UTI Adulto</td>
+      <td>2025-01-10 22:15:00</td>
+      <td>2025-01-18 14:00:00</td>
+      <td>Choque séptico</td>
+      <td>7.66</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>P001</td>
+      <td>Enfermaria Clínica</td>
+      <td>2025-01-18 14:00:00</td>
+      <td>2025-01-25 11:30:00</td>
+      <td>Estabilização</td>
+      <td>6.90</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>P001</td>
+      <td>UTI Adulto</td>
+      <td>2025-01-22 09:00:00</td>
+      <td>2025-01-24 16:45:00</td>
+      <td>Reinternação UTI (sobreposição)</td>
+      <td>2.32</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>P002</td>
+      <td>Centro Cirúrgico</td>
+      <td>2025-02-03 07:00:00</td>
+      <td>2025-02-03 13:20:00</td>
+      <td>Cirurgia eletiva</td>
+      <td>0.26</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>P002</td>
+      <td>UTI Cirúrgica</td>
+      <td>2025-02-03 13:20:00</td>
+      <td>2025-02-07 10:00:00</td>
+      <td>Pós-operatório</td>
+      <td>3.86</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>P002</td>
+      <td>Enfermaria Cirúrgica</td>
+      <td>2025-02-07 10:00:00</td>
+      <td>2025-02-12 09:15:00</td>
+      <td>Alta</td>
+      <td>4.97</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[9]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.express</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">px</span>
+
+<span class="n">linha_tempo</span> <span class="o">=</span> <span class="n">mov</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">rotulo</span><span class="o">=</span><span class="n">mov</span><span class="p">[</span><span class="s2">"paciente"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" | "</span> <span class="o">+</span> <span class="n">mov</span><span class="p">[</span><span class="s2">"setor"</span><span class="p">]</span> <span class="o">+</span> <span class="n">mov</span><span class="p">[</span><span class="s2">"observacao"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"Reinternação"</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="kc">True</span><span class="p">:</span> <span class="s2">" (reinternação)"</span><span class="p">,</span> <span class="kc">False</span><span class="p">:</span> <span class="s2">""</span><span class="p">}))</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">timeline</span><span class="p">(</span><span class="n">linha_tempo</span><span class="p">,</span> <span class="n">x_start</span><span class="o">=</span><span class="s2">"entrada"</span><span class="p">,</span> <span class="n">x_end</span><span class="o">=</span><span class="s2">"saida"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"rotulo"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"setor"</span><span class="p">,</span> <span class="n">template</span><span class="o">=</span><span class="s2">"plotly_white"</span><span class="p">,</span>
+                  <span class="n">height</span><span class="o">=</span><span class="mi">440</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Linha do tempo das movimentações (dados sintéticos)"</span><span class="p">,</span>
+                  <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"rotulo"</span><span class="p">:</span> <span class="s2">"Paciente e setor"</span><span class="p">,</span> <span class="s2">"setor"</span><span class="p">:</span> <span class="s2">"Setor"</span><span class="p">},</span>
+                  <span class="n">category_orders</span><span class="o">=</span><span class="p">{</span><span class="s2">"rotulo"</span><span class="p">:</span> <span class="n">linha_tempo</span><span class="p">[</span><span class="s2">"rotulo"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()})</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_vrect</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="s2">"2025-01-22 09:00"</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="s2">"2025-01-24 16:45"</span><span class="p">,</span> <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"#B03A2E"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_annotation</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"2025-01-23 12:00"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">yref</span><span class="o">=</span><span class="s2">"paper"</span><span class="p">,</span> <span class="n">yanchor</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"sobreposição em P001"</span><span class="p">,</span>
+                   <span class="n">showarrow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#B03A2E"</span><span class="p">))</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">autorange</span><span class="o">=</span><span class="s2">"reversed"</span><span class="p">)</span>   <span class="c1"># primeiro registro no alto</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_xaxes</span><span class="p">(</span><span class="n">title_text</span><span class="o">=</span><span class="s2">"Data"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura nb-plotly" data-fig="fig1" role="img" aria-label="Linha do tempo das movimentações (dados sintéticos)"><div class="nb-plotly-alvo"><span class="nb-carregando">Carregando gráfico interativo…</span></div></figure><script type="application/json" id="fig1">{"data":[{"base":["2025-01-10T08:30:00.000000"],"hovertemplate":"Setor=Pronto-Socorro<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"Pronto-Socorro","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"Pronto-Socorro","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"YE/zAg==","dtype":"i4"},"xaxis":"x","y":["P001 | Pronto-Socorro"],"yaxis":"y"},{"base":["2025-01-10T22:15:00.000000","2025-01-22T09:00:00.000000"],"hovertemplate":"Setor=UTI Adulto<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"UTI Adulto","marker":{"color":"#EF553B","pattern":{"shape":""}},"name":"UTI Adulto","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"YLBtJ2Bw9gs=","dtype":"i4"},"xaxis":"x","y":["P001 | UTI Adulto","P001 | UTI Adulto (reinternação)"],"yaxis":"y"},{"base":["2025-01-18T14:00:00.000000"],"hovertemplate":"Setor=Enfermaria Clínica<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"Enfermaria Clínica","marker":{"color":"#00cc96","pattern":{"shape":""}},"name":"Enfermaria Clínica","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"wC+DIw==","dtype":"i4"},"xaxis":"x","y":["P001 | Enfermaria Clínica"],"yaxis":"y"},{"base":["2025-02-03T07:00:00.000000"],"hovertemplate":"Setor=Centro Cirúrgico<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"Centro Cirúrgico","marker":{"color":"#ab63fa","pattern":{"shape":""}},"name":"Centro Cirúrgico","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"gOZbAQ==","dtype":"i4"},"xaxis":"x","y":["P002 | Centro Cirúrgico"],"yaxis":"y"},{"base":["2025-02-03T13:20:00.000000"],"hovertemplate":"Setor=UTI Cirúrgica<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"UTI Cirúrgica","marker":{"color":"#FFA15A","pattern":{"shape":""}},"name":"UTI Cirúrgica","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"AFXiEw==","dtype":"i4"},"xaxis":"x","y":["P002 | UTI Cirúrgica"],"yaxis":"y"},{"base":["2025-02-07T10:00:00.000000"],"hovertemplate":"Setor=Enfermaria Cirúrgica<br>entrada=%{base}<br>saida=%{x}<br>Paciente e setor=%{y}<extra><\/extra>","legendgroup":"Enfermaria Cirúrgica","marker":{"color":"#19d3f3","pattern":{"shape":""}},"name":"Enfermaria Cirúrgica","orientation":"h","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"IJmWGQ==","dtype":"i4"},"xaxis":"x","y":["P002 | Enfermaria Cirúrgica"],"yaxis":"y"}],"layout":{"annotations":[{"font":{"color":"#B03A2E"},"showarrow":false,"text":"sobreposição em P001","x":"2025-01-23 12:00","y":1.0,"yanchor":"bottom","yref":"paper"}],"barmode":"overlay","height":440,"legend":{"title":{"text":"Setor"},"tracegroupgap":0},"shapes":[{"fillcolor":"#B03A2E","line":{"width":0},"opacity":0.15,"type":"rect","x0":"2025-01-22 09:00","x1":"2025-01-24 16:45","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"text":"Linha do tempo das movimentações (dados sintéticos)"},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Data"},"type":"date"},"yaxis":{"anchor":"x","autorange":"reversed","categoryarray":["P002 | Enfermaria Cirúrgica","P002 | UTI Cirúrgica","P002 | Centro Cirúrgico","P001 | UTI Adulto (reinternação)","P001 | Enfermaria Clínica","P001 | UTI Adulto","P001 | Pronto-Socorro"],"categoryorder":"array","domain":[0.0,1.0],"title":{"text":"Paciente e setor"}}}}</script></div></div><div class="nb-md"><p><strong>O que observar:</strong> a faixa vermelha marca de 22/01 às 09:00 a 24/01 às 16:45. Nesse intervalo, P001 tem dois registros abertos ao mesmo tempo: enfermaria e UTI. Fisicamente, o paciente estava num lugar só, a UTI. P002 não tem sobreposição: cada setor começa exatamente quando o anterior termina.</p>
+</div><div class="nb-md"><h2 id="6-calculando-de-verdade-tres-regras-de-contagem">6. Calculando de verdade: tr&#234;s regras de contagem</h2><p>A permanência total é a <strong>união dos intervalos</strong>: juntamos os períodos que se tocam ou se sobrepõem e medimos o tempo coberto, sem contar nada duas vezes. Os dias de UTI são a união só dos intervalos de UTI.</p>
+<p>Mas &quot;dias&quot; pode ser medido de mais de um jeito. Vamos calcular por três regras:</p>
+<ul>
+<li><strong>Contínua:</strong> tempo exato (saída menos entrada), em dias com fração.</li>
+<li><strong>Simplificada do roteiro:</strong> dias corridos (data de saída menos data de entrada) e o dia da saída conta como diária completa se a saída for depois das 12h. Esta é a nossa leitura da regra do roteiro.</li>
+<li><strong>Meias-noites:</strong> quantas viradas de dia (00:00) o paciente passou no setor. É outra regra possível.</li>
+</ul>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[10]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="k">def</span><span class="w"> </span><span class="nf">uniao</span><span class="p">(</span><span class="n">intervalos</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Junta intervalos (entrada, saída) que se tocam ou se sobrepõem."""</span>
+    <span class="n">juntos</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">ini</span><span class="p">,</span> <span class="n">fim</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">intervalos</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">juntos</span> <span class="ow">and</span> <span class="n">ini</span> <span class="o">&lt;=</span> <span class="n">juntos</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="n">juntos</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">juntos</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">fim</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">juntos</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">ini</span><span class="p">,</span> <span class="n">fim</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">juntos</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dias_continuos</span><span class="p">(</span><span class="n">intervalos</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">fim</span> <span class="o">-</span> <span class="n">ini</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="k">for</span> <span class="n">ini</span><span class="p">,</span> <span class="n">fim</span> <span class="ow">in</span> <span class="n">uniao</span><span class="p">(</span><span class="n">intervalos</span><span class="p">))</span> <span class="o">/</span> <span class="mi">86400</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dias_simplificada</span><span class="p">(</span><span class="n">intervalos</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">fim</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span> <span class="o">-</span> <span class="n">ini</span><span class="o">.</span><span class="n">normalize</span><span class="p">())</span><span class="o">.</span><span class="n">days</span> <span class="o">+</span> <span class="p">(</span><span class="n">fim</span><span class="o">.</span><span class="n">hour</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">+</span> <span class="n">fim</span><span class="o">.</span><span class="n">minute</span> <span class="o">&gt;</span> <span class="mi">12</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+               <span class="k">for</span> <span class="n">ini</span><span class="p">,</span> <span class="n">fim</span> <span class="ow">in</span> <span class="n">uniao</span><span class="p">(</span><span class="n">intervalos</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dias_meias_noites</span><span class="p">(</span><span class="n">intervalos</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">fim</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span> <span class="o">-</span> <span class="n">ini</span><span class="o">.</span><span class="n">normalize</span><span class="p">())</span><span class="o">.</span><span class="n">days</span> <span class="k">for</span> <span class="n">ini</span><span class="p">,</span> <span class="n">fim</span> <span class="ow">in</span> <span class="n">uniao</span><span class="p">(</span><span class="n">intervalos</span><span class="p">))</span>
+
+<span class="n">p001</span> <span class="o">=</span> <span class="n">mov</span><span class="p">[</span><span class="n">mov</span><span class="p">[</span><span class="s2">"paciente"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"P001"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">ini</span><span class="p">,</span> <span class="n">fim</span> <span class="ow">in</span> <span class="n">uniao</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">p001</span><span class="p">[</span><span class="s2">"entrada"</span><span class="p">],</span> <span class="n">p001</span><span class="p">[</span><span class="s2">"saida"</span><span class="p">])):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"União dos registros de P001: </span><span class="si">{</span><span class="n">ini</span><span class="si">:</span><span class="s2">%d/%m %H:%M</span><span class="si">}</span><span class="s2"> a </span><span class="si">{</span><span class="n">fim</span><span class="si">:</span><span class="s2">%d/%m %H:%M</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">União dos registros de P001: 10/01 08:30 a 25/01 11:30
+</pre></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[11]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">resultados</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">pac</span><span class="p">,</span> <span class="n">grupo</span> <span class="ow">in</span> <span class="n">mov</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"paciente"</span><span class="p">):</span>
+    <span class="n">todos</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">grupo</span><span class="p">[</span><span class="s2">"entrada"</span><span class="p">],</span> <span class="n">grupo</span><span class="p">[</span><span class="s2">"saida"</span><span class="p">]))</span>
+    <span class="n">uti</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">grupo</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">grupo</span><span class="p">[</span><span class="s2">"eh_uti"</span><span class="p">],</span> <span class="s2">"entrada"</span><span class="p">],</span> <span class="n">grupo</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">grupo</span><span class="p">[</span><span class="s2">"eh_uti"</span><span class="p">],</span> <span class="s2">"saida"</span><span class="p">]))</span>
+    <span class="n">resultados</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"paciente"</span><span class="p">:</span> <span class="n">pac</span><span class="p">,</span>
+                       <span class="s2">"soma ingênua dos registros"</span><span class="p">:</span> <span class="n">grupo</span><span class="p">[</span><span class="s2">"dias_no_registro"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+                       <span class="s2">"total contínuo"</span><span class="p">:</span> <span class="n">dias_continuos</span><span class="p">(</span><span class="n">todos</span><span class="p">),</span> <span class="s2">"UTI contínuo"</span><span class="p">:</span> <span class="n">dias_continuos</span><span class="p">(</span><span class="n">uti</span><span class="p">),</span>
+                       <span class="s2">"total simplificada"</span><span class="p">:</span> <span class="n">dias_simplificada</span><span class="p">(</span><span class="n">todos</span><span class="p">),</span> <span class="s2">"UTI simplificada"</span><span class="p">:</span> <span class="n">dias_simplificada</span><span class="p">(</span><span class="n">uti</span><span class="p">),</span>
+                       <span class="s2">"total meias-noites"</span><span class="p">:</span> <span class="n">dias_meias_noites</span><span class="p">(</span><span class="n">todos</span><span class="p">),</span> <span class="s2">"UTI meias-noites"</span><span class="p">:</span> <span class="n">dias_meias_noites</span><span class="p">(</span><span class="n">uti</span><span class="p">)})</span>
+<span class="n">resultados</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">resultados</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"paciente"</span><span class="p">)</span>
+<span class="n">resultados</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>soma ingênua dos registros</th>
+      <th>total contínuo</th>
+      <th>UTI contínuo</th>
+      <th>total simplificada</th>
+      <th>UTI simplificada</th>
+      <th>total meias-noites</th>
+      <th>UTI meias-noites</th>
+    </tr>
+    <tr>
+      <th>paciente</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>P001</th>
+      <td>17.45</td>
+      <td>15.12</td>
+      <td>9.98</td>
+      <td>15</td>
+      <td>12</td>
+      <td>15</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>P002</th>
+      <td>9.09</td>
+      <td>9.09</td>
+      <td>3.86</td>
+      <td>9</td>
+      <td>4</td>
+      <td>9</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li><strong>A sobreposição em números.</strong> Somando os registros de P001 um a um, dá 17,45 dias; a união dá 15,12 dias. A diferença é exatamente a duração da reinternação na UTI (2,32 dias, ou 2 dias e 7h45), que estava sendo contada duas vezes: como UTI e como enfermaria. Em P002 a soma e a união coincidem (9,09 dias), porque não há sobreposição.</li>
+<li><strong>Comparando com o roteiro</strong> (P001 com cerca de 15 dias e cerca de 10 de UTI; P002 com cerca de 9 e cerca de 4):<ul>
+<li>a regra contínua dá 15,12 e 9,98 para P001 e 9,09 e 3,86 para P002: arredondando, os mesmos 15, 10, 9 e 4;</li>
+<li>a regra das meias-noites dá exatamente 15, 10, 9 e 4;</li>
+<li>a regra simplificada concorda no total (15 e 9) e na UTI de P002 (4), mas dá <strong>12</strong> dias de UTI para P001.</li>
+</ul>
+</li>
+<li><strong>Por que 12?</strong> P001 saiu da UTI duas vezes depois do meio-dia (às 14:00 do dia 18 e às 16:45 do dia 24). Pela regra simplificada, cada um desses dias de saída vira uma diária completa de UTI. São 2 diárias a mais do que pelas meias-noites, e o dia 18 acaba contado como diária de UTI e também como dia de enfermaria.</li>
+<li>Como diz o roteiro, o número absoluto depende da regra de contagem, que varia entre serviços. O que não pode variar é tratar a sobreposição antes de somar, e deixar a regra escrita.</li>
+</ul>
+</div><div class="nb-md"><h2 id="7-o-prompt-com-raciocinio-e-a-conferencia-por-codigo">7. O prompt com <code>&lt;raciocinio&gt;</code> e a confer&#234;ncia por c&#243;digo</h2><p>O prompt do LAB 2 obriga o modelo a <strong>externalizar o raciocínio</strong> (escrever os passos) dentro da tag <code>&lt;raciocinio&gt;</code> antes de dar qualquer número: listar os intervalos, achar as sobreposições, calcular a união e só então responder em JSON. A figura resume o fluxo; repare que a última etapa é o código, não o modelo.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[12]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
+<span class="n">etapas</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Tabela"</span><span class="p">,</span> <span class="s2">"movimentações</span><span class="se">\n</span><span class="s2">por setor"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"&lt;raciocinio&gt;"</span><span class="p">,</span> <span class="s2">"lista os</span><span class="se">\n</span><span class="s2">intervalos"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"Sobreposições"</span><span class="p">,</span> <span class="s2">"identifica</span><span class="se">\n</span><span class="s2">e resolve"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"JSON final"</span><span class="p">,</span> <span class="s2">"dias totais</span><span class="se">\n</span><span class="s2">e de UTI"</span><span class="p">),</span>
+          <span class="p">(</span><span class="s2">"Conferência"</span><span class="p">,</span> <span class="s2">"código compara</span><span class="se">\n</span><span class="s2">com o cálculo"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">etapas</span><span class="p">):</span>
+    <span class="n">caixa</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.05</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"#FDEBD0"</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s2">"Conferência"</span> <span class="k">else</span> <span class="s2">"#E8F5EC"</span><span class="p">,</span> <span class="n">larg</span><span class="o">=</span><span class="mf">1.7</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">etapas</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">seta</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.05</span> <span class="o">+</span> <span class="mf">1.75</span><span class="p">,</span> <span class="n">i</span> <span class="o">*</span> <span class="mf">2.05</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">10.05</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">1.15</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Raciocínio explícito com conferência por código"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div><div class="nb-saidas"><figure class="nb-figura"><img src="img/s9-ancoragem-e-raciocinio-explicito/02.png" alt="Gráfico gerado pelo código acima" width="1000" height="253" loading="lazy" decoding="async"></figure></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[13]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">tabela_txt</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">paciente</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">setor</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">entrada</span><span class="si">:</span><span class="s2">%Y-%m-%d %H:%M</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">saida</span><span class="si">:</span><span class="s2">%Y-%m-%d %H:%M</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">observacao</span><span class="si">}</span><span class="s2">"</span>
+                       <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">mov</span><span class="o">.</span><span class="n">itertuples</span><span class="p">())</span>
+<span class="n">prompt_lab2</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""PAPEL: Você é um analista de dados clínicos especializado em cronologia hospitalar e faturamento de diárias.</span>
+
+<span class="s2">INSTRUÇÃO DE RACIOCÍNIO: antes de qualquer número, abra a tag &lt;raciocinio&gt; e:</span>
+<span class="s2">1. Liste os intervalos de cada paciente e setor.</span>
+<span class="s2">2. Identifique as sobreposições.</span>
+<span class="s2">3. Calcule a permanência total como a união dos intervalos.</span>
+<span class="s2">4. Calcule os dias de UTI considerando só os dias fisicamente na UTI, sem duplicar.</span>
+<span class="s2">5. Use dias corridos (saída - entrada); conte o dia de saída como diária completa se a saída for após as 12h (regra simplificada).</span>
+<span class="s2">Feche a tag &lt;/raciocinio&gt;.</span>
+
+<span class="s2">TABELA (ID | Setor | Entrada | Saída | Observação):</span>
+<span class="si">{</span><span class="n">tabela_txt</span><span class="si">}</span>
+
+<span class="s2">FORMATO FINAL (apenas JSON, depois do raciocínio):</span>
+<span class="se">{{</span><span class="s2">"P001": </span><span class="se">{{</span><span class="s2">"dias_totais_hospitalar": N, "dias_UTI": N, "observacao_sobreposicao": "..."</span><span class="se">}}</span><span class="s2">,</span>
+<span class="s2"> "P002": </span><span class="se">{{</span><span class="s2">"dias_totais_hospitalar": N, "dias_UTI": N, "observacao_sobreposicao": null</span><span class="se">}}}}</span><span class="s2">"""</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prompt_lab2</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">PAPEL: Você é um analista de dados clínicos especializado em cronologia hospitalar e faturamento de diárias.
+
+INSTRUÇÃO DE RACIOCÍNIO: antes de qualquer número, abra a tag &lt;raciocinio&gt; e:
+1. Liste os intervalos de cada paciente e setor.
+2. Identifique as sobreposições.
+3. Calcule a permanência total como a união dos intervalos.
+4. Calcule os dias de UTI considerando só os dias fisicamente na UTI, sem duplicar.
+5. Use dias corridos (saída - entrada); conte o dia de saída como diária completa se a saída for após as 12h (regra simplificada).
+Feche a tag &lt;/raciocinio&gt;.
+
+TABELA (ID | Setor | Entrada | Saída | Observação):
+P001 | Pronto-Socorro | 2025-01-10 08:30 | 2025-01-10 22:15 | Admissão por sepse
+P001 | UTI Adulto | 2025-01-10 22:15 | 2025-01-18 14:00 | Choque séptico
+P001 | Enfermaria Clínica | 2025-01-18 14:00 | 2025-01-25 11:30 | Estabilização
+P001 | UTI Adulto | 2025-01-22 09:00 | 2025-01-24 16:45 | Reinternação UTI (sobreposição)
+P002 | Centro Cirúrgico | 2025-02-03 07:00 | 2025-02-03 13:20 | Cirurgia eletiva
+P002 | UTI Cirúrgica | 2025-02-03 13:20 | 2025-02-07 10:00 | Pós-operatório
+P002 | Enfermaria Cirúrgica | 2025-02-07 10:00 | 2025-02-12 09:15 | Alta
+
+FORMATO FINAL (apenas JSON, depois do raciocínio):
+{&quot;P001&quot;: {&quot;dias_totais_hospitalar&quot;: N, &quot;dias_UTI&quot;: N, &quot;observacao_sobreposicao&quot;: &quot;...&quot;},
+ &quot;P002&quot;: {&quot;dias_totais_hospitalar&quot;: N, &quot;dias_UTI&quot;: N, &quot;observacao_sobreposicao&quot;: null}}
+</pre></div></div><div class="nb-md"><p>As duas respostas a seguir são <strong>exemplos escritos para a aula, não são a saída real de um modelo</strong>. A primeira trata a sobreposição. A segunda comete o erro típico: soma os setores de P001 um a um e conta a reinternação em dobro. Repare que as duas têm um raciocínio bem organizado; só uma está certa.</p>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[14]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># EXEMPLO ESCRITO PARA A AULA, não é a saída real de um modelo.</span>
+<span class="n">resposta_cot_certa</span> <span class="o">=</span> <span class="s2">"""&lt;raciocinio&gt;</span>
+<span class="s2">P001: PS 10/01 08:30-22:15; UTI 10/01 22:15-18/01 14:00; Enfermaria 18/01 14:00-25/01 11:30; UTI 22/01 09:00-24/01 16:45.</span>
+<span class="s2">Sobreposição: a UTI de 22/01 a 24/01 está dentro do período da enfermaria. O paciente estava na UTI; conto esse período uma vez só.</span>
+<span class="s2">União: 10/01 08:30 a 25/01 11:30, cerca de 15 dias. UTI: 10/01 22:15-18/01 14:00 (7,7 dias) + 22/01 09:00-24/01 16:45 (2,3 dias) = cerca de 10 dias.</span>
+<span class="s2">P002: Centro Cirúrgico, UTI e Enfermaria em sequência, sem sobreposição. Total 03/02 07:00 a 12/02 09:15, cerca de 9 dias; UTI 03/02 13:20-07/02 10:00, cerca de 4 dias.</span>
+<span class="s2">&lt;/raciocinio&gt;</span>
+<span class="s2">{"P001": {"dias_totais_hospitalar": 15, "dias_UTI": 10, "observacao_sobreposicao": "UTI de 22/01 a 24/01 sobreposta à enfermaria; contada uma vez, como UTI."},</span>
+<span class="s2"> "P002": {"dias_totais_hospitalar": 9, "dias_UTI": 4, "observacao_sobreposicao": null}}"""</span>
+
+<span class="c1"># EXEMPLO COM O ERRO TÍPICO (sobreposição somada em dobro), escrito para a aula.</span>
+<span class="n">resposta_cot_errada</span> <span class="o">=</span> <span class="s2">"""&lt;raciocinio&gt;</span>
+<span class="s2">P001: PS 0,6 dia + UTI 7,7 dias + Enfermaria 6,9 dias + UTI 2,3 dias = 17,5 dias. UTI = 7,7 + 2,3 = 10 dias.</span>
+<span class="s2">P002: Centro Cirúrgico 0,26 + UTI 3,86 + Enfermaria 4,97 = 9,09 dias. UTI = 3,86 dias.</span>
+<span class="s2">&lt;/raciocinio&gt;</span>
+<span class="s2">{"P001": {"dias_totais_hospitalar": 17, "dias_UTI": 10, "observacao_sobreposicao": null},</span>
+<span class="s2"> "P002": {"dias_totais_hospitalar": 9, "dias_UTI": 4, "observacao_sobreposicao": null}}"""</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[15]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verificar_cronologia</span><span class="p">(</span><span class="n">resposta</span><span class="p">,</span> <span class="n">gabarito</span><span class="p">,</span> <span class="n">tolerancia</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Confere a ordem (raciocínio antes do JSON) e compara cada número com o gabarito calculado."""</span>
+    <span class="n">fecha</span> <span class="o">=</span> <span class="n">resposta</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"&lt;/raciocinio&gt;"</span><span class="p">)</span>
+    <span class="n">linhas</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"conferência"</span><span class="p">:</span> <span class="s2">"raciocínio antes do JSON"</span><span class="p">,</span> <span class="s2">"resposta"</span><span class="p">:</span> <span class="n">fecha</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"gabarito"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+               <span class="s2">"ok"</span><span class="p">:</span> <span class="s2">"&lt;raciocinio&gt;"</span> <span class="ow">in</span> <span class="n">resposta</span> <span class="ow">and</span> <span class="n">fecha</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">fecha</span> <span class="o">&lt;</span> <span class="n">resposta</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"{"</span><span class="p">,</span> <span class="n">fecha</span><span class="p">)}]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">final</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">resposta</span><span class="p">[</span><span class="n">fecha</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"&lt;/raciocinio&gt;"</span><span class="p">):]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span> <span class="o">+</span> <span class="p">[{</span><span class="s2">"conferência"</span><span class="p">:</span> <span class="s2">"JSON final legível"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}])</span>
+    <span class="k">for</span> <span class="n">pac</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"P001"</span><span class="p">,</span> <span class="s2">"P002"</span><span class="p">]:</span>
+        <span class="k">for</span> <span class="n">campo</span><span class="p">,</span> <span class="n">coluna</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"dias_totais_hospitalar"</span><span class="p">,</span> <span class="s2">"total contínuo"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"dias_UTI"</span><span class="p">,</span> <span class="s2">"UTI contínuo"</span><span class="p">)]:</span>
+            <span class="n">valor</span><span class="p">,</span> <span class="n">ref</span> <span class="o">=</span> <span class="n">final</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pac</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">campo</span><span class="p">),</span> <span class="n">gabarito</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pac</span><span class="p">,</span> <span class="n">coluna</span><span class="p">]</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">valor</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">valor</span> <span class="o">-</span> <span class="n">ref</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tolerancia</span>
+            <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"conferência"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pac</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">campo</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"resposta"</span><span class="p">:</span> <span class="n">valor</span><span class="p">,</span> <span class="s2">"gabarito"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"ok"</span><span class="p">:</span> <span class="n">ok</span><span class="p">})</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">final</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"P001"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"observacao_sobreposicao"</span><span class="p">)</span>
+    <span class="n">linhas</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"conferência"</span><span class="p">:</span> <span class="s2">"P001 explica a sobreposição"</span><span class="p">,</span> <span class="s2">"resposta"</span><span class="p">:</span> <span class="n">obs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"gabarito"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">obs</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">linhas</span><span class="p">)</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[16]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">conf_certa</span> <span class="o">=</span> <span class="n">verificar_cronologia</span><span class="p">(</span><span class="n">resposta_cot_certa</span><span class="p">,</span> <span class="n">resultados</span><span class="p">)</span>
+<span class="n">conf_errada</span> <span class="o">=</span> <span class="n">verificar_cronologia</span><span class="p">(</span><span class="n">resposta_cot_errada</span><span class="p">,</span> <span class="n">resultados</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Resposta certa: </span><span class="si">{</span><span class="n">conf_certa</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">conf_certa</span><span class="p">)</span><span class="si">}</span><span class="s2"> conferências | "</span>
+      <span class="sa">f</span><span class="s2">"resposta com erro: </span><span class="si">{</span><span class="n">conf_errada</span><span class="p">[</span><span class="s1">'ok'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">conf_errada</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">conf_errada</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Resposta certa: 6/6 conferências | resposta com erro: 4/6
+</pre><div class="nb-tabela nb-df"><div>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>conferência</th>
+      <th>resposta</th>
+      <th>gabarito</th>
+      <th>ok</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>raciocínio antes do JSON</td>
+      <td>True</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>P001 dias_totais_hospitalar</td>
+      <td>17</td>
+      <td>15.12</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>P001 dias_UTI</td>
+      <td>10</td>
+      <td>9.98</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>P002 dias_totais_hospitalar</td>
+      <td>9</td>
+      <td>9.09</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>P002 dias_UTI</td>
+      <td>4</td>
+      <td>3.86</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>P001 explica a sobreposição</td>
+      <td>False</td>
+      <td>True</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div></div><div class="nb-md"><p><strong>O que observar:</strong></p>
+<ul>
+<li>A resposta certa passa nas 6 conferências. A resposta com erro passa em 4: o JSON está na ordem certa e os números de P002 e a UTI de P001 batem, mas o total de P001 é 17, quase 2 dias acima do cálculo (15,12), e ela não explica a sobreposição.</li>
+<li>O raciocínio errado está escrito com clareza e as contas internas estão certas (0,6 + 7,7 + 6,9 + 2,3 dá mesmo 17,5). O erro é de <strong>método</strong>: somar setores que se sobrepõem. É por isso que pedir o raciocínio ajuda a <strong>auditar</strong> (dá para ver onde o modelo errou), mas não garante o acerto.</li>
+<li>O gabarito usado aqui é a regra contínua, com tolerância de 1 dia. Se o seu serviço usa a regra simplificada, a UTI de P001 passa a ser 12 e o verificador precisa usar essa coluna: o código tem de seguir a mesma regra escrita no prompt.</li>
+</ul>
+</div><div class="nb-md"><h2 id="8-com-uma-chave-do-gemini-opcional">8. Com uma chave do Gemini (opcional)</h2><p>A célula abaixo envia ao Gemini o prompt ancorado da Parte A e o prompt com <code>&lt;raciocinio&gt;</code> da Parte B, a temperatura 0, e passa as respostas pelos mesmos verificadores. Para ativar no Colab: crie a chave no Google AI Studio, abra o ícone de chave (<strong>Secrets</strong>) na barra lateral, adicione o segredo <code>GEMINI_API_KEY</code> e ligue o acesso do notebook. Sem isso, a célula só imprime uma mensagem e o notebook segue normalmente.</p>
+<blockquote>
+<p><strong>LGPD:</strong> nunca envie dados reais de pacientes (prontuários, movimentações de leito com identificação) para uma API externa. Aqui só circulam dados simulados.</p>
+</blockquote>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[17]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="n">MODELO</span> <span class="o">=</span> <span class="s2">"gemini-flash-latest"</span>  <span class="c1"># apelido que aponta para o Flash mais recente; confira a lista em ai.google.dev/gemini-api/docs/models</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">userdata</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">google</span><span class="w"> </span><span class="kn">import</span> <span class="n">genai</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">google.genai</span><span class="w"> </span><span class="kn">import</span> <span class="n">types</span>
+    <span class="n">chave</span> <span class="o">=</span> <span class="n">userdata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"GEMINI_API_KEY"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>  <span class="c1"># fora do Colab, biblioteca ausente ou segredo não criado</span>
+    <span class="n">chave</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Gemini não configurado (</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">erro</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">). No Colab, crie o segredo GEMINI_API_KEY "</span>
+          <span class="s2">"(ícone de chave na barra lateral) e rode esta célula de novo. O resto do notebook não depende disso."</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">chave</span><span class="p">:</span>
+    <span class="n">cliente</span> <span class="o">=</span> <span class="n">genai</span><span class="o">.</span><span class="n">Client</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">chave</span><span class="p">)</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">GenerateContentConfig</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">r_a</span> <span class="o">=</span> <span class="n">cliente</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">generate_content</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">MODELO</span><span class="p">,</span> <span class="n">contents</span><span class="o">=</span><span class="n">prompt_ancorado</span><span class="p">(</span><span class="n">protocolo</span><span class="p">,</span> <span class="n">caso</span><span class="p">),</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">text</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">r_a</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">checklist_dengue</span><span class="p">(</span><span class="n">r_a</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Gemini, ancorado"</span><span class="p">))</span>
+    <span class="n">r_b</span> <span class="o">=</span> <span class="n">cliente</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">generate_content</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">MODELO</span><span class="p">,</span> <span class="n">contents</span><span class="o">=</span><span class="n">prompt_lab2</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">text</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">r_b</span><span class="p">)</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">verificar_cronologia</span><span class="p">(</span><span class="n">r_b</span><span class="p">,</span> <span class="n">resultados</span><span class="p">))</span>
+</code></pre></div><div class="nb-saidas"><pre class="nb-texto">Gemini não configurado (ModuleNotFoundError). No Colab, crie o segredo GEMINI_API_KEY (ícone de chave na barra lateral) e rode esta célula de novo. O resto do notebook não depende disso.
+</pre></div></div><div class="nb-md"><p>Teste também o prompt <strong>sem</strong> ancoragem (<code>prompt_sem_ancoragem(caso)</code>) e passe a resposta pelo <code>checklist_dengue</code>. Lembre: o checklist mede aderência ao protocolo simulado desta aula, não a qualidade clínica da resposta em geral.</p>
+</div><div class="nb-md"><h2 id="resumo">Resumo</h2><ul>
+<li>Ancorar é pôr o documento de referência na janela de contexto e mandar responder estritamente com base nele; assim cada afirmação pode ser conferida contra uma fonte conhecida.</li>
+<li>Um checklist em código confere o que a resposta deve ter e o que ela não pode ter, mas palavras-chave são um filtro grosseiro e não substituem a revisão humana.</li>
+<li>A boa resposta admite o dado que falta (o peso) em vez de inventar um número com aparência de precisão.</li>
+<li>Permanência hospitalar com registros sobrepostos se calcula pela união dos intervalos; somar setor a setor conta a sobreposição em dobro.</li>
+<li>Regras de contagem diferentes (contínua, simplificada, meias-noites) dão números diferentes; a regra precisa estar escrita no prompt e no código.</li>
+<li>Pedir o raciocínio por escrito ajuda a auditar, mas o raciocínio pode estar errado; o número final se confere com código.</li>
+</ul>
+</div><div class="nb-md"><h2 id="para-praticar">Para praticar</h2><ol>
+<li>Acrescente ao prompt ancorado a linha &quot;se algum dado necessário não estiver no caso, diga qual é e não o invente&quot;. Troque o caso por uma paciente de 74 anos <strong>com</strong> peso informado (invente um, é um exercício) e calcule com <code>volumes_grupo_b</code> o que a resposta deveria trazer.</li>
+<li>Mude a saída da segunda passagem de P001 pela UTI para 24/01 às 11:00. Recalcule a tabela da seção 6: quais regras mudam e por quê?</li>
+<li>Desafio: escreva uma terceira resposta de exemplo para o LAB 2 que acerta os números mas não tem a tag <code>&lt;raciocinio&gt;</code>, e outra que põe o JSON antes do raciocínio. Ajuste <code>verificar_cronologia</code>, se for preciso, para reprovar as duas.</li>
+</ol>
+</div><div class="nb-cod"><div class="nb-entrada"><span class="nb-rot">[18]</span><button type="button" class="nb-copiar" aria-label="Copiar o código">Copiar</button><pre><code><span class="c1"># Sua resposta aqui</span>
+</code></pre></div><div class="nb-saidas"></div></div><div class="nb-md"><h2 id="proximo-passo">Pr&#243;ximo passo</h2><p>Você viu que temperatura 0 dá repetibilidade, não verdade. No próximo notebook isso fica concreto num cálculo de dose, em que a resposta não pode variar. Siga para <a href="s10-temperatura-e-seguranca-de-doses.html">S10 · Temperatura e segurança: o cálculo de dose que não pode variar</a>.</p>
+</div>
+      <p class="nb-aviso"><i class="fas fa-circle-info" aria-hidden="true"></i> Esta página mostra o notebook já executado. Para mudar o código e rodar de novo, use o botão Abrir no Colab (é gratuito, basta uma conta Google). Os dados são públicos ou sintéticos.</p>
+      <div class="nb-navega" role="navigation" aria-label="Notebooks da trilha"><a href="s8-extracao-estruturada-de-evolucao-clinica.html"><small>← Anterior</small><b>S8 · Extração estruturada de evolução clínica com LLM</b></a><a class="prox" href="s10-temperatura-e-seguranca-de-doses.html"><small>Próximo →</small><b>S10 · Temperatura e segurança: o cálculo de dose que não pode variar</b></a></div>
+    </article>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  document.querySelectorAll('.nb-copiar').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.parentElement.querySelector('pre');
+      var t = pre ? pre.innerText : '';
+      var ok = function(){ b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+  });
+  var figs = document.querySelectorAll('.nb-plotly');
+  if (figs.length) {
+    var carregado = null;
+    var carregar = function(){
+      if (!carregado) carregado = new Promise(function(ok, falha){
+        var s = document.createElement('script'); s.src = 'assets/plotly.min.js'; s.onload = ok; s.onerror = falha; document.head.appendChild(s);
+      });
+      return carregado;
+    };
+    var desenhar = function(fig){
+      if (fig.dataset.ok) return; fig.dataset.ok = '1';
+      carregar().then(function(){
+        var dados = JSON.parse(document.getElementById(fig.dataset.fig).textContent);
+        var alvo = fig.querySelector('.nb-plotly-alvo'); alvo.innerHTML = ''; alvo.style.display = 'block';
+        var lay = dados.layout || {}; lay.autosize = true; delete lay.width;
+        window.Plotly.newPlot(alvo, dados.data, lay, {responsive:true, displaylogo:false, modeBarButtonsToRemove:['sendDataToCloud','lasso2d','select2d']});
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { io.unobserve(en.target); desenhar(en.target); } }); }, {rootMargin:'400px'});
+      figs.forEach(function(f){ io.observe(f); });
+    } else figs.forEach(desenhar);
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nb-indice a'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var marca = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) {
+      links.forEach(function(a){ a.classList.toggle('ativo', a.getAttribute('href') === '#' + en.target.id); }); } }); }, {rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.nb-md h2[id]').forEach(function(h){ marca.observe(h); });
+  }
+  var det = document.querySelector('.nb-indice details');
+  if (det && window.matchMedia('(max-width:1099px)').matches) det.removeAttribute('open');
+})();
+
+document.querySelectorAll('[data-acao="colab"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','abrir_colab',{notebook:'s9-ancoragem-e-raciocinio-explicito'});}catch(e){}});});
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

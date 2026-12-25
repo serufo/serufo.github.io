@@ -62,6 +62,7 @@
   <url><loc>https://serufo.github.io/praticas/apps/limiar-triagem.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/apps/painel-vendas.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/apps/recursos-streamlit.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/avaliacao-final.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/curso-ciencia-de-dados.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/e1-bi-painel-de-vendas.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/e2-atendimento-ao-cliente.html</loc></url>
@@ -208,12 +209,20 @@
   <url><loc>https://serufo.github.io/praticas/ia-f14-42-projeto-final-um-pacote-reutilizavel.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/r1-analise-exploratoria-em-r.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s1-dados-de-saude-e-ia-responsavel.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s10-temperatura-e-seguranca-de-doses.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s11-shap-explicando-o-risco.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s12-sql-clinico-com-llm.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s13-covid-19-com-dados-publicos.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s14-doenca-cardiaca-apoio-a-decisao.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s15-tabpfn-modelo-de-fundacao-tabular.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s2-imputacao-selecao-e-kfold.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s3-triagem-cancer-de-mama.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s4-progressao-do-diabetes.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s5-busca-de-algoritmos-e-hiperparametros.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s6-readmissao-hospitalar.html</loc></url>
   <url><loc>https://serufo.github.io/praticas/s7-sindrome-gripal-serie-temporal.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s8-extracao-estruturada-de-evolucao-clinica.html</loc></url>
+  <url><loc>https://serufo.github.io/praticas/s9-ancoragem-e-raciocinio-explicito.html</loc></url>
   <url><loc>https://serufo.github.io/series/</loc></url>
   <url><loc>https://serufo.github.io/series/alem-do-prompt.html</loc></url>
   <url><loc>https://serufo.github.io/series/antes-de-assinar.html</loc></url>

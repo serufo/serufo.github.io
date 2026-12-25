@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estudo de caso do GLOBIN, app com avatar para o autocuidado de jovens com doença falciforme: o problema, o codesign com 21 jovens, as telas reais e uma demonstração de como o app funcionava.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://serufo.github.io/globin/">
+    <meta property="og:title" content="GLOBIN: app em forma de jogo para jovens com doença falciforme | Serufo">
+    <meta property="og:description" content="Estudo de caso do GLOBIN, app com avatar para o autocuidado de jovens com doença falciforme: o problema, o codesign com 21 jovens, as telas reais e uma demonstração de como o app funcionava.">
+    <meta property="og:image" content="https://serufo.github.io/globin/img/og-globin.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GLOBIN: app em forma de jogo para jovens com doença falciforme | Serufo">
+    <meta name="twitter:description" content="Estudo de caso do GLOBIN, app com avatar para o autocuidado de jovens com doença falciforme: o problema, o codesign com 21 jovens, as telas reais e uma demonstração de como o app funcionava.">
+    <meta name="twitter:image" content="https://serufo.github.io/globin/img/og-globin.jpg">
+    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="author" content="José Carlos Serufo Filho">
+    <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
+    <link rel="canonical" href="https://serufo.github.io/globin/">
+    <title>GLOBIN: app em forma de jogo para jovens com doença falciforme | Serufo</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --secondary: #15803d;
+            --secondary-hover: #166534;
+            --accent: #166534;
+            --accent-hover: #14532d;
+            --tint: 21, 128, 61;
+            --tint2: 22, 101, 52;
+            --grad-a: #15803d;
+            --grad-b: #166534;
+            --badge-text: #166534;
+            --footer-link: #86efac;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 72px;
+        }
+
+        [data-theme="dark"] {
+            --secondary: #60a5fa;
+            --accent: #a78bfa;
+            --tint: 59, 130, 246;
+            --tint2: 139, 92, 246;
+            --grad-a: #2563eb;
+            --grad-b: #6d28d9;
+            --badge-text: #93c5fd;
+            --footer-link: #93c5fd;
+            --primary: #f1f5f9;
+            --primary-light: #e2e8f0;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.08);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch, .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .lang-switch:hover, .theme-toggle:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: var(--header-height);
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(var(--tint), 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(var(--tint2), 0.1) 0%, transparent 50%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            z-index: 1;
+        }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(var(--tint), 0.2);
+        }
+
+        .hero .badge i {
+            font-size: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(var(--tint), 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(var(--tint), 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.05);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/5;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image .foto-escura { display: none; }
+        [data-theme="dark"] .about-image .foto-clara,
+        [data-theme="terminal"] .about-image .foto-clara { display: none; }
+        [data-theme="dark"] .about-image .foto-escura,
+        [data-theme="terminal"] .about-image .foto-escura { display: block; }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.3), transparent 50%);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            transition: var(--transition);
+        }
+
+        .highlight-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .highlight-card i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== SKILLS ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .skill-card.ai::before { background: linear-gradient(90deg, var(--accent), #c084fc); }
+        .skill-card.dev::before { background: linear-gradient(90deg, var(--success), #34d399); }
+        .skill-card.data::before { background: linear-gradient(90deg, var(--warning), #fbbf24); }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 i {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .skill-card.ai h3 i { background: rgba(var(--tint2), 0.12); color: var(--accent); }
+        .skill-card.dev h3 i { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+        .skill-card.data h3 i { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* ========== TIMELINE (Experience & Education) ========== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-card);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: rgba(var(--tint), 0.1);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-content .org {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ========== PROJECTS ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .project-tag {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ========== PUBLICATIONS ========== */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            transition: var(--transition);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .pub-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-year {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .pub-content h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .pub-content .venue {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .pub-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ========== AULAS ========== */
+        .aulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 28px;
+        }
+
+        .aula-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .aula-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .aula-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, rgba(var(--tint), 0.12), rgba(var(--tint2), 0.12));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--secondary);
+        }
+
+        .aula-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .aula-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(var(--tint), 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-status {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 190px;
+            justify-content: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-email-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--secondary);
+            background: rgba(var(--tint), 0.1);
+            border: 1px solid rgba(var(--tint), 0.25);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-email-inline:hover {
+            background: var(--secondary);
+            color: #ffffff;
+            border-color: var(--secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 50px 0 24px;
+            border-top: 1px solid #1e293b;
+        }
+
+        [data-theme="dark"] footer {
+            background: #0a0f1a;
+            border-top-color: #1e293b;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .footer-logo i {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: #60a5fa;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 400px;
+                margin: 0 auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 70px 0;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                border-bottom: 1px solid var(--border);
+                padding: 16px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 12px 16px;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 12px;
+            }
+
+            .timeline-item {
+                padding-left: 48px;
+            }
+
+            .timeline-dot {
+                left: 3px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease both;
+        }
+        /* ===== Revisão de 2026-12: contraste, menu, topo e cadastro ===== */
+.btn-primary,.section-header .badge,.pub-year{background:linear-gradient(135deg,var(--grad-a),var(--grad-b))!important}
+.hero .badge,.timeline-date{color:var(--badge-text)}
+[data-theme="dark"] .hero .badge,[data-theme="dark"] .timeline-date{color:#93c5fd}
+.hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text}
+[data-theme="dark"] .hero h1 span{background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Cabeçalho no celular (ajuste de 22/12/2026): logo, idioma, tema e menu cabem de 320 px para cima */
+@media (max-width:480px){.header-inner.container{width:100%}.header-actions{gap:8px}.logo{gap:8px;flex-shrink:0}}
+/* Menu do computador numa linha só, também no tema terminal (fonte monoespaçada é mais larga) */
+@media (min-width:1201px){nav ul li a{white-space:nowrap}[data-theme="terminal"] nav ul{gap:2px}[data-theme="terminal"] nav ul li a{font-size:.8rem;padding:8px 9px}}
+@media (min-width:1201px) and (max-width:1400px){nav ul{gap:4px}nav ul li a{padding:8px 10px;font-size:.86rem}}
+/* 10 itens no menu (aba Vídeos): mais justo também entre 1401 e 1560 px */
+@media (min-width:1401px) and (max-width:1560px){nav ul{gap:2px}nav ul li a{padding:8px 9px;font-size:.88rem}[data-theme="terminal"] nav ul li a{padding:8px 7px;font-size:.78rem}}
+/* 9 itens no menu (Portfólio e Certificados): mais justo entre 1201 e 1320 px */
+@media (min-width:1201px) and (max-width:1320px){nav ul{gap:2px}nav ul li a{padding:8px 7px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 6px;font-size:.76rem}.header-actions{gap:8px}}
+/* 11 itens no menu (Práticas): ainda mais justo entre 1201 e 1560 px */
+@media (min-width:1201px) and (max-width:1400px){nav ul li a{padding:8px 6px;font-size:.82rem}[data-theme="terminal"] nav ul li a{padding:8px 4px;font-size:.72rem}.header-actions{gap:6px}}
+@media (min-width:1201px) and (max-width:1280px){nav ul li a{padding:8px 4px;font-size:.78rem}[data-theme="terminal"] nav ul li a{padding:8px 3px;font-size:.68rem}}
+@media (min-width:1401px){nav ul{gap:2px}nav ul li a{padding:8px 6px;font-size:.84rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.74rem}.header-actions{gap:6px}}
+.nowrap{white-space:nowrap}
+.nav-cta{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));color:#fff!important;border-radius:999px!important}
+@media (max-width:1200px){
+ nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;box-shadow:var(--shadow-lg)}
+ nav.active{display:block} nav ul{flex-direction:column;gap:4px} nav ul li a{display:block;padding:12px 16px}
+ .mobile-toggle{display:block}
+}
+.hero{min-height:auto;padding:calc(var(--header-height) + 56px) 0 64px}
+.hero .eyebrow{font-size:.95rem;color:var(--text-muted);margin-bottom:14px;font-weight:500}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+.hero-form{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin-bottom:14px}
+.hero-form input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:999px;border:1px solid var(--border);font:inherit;font-size:1rem;background:#fff;color:#0f172a}
+.hero-form button{min-height:52px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--grad-a),var(--grad-b));cursor:pointer}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
+.hero-links a{color:var(--secondary)}
+.hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+.compact-list li{padding-left:18px;position:relative}
+.compact-list li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--secondary)}
+details.antigas{max-width:800px;margin:24px auto 0;border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--bg-card)}
+details.antigas summary{cursor:pointer;font-weight:600;color:var(--secondary)}
+    
+/* ===== Tema terminal (verde estilo Matrix) ===== */
+[data-theme="terminal"]{
+  --primary:#00ff41;--primary-light:#7dffa0;--secondary:#00ff41;--secondary-hover:#5dff86;
+  --accent:#00ff41;--accent-hover:#5dff86;--text:#b8f5c4;--text-muted:#74c487;
+  --bg:#050a05;--bg-card:#0b140c;--border:#1f3a23;--tint:0,255,65;--tint2:0,200,83;--grad-a:#00ff41;--grad-b:#00ff41;--badge-text:#00ff41;--footer-link:#7dffa0;
+  --shadow:0 0 0 1px rgba(0,255,65,.08),0 6px 18px rgba(0,0,0,.6);
+  --shadow-lg:0 0 24px rgba(0,255,65,.12),0 20px 30px rgba(0,0,0,.6);
+  --radius:6px;
+}
+[data-theme="terminal"] body,[data-theme="terminal"] input,[data-theme="terminal"] button,[data-theme="terminal"] textarea{
+  font-family:'JetBrains Mono','Fira Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+[data-theme="terminal"] h1,[data-theme="terminal"] h2,[data-theme="terminal"] h3,[data-theme="terminal"] h4{
+  font-family:'JetBrains Mono',ui-monospace,monospace;color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.35)}
+[data-theme="terminal"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  background:repeating-linear-gradient(to bottom,rgba(0,255,65,.035) 0 1px,transparent 1px 3px)}
+[data-theme="terminal"] header{background:rgba(5,10,5,.92);border-bottom-color:#1f3a23}
+[data-theme="terminal"] footer{background:#020502;color:#74c487;border-top-color:#1f3a23}
+[data-theme="terminal"] .hero{background:#050a05}
+[data-theme="terminal"] .hero h1 span{background:none;-webkit-text-fill-color:#00ff41;color:#00ff41}
+[data-theme="terminal"] .hero h1::before{content:"$ ";color:#74c487;text-shadow:none}
+[data-theme="terminal"] .hero h1::after{content:"_";color:#00ff41;animation:cursor-pisca 1s steps(1) infinite}
+@keyframes cursor-pisca{50%{opacity:0}}
+[data-theme="terminal"] .btn-primary,[data-theme="terminal"] .section-header .badge,[data-theme="terminal"] .pub-year,
+[data-theme="terminal"] .nav-cta,[data-theme="terminal"] .hero-form button,[data-theme="terminal"] .comp-nativo{
+  background:#00ff41!important;color:#031a07!important;box-shadow:0 0 14px rgba(0,255,65,.35)}
+[data-theme="terminal"] .hero .badge,[data-theme="terminal"] .timeline-date{color:#00ff41;background:rgba(0,255,65,.1);border-color:rgba(0,255,65,.3)}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta){color:#7dffa0}
+[data-theme="terminal"] a:not(.btn):not(.nav-cta):hover{color:#00ff41}
+[data-theme="terminal"] input,[data-theme="terminal"] textarea{background:#020502;color:#b8f5c4;border-color:#1f3a23}
+[data-theme="terminal"] input::placeholder{color:#4f8a5c}
+[data-theme="terminal"] :focus-visible{outline-color:#00ff41}
+@media (prefers-reduced-motion:reduce){[data-theme="terminal"] .hero h1::after{animation:none}}
+/* Tons que ainda vinham do azul/roxo */
+[data-theme="terminal"] .hero{background:radial-gradient(ellipse at 20% 50%,rgba(0,255,65,.10) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(0,200,83,.08) 0%,transparent 50%),#050a05}
+[data-theme="terminal"] nav ul li a:hover,[data-theme="terminal"] nav ul li a.active{background:rgba(0,255,65,.08);color:#00ff41}
+[data-theme="terminal"] .btn-primary:hover{box-shadow:0 0 20px rgba(0,255,65,.5)}
+[data-theme="terminal"] .btn-outline{color:#00ff41;border-color:#00ff41}
+[data-theme="terminal"] .btn-outline:hover{background:rgba(0,255,65,.08)}
+[data-theme="terminal"] .skill-card::before{background:#00ff41}
+[data-theme="terminal"] .skill-card h3 i,[data-theme="terminal"] .aula-icon{background:rgba(0,255,65,.1);color:#00ff41}
+[data-theme="terminal"] .form-control:focus{box-shadow:0 0 0 3px rgba(0,255,65,.2);border-color:#00ff41}
+[data-theme="terminal"] .copy-email-inline{background:rgba(0,255,65,.08);border-color:rgba(0,255,65,.3);color:#00ff41}
+[data-theme="terminal"] footer a,[data-theme="terminal"] .footer-links a:hover{color:#7dffa0!important}
+[data-theme="terminal"] .compartilhar-titulo i,[data-theme="terminal"] .comp-copiar i,[data-theme="terminal"] .comp-facebook i{color:#00ff41}
+[data-theme="terminal"] .comp-copiar:hover,[data-theme="terminal"] .comp-facebook:hover{border-color:#00ff41}
+[data-theme="terminal"] ::selection{background:#00ff41;color:#031a07}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="terminal")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style id="pagina-css">
+
+.pg-hero{padding:calc(var(--header-height) + 56px) 0 48px;background:radial-gradient(ellipse at 15% 20%,rgba(var(--tint),.12) 0%,transparent 55%),radial-gradient(ellipse at 85% 10%,rgba(var(--tint2),.10) 0%,transparent 50%),var(--bg)}
+.pg-hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--badge-text);background:rgba(var(--tint),.1);border:1px solid rgba(var(--tint),.25);margin-bottom:16px}
+.pg-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px;color:var(--text)}
+.pg-hero h1 span{background:linear-gradient(135deg,var(--grad-a),var(--grad-b));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pg-hero .lead{font-size:1.1rem;color:var(--text-muted);max-width:720px}
+.pg-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:14px;margin-top:36px}
+.numero{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow)}
+.numero b{display:block;font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1.1;color:var(--secondary)}
+.numero span{font-size:.88rem;color:var(--text-muted)}
+.pg-secao{padding:64px 0}
+.pg-secao.alt{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pg-secao h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;color:var(--text)}
+.pg-secao .sub{color:var(--text-muted);margin-bottom:28px;max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:var(--transition)}
+.chip:hover{border-color:var(--secondary)}
+.chip[aria-pressed="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.chip .qt{font-size:.75rem;opacity:.8;font-weight:500}
+[data-theme="terminal"] .chip[aria-pressed="true"]{background:#00ff41;border-color:#00ff41;color:#031a07}
+[data-theme="dark"] .chip[aria-pressed="true"]{background:#2563eb;border-color:#2563eb}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(var(--tint),.1);color:var(--badge-text);border:1px solid rgba(var(--tint),.2);white-space:nowrap}
+.cta-final{text-align:center;padding:56px 0}
+.cta-final h2{margin-bottom:10px}
+.cta-final p{color:var(--text-muted);margin:0 auto 20px;max-width:620px}
+.cta-final .pg-acoes{justify-content:center}
+main a.link{color:var(--secondary);font-weight:600}
+@media (max-width:560px){.pg-hero{padding-top:calc(var(--header-height) + 32px)}.numero b{font-size:1.6rem}.pg-secao{padding:48px 0}}
+
+.hero-gl{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero-arte{margin:0;justify-self:center;max-width:340px}
+.hero-arte img{width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow-lg);display:block}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.lista li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
+.lista i{color:var(--secondary);margin-top:4px;width:18px;text-align:center}
+.fig-logo{margin:0}
+.fig-logo img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);display:block}
+.fig-logo figcaption,.lapis figcaption,.personagem figcaption{font-size:.9rem;color:var(--text-muted);margin-top:10px}
+.lapis figcaption b,.personagem figcaption b{display:block;color:var(--text);font-size:.95rem}
+.etapas{list-style:none;padding:0;margin:0 0 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:et}
+.etapa{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative}
+.etapa-ic,.pilar-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--tint),.12);color:var(--secondary);font-size:1.1rem;margin-bottom:12px}
+.etapa h3{font-size:1.1rem;margin:10px 0 6px;color:var(--text)}
+.etapa p{font-size:.93rem;color:var(--text-muted);margin:0}
+.pedidos h3,.cx-avatar h3{font-size:1.25rem;color:var(--text);margin-bottom:6px}
+.barras{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.barras li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.b-nome{font-size:.92rem;color:var(--text)}
+.b-trilho{height:12px;border-radius:999px;background:rgba(var(--tint),.12);overflow:hidden}
+.b-barra{display:block;height:100%;width:var(--p);border-radius:999px;background:linear-gradient(90deg,#b3121c,#e8452c)}
+.b-val{font-size:.9rem;color:var(--text);white-space:nowrap}
+.b-val small{color:var(--text-muted)}
+.cx-avatar{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.cx-avatar p{color:var(--text-muted);font-size:.95rem}
+.cx-avatar p+p{margin-top:10px}
+.lapis{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;max-width:720px;margin:0 auto 28px}
+.lapis figure{margin:0}
+.lapis img{width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);display:block;background:#fff}
+.lapis-seta{font-size:1.6rem;color:var(--secondary)}
+.lapis-3{grid-template-columns:.7fr 1fr 1fr;max-width:none}
+.tit-pers,.tit-fluxo{font-size:1.35rem;color:var(--text);margin:40px 0 16px}
+.personagens{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.personagem{margin:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.personagem img{width:100%;height:220px;object-fit:cover;object-position:center 30%;border-radius:12px;display:block;background:#f5e6c8}
+.licoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.licao{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.licao h3{font-size:1.05rem;color:var(--text);margin-bottom:6px}
+.licao p{font-size:.93rem;color:var(--text-muted);margin:0}
+.ref{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.ref h3{font-size:1.1rem;color:var(--text);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.ref h3 i{color:var(--secondary)}
+.ref p{color:var(--text)}
+.ref-sub{margin-top:10px;color:var(--text-muted)!important;font-size:.92rem}
+#referencia .duas>div>p{color:var(--text-muted)}
+#referencia .duas>div>p+p{margin-top:12px}
+/* demonstração */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.passos{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.pa-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:48px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:var(--transition)}
+.pa-item:hover{border-color:var(--secondary)}
+.pa-item[aria-pressed="true"]{border-color:var(--secondary);box-shadow:0 0 0 2px rgba(var(--tint),.25)}
+.pa-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:rgba(var(--tint),.12);color:var(--secondary)}
+.pa-item[aria-pressed="true"] .pa-n{background:var(--secondary);color:#fff}
+.pa-t{flex:1;font-weight:600}
+.pa-k{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pa-k.real{background:rgba(22,163,74,.12);color:#15803d}
+.pa-k.recriada{background:rgba(217,119,6,.14);color:#b45309}
+[data-theme="dark"] .pa-k.real,[data-theme="terminal"] .pa-k.real{color:#4ade80}
+[data-theme="dark"] .pa-k.recriada,[data-theme="terminal"] .pa-k.recriada{color:#fbbf24}
+.pa-caixa{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--secondary);border-radius:12px;padding:16px 18px;min-height:96px}
+.pa-texto{margin:0;color:var(--text)}
+.demo-nota{margin-top:14px;font-size:.85rem;color:var(--text-muted);display:flex;gap:8px}
+.demo-nota i{margin-top:3px;color:var(--secondary)}
+.demo-celular{position:sticky;top:calc(var(--header-height) + 16px)}
+.celular{position:relative;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;border-radius:36px;border:10px solid #1b1b22;background:#2a0b0b;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tela{position:absolute;inset:0}
+.tela[hidden]{display:none}
+.tela>img{width:100%;height:100%;object-fit:cover;display:block}
+.hot{position:absolute;border:0;background:transparent;border-radius:14px;cursor:pointer;outline-offset:2px}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px rgba(255,236,170,.9),0 0 18px rgba(255,236,170,.6)}
+.celular.dica .hot{animation:pisca 1.4s ease-in-out 2}
+@keyframes pisca{50%{box-shadow:0 0 0 3px rgba(255,236,170,.95),0 0 22px rgba(255,236,170,.7)}}
+.ap-aviso{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:rgba(20,8,30,.85);color:#f8e7a8;font:700 .8rem 'Space Grotesk',sans-serif;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.ap-aviso.ver{opacity:1}
+.tela.app{background:radial-gradient(ellipse at 30% 0%,#c2261b 0%,#7a0d10 45%,#3a0608 100%);color:#f8e7a8;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;font-family:'Space Grotesk',sans-serif}
+.ap-topo{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem}
+.ap-gloedas{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:999px;color:#ffd166}
+.ap-tit{font-size:1.2rem;line-height:1.2;text-transform:uppercase;margin:4px 0 0;color:#f8e7a8}
+.ap-emojis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ap-emoji{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.1);color:#f8e7a8;font:600 .75rem 'Space Grotesk',sans-serif;cursor:pointer;min-height:64px}
+.ap-emoji span{font-size:1.7rem;line-height:1.1}
+.ap-emoji[aria-pressed="true"]{border-color:#ffd166;background:rgba(255,209,102,.18)}
+.ap-fala{margin-top:auto;display:flex}
+.ap-bolha{background:#f8e7a8;color:#3a0608;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:.86rem;line-height:1.35;font-weight:600}
+.ap-copos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.ap-copo{border:0;background:rgba(255,255,255,.08);border-radius:12px;padding:6px;cursor:pointer;min-height:64px}
+.ap-copo svg{width:100%;height:52px}
+.cp-vidro{fill:rgba(255,255,255,.12);stroke:#f8e7a8;stroke-width:2.5;stroke-linejoin:round}
+.cp-agua{fill:#4f8fe0;opacity:0;transition:opacity .25s}
+.ap-copo[aria-pressed="true"] .cp-agua{opacity:1}
+.ap-meta{display:grid;gap:4px}
+.ap-meta-trilho{height:12px;border-radius:999px;background:rgba(0,0,0,.3);overflow:hidden}
+.ap-meta-barra{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f8fe0,#8fc1ff);transition:width .3s}
+.ap-meta small{opacity:.75;font-size:.72rem}
+.ap-corpo{height:150px;align-self:center}
+.ap-reg{cursor:pointer;outline:none}
+.ap-reg *{fill:rgba(248,231,168,.25);stroke:#f8e7a8;stroke-width:2;transition:fill .2s}
+.ap-reg:hover *,.ap-reg:focus-visible *{fill:rgba(248,231,168,.45)}
+.ap-reg[aria-pressed="true"] *{fill:#ff5a3c}
+.ap-escala{display:grid;gap:4px;font-size:.85rem}
+.ap-escala input{width:100%;accent-color:#ffd166;min-height:28px}
+.ap-premio{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ap-premio div{background:rgba(0,0,0,.25);border-radius:14px;padding:10px;text-align:center}
+.ap-premio b{display:block;font-size:1.6rem;color:#ffd166}
+.ap-premio span{font-size:.72rem;opacity:.85}
+.ap-faixas{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ap-faixas li{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.08);font-size:.8rem;text-align:center}
+.ap-faixas li.sua{background:#ffd166;color:#3a0608;font-weight:700}
+.ap-recomecar{align-self:center;border:1px solid #f8e7a8;background:transparent;color:#f8e7a8;border-radius:999px;padding:6px 14px;font:600 .8rem 'Space Grotesk',sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.selo{position:absolute;top:12px;right:-30px;transform:rotate(35deg);background:#d97706;color:#fff;font:700 .62rem 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:3px 34px;pointer-events:none}
+.tela.app .ap-topo{padding-right:34px}
+.ap-ganho{position:absolute;left:50%;top:46%;transform:translate(-50%,0);font:700 1.1rem 'Space Grotesk',sans-serif;color:#ffd166;text-shadow:0 2px 6px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+.ap-ganho.voa{animation:voa 1.1s ease-out}
+@keyframes voa{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+.demo-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px}
+.demo-nav .btn{min-height:44px}
+#contador{font-weight:600;color:var(--text-muted);min-width:56px;text-align:center}
+.fluxo{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow-x:auto}
+.fluxo-svg{width:100%;min-width:640px;height:auto;display:block}
+.fx-no rect{fill:var(--bg-card);stroke:var(--border);stroke-width:2}
+.fx-forte rect{stroke:var(--secondary);stroke-width:3}
+.fx-no text{text-anchor:middle;font:700 16px 'Space Grotesk',sans-serif;fill:var(--text)}
+.fx-no text.fx-sub{font:500 13px 'Inter',sans-serif;fill:var(--text-muted)}
+.fx-linha{fill:none;stroke:var(--secondary);stroke-width:2.5}
+.fx-trac{stroke-dasharray:6 5}
+.fx-ponta{fill:var(--secondary)}
+.fluxo-leg{margin-top:12px;color:var(--text-muted);font-size:.92rem}
+@media (prefers-reduced-motion:reduce){.ap-ganho.voa,.celular.dica .hot{animation:none}.b-barra,.ap-meta-barra{transition:none}}
+@media (max-width:960px){.hero-gl,.duas,.demo{grid-template-columns:1fr}.hero-arte{max-width:300px}.etapas{grid-template-columns:repeat(2,1fr)}.demo-celular{position:static;order:-1}.demo-lado{order:1}}
+@media (max-width:640px){.etapas,.personagens{grid-template-columns:1fr}.lapis{grid-template-columns:1fr;max-width:360px}.lapis-seta{transform:rotate(90deg);justify-self:center}.lapis-3{grid-template-columns:1fr 1fr}.lapis-3 figure:first-child{grid-column:1/-1;max-width:220px;justify-self:center}.barras li{grid-template-columns:1fr auto}.b-trilho{grid-column:1/-1;grid-row:2}.celular{max-width:290px}}
+
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-inner">
+    <a href="../" class="logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></a>
+    <nav id="nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="../series/">Séries</a></li>
+        <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+        <li><a href="../videos/">Vídeos</a></li>
+        <li><a href="../novidades/">Novidades</a></li>
+        <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/">Práticas</a></li>
+        <li><a href="../consultoria/">Consultoria</a></li>
+        <li><a href="../portfolio/" class="active" aria-current="page">Portfólio</a></li>
+        <li><a href="../certificados/">Certificados</a></li>
+        <li><a href="../#contact">Contato</a></li>
+        <li><a href="../#captura" class="nav-cta">Resumo semanal</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Trocar tema: claro, escuro ou terminal"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="conteudo">
+
+<section class="pg-hero">
+  <div class="container hero-gl">
+    <div>
+      <span class="badge"><i class="fas fa-gamepad" aria-hidden="true"></i>Estudo de caso · saúde digital · 2017–2018</span>
+      <h1>GLOBIN: um app em forma de <span>jogo</span> para jovens com doença falciforme</h1>
+      <p class="lead">Um aplicativo com avatar para apoiar o autocuidado de jovens de 13 a 24 anos, desenhado a partir do que eles mesmos pediram: lembretes de remédio, registro da dor e dos sentimentos, controle da água e um personagem parecido com eles.</p>
+      <div class="pg-acoes">
+        <a class="btn btn-primary" href="#demo"><i class="fas fa-play" aria-hidden="true"></i><span>Ver como funcionava</span></a>
+        <a class="btn btn-outline" href="#referencia"><span>Ler a referência</span></a>
+      </div>
+    </div>
+    <figure class="hero-arte"><img src="img/cartaz.webp" alt="Cartaz do GLOBIN: o avatar surfista sobre uma hemácia, o robô H2O e o guia em forma de DNA dentro de uma grande letra G" width="720" height="958"></figure>
+  </div>
+  <div class="container">
+    <div class="numeros">
+      <div class="numero"><b>21</b><span>jovens ouvidos no Hemocentro de BH</span></div>
+      <div class="numero"><b>100%</b><span>tinham smartphone</span></div>
+      <div class="numero"><b>95%</b><span>queriam lembrete de remédios</span></div>
+      <div class="numero"><b>100%</b><span>queriam um avatar personalizado</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg-secao" id="problema">
+  <div class="container duas">
+    <div>
+      <h2>O problema e o público</h2>
+      <p class="sub">A doença falciforme é a condição crônica hereditária mais frequente no Brasil. Em Minas Gerais, nasce uma criança com a doença a cada 1.400 nascidos vivos, segundo o Ministério da Saúde.</p>
+      <ul class="lista">
+        <li><i class="fas fa-droplet" aria-hidden="true"></i>A doença pede cuidado a vida toda: água, remédios, atenção à dor, à febre e ao cansaço.</li>
+        <li><i class="fas fa-person-running" aria-hidden="true"></i>Na juventude, as crises se somam às mudanças da idade, e o jovem passa a cuidar de si sozinho.</li>
+        <li><i class="fas fa-mobile-screen-button" aria-hidden="true"></i>Nenhum dos 21 jovens ouvidos tinha usado um app sobre a doença, e quase não havia apps brasileiros para esse público.</li>
+      </ul>
+    </div>
+    <figure class="fig-logo"><img src="img/logo.webp" alt="Logotipo do GLOBIN em letras amarelas sobre fundo vermelho" width="960" height="540" loading="lazy">
+      <figcaption>O nome foi aprovado pelos jovens. Lembra "global", glóbulo e hemoglobina.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pg-secao alt" id="codesign">
+  <div class="container">
+    <h2>Codesign: os jovens desenharam o app</h2>
+    <p class="sub">Antes de qualquer tela, a equipe perguntou aos jovens o que um app deveria fazer por eles. Seis etapas levaram da conversa ao protótipo.</p>
+    <ol class="etapas"><li class="etapa"><div class="etapa-ic"><i class="fas fa-ear-listen" aria-hidden="true"></i></div><span class="tag">2017</span><h3>Ouvir</h3><p>Um questionário de 34 perguntas, feito por equipe de saúde, educação e linguística, foi aplicado a 21 jovens de 13 a 24 anos no Hemocentro de Belo Horizonte.</p></li><li class="etapa"><div class="etapa-ic"><i class="fas fa-layer-group" aria-hidden="true"></i></div><span class="tag">2017</span><h3>Decidir</h3><p>As respostas viraram a lista de conteúdos e funções, agrupada nos domínios físico, emocional e social do autocuidado.</p></li><li class="etapa"><div class="etapa-ic"><i class="fas fa-file-signature" aria-hidden="true"></i></div><span class="tag">2018</span><h3>Especificar</h3><p>A especificação descreveu 13 seções do app, do cadastro com avatar até a gamificação, e um portal web para a equipe.</p></li><li class="etapa"><div class="etapa-ic"><i class="fas fa-pencil" aria-hidden="true"></i></div><span class="tag">2018</span><h3>Desenhar</h3><p>Esboços a lápis viraram personagens, identidade visual e telas.</p></li><li class="etapa"><div class="etapa-ic"><i class="fas fa-thumbs-up" aria-hidden="true"></i></div><span class="tag">jul 2018</span><h3>Validar</h3><p>Seis jovens avaliaram os avatares e pediram acessórios e mais escolhas de aparência.</p></li><li class="etapa"><div class="etapa-ic"><i class="fas fa-mobile-screen" aria-hidden="true"></i></div><span class="tag">ago 2018</span><h3>Construir</h3><p>App híbrido para Android e iOS, com versão de teste para Android.</p></li></ol>
+    <div class="duas pedidos">
+      <div>
+        <h3>O que eles pediram</h3>
+        <p class="sub">Porcentagem dos 21 jovens que quiseram cada conteúdo no app.</p>
+        <ol class="barras" aria-label="O que os 21 jovens pediram no app"><li><span class="b-nome">Lembrete de medicamentos</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:95.2%"></span></span><span class="b-val"><b>95,2%</b> <small>20 de 21</small></span></li><li><span class="b-nome">Conversar com outros jovens</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:95.2%"></span></span><span class="b-val"><b>95,2%</b> <small>20 de 21</small></span></li><li><span class="b-nome">Falar com a equipe de saúde</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:95.2%"></span></span><span class="b-val"><b>95,2%</b> <small>20 de 21</small></span></li><li><span class="b-nome">Apoio para controlar a dor</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:90.5%"></span></span><span class="b-val"><b>90,5%</b> <small>19 de 21</small></span></li><li><span class="b-nome">Acompanhar o estado de ânimo</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:90.5%"></span></span><span class="b-val"><b>90,5%</b> <small>19 de 21</small></span></li><li><span class="b-nome">Registrar a hidratação</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:85.7%"></span></span><span class="b-val"><b>85,7%</b> <small>18 de 21</small></span></li><li><span class="b-nome">Achar serviços de saúde</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:85.7%"></span></span><span class="b-val"><b>85,7%</b> <small>18 de 21</small></span></li><li><span class="b-nome">Apoio aos sentimentos</span><span class="b-trilho" aria-hidden="true"><span class="b-barra" style="--p:71.4%"></span></span><span class="b-val"><b>71,4%</b> <small>15 de 21</small></span></li></ol>
+      </div>
+      <div class="cx-avatar">
+        <h3>E o avatar?</h3>
+        <p>Para conversar com o avatar, 52% preferiram texto, 38% texto e voz e 10% só voz.</p>
+        <p>Na avaliação dos personagens, em julho de 2018, quatro dos seis jovens disseram "gostei muito" e dois, "gostei". Eles pediram bolsa, sapato, pulseira, bola, mochila, brinco, escolha da cor da pele, cabelo arrepiado e roupas mais coloridas.</p>
+        <p>Itens como cabelo, roupa colorida e bola aparecem no avatar da tela inicial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg-secao" id="lapis">
+  <div class="container">
+    <h2>Do lápis à tela</h2>
+    <p class="sub">Os personagens nasceram em esboços a lápis e ganharam cor, forma e roupa na arte final.</p>
+    <div class="lapis">
+      <figure><img src="img/esboco-surfista.webp" alt="Esboço em lápis de cor do personagem surfando numa hemácia, cercado de glóbulos" width="560" height="998" loading="lazy"><figcaption><b>Esboço</b> O surfista sobre a hemácia, em lápis de cor.</figcaption></figure>
+      <div class="lapis-seta" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+      <figure><img src="img/escolha-avatar.webp" alt="Arte final do avatar Globin na tela de escolha" width="540" height="960" loading="lazy"><figcaption><b>Arte final</b> O mesmo personagem na tela de escolha do avatar.</figcaption></figure>
+    </div>
+    <div class="lapis lapis-3">
+      <figure><img src="img/esboco-globin.webp" alt="Esboço a lápis do rosto do Globin, de frente e de perfil" width="420" height="748" loading="lazy"><figcaption><b>Rosto</b> Estudo de frente e de perfil.</figcaption></figure>
+      <figure><img src="img/esboco-robo-h2o-frente.webp" alt="Esboço a lápis do robô redondo, de frente" width="640" height="360" loading="lazy"><figcaption><b>Robô H2O</b> De frente, com o visor e as letras H.</figcaption></figure>
+      <figure><img src="img/esboco-robo-h2o.webp" alt="Esboço a lápis do robô redondo, de lado, com a letra H" width="640" height="360" loading="lazy"><figcaption><b>Robô H2O</b> De lado. No cartaz, ganha vermelho e azul.</figcaption></figure>
+    </div>
+    <h3 class="tit-pers">Os personagens</h3>
+    <div class="personagens"><figure class="personagem"><img src="img/cartaz.webp" alt="Globin: O glóbulo vermelho surfista é o avatar do jovem. Dá para trocar cabelo, óculos, camiseta e tênis." loading="lazy" decoding="async"><figcaption><b>Globin</b>O glóbulo vermelho surfista é o avatar do jovem. Dá para trocar cabelo, óculos, camiseta e tênis.</figcaption></figure><figure class="personagem"><img src="img/dialogo.webp" alt="O guia: Um personagem em forma de fita de DNA, de bengala, conversa com o jovem em balões de fala." loading="lazy" decoding="async"><figcaption><b>O guia</b>Um personagem em forma de fita de DNA, de bengala, conversa com o jovem em balões de fala.</figcaption></figure><figure class="personagem"><img src="img/esboco-robo-h2o.webp" alt="O robô: O robô com a letra H, que nos esboços se chama H2O, aparece no cartaz ao lado do Globin." loading="lazy" decoding="async"><figcaption><b>O robô</b>O robô com a letra H, que nos esboços se chama H2O, aparece no cartaz ao lado do Globin.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="pg-secao alt" id="demo">
+  <div class="container">
+    <h2>Como o app funcionava</h2>
+    <p class="sub">Siga a jornada de um dia no GLOBIN. Toque nos botões dentro do celular ou use Próximo. As Gloedas sobem a cada registro, como no app.</p>
+    
+<div class="demo">
+  <div class="demo-lado">
+    <ol class="passos" aria-label="Passos da jornada"><li><button type="button" class="pa-item" data-passo="0" aria-pressed="true"><span class="pa-n">1</span><span class="pa-t">Abrir o app</span><span class="pa-k real">tela real</span></button></li><li><button type="button" class="pa-item" data-passo="1" aria-pressed="false"><span class="pa-n">2</span><span class="pa-t">Escolher o avatar</span><span class="pa-k real">tela real</span></button></li><li><button type="button" class="pa-item" data-passo="2" aria-pressed="false"><span class="pa-n">3</span><span class="pa-t">Conversar com o guia</span><span class="pa-k real">tela real</span></button></li><li><button type="button" class="pa-item" data-passo="3" aria-pressed="false"><span class="pa-n">4</span><span class="pa-t">Como você está hoje?</span><span class="pa-k recriada">recriada</span></button></li><li><button type="button" class="pa-item" data-passo="4" aria-pressed="false"><span class="pa-n">5</span><span class="pa-t">Registrar a água</span><span class="pa-k recriada">recriada</span></button></li><li><button type="button" class="pa-item" data-passo="5" aria-pressed="false"><span class="pa-n">6</span><span class="pa-t">Registrar a dor</span><span class="pa-k recriada">recriada</span></button></li><li><button type="button" class="pa-item" data-passo="6" aria-pressed="false"><span class="pa-n">7</span><span class="pa-t">Ganhar recompensas</span><span class="pa-k recriada">recriada</span></button></li></ol>
+    <div class="pa-caixa" aria-live="polite"><p class="pa-texto" data-passo="0">A tela inicial mostra o nome do jogador, a barra de progresso, o nível e as Gloedas, as moedas do jogo. Pelo desenho, os botões de prancheta e de alvo levam ao diário e às metas. Toque em Jogar.</p><p class="pa-texto" data-passo="1" hidden>No cadastro, o jovem escolhe e veste o Globin: cabelo, óculos, camiseta e tênis. As setas trocam o visual. Toque em Escolher.</p><p class="pa-texto" data-passo="2" hidden>O guia cumprimenta pelo apelido e explica cada parte do app em balões. Toque no botão de avançar.</p><p class="pa-texto" data-passo="3" hidden>O jovem registra o ânimo com emojis próprios do app. Sentimentos difíceis recebem uma mensagem de apoio.</p><p class="pa-texto" data-passo="4" hidden>A hidratação era uma das metas. Cada copo tocado entra no diário e no gráfico da semana.</p><p class="pa-texto" data-passo="5" hidden>O jovem marca onde dói e dá uma nota de 0 a 10. O avatar responde conforme a intensidade, e o app pergunta no dia seguinte se melhorou.</p><p class="pa-texto" data-passo="6" hidden>Cada registro vale pontos e Gloedas. O ranking mostra só a faixa do grupo e conta os últimos 7 dias.</p></div>
+    <p class="demo-nota"><i class="fas fa-circle-info" aria-hidden="true"></i>Os passos 1 a 3 usam as telas originais. Os passos 4 a 7 são recriações feitas a partir da especificação de 2018, porque a arte final dessas telas não está no acervo. O nome do jogador é um exemplo.</p>
+  </div>
+  <div class="demo-celular">
+    <div class="celular" id="celular">
+      <div class="tela" data-passo="0">
+        <img src="img/tela-inicial.webp" alt="Tela inicial do GLOBIN: jogador João16, barra 20 de 100, nível 20, 36 Gloedas, o avatar surfando numa hemácia e o botão Jogar" width="540" height="960">
+        <button type="button" class="hot" style="left:21%;top:74%;width:34%;height:9%" data-ir="1" aria-label="Jogar"></button>
+      </div>
+      <div class="tela" data-passo="1" hidden>
+        <img src="img/escolha-avatar.webp" alt="Tela Avatar: o Globin de bermuda azul, com botões para cabelo, óculos, camiseta e tênis e o botão Escolher" width="540" height="960" loading="lazy">
+        <button type="button" class="hot" style="left:6%;top:47%;width:14%;height:8%" data-visual="-1" aria-label="Visual anterior"></button>
+        <button type="button" class="hot" style="left:84%;top:47%;width:14%;height:8%" data-visual="1" aria-label="Próximo visual"></button>
+        <button type="button" class="hot" style="left:33%;top:87%;width:38%;height:9%" data-ir="2" aria-label="Escolher este avatar"></button>
+        <span class="ap-aviso" id="av-visual" aria-live="polite"></span>
+      </div>
+      <div class="tela" data-passo="2" hidden>
+        <img src="img/dialogo.webp" alt="Diálogo: o guia em forma de DNA diz Oie! Que legal que você está por aqui! João16!" width="540" height="960" loading="lazy">
+        <button type="button" class="hot" style="left:63%;top:65%;width:14%;height:8%" data-ir="3" aria-label="Avançar a conversa"></button>
+      </div>
+      <div class="tela app" data-passo="3" hidden>
+        <div class="ap-topo"><b>Diário</b><span class="ap-gloedas"><i class="fas fa-coins" aria-hidden="true"></i><b class="g-val">36</b></span></div>
+        <h4 class="ap-tit">Como você está hoje?</h4>
+        <div class="ap-emojis"><button type="button" class="ap-emoji" data-humor="alegria" aria-pressed="false"><span aria-hidden="true">😄</span>Alegria</button><button type="button" class="ap-emoji" data-humor="neutro" aria-pressed="false"><span aria-hidden="true">😐</span>Neutro</button><button type="button" class="ap-emoji" data-humor="tristeza" aria-pressed="false"><span aria-hidden="true">😢</span>Tristeza</button><button type="button" class="ap-emoji" data-humor="raiva" aria-pressed="false"><span aria-hidden="true">😠</span>Raiva</button><button type="button" class="ap-emoji" data-humor="medo" aria-pressed="false"><span aria-hidden="true">😨</span>Medo</button><button type="button" class="ap-emoji" data-humor="dor" aria-pressed="false"><span aria-hidden="true">🤕</span>Dor</button></div>
+        <div class="ap-fala" id="fala-humor"><span class="ap-bolha">Toque no emoji que mais combina com o seu dia.</span></div>
+        <span class="selo">recriada</span>
+      </div>
+      <div class="tela app" data-passo="4" hidden>
+        <div class="ap-topo"><b>Meta: água</b><span class="ap-gloedas"><i class="fas fa-coins" aria-hidden="true"></i><b class="g-val">36</b></span></div>
+        <h4 class="ap-tit">Quantos copos de água hoje?</h4>
+        <div class="ap-copos"><button type="button" class="ap-copo" data-copo="0" aria-pressed="false" aria-label="Copo 1"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="1" aria-pressed="false" aria-label="Copo 2"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="2" aria-pressed="false" aria-label="Copo 3"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="3" aria-pressed="false" aria-label="Copo 4"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="4" aria-pressed="false" aria-label="Copo 5"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="5" aria-pressed="false" aria-label="Copo 6"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="6" aria-pressed="false" aria-label="Copo 7"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button><button type="button" class="ap-copo" data-copo="7" aria-pressed="false" aria-label="Copo 8"><svg viewBox="0 0 40 52" aria-hidden="true"><path class="cp-vidro" d="M5 4 H35 L31 48 H9 Z"/><path class="cp-agua" d="M8 18 H32 L29.6 46 H10.4 Z"/></svg></button></div>
+        <div class="ap-meta"><span class="ap-meta-trilho"><span class="ap-meta-barra" id="barra-agua"></span></span><b id="txt-agua">0 de 8 copos</b><small>meta de exemplo</small></div>
+        <div class="ap-fala"><span class="ap-bolha" id="fala-agua">Cada copo que você tocar entra no seu diário.</span></div>
+        <span class="selo">recriada</span>
+      </div>
+      <div class="tela app" data-passo="5" hidden>
+        <div class="ap-topo"><b>Diário: dor</b><span class="ap-gloedas"><i class="fas fa-coins" aria-hidden="true"></i><b class="g-val">36</b></span></div>
+        <h4 class="ap-tit">Onde dói?</h4>
+        <svg class="ap-corpo" viewBox="0 0 120 196" aria-label="Corpo, toque nas partes que doem"><g class="ap-reg" data-reg="cabeca" role="button" tabindex="0" aria-pressed="false" aria-label="Cabeça"><circle cx="60" cy="24" r="16"/></g><g class="ap-reg" data-reg="peito" role="button" tabindex="0" aria-pressed="false" aria-label="Peito"><rect x="40" y="44" width="40" height="34" rx="10"/></g><g class="ap-reg" data-reg="barriga" role="button" tabindex="0" aria-pressed="false" aria-label="Barriga"><rect x="42" y="80" width="36" height="30" rx="10"/></g><g class="ap-reg" data-reg="braco-e" role="button" tabindex="0" aria-pressed="false" aria-label="Braço direito"><rect x="18" y="46" width="18" height="62" rx="9"/></g><g class="ap-reg" data-reg="braco-d" role="button" tabindex="0" aria-pressed="false" aria-label="Braço esquerdo"><rect x="84" y="46" width="18" height="62" rx="9"/></g><g class="ap-reg" data-reg="perna-e" role="button" tabindex="0" aria-pressed="false" aria-label="Perna direita"><rect x="42" y="114" width="16" height="78" rx="8"/></g><g class="ap-reg" data-reg="perna-d" role="button" tabindex="0" aria-pressed="false" aria-label="Perna esquerda"><rect x="62" y="114" width="16" height="78" rx="8"/></g></svg>
+        <label class="ap-escala"><span>Nota da dor: <b id="nota-dor">0</b> de 10</span><input type="range" min="0" max="10" value="0" id="dor"></label>
+        <div class="ap-fala"><span class="ap-bolha" id="fala-dor">Marque onde dói e arraste para dar uma nota.</span></div>
+        <span class="selo">recriada</span>
+      </div>
+      <div class="tela app" data-passo="6" hidden>
+        <div class="ap-topo"><b>Recompensas</b><span class="ap-gloedas"><i class="fas fa-coins" aria-hidden="true"></i><b class="g-val">36</b></span></div>
+        <h4 class="ap-tit">Sua semana</h4>
+        <div class="ap-premio">
+          <div><b id="pts-semana">0</b><span>pontos nos últimos 7 dias</span></div>
+          <div><b id="nivel">20</b><span>nível</span></div>
+        </div>
+        <ol class="ap-faixas" aria-label="Faixas do grupo">
+          <li data-faixa="4">Faixa 4</li><li data-faixa="3">Faixa 3</li><li data-faixa="2">Faixa 2</li><li data-faixa="1">Faixa 1</li>
+        </ol>
+        <div class="ap-fala"><span class="ap-bolha" id="fala-premio">Você vê só a sua faixa, nunca os nomes dos outros.</span></div>
+        <button type="button" class="ap-recomecar" id="recomecar"><i class="fas fa-rotate-left" aria-hidden="true"></i>Recomeçar</button>
+        <span class="selo">recriada</span>
+      </div>
+      <div class="ap-ganho" id="ganho" aria-hidden="true"></div>
+    </div>
+    <div class="demo-nav">
+      <button type="button" class="btn btn-outline" id="ant" aria-label="Passo anterior"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+      <span id="contador" aria-live="polite">1 de 7</span>
+      <button type="button" class="btn btn-primary" id="prox"><span>Próximo</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</div>
+
+    <h3 class="tit-fluxo">O ciclo de cada dia</h3>
+    <div class="fluxo">
+<svg class="fluxo-svg" viewBox="0 0 920 300" role="img" aria-labelledby="fx-t fx-d">
+  <title id="fx-t">O ciclo diário do GLOBIN</title>
+  <desc id="fx-d">O jovem abre o app, o avatar cumprimenta, ele registra ânimo, água e sintomas, o avatar responde, ele ganha pontos e Gloedas, e no dia seguinte um lembrete o traz de volta.</desc>
+  <defs>
+    <marker id="fx-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="fx-ponta"/>
+    </marker>
+  </defs>
+  <g class="fx-no"><rect x="10" y="30" width="190" height="70" rx="16"/><text x="105" y="60">1. Abrir o app</text><text x="105" y="82" class="fx-sub">tela inicial e nível</text></g>
+  <g class="fx-no"><rect x="250" y="30" width="190" height="70" rx="16"/><text x="345" y="60">2. O guia fala</text><text x="345" y="82" class="fx-sub">balão com o seu nome</text></g>
+  <g class="fx-no fx-forte"><rect x="490" y="30" width="190" height="70" rx="16"/><text x="585" y="60">3. Registrar</text><text x="585" y="82" class="fx-sub">ânimo, água, dor</text></g>
+  <g class="fx-no"><rect x="720" y="30" width="190" height="70" rx="16"/><text x="815" y="60">4. O avatar responde</text><text x="815" y="82" class="fx-sub">apoio ou orientação</text></g>
+  <g class="fx-no"><rect x="720" y="200" width="190" height="70" rx="16"/><text x="815" y="230">5. Pontos e Gloedas</text><text x="815" y="252" class="fx-sub">nível sobe</text></g>
+  <g class="fx-no"><rect x="370" y="200" width="250" height="70" rx="16"/><text x="495" y="230">6. Lembrete em 24 h</text><text x="495" y="252" class="fx-sub">"Melhorou?" e metas do dia</text></g>
+  <g class="fx-no"><rect x="10" y="200" width="250" height="70" rx="16"/><text x="135" y="230">7. Equipe acompanha</text><text x="135" y="252" class="fx-sub">se o jovem consentir</text></g>
+  <path class="fx-linha" d="M200,65 H246" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha" d="M440,65 H486" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha" d="M680,65 H716" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha" d="M815,100 V196" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha" d="M720,235 H624" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha" d="M495,200 C495,150 105,150 105,104" marker-end="url(#fx-seta)"/>
+  <path class="fx-linha fx-trac" d="M370,235 H264" marker-end="url(#fx-seta)"/>
+</svg>
+</div>
+    <p class="fluxo-leg">Sem acessar o app por dois dias, o avatar mandava uma mensagem. Lembretes também avisavam de remédios, consultas e transfusões.</p>
+  </div>
+</section>
+
+<section class="pg-secao" id="licoes">
+  <div class="container">
+    <h2>O que este caso ensina</h2>
+    <p class="sub">Escolhas de 2017 e 2018 que continuam valendo para qualquer produto digital em saúde, com ou sem IA.</p>
+    <div class="licoes"><article class="licao"><div class="pilar-ic"><i class="fas fa-comments" aria-hidden="true"></i></div><h3>Ouvir antes de desenhar</h3><p>O questionário com os jovens definiu o que entrava no app. Nada foi escolhido só pela equipe.</p></article><article class="licao"><div class="pilar-ic"><i class="fas fa-user-astronaut" aria-hidden="true"></i></div><h3>Avatar parecido com quem usa</h3><p>Todos quiseram um avatar personalizado, e 19 de 21 preferiram um personagem jovem e com traços parecidos com os seus.</p></article><article class="licao"><div class="pilar-ic"><i class="fas fa-wifi" aria-hidden="true"></i></div><h3>Funcionar sem internet</h3><p>O estudo recomendou o modo off-line, com os dados sincronizados quando a conexão voltasse, pensando em quem não tem internet o tempo todo.</p></article><article class="licao"><div class="pilar-ic"><i class="fas fa-user-shield" aria-hidden="true"></i></div><h3>Dados só com consentimento</h3><p>Os registros seriam compartilhados com a equipe de saúde apenas com a concordância do jovem.</p></article><article class="licao"><div class="pilar-ic"><i class="fas fa-ranking-star" aria-hidden="true"></i></div><h3>Jogo sem expor ninguém</h3><p>O ranking mostrava a faixa do grupo em que a pessoa estava e contava só os últimos 7 dias, para manter a disputa saudável.</p></article></div>
+  </div>
+</section>
+
+<section class="pg-secao alt" id="referencia">
+  <div class="container duas">
+    <div>
+      <h2>Equipe e referência</h2>
+      <p>O projeto reuniu a Fundação Hemominas, o NUPAD da Faculdade de Medicina da UFMG e o CEHMOB-MG, a Escola de Enfermagem, o Laboratório Experimental de Tradução da Faculdade de Letras e o Laboratório de Bioestatística da UFMG. O desenvolvimento do app ficou com a SS NET, empresa de Serufo.</p>
+      <p>O estudo com os jovens foi aprovado pelos Comitês de Ética em Pesquisa da UFMG e da Fundação Hemominas. Nenhum dado de participante aparece nesta página.</p>
+    </div>
+    <div class="ref">
+      <h3><i class="fas fa-book-open" aria-hidden="true"></i>Artigo</h3>
+      <p>Pereira SAS, Serufo Filho JC, Cecilio SG, Reis IA, Torres HC. <b>GLOBIN: conteúdo e funcionalidades para um aplicativo em doença falciforme.</b> Artigo completo. Congresso Brasileiro de Informática em Saúde (CBIS), 2018.</p>
+      <p class="ref-sub">Estudo descritivo e exploratório com 21 jovens de 13 a 24 anos, no Hemocentro de Belo Horizonte, em 2017.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="container">
+    <h2>Quer desenhar uma solução em saúde com quem vai usar?</h2>
+    <p>Do questionário ao protótipo, o GLOBIN mostra como ouvir o paciente muda o produto. Posso ajudar no seu projeto.</p>
+    <div class="pg-acoes">
+      <a class="btn btn-primary" href="../consultoria/"><span>Conversar sobre um projeto</span></a>
+      <a class="btn btn-outline" href="../portfolio/"><span>Voltar ao portfólio</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo"><i class="fas fa-brain" aria-hidden="true"></i><span>Serufo</span></div>
+    <div class="footer-links">
+      <a href="../series/">Séries</a><a href="../ia-sem-complicacao/">IA sem complicação</a><a href="../videos/">Vídeos</a><a href="../novidades/">Novidades</a><a href="../aulas/">Aulas</a><a href="../praticas/">Práticas</a><a href="../consultoria/">Consultoria</a><a href="../portfolio/">Portfólio</a><a href="../certificados/">Certificados</a><a href="../#contact">Contato</a>
+      
+    </div>
+    <div class="copyright"><p>&copy; <span id="copyrightYear">2026</span> José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" style="color:var(--footer-link)">serufo@ufmg.br</a>. Todos os direitos reservados.</p></div>
+    <div style="font-size:.85rem;opacity:.8;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+  </div>
+</footer>
+<script>
+{
+  const CONTACT_EMAIL = 'serufo@ufmg.br';
+  const root = document.documentElement;
+  // tema (mesma chave das outras páginas)
+  const tt = document.getElementById('themeToggle');
+  // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+  const TEMAS = ['light', 'dark', 'terminal'];
+  const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+  const aplicar = t => {
+    if (t === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    tt.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+  };
+  let atual = 'light';
+  try { atual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+  if (!TEMAS.includes(atual)) atual = 'light';
+  aplicar(atual);
+  tt.addEventListener('click', () => {
+    atual = TEMAS[(TEMAS.indexOf(atual) + 1) % TEMAS.length];
+    aplicar(atual);
+    try { localStorage.setItem('theme', atual); } catch (e) {}
+  });
+  // menu compacto
+  const mt = document.getElementById('mobileToggle'), nav = document.getElementById('nav');
+  const fechar = () => { nav.classList.remove('active'); mt.setAttribute('aria-expanded', 'false'); mt.querySelector('i').className = 'fas fa-bars'; };
+  mt.addEventListener('click', () => {
+    const o = nav.classList.toggle('active');
+    mt.setAttribute('aria-expanded', String(o));
+    mt.querySelector('i').className = 'fas ' + (o ? 'fa-times' : 'fa-bars');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+  // sombra do cabeçalho
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 50), { passive: true });
+  // copiar e-mail
+  document.querySelectorAll('[data-copy-email]').forEach(btn => btn.addEventListener('click', async () => {
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } } catch (e) {}
+    if (!ok) {
+      const t = document.createElement('textarea'); t.value = CONTACT_EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    const s = btn.querySelector('span'); if (!s) return;
+    const antes = s.textContent; s.textContent = ok ? 'Copiado!' : CONTACT_EMAIL;
+    setTimeout(() => { s.textContent = antes; }, 2000);
+  }));
+  const y = document.getElementById('copyrightYear'); if (y) y.textContent = new Date().getFullYear();
+}
+</script>
+<script>
+
+(function(){
+  const cel=document.getElementById('celular'); if(!cel) return;
+  const telas=[...cel.querySelectorAll('.tela')];
+  const itens=[...document.querySelectorAll('.pa-item')];
+  const textos=[...document.querySelectorAll('.pa-texto')];
+  const ant=document.getElementById('ant'), prox=document.getElementById('prox'), cont=document.getElementById('contador');
+  const ganho=document.getElementById('ganho');
+  const total=telas.length;
+  let atual=0, gloedas=36, pontos=0, feitos=new Set();
+
+  function mostrarGloedas(){ cel.querySelectorAll('.g-val').forEach(function(el){el.textContent=gloedas;}); }
+  function ganhar(chave,qt){
+    if(feitos.has(chave)) return; feitos.add(chave);
+    gloedas+=qt; pontos+=qt*5; mostrarGloedas();
+    ganho.textContent='+'+qt+' Gloedas'; ganho.classList.remove('voa'); void ganho.offsetWidth; ganho.classList.add('voa');
+  }
+  function ir(n){
+    atual=Math.max(0,Math.min(total-1,n));
+    telas.forEach(function(t,i){t.hidden=i!==atual;});
+    itens.forEach(function(b,i){b.setAttribute('aria-pressed',i===atual?'true':'false');});
+    textos.forEach(function(p,i){p.hidden=i!==atual;});
+    cont.textContent=(atual+1)+' de '+total;
+    ant.disabled=atual===0;
+    prox.querySelector('span').textContent=atual===total-1?'Recomeçar':'Próximo';
+    if(atual===total-1) premio();
+  }
+  ant.addEventListener('click',function(){ir(atual-1);});
+  prox.addEventListener('click',function(){ if(atual===total-1){recomecar();} else ir(atual+1); });
+  itens.forEach(function(b){b.addEventListener('click',function(){ir(+b.dataset.passo);});});
+  cel.querySelectorAll('[data-ir]').forEach(function(b){b.addEventListener('click',function(){ if(b.dataset.ir==='2') ganhar('avatar',2); ir(+b.dataset.ir);});});
+
+  // telas reais: dica dos botões ao abrir
+  setTimeout(function(){cel.classList.add('dica');},600);
+
+  // avatar: setas
+  let visual=1; const av=document.getElementById('av-visual');
+  cel.querySelectorAll('[data-visual]').forEach(function(b){b.addEventListener('click',function(){
+    visual=((visual-1+(+b.dataset.visual)+4)%4)+1; av.textContent='Visual '+visual+' de 4';
+    av.classList.add('ver'); clearTimeout(av._t); av._t=setTimeout(function(){av.classList.remove('ver');},1200);
+  });});
+
+  // humor
+  const falasHumor={alegria:'Que bom! Guardei no seu diário. Bora manter o ritmo hoje?',neutro:'Anotado. Dias normais também contam no diário.',
+    tristeza:'Sinto muito que hoje esteja pesado. Seu registro fica no diário, e você pode mandar uma mensagem para a equipe.',
+    raiva:'Tudo bem sentir raiva. Respira fundo comigo. Se quiser, conte para a equipe o que aconteceu.',
+    medo:'Medo é difícil. Você tem com quem contar: a equipe de saúde pode ajudar.',
+    dor:'Vamos registrar essa dor no diário. No passo de dor você conta onde e quanto dói.'};
+  const fh=document.getElementById('fala-humor').firstElementChild;
+  cel.querySelectorAll('.ap-emoji').forEach(function(b){b.addEventListener('click',function(){
+    cel.querySelectorAll('.ap-emoji').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); fh.textContent=falasHumor[b.dataset.humor]; ganhar('humor',3);
+  });});
+
+  // água
+  const copos=[...cel.querySelectorAll('.ap-copo')], barra=document.getElementById('barra-agua'), txt=document.getElementById('txt-agua'), fa=document.getElementById('fala-agua');
+  function agua(){
+    const n=copos.filter(function(c){return c.getAttribute('aria-pressed')==='true';}).length;
+    barra.style.width=(n/8*100)+'%'; txt.textContent=n+' de 8 copos';
+    fa.textContent=n===0?'Cada copo que você tocar entra no seu diário.':n<4?'Boa! Continua que a meta está chegando.':n<8?'Mais da metade! Seu corpo agradece.':'Meta do dia cumprida! Você ganhou um bônus.';
+    if(n>=1) ganhar('agua',2); if(n>=8) ganhar('agua-meta',5);
+  }
+  copos.forEach(function(c){c.addEventListener('click',function(){
+    const i=+c.dataset.copo, cheio=c.getAttribute('aria-pressed')==='true';
+    const alvo=cheio?i:i+1; copos.forEach(function(x,j){x.setAttribute('aria-pressed',j<alvo?'true':'false');}); agua();
+  });});
+
+  // dor
+  const regs=[...cel.querySelectorAll('.ap-reg')], dor=document.getElementById('dor'), nota=document.getElementById('nota-dor'), fd=document.getElementById('fala-dor');
+  function falaDor(){
+    const v=+dor.value, partes=regs.filter(function(r){return r.getAttribute('aria-pressed')==='true';}).length;
+    nota.textContent=v;
+    if(v===0&&!partes){fd.textContent='Marque onde dói e arraste para dar uma nota.';return;}
+    if(v===0){fd.textContent='Agora arraste para dar uma nota de 0 a 10.';return;}
+    fd.textContent=v<=3?'Anotei. Amanhã eu pergunto como você está.':v<=6?'Anotei. Lembre do plano que a sua equipe combinou com você, e amanhã eu pergunto se melhorou.':'Dor forte merece atenção. Procure o serviço de saúde que acompanha você. Amanhã eu pergunto se melhorou.';
+    ganhar('dor',3);
+  }
+  regs.forEach(function(r){
+    function alterna(){r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')==='true'?'false':'true');falaDor();}
+    r.addEventListener('click',alterna);
+    r.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();alterna();}});
+  });
+  dor.addEventListener('input',falaDor);
+
+  // recompensas
+  function premio(){
+    document.getElementById('pts-semana').textContent=pontos;
+    document.getElementById('nivel').textContent=20+Math.floor(pontos/40);
+    const faixa=pontos>=60?1:pontos>=35?2:pontos>=10?3:4;
+    cel.querySelectorAll('.ap-faixas li').forEach(function(li){li.classList.toggle('sua',+li.dataset.faixa===faixa); li.textContent='Faixa '+li.dataset.faixa+(+li.dataset.faixa===faixa?': você está aqui':'');});
+    document.getElementById('fala-premio').textContent=pontos?'Você fez '+feitos.size+' registros nesta jornada. Você vê só a sua faixa, nunca os nomes dos outros.':'Volte aos passos e faça registros para ganhar pontos. Você vê só a sua faixa, nunca os nomes dos outros.';
+  }
+  function recomecar(){
+    gloedas=36; pontos=0; feitos=new Set(); mostrarGloedas();
+    cel.querySelectorAll('[aria-pressed="true"]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    dor.value=0; falaDor(); agua(); fh.textContent='Toque no emoji que mais combina com o seu dia.'; ir(0);
+  }
+  document.getElementById('recomecar').addEventListener('click',recomecar);
+  ir(0);
+})();
+
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>

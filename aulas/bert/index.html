@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BERT na prática: como a máquina entende texto | Aulas | Serufo</title>
+  <meta name="description" content="Aula do Prof. Serufo sobre o BERT em linguagem simples: arquitetura, tokenização, pré-treino com MLM e NSP, ajuste fino, código em Python no Colab e uso em textos clínicos em português." />
+  <link rel="canonical" href="https://serufo.github.io/aulas/bert/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="BERT na prática: como a máquina entende texto | Aulas | Serufo" />
+  <meta property="og:description" content="BERT em linguagem simples, com figuras, fluxograma, código no Colab e exemplo de saúde em português." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-size='32' font-weight='800' fill='white'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=menu1" />
+  <link rel="stylesheet" href="../conceitos-de-ia/conceitos.css?v=2" />
+  <link rel="stylesheet" href="bert.css?v=1" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="../" class="logo">
+          <span class="logo-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span>Prof. Serufo</span>
+        </a>
+        <a href="../../" class="nav-portfolio-link" title="Voltar ao site principal">← Site principal</a>
+      </div>
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+        <a href="../" class="nav-link">Início das aulas</a>
+        <a href="../conceitos-de-ia/" class="nav-link">Conceitos de IA</a>
+        <a href="./" class="nav-link active">BERT na prática</a>
+        <a href="../../praticas/" class="nav-link">Práticas</a>
+        <a href="../../#captura" class="nav-link nav-cta">Resumo semanal</a>
+      </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="page active estatica">
+    <div class="hero hero-conceitos hero-bert">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">Aula · Linguagem natural</p>
+        <h1 class="hero-title hero-title-sm">BERT na prática: como a máquina entende texto</h1>
+        <div class="hero-line"></div>
+        <p class="hero-meta">Leitura de cerca de 15 minutos · notebook no Google Colab</p>
+      </div>
+    </div>
+    <div class="container section">
+      <article class="aula">
+        <p class="trilha"><a href="../">Aulas</a> › BERT na prática</p>
+
+        <div class="caixa"><h2>Nesta aula você vai</h2><ul>
+          <li>Entender o que o BERT faz e por que ele mudou o processamento de texto.</li>
+          <li>Ver como uma frase vira números e passa pelos blocos do modelo.</li>
+          <li>Saber como o BERT foi treinado e como ajustá-lo para a sua tarefa.</li>
+          <li>Rodar o código no Colab e testar modelos em português clínico.</li>
+        </ul></div>
+
+        <ul class="mapa" aria-label="Partes da aula">
+          <li><a href="#o-que-e">1. O que é</a></li>
+          <li><a href="#dois-lados">2. Dois lados</a></li>
+          <li><a href="#treinar">3. Treinar e ajustar</a></li>
+          <li><a href="#por-dentro">4. Por dentro</a></li>
+          <li><a href="#tokens">5. Tokens</a></li>
+          <li><a href="#pre-treino">6. Pré-treino</a></li>
+          <li><a href="#ajuste">7. Ajuste fino</a></li>
+          <li><a href="#codigo">8. Código</a></li>
+          <li><a href="#saude">9. Na saúde</a></li>
+          <li><a href="#limites">10. Limites</a></li>
+        </ul>
+
+        <h2 id="o-que-e">1. O BERT em um minuto</h2>
+        <p>O <strong>BERT</strong> é um modelo de linguagem do Google, lançado em 2018. O nome vem de <em>Bidirectional Encoder Representations from Transformers</em>: representações bidirecionais de um codificador Transformer.</p>
+        <p>Ele nasceu quatro meses depois do primeiro GPT, da OpenAI. Os dois vêm do <strong>Transformer</strong> (2017), mas cada um ficou com uma metade:</p>
+        <ul>
+          <li><strong>GPT</strong> usa o decodificador. É bom em <strong>gerar</strong> texto, palavra por palavra.</li>
+          <li><strong>BERT</strong> usa o codificador. É bom em <strong>entender</strong> texto: classificar, achar nomes, responder com um trecho.</li>
+        </ul>
+        <figure class="fig"><img src="img/familia.svg" width="480" height="350" alt="Três colunas: o Transformer de 2017 tem codificador e decodificador; o GPT tem só o decodificador e escreve texto; o BERT tem só o codificador e entende texto." /><figcaption>O BERT é a metade "que entende" do Transformer.</figcaption></figure>
+
+        <h2 id="dois-lados">2. Ele lê nos dois sentidos</h2>
+        <p>O GPT lê da esquerda para a direita. Para prever uma palavra, só enxerga as anteriores.</p>
+        <p>O BERT vê a frase inteira de uma vez. Cada palavra é entendida pelas vizinhas da esquerda <strong>e</strong> da direita. É isso que "bidirecional" quer dizer.</p>
+        <figure class="fig"><img src="img/bidirecional.svg" width="480" height="414" alt="Em cima, o GPT tenta prever a palavra depois de 'Um homem estava' olhando só para trás. Embaixo, o BERT preenche a lacuna em 'Um homem estava [MASK] no rio' olhando as palavras dos dois lados e responde 'pescando'." /><figcaption>A palavra "rio", que vem depois da lacuna, ajuda o BERT a acertar "pescando".</figcaption></figure>
+        <p>Por que isso importa? Pense em "banco". Em "sentei no banco da praça" e "abri conta no banco", só o resto da frase diz qual é qual.</p>
+
+        <h2 id="treinar">3. Treinar uma vez, ajustar muitas</h2>
+        <p>Antes do BERT, cada tarefa exigia treinar um modelo do zero, com muitos dados rotulados. É como ensinar português a alguém só com críticas de filmes antes de pedir que diga se cada crítica é boa ou ruim.</p>
+        <p>O BERT separou o trabalho em duas fases:</p>
+        <ul class="passos">
+          <li><strong>Pré-treino:</strong> o modelo lê bilhões de palavras sem rótulo e aprende como a língua funciona. É caro e feito uma vez só.</li>
+          <li><strong>Ajuste fino</strong> (<em>fine-tuning</em>): pegamos esse modelo, que já "fala a língua", e ensinamos uma tarefa com poucos exemplos rotulados. É rápido e barato.</li>
+        </ul>
+        <figure class="fig"><img src="img/pre-treino-ajuste.svg" width="480" height="414" alt="Fluxo: texto enorme sem rótulo vai para o pré-treino com MLM e NSP, que gera o BERT pré-treinado; dele saem quatro ajustes finos: sentimento, entidades, perguntas e triagem de notas clínicas." /><figcaption>Um modelo base serve de ponto de partida para muitas tarefas.</figcaption></figure>
+        <p>A ideia não era nova (o ELMo e o próprio GPT já a usavam), mas o BERT a tornou o padrão. Hoje há milhares de versões ajustadas do BERT no Hugging Face, o maior repositório aberto de modelos.</p>
+
+        <h2 id="por-dentro">4. Por dentro: uma pilha de blocos</h2>
+        <p>O BERT é uma pilha de <strong>blocos codificadores</strong> iguais. A frase entra embaixo e sobe bloco a bloco. Cada bloco tem duas partes principais:</p>
+        <ul>
+          <li><strong>Autoatenção:</strong> cada token "olha" para todos os outros e decide quais importam para ele. "Multicabeça" quer dizer que isso é feito em paralelo, de vários jeitos ao mesmo tempo.</li>
+          <li><strong>Rede feedforward:</strong> uma pequena rede neural que processa cada token depois da atenção.</li>
+        </ul>
+        <p>Depois de cada parte, o resultado é somado à entrada e normalizado ("somar e normalizar"). Isso deixa o treino mais estável.</p>
+        <figure class="fig"><img src="img/arquitetura.svg" width="480" height="546" alt="Diagrama de baixo para cima: tokens [CLS] o paciente tem febre [SEP]; embeddings de token, segmento e posição; bloco codificador com autoatenção multicabeça, somar e normalizar, rede feedforward, somar e normalizar, repetido 12 vezes no Base e 24 no Large; saída com um vetor de 768 números por token." /><figcaption>No fim, cada token sai como um vetor que resume o seu sentido naquela frase.</figcaption></figure>
+        <p>O Google lançou dois tamanhos:</p>
+        <div class="tabela-wrap"><table>
+          <thead><tr><th></th><th>BERT Base</th><th>BERT Large</th></tr></thead>
+          <tbody>
+            <tr><td>Blocos (camadas)</td><td>12</td><td>24</td></tr>
+            <tr><td>Tamanho de cada vetor</td><td>768</td><td>1.024</td></tr>
+            <tr><td>Cabeças de atenção</td><td>12</td><td>16</td></tr>
+            <tr><td>Neurônios na feedforward</td><td>3.072</td><td>4.096</td></tr>
+            <tr><td>Parâmetros</td><td>110 milhões</td><td>340 milhões</td></tr>
+            <tr><td>Vocabulário · máximo por entrada</td><td colspan="2">30.522 tokens · 512 tokens</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="fig"><img src="img/grafico-tamanho.svg" width="480" height="276" alt="Gráfico de barras com o número de parâmetros em milhões: DistilBERT 66, BERT Base 110, BERTimbau Base 110, BERT Large 340." /><figcaption>Para comparar: os LLMs atuais têm dezenas ou centenas de bilhões de parâmetros. O BERT roda até em computador comum.</figcaption></figure>
+
+        <h2 id="tokens">5. Do texto aos números</h2>
+        <p>O modelo não lê letras. Ele lê <strong>tokens</strong>. O BERT usa o <strong>WordPiece</strong>: palavras comuns ficam inteiras; palavras raras são quebradas em pedaços conhecidos. Pedaços que continuam uma palavra começam com <code>##</code>.</p>
+        <p>Assim um vocabulário de cerca de 30 mil tokens dá conta de qualquer palavra, mesmo as que o modelo nunca viu inteiras.</p>
+        <figure class="fig"><img src="img/tokenizacao.svg" width="480" height="526" alt="A frase 'O paciente tem dispneia' vira os tokens [CLS], O, paciente, tem, disp, ##ne, ##ia, [SEP], depois os IDs 101, 231, 10268, 376, 4267, 514, 151, 102. Cada token vira a soma de três embeddings: token, segmento e posição." /><figcaption>Tokens e IDs reais do tokenizador do BERTimbau. "Dispneia" virou três pedaços.</figcaption></figure>
+        <p>Cada token vira um vetor, o <strong>embedding</strong>. No BERT ele é a soma de três partes:</p>
+        <ul>
+          <li><strong>Token:</strong> qual é a palavra ou pedaço.</li>
+          <li><strong>Segmento:</strong> se o token é da frase A ou da frase B (para tarefas com duas frases).</li>
+          <li><strong>Posição:</strong> o lugar do token na frase. O BERT aprende um vetor para cada posição, de 1 a 512. Por isso ele não aceita textos maiores que 512 tokens.</li>
+        </ul>
+        <p>Há também cinco <strong>tokens especiais</strong>:</p>
+        <div class="tabela-wrap"><table>
+          <thead><tr><th>Token</th><th>ID</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td><code>[CLS]</code></td><td>101</td><td>Abre a entrada. O vetor dele resume o texto e é usado para classificar.</td></tr>
+            <tr><td><code>[SEP]</code></td><td>102</td><td>Separa a frase A da B e fecha a entrada.</td></tr>
+            <tr><td><code>[MASK]</code></td><td>103</td><td>Esconde uma palavra no pré-treino.</td></tr>
+            <tr><td><code>[PAD]</code></td><td>0</td><td>Enchimento para todas as entradas do lote terem o mesmo tamanho.</td></tr>
+            <tr><td><code>[UNK]</code></td><td>100</td><td>Algo que nem em pedaços dá para representar.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="pre-treino">6. O pré-treino: dois jogos</h2>
+        <p>O BERT aprendeu com a Wikipédia em inglês (cerca de 2,5 bilhões de palavras) e com o BookCorpus, uma coleção de 11 mil livros (cerca de 800 milhões de palavras). Ninguém rotulou nada: os "exercícios" saem do próprio texto. São dois.</p>
+        <h3>Jogo 1: preencher lacunas (MLM)</h3>
+        <p>No <strong>modelo de linguagem mascarado</strong> (<em>Masked Language Modelling</em>), 15% dos tokens de cada frase são sorteados e o modelo tem de adivinhar o original. É o velho exercício de completar lacunas da escola, que os linguistas chamam de teste Cloze.</p>
+        <figure class="fig"><img src="img/mlm.svg" width="480" height="474" alt="De cada 20 tokens, 3 são escolhidos (15%). Dos escolhidos, 80% viram [MASK], 10% viram outra palavra e 10% ficam iguais. Nos três casos o modelo precisa responder 'pescando'." /><figcaption>A regra 80/10/10 evita que o modelo dependa de ver [MASK], que nunca aparece no uso real.</figcaption></figure>
+        <p>O erro só é medido nas posições sorteadas. Como a lacuna pode estar em qualquer lugar, o modelo é obrigado a usar o contexto dos dois lados.</p>
+        <h3>Jogo 2: a próxima frase (NSP)</h3>
+        <p>Na <strong>previsão da próxima frase</strong> (<em>Next Sentence Prediction</em>), o modelo recebe duas frases e diz se a segunda vem mesmo depois da primeira. Metade dos pares é verdadeira; na outra metade, a frase B é sorteada.</p>
+        <figure class="fig"><img src="img/nsp.svg" width="480" height="404" alt="Dois pares de frases. 'O paciente chegou com febre alta' seguida de 'Foi colhida hemocultura': é a próxima. A mesma frase seguida de 'Pinguins vivem no hemisfério sul': não é." /><figcaption>O NSP foi pensado para tarefas com duas frases, como pergunta e resposta.</figcaption></figure>
+
+        <h2 id="ajuste">7. O ajuste fino</h2>
+        <p>Para uma tarefa nova, colocamos uma <strong>cabeça</strong> em cima do BERT. Para classificar, ela é uma única camada linear que recebe o vetor de <code>[CLS]</code> e tem uma saída por classe: 2 para positivo ou negativo, 10 para dez categorias.</p>
+        <figure class="fig"><img src="img/ajuste-fino.svg" width="480" height="480" alt="A frase passa pelo BERT pré-treinado; o vetor do token [CLS], com 768 números, entra numa camada linear nova de 768 para 2 saídas; o softmax transforma em probabilidades, por exemplo positiva 93% e negativa 7%." /><figcaption>Só a camada nova começa do zero. O resto já vem pronto do pré-treino.</figcaption></figure>
+        <div class="caixa atencao"><h3>Congelar ou não congelar?</h3><p>O artigo que inspirou esta aula diz que só a camada nova é treinada e o resto fica congelado. Isso é possível e mais barato, mas no artigo original do BERT, e no código abaixo, <strong>todos os pesos</strong> são ajustados um pouco. Em geral esse caminho acerta mais.</p></div>
+        <p>Receita do artigo do BERT para o ajuste fino: taxa de aprendizado entre 2e-5 e 5e-5, lotes de 16 ou 32 exemplos e de 2 a 4 épocas (passadas pelos dados).</p>
+        <p>A biblioteca <strong>Transformers</strong>, do Hugging Face, já traz cabeças prontas:</p>
+        <ul>
+          <li><code>BertForSequenceClassification</code>: classificar textos (sentimento, triagem).</li>
+          <li><code>BertForTokenClassification</code>: marcar cada token (entidades como remédio e dose).</li>
+          <li><code>BertForQuestionAnswering</code>: achar a resposta dentro de um texto.</li>
+          <li><code>BertForMaskedLM</code> e <code>BertForNextSentencePrediction</code>: os dois jogos do pré-treino.</li>
+        </ul>
+
+        <h2 id="codigo">8. Mão na massa</h2>
+        <div class="caixa colab">
+          <p><strong>Notebook completo no Colab.</strong> Roda no navegador, de graça. Escolha "GPU T4" em <em>Ambiente de execução</em> para o ajuste fino levar poucos minutos.</p>
+          <a class="btn btn-primary" href="https://colab.research.google.com/github/serufo/serufo.github.io/blob/main/aulas/bert/bert-na-pratica.ipynb" target="_blank" rel="noopener">Abrir no Colab</a>
+        </div>
+        <p>Abaixo, o essencial de cada etapa. O notebook tem tudo, com explicações.</p>
+
+        <p class="codigo-titulo">1. Ver os tokens</p>
+<pre><code>from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("google-bert/bert-base-uncased")
+ids = tok("The patient has dyspnea and chest pain.")["input_ids"]
+print(tok.convert_ids_to_tokens(ids))
+# ['[CLS]', 'the', 'patient', 'has', 'd', '##ys', '##p', '##nea',
+#  'and', 'chest', 'pain', '.', '[SEP]']</code></pre>
+
+        <p class="codigo-titulo">2. Pedir para preencher a lacuna</p>
+<pre><code>from transformers import pipeline
+
+preencher = pipeline("fill-mask", model="neuralmind/bert-base-portuguese-cased")
+for r in preencher("Um homem estava [MASK] no rio."):
+    print(r["token_str"], round(r["score"], 3))</code></pre>
+
+        <p class="codigo-titulo">3. Ajustar para classificar críticas (resumo)</p>
+<pre><code>from transformers import BertForSequenceClassification, get_linear_schedule_with_warmup
+import torch
+
+modelo = BertForSequenceClassification.from_pretrained(
+    "google-bert/bert-base-uncased", num_labels=2)
+otimizador = torch.optim.AdamW(modelo.parameters(), lr=2e-5)
+passos = len(carregador_treino) * 2          # 2 épocas
+agenda = get_linear_schedule_with_warmup(otimizador, int(0.1 * passos), passos)
+
+for epoca in range(2):
+    modelo.train()
+    for lote in carregador_treino:
+        saida = modelo(input_ids=lote["input_ids"],
+                       attention_mask=lote["attention_mask"],
+                       labels=lote["label"])
+        saida.loss.backward()                 # calcula os ajustes
+        torch.nn.utils.clip_grad_norm_(modelo.parameters(), 1.0)
+        otimizador.step(); agenda.step(); otimizador.zero_grad()</code></pre>
+        <p>Um detalhe que faz diferença: o artigo original usa o <code>AdamW</code> com a taxa padrão (0,001). Para o BERT ela é alta demais e o treino costuma desandar. Use 2e-5.</p>
+
+        <h2 id="saude">9. Na saúde: BERT em português clínico</h2>
+        <p>Boa parte da informação clínica está em texto livre: evoluções, laudos, sumários de alta. O BERT ajuda a classificar esses textos e a achar entidades como medicamentos, doses e diagnósticos.</p>
+        <p>Mas o modelo precisa conhecer a língua. Um BERT treinado em inglês quebra palavras em português em muitos pedaços e perde os acentos. Compare a mesma nota clínica em três tokenizadores:</p>
+        <figure class="fig"><img src="img/grafico-tokens.svg" width="480" height="284" alt="Gráfico de barras: a nota 'Paciente hipertensa, em uso de losartana, refere dispneia e dor torácica há dois dias' tem 33 tokens no BERT em inglês, 27 no BioBERTpt e 26 no BERTimbau." /><figcaption>Menos pedaços costuma indicar um vocabulário mais adequado ao texto.</figcaption></figure>
+        <ul>
+          <li><strong>BERTimbau</strong> (NeuralMind): BERT treinado com textos da web brasileira. Licença MIT.</li>
+          <li><strong>BioBERTpt</strong> (PUCPR): treinado com notas clínicas e literatura biomédica em português. Licença CC BY-NC 4.0, livre para ensino e pesquisa, sem uso comercial.</li>
+        </ul>
+        <p>No notebook, o BioBERTpt preenche lacunas em frases clínicas. O mesmo código de ajuste fino serve para treinar, por exemplo, um classificador de notas de triagem, trocando o nome do modelo e os dados.</p>
+        <div class="caixa saude"><h2>Antes de usar com dados reais</h2><ul>
+          <li>Prontuário é dado pessoal sensível (LGPD). Anonimize e tenha aprovação do comitê de ética.</li>
+          <li>Valide com dados do seu serviço, não só com conjuntos públicos.</li>
+          <li>Notas longas passam de 512 tokens. Corte em partes ou use um modelo feito para textos longos.</li>
+          <li>Meça o desempenho por grupo (idade, sexo, unidade) para achar vieses.</li>
+        </ul></div>
+        <p>Para decidir se o BERT é a ferramenta certa, siga o roteiro:</p>
+        <figure class="fig"><img src="img/fluxograma-uso.svg" width="480" height="600" alt="Fluxograma: se a tarefa é gerar texto novo, use um LLM gerador. Se não, escolha o modelo de partida: BERTimbau para português, BioBERTpt para texto clínico, bert-base para inglês. Se já existe modelo ajustado no Hub, use direto com o pipeline. Se não, e houver centenas de exemplos rotulados, faça o ajuste fino. Se não, rotule mais exemplos ou teste um LLM com instruções. Em todos os caminhos, valide com dados seus e confira o desempenho por grupo." /><figcaption>Roteiro de decisão para usar o BERT na prática.</figcaption></figure>
+
+        <h2 id="limites">10. Limites</h2>
+        <ul>
+          <li><strong>Não gera texto bem.</strong> Ele foi feito para entender, não para escrever.</li>
+          <li><strong>Não segue instruções.</strong> Não dá para "conversar" com ele como com um chatbot. Cada tarefa pede ajuste fino.</li>
+          <li><strong>Até 512 tokens</strong> por entrada.</li>
+          <li><strong>Treino bidirecional é mais caro.</strong> Só 15% dos tokens geram sinal de erro em cada frase, enquanto um modelo como o GPT aprende com todos.</li>
+          <li><strong>O NSP ajudou pouco.</strong> Em 2019 o RoBERTa mostrou que tirar esse jogo não piora o modelo.</li>
+        </ul>
+        <p>Mesmo assim, para classificar e extrair informação de texto com custo baixo, um BERT ajustado continua sendo uma escolha forte, e cabe num computador comum.</p>
+
+        <div class="caixa frase"><h2>Em uma frase</h2><p>O BERT lê o texto nos dois sentidos, aprende a língua preenchendo lacunas e, com uma camada nova e poucos exemplos, vira um especialista na sua tarefa.</p></div>
+
+        <section class="quiz"><h2>Teste rápido</h2><p>Tente responder antes de abrir.</p>
+          <details><summary>Qual a diferença entre BERT e GPT?</summary><p>O BERT usa o codificador do Transformer e lê nos dois sentidos, para entender texto. O GPT usa o decodificador e lê só para a frente, para gerar texto.</p></details>
+          <details><summary>No MLM, o que acontece com os 15% de tokens escolhidos?</summary><p>80% viram [MASK], 10% viram uma palavra aleatória e 10% ficam iguais. Em todos os casos o modelo tem de prever o token original.</p></details>
+          <details><summary>Por que "dispneia" vira vários tokens?</summary><p>Porque a palavra inteira não está no vocabulário. O WordPiece a monta com pedaços que estão, como disp, ##ne e ##ia.</p></details>
+          <details><summary>Para classificar um texto, de qual token sai o vetor usado?</summary><p>Do [CLS], que abre a entrada e resume a frase.</p></details>
+          <details><summary>Qual taxa de aprendizado usar no ajuste fino?</summary><p>Pequena, entre 2e-5 e 5e-5, porque o modelo já sabe muito e só precisa de pequenos ajustes.</p></details>
+        </section>
+
+        <div class="caixa creditos"><h2>Créditos e leituras</h2>
+          <p>Esta aula se baseia em <a href="https://towardsdatascience.com/a-complete-guide-to-bert-with-code-9f87602e4a11/" target="_blank" rel="noopener">A Complete Guide to BERT with Code</a>, de Bradney Smith (Towards Data Science, 2024). Texto, figuras e código são próprios, em português e simplificados; os números técnicos foram conferidos no artigo original do BERT.</p>
+          <ul>
+            <li>Devlin, Chang, Lee e Toutanova. <a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</a>. NAACL, 2019.</li>
+            <li>Vaswani e colegas. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>. NeurIPS, 2017.</li>
+            <li>Liu e colegas. <a href="https://arxiv.org/abs/1907.11692" target="_blank" rel="noopener">RoBERTa</a>, 2019.</li>
+            <li>Souza, Nogueira e Lotufo. BERTimbau, 2020: <a href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener">modelo no Hugging Face</a>.</li>
+            <li>Schneider e colegas. <a href="https://aclanthology.org/2020.clinicalnlp-1.7/" target="_blank" rel="noopener">BioBERTpt</a>. ClinicalNLP, 2020.</li>
+          </ul>
+          <p>Quer o panorama de linguagem natural antes? Veja a <a href="../conceitos-de-ia/aula-14.html">aula 14 de Conceitos de IA</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Prof. José Carlos Serufo Filho · <a href="mailto:serufo@ufmg.br" class="footer-link">serufo@ufmg.br</a></p>
+      <p class="footer-note"><a href="../../" class="footer-link">Voltar ao site principal</a></p>
+    </div>
+  </footer>
+  <script>
+  {
+    const b = document.getElementById('menuToggle'), n = document.getElementById('navLinks');
+    b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.classList.toggle('active', o); b.setAttribute('aria-expanded', String(o)); });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  }
+  </script>
+</body>
+</html>

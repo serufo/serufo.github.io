@@ -100,7 +100,7 @@ def svg_fluxo():
       <text class="rotulo-h meio" x="{(c2 + W / 2 + cd - 66) / 2}" y="{ya - 10}">confira</text>
       <text class="rotulo-h meio" x="{(cd + 66 + c3 - W / 2) / 2}" y="{ya - 10}">sim</text>
       <text class="rotulo-h" x="{cd + 10}" y="{ya + 66}">não</text>
-      <text class="rotulo-h" x="{c2 + 10}" y="{yb - 10}">uma mudança por vez</text>
+      <text class="rotulo-h" x="{c2 - 10}" y="{(ya + H / 2 + yb) / 2 + 4}" text-anchor="end">uma mudança por vez</text>
     </svg>
     <p class="legenda-fig">Desenho próprio. No texto, testar barato é usar um modelo menor; no vídeo, gerar em 360p.</p>'''
 

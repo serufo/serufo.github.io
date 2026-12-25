@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Estructura del prompt, cómo reducir invenciones, caché, lotes y modelos más pequeños, con 8 prompts listos para salud y empresas y consejos de vídeo para Veo, Flow y Kling." name="description"/>
+<link href="https://serufo.github.io/es/novidades/prompts-que-acertam-e-gastam-menos.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="https://serufo.github.io/es/novidades/prompts-que-acertam-e-gastam-menos.html" property="og:url"/>
+<meta content="Prompts que aciertan y gastan menos: guías oficiales de Anthropic, OpenAI y Google | Serufo" property="og:title"/>
+<meta content="Estructura del prompt, cómo reducir invenciones, caché, lotes y modelos más pequeños, con 8 prompts listos para salud y empresas y consejos de vídeo para Veo, Flow y Kling." property="og:description"/>
+<meta content="https://serufo.github.io/assets/og/guia-prompts-que-acertam.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Prompts que aciertan y gastan menos: guías oficiales de Anthropic, OpenAI y Google, guía de Serufo" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Prompts que aciertan y gastan menos: guías oficiales de Anthropic, OpenAI y Google | Serufo" name="twitter:title"/>
+<meta content="Estructura del prompt, cómo reducir invenciones, caché, lotes y modelos más pequeños, con 8 prompts listos para salud y empresas y consejos de vídeo para Veo, Flow y Kling." name="twitter:description"/>
+<meta content="https://serufo.github.io/assets/og/guia-prompts-que-acertam.jpg" name="twitter:image"/>
+<meta content="Prompts que aciertan y gastan menos: guías oficiales de Anthropic, OpenAI y Google, guía de Serufo" name="twitter:image:alt"/>
+<title>Prompts que aciertan y gastan menos: guías oficiales de Anthropic, OpenAI y Google | Serufo</title>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+  main a,main code{overflow-wrap:anywhere}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+
+  .guia{--g1:#3b82f6;--g2:#8b5cf6;--g3:#ec4899;--glow:rgb(139 92 246/.18)}
+  .barra-leitura{position:fixed;top:var(--header-height);left:0;height:3px;width:0;z-index:999;
+    background:linear-gradient(90deg,var(--g1,#3b82f6),var(--g2,#8b5cf6),var(--g3,#ec4899));transition:width .1s linear}
+  .guia-hero{position:relative;margin-top:36px;padding:48px 40px 40px;border-radius:28px;overflow:hidden;color:#fff;
+    background:radial-gradient(1200px 400px at -10% -20%,rgb(59 130 246/.55),transparent 60%),
+      radial-gradient(800px 400px at 110% 0%,rgb(236 72 153/.45),transparent 60%),
+      radial-gradient(900px 500px at 50% 130%,rgb(139 92 246/.6),transparent 60%),#0b1120;
+    box-shadow:0 30px 60px -20px rgb(15 23 42/.55)}
+  .guia-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .guia-hero > *{position:relative;z-index:1}
+  .guia-hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff}
+  .guia-hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 16px;letter-spacing:-.02em;color:#fff}
+  .guia-hero h1 .grad{background:linear-gradient(90deg,#93c5fd,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .guia-hero p.sub{font-size:1.15rem;color:#cbd5e1;max-width:680px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;font-size:.9rem;font-weight:600;
+    background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);color:#e2e8f0;backdrop-filter:blur(6px)}
+  .chip i{color:#c4b5fd}
+  .credito{margin-top:22px;font-size:.92rem;color:#94a3b8}
+  .credito a{color:#c4b5fd}
+  .aviso-fontes{display:flex;gap:16px;margin-top:28px;padding:20px 22px;border-radius:18px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow)}
+  .aviso-fontes i{font-size:1.3rem;color:var(--g2);margin-top:4px}
+  .aviso-fontes p{color:var(--muted)}
+  .aviso-fontes strong{color:var(--ink)}
+  .sec-titulo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-titulo .tag{font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--g2)}
+  .tese{font-size:1.1rem;color:var(--ink);max-width:760px}
+  .tese q{font-style:italic;color:var(--muted)}
+  .ciclo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+  .ciclo{width:100%;max-width:380px;margin:0 auto;display:block}
+  .ciclo .anel{fill:none;stroke:url(#gradAnel);stroke-width:3;stroke-dasharray:6 8}
+  .ciclo .no circle{fill:var(--card);stroke-width:2.5}
+  .ciclo .no text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;fill:var(--ink)}
+  .ciclo .num-no{font-size:15px !important;fill:#fff !important}
+  .ciclo .centro{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;fill:var(--ink)}
+  .ciclo .centro-sub{font-size:12px;fill:var(--muted)}
+  .passos-ciclo{list-style:none;counter-reset:c}
+  .passos-ciclo li{counter-increment:c;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--border)}
+  .passos-ciclo li:last-child{border-bottom:none}
+  .passos-ciclo li::before{content:counter(c);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:10px;
+    display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .nota-mini{margin-top:14px;font-size:.95rem;color:var(--muted)}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .peca{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .peca i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .peca h3{font-size:1.05rem}
+  .peca p{color:var(--muted);font-size:.95rem}
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .filtro{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;
+    font:600 .9rem 'Inter',sans-serif;cursor:pointer;transition:var(--transition)}
+  .filtro:hover{border-color:var(--g2)}
+  .filtro[aria-pressed="true"]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+  .mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:14px}
+  .mapa a{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .mapa a:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 30px -12px var(--glow);border-color:var(--g2)}
+  .mapa a[hidden]{display:none}
+  .mapa .topo{display:flex;align-items:center;justify-content:space-between}
+  .mapa .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;
+    background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mapa .topo i{color:var(--muted)}
+  .mapa strong{font-family:'Space Grotesk',sans-serif;font-size:1rem;line-height:1.25}
+  .mapa .padrao{font-size:.82rem;color:var(--muted)}
+  .nivel{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .nivel::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .nivel.ini{color:#047857;background:rgb(16 185 129/.12)}
+  .nivel.int{color:#b45309;background:rgb(245 158 11/.14)}
+  .nivel.ava{color:#be185d;background:rgb(236 72 153/.12)}
+  [data-theme="dark"] .nivel.ini{color:#6ee7b7}
+  [data-theme="dark"] .nivel.int{color:#fcd34d}
+  [data-theme="dark"] .nivel.ava{color:#f9a8d4}
+  .agente{position:relative;margin-top:28px;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden}
+  .agente::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .agente .marca{position:absolute;right:18px;top:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .agente .cab{display:flex;gap:16px;align-items:flex-start;position:relative}
+  .agente .icone{flex:0 0 auto;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:1.35rem;
+    background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 10px 20px -8px var(--glow)}
+  .agente .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .agente h3{font-size:1.45rem;margin:2px 0 8px;padding-right:70px}
+  .agente .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .agente .padrao-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+  .agente .faz{margin-top:18px;font-size:1.08rem;color:var(--ink)}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+  .caixa{padding:16px 18px;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+  .caixa h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:6px}
+  .caixa h4 i{color:var(--g1)}
+  .caixa p{color:var(--muted);font-size:.96rem}
+  .caixa code,.agente code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px;color:var(--ink)}
+  .trilha{margin-top:18px}
+  .trilha h4{display:flex;align-items:center;gap:8px;font-size:.95rem;margin-bottom:10px}
+  .trilha h4 i{color:var(--g2)}
+  .trilha ol{list-style:none;counter-reset:p;position:relative;padding-left:0}
+  .trilha ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--g1),var(--g2),var(--g3));opacity:.4}
+  .trilha li{counter-increment:p;position:relative;padding:5px 0 5px 46px;color:var(--ink)}
+  .trilha li::before{content:counter(p);position:absolute;left:0;top:4px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:.85rem;background:var(--card);border:2px solid var(--g2);color:var(--g2)}
+  .risco{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgb(244 63 94/.07);border:1px solid rgb(244 63 94/.25)}
+  .risco i{color:#e11d48;margin-top:4px}
+  .risco p{color:var(--ink);font-size:.96rem}
+  .risco strong{color:#e11d48}
+  .topo-link{display:inline-block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .roteiro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:20px;counter-reset:f}
+  .fase{counter-increment:f;position:relative;padding:20px 20px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .fase::before{content:"Fase " counter(f);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+  .fase h3{font-size:1.1rem;margin:4px 0 4px}
+  .fase .ags{font-weight:700;color:var(--ink);font-size:.92rem}
+  .fase p{color:var(--muted);font-size:.93rem}
+  .regras{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:20px}
+  .regra{padding:22px;border-radius:20px;color:#e2e8f0;background:linear-gradient(160deg,#111827,#1e1b4b);border:1px solid rgb(139 92 246/.35)}
+  .regra i{font-size:1.4rem;color:#c4b5fd}
+  .regra h3{color:#fff;font-size:1.15rem;margin:10px 0 6px}
+  .regra p{color:#cbd5e1;font-size:.95rem}
+  .saude{margin-top:22px;padding:18px 20px;border-radius:16px;border:1px dashed var(--g2);background:var(--card)}
+  .saude p{color:var(--ink)}
+  .refs{margin-top:16px;list-style:none;counter-reset:r}
+  .refs li{counter-increment:r;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--border);color:var(--muted);font-size:.95rem}
+  .refs li::before{content:counter(r);position:absolute;left:0;top:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--g2)}
+  .refs a{word-break:break-word}
+  .obs{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){
+    .guia-hero{padding:32px 22px 28px;border-radius:22px}
+    .ciclo-wrap,.duas{grid-template-columns:1fr}
+    .agente{padding:22px 18px}
+    .agente .marca{font-size:4.2rem}
+    .agente h3{font-size:1.25rem;padding-right:48px}
+  }
+  @media(prefers-reduced-motion:reduce){.mapa a,.barra-leitura{transition:none}}
+
+  .sumario{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin-top:18px}
+  .sumario a{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);
+    border:1px solid var(--border);color:var(--ink);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .sumario a:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--g2)}
+  .sumario i{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--g1),var(--g2))}
+  .sumario strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:.98rem;line-height:1.25}
+  .sumario span{font-size:.82rem;color:var(--muted)}
+  .parte{position:relative;margin-top:32px;padding:32px 30px;border-radius:24px;background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+  .parte::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+  .parte .marca{position:absolute;right:20px;top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:6rem;line-height:1;
+    color:transparent;-webkit-text-stroke:1.5px var(--border);pointer-events:none;user-select:none}
+  .parte .rot{font-size:.8rem;font-weight:800;letter-spacing:.08em;color:var(--g2);text-transform:uppercase}
+  .parte h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 14px;padding-right:80px}
+  .parte h3{font-size:1.15rem;margin:26px 0 8px}
+  .parte p{margin-top:10px;color:var(--ink);max-width:780px}
+  .parte ul,.parte ol{margin:10px 0 0 22px;max-width:780px}
+  .parte li{margin-top:6px;color:var(--ink)}
+  .parte code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--code-bg);padding:1px 6px;border-radius:6px}
+  .parte pre{margin-top:14px;padding:18px 20px;border-radius:16px;background:#0b1120;color:#e2e8f0;overflow-x:auto;
+    font-size:.86rem;line-height:1.55;border:1px solid rgb(139 92 246/.35)}
+  .parte pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .tabela{margin-top:14px;overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+  .tabela table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+  .tabela th{text-align:left;padding:10px 12px;background:linear-gradient(135deg,rgb(59 130 246/.12),rgb(139 92 246/.12));
+    color:var(--ink);font-weight:700;border-bottom:1px solid var(--border)}
+  .tabela td{padding:10px 12px;border-top:1px solid var(--border);color:var(--ink);vertical-align:top}
+  .tabela tr:nth-child(even) td{background:rgb(139 92 246/.04)}
+  .harness{display:block;width:100%;height:auto;margin:18px 0 4px}
+  .harness .caixa-h{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+  .harness .nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;fill:var(--ink)}
+  .harness .desc{font-size:12px;fill:var(--muted)}
+  .harness .seta{fill:none;stroke:var(--muted);stroke-width:1.4}
+  .harness .titulo-h{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;fill:var(--ink)}
+  .harness .rotulo-h{font-size:12px;fill:var(--muted)}
+  .harness .faixa{fill:rgb(139 92 246/.08);stroke:var(--border);stroke-width:1.5}
+  .legenda-fig{font-size:.88rem;color:var(--muted);text-align:center}
+  @media(max-width:760px){.parte{padding:24px 18px}.parte .marca{font-size:4.2rem}.parte h2{padding-right:52px}}
+
+  .harness .destaque{fill:rgb(59 130 246/.12);stroke:#3b82f6;stroke-width:2}
+  .harness .transv{fill:rgb(139 92 246/.07);stroke:var(--border);stroke-width:1.5}
+  .harness .item{font-size:12.5px;fill:var(--ink)}
+  .harness .lig{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+  .harness .meio{text-anchor:middle}
+
+  .parte pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .parte h2 + p strong:first-child{color:var(--ink)}
+  .harness .losango{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/tema-verde.css" rel="stylesheet"/>
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/novidades/prompts-que-acertam-e-gastam-menos.html">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/novidades/prompts-que-acertam-e-gastam-menos.html">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/novidades/prompts-que-acertam-e-gastam-menos.html">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/novidades/prompts-que-acertam-e-gastam-menos.html">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/novidades/prompts-que-acertam-e-gastam-menos.html">
+<style id="i18n-css">
+details.lang-switch{position:relative;display:inline-block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;white-space:nowrap;height:40px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
+<body>
+<!-- ========== HEADER ========== -->
+<header id="header">
+<div class="container header-inner">
+<a class="logo" href="/es/">
+
+<i class="fas fa-brain"></i> <span>Serufo</span>
+</a>
+<nav aria-label="Navegación principal" id="nav">
+<ul>
+<li><a href="/series/">Series</a></li>
+<li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
+<li><a href="/videos/">Vídeos</a></li>
+<li><a class="active" href="/novidades/">Novedades</a></li>
+<li><a href="/es/aulas/">Clases</a></li><li><a href="/praticas/">Prácticas</a></li>
+<li><a href="/es/consultoria/">Consultoría</a></li>
+<li><a href="/portfolio/">Portafolio</a></li>
+<li><a href="/certificados/">Certificados</a></li>
+<li><a href="/es/#contact">Contacto</a></li>
+<li><a href="/es/#captura">Resumen semanal</a></li>
+</ul>
+</nav>
+<div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: ES"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>ES</summary><ul><li><a href="/novidades/prompts-que-acertam-e-gastam-menos.html" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/novidades/prompts-que-acertam-e-gastam-menos.html" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/novidades/prompts-que-acertam-e-gastam-menos.html" hreflang="es" lang="es" aria-current="true">Español<span>ES</span></a></li><li><a href="/it/novidades/prompts-que-acertam-e-gastam-menos.html" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+<button aria-label="Cambiar tema: claro, oscuro o terminal" class="theme-toggle" id="themeToggle" title="Cambiar tema" type="button">
+<i aria-hidden="true" class="fas fa-moon"></i>
+</button>
+<button aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" class="mobile-toggle" id="mobileToggle" type="button">
+<i aria-hidden="true" class="fas fa-bars"></i>
+</button>
+</div>
+</div>
+</header>
+<div aria-hidden="true" class="barra-leitura"></div>
+<main class="guia" style="--cor:#10b981">
+<div class="guia-hero">
+<span class="kicker"><i aria-hidden="true" class="fas fa-wand-magic-sparkles"></i> Guía · Novedades</span>
+<h1>Prompts que aciertan <span class="grad">y gastan menos</span></h1>
+<p class="sub">Lo que enseñan las guías oficiales de Anthropic, OpenAI y Google para acertar a la primera y pagar menos: estructura del prompt, cómo reducir invenciones, caché, lotes y modelos más pequeños. Con 8 prompts listos para salud y empresas y consejos de vídeo para Veo, Flow y Kling.</p>
+<div class="chips">
+ <span class="chip"><i aria-hidden="true" class="fas fa-building"></i> 3 proveedores</span> <span class="chip"><i aria-hidden="true" class="fas fa-code"></i> 8 prompts listos</span> <span class="chip"><i aria-hidden="true" class="fas fa-diagram-project"></i> 1 diagrama de flujo</span> <span class="chip"><i aria-hidden="true" class="fas fa-clock"></i> Lectura de 15 minutos</span> <span class="chip"><i aria-hidden="true" class="fas fa-calendar"></i> Publicado el 25/12/2026</span>
+</div>
+</div>
+<div class="aviso-fontes">
+<i aria-hidden="true" class="fas fa-circle-info"></i>
+<p><strong>Sobre las fuentes.</strong> Texto propio, escrito a partir de la documentación oficial de Anthropic, OpenAI, Google y Kling, reunida al final y consultada el 25/12/2026. Los precios y créditos cambian a menudo: consulta la página oficial antes de presupuestar. Las notas sobre la LGPD (ley brasileña de protección de datos) son un añadido del autor.</p>
+</div>
+<section id="sumario">
+<div class="sec-titulo"><span class="tag">Índice</span></div>
+<h2>El recorrido de la guía</h2>
+<div class="sumario">
+
+<a href="#resumo"><i aria-hidden="true" class="fas fa-list-check"></i> <span><span>Guía</span><strong>Resumen</strong></span></a> <a href="#fluxo"><i aria-hidden="true" class="fas fa-diagram-project"></i> <span><span>Paso a paso</span><strong>Flujo: crear y probar un prompt</strong></span></a> <a href="#estrutura"><i aria-hidden="true" class="fas fa-layer-group"></i> <span><span>Acertar</span><strong>Estructura de un buen prompt</strong></span></a> <a href="#acertar"><i aria-hidden="true" class="fas fa-bullseye"></i> <span><span>Acertar</span><strong>Acertar más: lo que piden las guías</strong></span></a> <a href="#gastar-menos"><i aria-hidden="true" class="fas fa-piggy-bank"></i> <span><span>Ahorrar</span><strong>Gastar menos</strong></span></a> <a href="#saude"><i aria-hidden="true" class="fas fa-stethoscope"></i> <span><span>Prompts listos</span><strong>Salud: precauciones y prompts listos</strong></span></a> <a href="#empresas"><i aria-hidden="true" class="fas fa-briefcase"></i> <span><span>Prompts listos</span><strong>Empresas: prompts listos</strong></span></a> <a href="#video"><i aria-hidden="true" class="fas fa-video"></i> <span><span>Vídeo</span><strong>Vídeo: Veo, Flow y Kling</strong></span></a> <a href="#fontes"><i aria-hidden="true" class="fas fa-link"></i> <span><span>Guía</span><strong>Fuentes</strong></span></a>
+</div>
+</section>
+<section class="parte" id="resumo">
+<span aria-hidden="true" class="marca">01</span>
+<div class="rot">Guía</div>
+<h2>Resumen</h2>
+<p>Anthropic, OpenAI y Google coinciden en cinco reglas que aciertan más y gastan menos:</p>
+<ol type="1">
+<li><strong>Contexto completo y claro:</strong> rol, tarea, motivo y formato de la respuesta, como si se lo explicaras a un colega nuevo.</li>
+<li><strong>Ejemplos:</strong> de 3 a 5, variados y con el mismo formato.</li>
+<li><strong>Atar el modelo al material:</strong> documentos dentro de etiquetas, citas extraídas antes del análisis y permiso para decir «no lo sé».</li>
+<li><strong>Lo fijo primero, lo variable al final:</strong> así la caché cobra entre el 2,5% y el 10% del precio por la parte repetida.</li>
+<li><strong>Lotes y modelos más pequeños:</strong> lo que puede esperar sale a mitad de precio, y las tareas simples van al modelo más barato que las resuelva.</li>
+</ol>
+<p>En vídeo, la regla que más créditos ahorra en Flow es probar en 360p y ampliar solo el clip elegido.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="fluxo">
+<span aria-hidden="true" class="marca">02</span>
+<div class="rot">Paso a paso</div>
+<h2>Flujo: crear y probar un prompt</h2>
+<svg aria-labelledby="fluxoTit" class="harness" role="img" viewbox="0 0 760 276">
+<title id="fluxoTit">Cómo crear y probar un prompt: escribir, probar barato, comprobar si acertó; si no, ajustar una cosa cada vez y volver a probar; si sí, fijar la plantilla del prompt y escalar con caché y lotes</title>
+<defs><marker id="promptSeta" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#10b981"></path></marker></defs>
+<text class="titulo-h" x="24" y="28">Prueba barato, comprueba, cambia una cosa cada vez y luego escala</text>
+<path class="seta" d="M180.0 92H212.0" marker-end="url(#promptSeta)"></path><path class="seta" d="M368.0 92H390" marker-end="url(#promptSeta)"></path><path class="seta" d="M522 92H556.0" marker-end="url(#promptSeta)"></path><path class="seta" d="M456 134V190.0" marker-end="url(#promptSeta)"></path><path class="seta" d="M634 124.0V190.0" marker-end="url(#promptSeta)"></path><path class="seta" d="M378.0 222H290V124.0" marker-end="url(#promptSeta)"></path><rect class="caixa-h" height="64" rx="10" width="156" x="24.0" y="60.0"></rect><text class="nome meio" x="102" y="88">Escribir</text><text class="desc meio" x="102" y="107">rol y formato</text><rect class="caixa-h" height="64" rx="10" width="156" x="212.0" y="60.0"></rect><text class="nome meio" x="290" y="88">Probar barato</text><text class="desc meio" x="290" y="107">modelo menor, 360p</text><polygon class="losango" points="390,92 456,50 522,92 456,134"></polygon><text class="nome meio" x="456" y="97">¿Acertó?</text><rect class="caixa-h" height="64" rx="10" width="156" x="556.0" y="60.0"></rect><text class="nome meio" x="634" y="88">Fijar plantilla</text><text class="desc meio" x="634" y="107">lo fijo primero</text><rect class="destaque" height="64" rx="10" width="156" x="556.0" y="190.0"></rect><text class="nome meio" x="634" y="218">Escalar</text><text class="desc meio" x="634" y="237">caché y lotes</text><rect class="caixa-h" height="64" rx="10" width="156" x="378.0" y="190.0"></rect><text class="nome meio" x="456" y="218">Ajustar</text><text class="desc meio" x="456" y="237">ejemplo o contexto</text>
+<text class="rotulo-h meio" x="379.0" y="82">comprueba</text>
+<text class="rotulo-h meio" x="539.0" y="82">sí</text>
+<text class="rotulo-h" x="466" y="158">no</text>
+<text class="rotulo-h" text-anchor="end" x="280" y="177.0">un cambio cada vez</text>
+</svg>
+<p class="legenda-fig">Dibujo propio. En texto, probar barato es usar un modelo más pequeño; en vídeo, generar en 360p.</p>
+<p>Empieza barato (un modelo más pequeño en texto, 360p en vídeo), compara con el material y cambia una cosa cada vez. Solo cuando acierte, fija la plantilla del prompt y escala con caché y lotes.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="estrutura">
+<span aria-hidden="true" class="marca">03</span>
+<div class="rot">Acertar</div>
+<h2>Estructura de un buen prompt</h2>
+<p>Las tres guías arman el prompt con las mismas piezas: quién es el modelo, qué hacer, ejemplos, el material de apoyo y el formato de la respuesta. Solo cambia el orden recomendado.</p>
+<div class="tabela"><table>
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th>Anthropic (Claude)</th>
+<th>OpenAI</th>
+<th>Google (Gemini)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rol</td>
+<td>Una frase de rol en el prompt de sistema ya cambia el tono y el foco</td>
+<td>Identidad al inicio del mensaje de desarrollador</td>
+<td>Instrucción de sistema con rol y reglas</td>
+</tr>
+<tr class="even">
+<td>Instrucciones</td>
+<td>Claras y directas; pasos numerados cuando el orden importa</td>
+<td>Precisas para modelos GPT; metas de alto nivel para modelos de razonamiento</td>
+<td>Claras y específicas, con límites (por ejemplo, la extensión del resumen)</td>
+</tr>
+<tr class="odd">
+<td>Motivo</td>
+<td>Explicar el porqué de cada regla; el modelo generaliza a partir de ahí</td>
+<td>No lo destaca</td>
+<td>No lo destaca</td>
+</tr>
+<tr class="even">
+<td>Ejemplos</td>
+<td>De 3 a 5 ejemplos variados, dentro de <code>&lt;example&gt;</code></td>
+<td>Algunos pares variados de entrada y salida</td>
+<td>Incluir ejemplos «siempre», todos con el mismo formato, pocos para no sesgar</td>
+</tr>
+<tr class="odd">
+<td>Separadores</td>
+<td>Etiquetas XML (<code>&lt;instrucciones&gt;</code>, <code>&lt;documento&gt;</code>)</td>
+<td>Markdown para secciones, XML para el material de apoyo</td>
+<td>Etiquetas XML o títulos Markdown, siempre los mismos</td>
+</tr>
+<tr class="even">
+<td>Documentos largos</td>
+<td>Arriba, con la pregunta al final (hasta un 30% mejor en pruebas)</td>
+<td>Cerca del final del prompt</td>
+<td>Primero el contexto, la instrucción al final</td>
+</tr>
+<tr class="odd">
+<td>Formato de salida</td>
+<td>Decir qué hacer, no qué evitar; el estilo del prompt arrastra el de la respuesta</td>
+<td>Describir la salida exacta</td>
+<td>Indicar el formato (tabla, lista, párrafo) o dar el comienzo de la respuesta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La prueba de Anthropic:</strong> enseña el prompt a un colega que no conozca la tarea. Si se confunde, el modelo también.</p>
+<p><strong>Sobre el orden:</strong> OpenAI prefiere el material de apoyo cerca del final, mientras que Anthropic y Google piden los documentos largos antes de la pregunta. Para la caché (siguiente sección), lo que vale en los tres es poner al principio lo que no cambia y al final lo que cambia.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="acertar">
+<span aria-hidden="true" class="marca">04</span>
+<div class="rot">Acertar</div>
+<h2>Acertar más: lo que piden las guías</h2>
+<p>La mayoría de los errores vienen de falta de contexto o de demasiada libertad para inventar. Estas técnicas aparecen en las guías oficiales:</p>
+<ol type="1">
+<li><strong>Deja que el modelo diga «no lo sé».</strong> Anthropic dice que dar este permiso de forma explícita reduce mucho la información falsa. Ejemplo: «Si el documento no trae la información, responde: No hay información suficiente.»</li>
+<li><strong>Pide citas literales antes del análisis.</strong> En documentos largos, el modelo primero copia las frases relevantes y solo después analiza a partir de ellas.</li>
+<li><strong>Exige una fuente para cada afirmación.</strong> Tras el borrador, el modelo busca un pasaje que respalde cada frase y borra lo que no tenga respaldo.</li>
+<li><strong>Limítalo al material entregado.</strong> «Usa solo los documentos de abajo, no tu conocimiento general.»</li>
+<li><strong>Para hechos recientes, usa herramientas.</strong> Google recomienda activar la búsqueda (grounding) para hechos nuevos o poco comunes y la ejecución de código para cuentas y recuentos.</li>
+<li><strong>Di qué hacer, no qué evitar.</strong> En lugar de «no uses listas», escribe «responde en párrafos seguidos».</li>
+<li><strong>Pide una autoverificación.</strong> «Antes de terminar, comprueba la respuesta con estos criterios.» Anthropic avisa de que en los modelos más nuevos esto puede ser innecesario y gastar tokens.</li>
+<li><strong>Ejecútalo dos o tres veces y compara.</strong> Las respuestas que cambian entre ejecuciones indican invención (técnica «best-of-N» de Anthropic).</li>
+<li><strong>Divide las tareas grandes.</strong> Un prompt por etapa, con la salida de una alimentando la siguiente (Google y Anthropic).</li>
+<li><strong>Prueba antes de confiar.</strong> OpenAI recomienda fijar la versión del modelo y mantener un conjunto de casos de prueba para notar cuándo un cambio empeora el resultado.</li>
+</ol>
+<p>Ninguna de estas técnicas elimina el error. Anthropic pide validar siempre la información crítica, sobre todo en decisiones de alto riesgo.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="gastar-menos">
+<span aria-hidden="true" class="marca">05</span>
+<div class="rot">Ahorrar</div>
+<h2>Gastar menos</h2>
+<p>En las API, los tres mayores ahorros son los mismos en los tres proveedores: caché del inicio fijo del prompt, procesamiento por lotes a mitad de precio y un modelo más pequeño cuando basta. Precios leídos en las páginas oficiales el 25/12/2026; cambian.</p>
+<div class="tabela"><table>
+<thead>
+<tr class="header">
+<th>Recurso</th>
+<th>Anthropic</th>
+<th>OpenAI</th>
+<th>Google Gemini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Caché del prompt</td>
+<td>La lectura cuesta de 0,025x a 0,1x de la entrada; grabar cuesta 1,25x (5 min) o 2x (1 h). Compensa desde la 1.ª lectura (5 min)</td>
+<td>Automática a partir de 1.024 tokens; hasta un 95% de descuento en la entrada repetida</td>
+<td>Implícita y automática; la tabla oficial habla de un 90% de descuento</td>
+</tr>
+<tr class="even">
+<td>Lote (respuesta después)</td>
+<td>50% más barato; la mayoría termina en menos de 1 hora</td>
+<td>50% más barato, plazo de hasta 24 horas</td>
+<td>50% más barato, objetivo de 24 horas</td>
+</tr>
+<tr class="odd">
+<td>Cola lenta</td>
+<td>No tiene</td>
+<td>Flex, a precio de lote, en retirada</td>
+<td>Flex, 50% más barato, de 1 a 15 minutos</td>
+</tr>
+<tr class="even">
+<td>Modelo más pequeño</td>
+<td>Empezar con Opus y probar Sonnet o Haiku, comparando el coste por tarea completada</td>
+<td>Usar modelos que mantengan la precisión con menor coste</td>
+<td>Flash y Flash-Lite para tareas simples</td>
+</tr>
+<tr class="odd">
+<td>Contar tokens</td>
+<td>Endpoint de recuento antes de enviar</td>
+<td>Medir el uso por solicitud</td>
+<td>1 token son unos 4 caracteres</td>
+</tr>
+</tbody>
+</table></div>
+<p>En la práctica, cinco hábitos recortan costes con cualquiera de ellos:</p>
+<ul>
+<li><strong>Lo fijo primero, lo variable al final.</strong> Instrucciones, ejemplos y documentos de referencia al principio; el caso del día al final. Es lo que hace funcionar la caché (OpenAI y Anthropic).</li>
+<li><strong>Pide una salida corta.</strong> La salida cuesta de 4 a 5 veces la entrada en los modelos de Anthropic. Indica la extensión: «hasta 5 líneas», «solo la tabla».</li>
+<li><strong>Agrupa lo que puede esperar.</strong> La selección de artículos, la clasificación de solicitudes y los informes nocturnos van al lote.</li>
+<li><strong>Menos llamadas.</strong> OpenAI recomienda limitar el número de solicitudes por tarea.</li>
+<li><strong>No pidas el razonamiento por escrito si no lo necesitas.</strong> Google dice que los modelos nuevos razonan internamente; escribir los pasos en la respuesta solo alarga la salida.</li>
+</ul>
+<p>En las apps de suscripción (Claude, ChatGPT, Gemini) no hay caché ni lotes que activar. Lo que más estira el límite es el mismo hábito: un prompt completo a la primera, una respuesta corta y un modelo rápido para tareas simples.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="saude">
+<span aria-hidden="true" class="marca">06</span>
+<div class="rot">Prompts listos</div>
+<h2>Salud: precauciones y prompts listos</h2>
+<p>En salud, el prompt debe atar el modelo al documento y dejar la decisión al profesional. Las precauciones de abajo vienen de las guías; las dos últimas son añadidos del autor para el contexto brasileño.</p>
+<ul>
+<li><strong>Solo lo que está en el documento, con citas</strong> (Anthropic): análisis basado en pasajes literales, y «no lo sé» cuando falten datos.</li>
+<li><strong>Dosis de medicamentos</strong> (Anthropic): la guía oficial trae un bloque listo para aplicaciones que pueden recibir preguntas sobre dosis. Con búsqueda, el modelo consulta el prospecto antes de responder; sin búsqueda, remite al prospecto, al farmacéutico o al médico, sin dar cifras de memoria.</li>
+<li><strong>Lotes y retención</strong> (Anthropic): el procesamiento por lotes guarda los resultados durante 29 días y no entra en el régimen de retención cero. Tenlo en cuenta antes de enviar datos de pacientes en lote.</li>
+<li><strong>Validación humana</strong> (Anthropic): las técnicas reducen los errores, pero no los eliminan; las decisiones clínicas requieren revisión.</li>
+<li><strong>LGPD, ley brasileña de protección de datos (añadido del autor):</strong> quita nombre, CPF (número fiscal brasileño), dirección, fechas exactas y número de historia clínica antes de pegar el texto, y usa solo cuentas con contrato que cubra datos de salud.</li>
+<li><strong>Rol claro (añadido del autor):</strong> el modelo apoya; quien decide es el profesional. Escríbelo en el prompt.</li>
+</ul>
+<p><strong>1. Resumen clínico a partir de una evolución (texto ya anonimizado)</strong></p>
+<pre class="text"><code>Ayudas a médicos de atención primaria resumiendo evoluciones para el cambio de turno. El resumen se leerá en 30 segundos, así que debe ser corto y fiel.
+
+&lt;evolucion&gt;
+{{TEXTO_ANONIMIZADO}}
+&lt;/evolucion&gt;
+
+1. Copia entre &lt;citas&gt; las frases de la evolución que tratan de diagnóstico, medicación, pruebas alteradas y pendientes.
+2. Usando solo esas citas, escribe el resumen en hasta 6 líneas: problema principal, conducta actual, pendientes.
+3. Si algo importante no está en el texto, escribe "No consta" en ese punto.
+No sugieras un diagnóstico ni una conducta nueva.</code></pre>
+<p><strong>2. Selección de artículos para una revisión (ideal para lotes)</strong></p>
+<pre class="text"><code>Eres revisor de una revisión sistemática sobre IA para triaje en atención primaria.
+
+&lt;criterios&gt;
+Inclusión: estudio con pacientes reales; evalúa un modelo de IA; atención primaria; resultado clínico o de precisión.
+Exclusión: editorial, protocolo sin resultados, solo simulación.
+&lt;/criterios&gt;
+
+&lt;ejemplos&gt;
+&lt;ejemplo&gt;Título y resumen: ... -&gt; {"decision": "incluir", "criterio": "todos cumplidos", "cita": "..."}&lt;/ejemplo&gt;
+&lt;ejemplo&gt;Título y resumen: ... -&gt; {"decision": "excluir", "criterio": "solo simulación", "cita": "..."}&lt;/ejemplo&gt;
+&lt;ejemplo&gt;Título y resumen: ... -&gt; {"decision": "duda", "criterio": "entorno no indicado", "cita": "..."}&lt;/ejemplo&gt;
+&lt;/ejemplos&gt;
+
+&lt;articulo&gt;
+{{TITULO_Y_RESUMEN}}
+&lt;/articulo&gt;
+
+Responde solo con el JSON, con el mismo formato que los ejemplos. Usa "duda" cuando el resumen no permita decidir.</code></pre>
+<p><strong>3. Extracción de datos de la historia clínica a una hoja de cálculo</strong></p>
+<pre class="text"><code>Extrae los campos de abajo del texto. Usa solo lo que está escrito; no deduzcas.
+
+&lt;texto&gt;
+{{TEXTO_ANONIMIZADO}}
+&lt;/texto&gt;
+
+Responde solo en JSON con estas claves: edad_anos, sexo, diagnosticos (lista), medicamentos (lista con dosis), alergias (lista), pruebas_alteradas (lista).
+Campo sin información: null. No inventes valores.</code></pre>
+<p><strong>4. Explicación en lenguaje sencillo para el paciente</strong></p>
+<pre class="text"><code>Ayudas a un equipo de salud a explicar indicaciones a pacientes con poca escolarización. El texto se leerá en voz alta, así que usa frases cortas y palabras cotidianas.
+
+&lt;indicaciones_del_medico&gt;
+{{INDICACIONES}}
+&lt;/indicaciones_del_medico&gt;
+
+Reescríbelo en hasta 8 frases, sin cambiar ninguna dosis, horario ni advertencia. Termina con: "Si tienes dudas, habla con tu equipo de salud."</code></pre>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="empresas">
+<span aria-hidden="true" class="marca">07</span>
+<div class="rot">Prompts listos</div>
+<h2>Empresas: prompts listos</h2>
+<p>En las empresas, la mayor ganancia viene de una plantilla de prompt fija, reutilizada cada día cambiando solo la parte variable. Así se aprovecha la caché y el resultado es previsible.</p>
+<p><strong>1. Correo de respuesta a un cliente</strong></p>
+<pre class="text"><code>Escribes correos del equipo comercial de {{EMPRESA}}. Tono cordial y directo, sin promesas que no estén en la política de abajo, porque el correo vale como compromiso de la empresa.
+
+&lt;politica&gt;
+{{POLITICA_DE_PLAZOS_Y_DEVOLUCIONES}}
+&lt;/politica&gt;
+
+&lt;correo_del_cliente&gt;
+{{CORREO}}
+&lt;/correo_del_cliente&gt;
+
+Escribe la respuesta en hasta 5 frases. Si la solicitud no está cubierta por la política, di que lo consultarás con el equipo y no prometas nada.</code></pre>
+<p><strong>2. Informe ejecutivo a partir de varios documentos</strong></p>
+<pre class="text"><code>&lt;documentos&gt;
+&lt;documento indice="1"&gt;&lt;fuente&gt;{{NOMBRE_1}}&lt;/fuente&gt;&lt;contenido&gt;{{TEXTO_1}}&lt;/contenido&gt;&lt;/documento&gt;
+&lt;documento indice="2"&gt;&lt;fuente&gt;{{NOMBRE_2}}&lt;/fuente&gt;&lt;contenido&gt;{{TEXTO_2}}&lt;/contenido&gt;&lt;/documento&gt;
+&lt;/documentos&gt;
+
+Preparas informes para la dirección, que los lee en 2 minutos.
+1. Copia los pasajes con cifras y decisiones, citando el documento.
+2. Basándote solo en esos pasajes, escribe: 3 puntos principales, 2 riesgos y 1 decisión pendiente.
+Cada afirmación termina con [documento N]. Si no encuentras respaldo, borra la afirmación.</code></pre>
+<p><strong>3. Análisis de una hoja de cálculo</strong></p>
+<pre class="text"><code>Eres analista financiero. Abajo está la hoja de ventas del trimestre en CSV.
+
+&lt;hoja&gt;
+{{CSV}}
+&lt;/hoja&gt;
+
+Haz las cuentas con ejecución de código, no de memoria. Responde con una tabla: producto, ingresos, variación respecto al trimestre anterior. Después, en hasta 3 frases, qué explica mejor la variación.</code></pre>
+<p><strong>4. Clasificación de atención al cliente (buena para lotes)</strong></p>
+<pre class="text"><code>Clasifica el mensaje del cliente en una categoría: cobro, entrega, defecto, cancelacion, elogio, otro.
+
+&lt;ejemplos&gt;
+&lt;ejemplo&gt;"Mi factura llegó con un importe equivocado" -&gt; {"categoria": "cobro", "urgente": false}&lt;/ejemplo&gt;
+&lt;ejemplo&gt;"El producto llegó roto y lo necesito hoy" -&gt; {"categoria": "defecto", "urgente": true}&lt;/ejemplo&gt;
+&lt;ejemplo&gt;"Quiero cancelar el plan" -&gt; {"categoria": "cancelacion", "urgente": false}&lt;/ejemplo&gt;
+&lt;/ejemplos&gt;
+
+&lt;mensaje&gt;{{MENSAJE}}&lt;/mensaje&gt;
+
+Responde solo con el JSON.</code></pre>
+<p>En las plantillas 1 y 4, la parte fija (rol, reglas, ejemplos) va al principio y el mensaje del día al final, como piden OpenAI y Anthropic para que funcione la caché. La hoja de cálculo usa ejecución de código porque Google recomienda esa herramienta para cuentas.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="video">
+<span aria-hidden="true" class="marca">08</span>
+<div class="rot">Vídeo</div>
+<h2>Vídeo: Veo, Flow y Kling</h2>
+<p>El mayor ahorro en Flow es probar en 360p y ampliar solo el clip elegido: en 360p, Omni Flash 1.2 gasta 1 crédito por segundo, y ampliar a 720p o 1080p es gratis hasta 10 segundos para suscriptores. Créditos leídos en la ayuda oficial de Flow el 25/12/2026.</p>
+<div class="tabela"><table>
+<thead>
+<tr class="header">
+<th>Opción en Flow</th>
+<th>Coste</th>
+<th>Clips de 8 s con los 1.000 créditos del plan Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Omni Flash 1.2 en 360p</td>
+<td>1 crédito por segundo</td>
+<td>unos 125</td>
+</tr>
+<tr class="even">
+<td>Omni Flash 1.2 en 720p</td>
+<td>3 créditos por segundo</td>
+<td>unos 41</td>
+</tr>
+<tr class="odd">
+<td>Veo 3.1 Lite en 720p</td>
+<td>10 créditos por clip</td>
+<td>unos 100</td>
+</tr>
+<tr class="even">
+<td>Ampliar a 720p o 1080p</td>
+<td>gratis hasta 10 s</td>
+<td>sin gasto de créditos</td>
+</tr>
+<tr class="odd">
+<td>Extender un clip</td>
+<td>1 (360p) o 3 (720p) créditos por segundo extra</td>
+<td>depende de la duración</td>
+</tr>
+<tr class="even">
+<td>Editar parte del vídeo</td>
+<td>mismo coste por segundo que generar</td>
+<td>depende de la duración</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los créditos del mes no pasan al mes siguiente, y los 50 diarios tampoco se acumulan.</p>
+<p><strong>Estructura del prompt de vídeo</strong></p>
+<ul>
+<li><strong>Google (blog oficial de Veo 3.1):</strong> cámara + sujeto + acción + contexto + estilo y ambiente. El audio en líneas propias: <code>SFX:</code> para efectos y <code>Ambient noise:</code> para el sonido de fondo.</li>
+<li><strong>Kling (guía oficial):</strong> sujeto con descripción + movimiento + escena, y después cámara, luz y atmósfera. Palabras sencillas, una acción que quepa en 5 a 10 segundos.</li>
+<li><strong>Un evento por clip</strong> (Google): varias acciones en un vídeo corto salen revueltas. Para más de una escena, usa marcas de tiempo (<code>[00:00-00:04]</code>) o clips separados.</li>
+<li><strong>Habla:</strong> la guía más reciente de Google sugiere escribir la frase con dos puntos, sin comillas (<code>El robot dice: Aprende IA gratis.</code>), para que el modelo no la escriba en pantalla. El blog de Veo 3.1 usa comillas; prueba las dos.</li>
+<li><strong>Prompt negativo:</strong> describe lo que quieres ver en lugar de lo que no quieres («un estudio vacío, solo con el robot» en vez de «sin personas»).</li>
+<li><strong>El mismo personaje en todos los vídeos:</strong> usa ingredientes (imágenes de referencia) sobre fondo liso; en Flow, tu avatar entra con <code>@me</code>. El texto del prompt debe completar la imagen, nunca contradecirla.</li>
+<li><strong>Texto en pantalla:</strong> el modelo todavía se equivoca con las letras. La dirección del sitio y el logotipo salen mejor si se añaden en la edición.</li>
+<li><strong>Reutiliza:</strong> guarda un buen fotograma («Save frame») y úsalo como fotograma inicial o ingrediente del siguiente clip. La edición no borra el original.</li>
+</ul>
+<p><strong>Plantilla lista: robot de promoción del sitio (9:16)</strong></p>
+<p>Sube la imagen del robot como ingrediente y pega:</p>
+<pre class="text"><code>Vídeo vertical 9:16, 8 segundos.
+Cámara: plano medio, acercamiento lento (dolly in) hasta la cara del robot.
+Sujeto: el robot de la imagen de referencia, sin cambiar colores ni forma.
+Acción: el robot mira a la cámara y abre la mano; un único panel holográfico azul aparece sobre la palma.
+Contexto: estudio oscuro y vacío, luz azul suave detrás del robot.
+Estilo: anuncio de tecnología limpio, colores fríos, foco nítido en el robot.
+Habla (español, voz tranquila, sincronizada con la boca de LED): El robot dice: Aprende IA para la salud y el trabajo, gratis, todos los días.
+SFX: zumbido suave cuando se enciende el panel.
+Ambient noise: música electrónica ligera, baja, bajo la voz.
+El panel no lleva texto; la dirección se añade en la edición.</code></pre>
+<p>Ejecútalo primero en 360p, dos o tres veces, y amplía solo el mejor. Si la voz sale en otro idioma, repite el nombre del idioma justo antes de la frase.</p>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<section class="parte" id="fontes">
+<span aria-hidden="true" class="marca">09</span>
+<div class="rot">Guía</div>
+<h2>Fuentes</h2>
+<p>Todas oficiales, leídas el 25/12/2026. Los precios y créditos cambian: consúltalos antes de presupuestar.</p>
+<ul>
+<li>Anthropic: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener" target="_blank">Prompting best practices</a>, <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="noopener" target="_blank">Reduce hallucinations</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Pricing</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" rel="noopener" target="_blank">Batch processing</a></li>
+<li>OpenAI: <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener" target="_blank">Prompt engineering</a>, <a href="https://developers.openai.com/api/docs/guides/prompt-caching.md" rel="noopener" target="_blank">Prompt caching</a>, <a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener" target="_blank">Batch API</a>, <a href="https://developers.openai.com/api/docs/guides/flex-processing" rel="noopener" target="_blank">Flex processing</a>, <a href="https://developers.openai.com/api/docs/guides/cost-optimization" rel="noopener" target="_blank">Cost optimization</a></li>
+<li>Google: <a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" rel="noopener" target="_blank">Prompt design strategies</a>, <a href="https://ai.google.dev/gemini-api/docs/optimization" rel="noopener" target="_blank">Gemini API optimization</a>, <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1" rel="noopener" target="_blank">Ultimate prompting guide for Veo 3.1</a> (15/10/2025), <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice" rel="noopener" target="_blank">Best practices for Veo on Vertex AI</a></li>
+<li>Google Flow (ayuda): <a href="https://support.google.com/flow/answer/16526234?hl=en" rel="noopener" target="_blank">créditos</a>, <a href="https://support.google.com/flow/answer/16353334?hl=en" rel="noopener" target="_blank">crear vídeos</a>, <a href="https://support.google.com/flow/answer/16935718?hl=en" rel="noopener" target="_blank">editar y montar escenas</a>, <a href="https://support.google.com/flow/answer/17102997?hl=en" rel="noopener" target="_blank">avatar</a></li>
+<li>Kling: <a href="https://kling.ai/quickstart/text-to-video-prompt-guide" rel="noopener" target="_blank">Text to video prompt guide</a></li>
+</ul>
+<a class="topo-link" href="#sumario">↑ Volver al índice</a>
+</section>
+<a class="voltar" href="/novidades/">← Volver a Novedades (en portugués)</a>
+<section class="acompanhe" id="captura">
+<h2>No se pierda la próxima edición</h2>
+<p>Siga en las redes para saber cuándo sale una nueva edición de Novedades y acompañar las series diarias:</p>
+<div class="botoes">
+<a class="btn" href="https://www.instagram.com/serufo/" rel="noopener" target="_blank">Instagram @serufo</a> <a class="btn" href="https://facebook.com/1601963861" rel="noopener" target="_blank">Facebook</a> <a class="btn" href="https://www.threads.net/@serufo" rel="noopener" target="_blank">Threads @serufo</a> <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" rel="noopener" target="_blank">LinkedIn</a> <a class="btn" href="https://x.com/serufoia" rel="noopener" target="_blank">X @serufoia</a>
+</div>
+<h3 style="color:#fff;margin-top:26px">Reciba el resumen semanal en su correo</h3>
+<p>Cada semana: el resumen de las series, el material de apoyo de los episodios y los avisos de clases y cursos futuros. En portugués. Sin spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form action="mailto:serufo@ufmg.br?subject=Quiero%20recibir%20el%20resumen%20semanal" class="captura-form" data-captura="" data-endpoint="" data-origem="novidades" enctype="text/plain" method="post">
+<div class="captura-campos">
+<input aria-label="Su nombre (opcional)" autocomplete="name" name="nome" placeholder="Su nombre (opcional)" type="text"/>
+<input aria-label="Su correo electrónico" autocomplete="email" name="email" placeholder="Su mejor correo electrónico" required="" type="email"/>
+<button type="submit">Quiero recibirlo</button>
+</div>
+<label class="captura-consent"><input name="consentimento" required="" type="checkbox"/>
+<span>Autorizo el envío del resumen semanal de las series, del material de apoyo de los episodios y de avisos de clases y cursos. Sin spam; puedo darme de baja cuando quiera.</span></label>
+<p class="captura-nota">Un correo por semana, con lo que salió en las series y material para aplicar en el trabajo.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(no informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quiero recibir el resumen semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+<p style="margin-top:20px">¿Quiere esto en su institución? <a href="/es/consultoria/">Conozca la consultoría en IA para la salud</a> o escriba a <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+</section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section aria-label="Compartir esta página" class="compartilhar">
+<span class="compartilhar-titulo"><i aria-hidden="true" class="fas fa-share-nodes"></i> Comparta</span>
+<div class="compartilhar-botoes">
+<button class="comp-btn comp-nativo" data-share="nativo" hidden="" type="button"><i aria-hidden="true" class="fas fa-share-nodes"></i><span>Compartir</span></button> <a aria-label="Compartir en WhatsApp" class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=Prompts%20que%20aciertan%20y%20gastan%20menos%3A%20gu%C3%ADas%20oficiales%20de%20Anthropic%2C%20OpenAI%20y%20Google%20%7C%20Serufo%20https%3A%2F%2Fserufo.github.io%2Fes%2Fnovidades%2Fprompts-que-acertam-e-gastam-menos.html" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-whatsapp"></i><span>WhatsApp</span></a> <a aria-label="Compartir en LinkedIn" class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fes%2Fnovidades%2Fprompts-que-acertam-e-gastam-menos.html" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-linkedin-in"></i><span>LinkedIn</span></a> <a aria-label="Compartir en X" class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=Prompts%20que%20aciertan%20y%20gastan%20menos%3A%20gu%C3%ADas%20oficiales%20de%20Anthropic%2C%20OpenAI%20y%20Google%20%7C%20Serufo&amp;url=https%3A%2F%2Fserufo.github.io%2Fes%2Fnovidades%2Fprompts-que-acertam-e-gastam-menos.html" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-x-twitter"></i><span>X</span></a> <a aria-label="Compartir en Facebook" class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fes%2Fnovidades%2Fprompts-que-acertam-e-gastam-menos.html" rel="noopener" target="_blank"><i aria-hidden="true" class="fab fa-facebook-f"></i><span>Facebook</span></a> <button class="comp-btn comp-copiar" data-share="copiar" type="button"><i aria-hidden="true" class="fas fa-link"></i><span>Copiar enlace</span></button>
+</div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='¡Enlace copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+</main>
+<script>
+(function(){
+  var barra=document.querySelector('.barra-leitura');
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    barra.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',prog,{passive:true});prog();
+  var botoes=document.querySelectorAll('.filtro');
+  botoes.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-filtro');
+    botoes.forEach(function(o){o.setAttribute('aria-pressed',String(o===b));});
+    document.querySelectorAll('.mapa a').forEach(function(a){a.hidden=!(f==='todos'||a.getAttribute('data-nivel')===f);});
+    if(window.gtag){gtag('event','filtro_guia',{nivel:f});}
+  });});
+})();
+</script>
+<footer>
+  Serufo · Novedades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="/es/">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este sitio usa Google Analytics y Microsoft Clarity para estadísticas de acceso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
+</html>

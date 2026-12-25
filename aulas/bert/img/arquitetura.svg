@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 546" width="480" height="546" role="img" aria-label="Pilha de blocos codificadores do BERT, dos embeddings de entrada aos vetores de saída" font-family="Inter, system-ui, sans-serif">
+<title>Pilha de blocos codificadores do BERT, dos embeddings de entrada aos vetores de saída</title>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="480" height="546" rx="14" fill="#1e293b"/>
+<text x="240.0" y="32" font-size="17" fill="#f1f5f9" font-weight="700" text-anchor="middle">Por dentro do BERT</text>
+<text x="240.0" y="56" font-size="12.5" fill="#94a3b8" font-weight="400" text-anchor="middle">a frase sobe pela pilha, de baixo para cima</text>
+<rect x="40" y="72" width="400" height="50" rx="10" fill="#15803d" fill-opacity="0.33" stroke="#86efac" stroke-width="1.5"/>
+<text x="240" y="94" font-size="14.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">Um vetor por token (768 números no Base)</text>
+<text x="240" y="113" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">o vetor de [CLS] resume a frase para classificar</text>
+<line x1="240" y1="150" x2="240" y2="124" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="40" y="152" width="400" height="196" rx="10" fill="none" stroke="#338ced" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="56" y="172" font-size="13" fill="#338ced" font-weight="700" text-anchor="start">bloco codificador</text>
+<text x="424" y="172" font-size="13" fill="#338ced" font-weight="700" text-anchor="end">×12 no Base · ×24 no Large</text>
+<rect x="64" y="184" width="352" height="32" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="240" y="205" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">Somar e normalizar</text>
+<rect x="64" y="224" width="352" height="32" rx="10" fill="#00a888" fill-opacity="0.20" stroke="#00a888" stroke-width="1.5"/>
+<text x="240" y="245" font-size="13.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Rede feedforward (3.072 neurônios no Base)</text>
+<rect x="64" y="264" width="352" height="32" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="240" y="285" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">Somar e normalizar</text>
+<rect x="64" y="304" width="352" height="32" rx="10" fill="#e76624" fill-opacity="0.20" stroke="#e76624" stroke-width="1.5"/>
+<text x="240" y="325" font-size="13.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Autoatenção multicabeça (12 cabeças no Base)</text>
+<line x1="240" y1="378" x2="240" y2="350" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="40" y="380" width="400" height="50" rx="10" fill="#9887ef" fill-opacity="0.20" stroke="#9887ef" stroke-width="1.5"/>
+<text x="240" y="402" font-size="14.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">Embeddings: token + segmento + posição</text>
+<text x="240" y="421" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">cada token vira um vetor de 768 números</text>
+<line x1="240" y1="462" x2="240" y2="432" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="42.0" y="464" width="62" height="34" rx="10" fill="#0f172a" stroke="#86efac" stroke-width="1.5"/>
+<text x="73.0" y="486" font-size="13.5" fill="#86efac" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">[CLS]</text>
+<rect x="112.0" y="464" width="34" height="34" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="129.0" y="486" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">o</text>
+<rect x="154.0" y="464" width="86" height="34" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="197.0" y="486" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">paciente</text>
+<rect x="248.0" y="464" width="48" height="34" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="272.0" y="486" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">tem</text>
+<rect x="304.0" y="464" width="64" height="34" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="336.0" y="486" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="middle">febre</text>
+<rect x="376.0" y="464" width="62" height="34" rx="10" fill="#0f172a" stroke="#86efac" stroke-width="1.5"/>
+<text x="407.0" y="486" font-size="13.5" fill="#86efac" font-weight="600" text-anchor="middle" font-family="JetBrains Mono, monospace">[SEP]</text>
+<text x="240.0" y="526" font-size="12.5" fill="#94a3b8" font-weight="400" text-anchor="middle">Atenção: cada token olha todos os outros e decide quais importam.</text>
+</svg>

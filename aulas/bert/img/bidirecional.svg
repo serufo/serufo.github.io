@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 414" width="480" height="414" role="img" aria-label="GPT prevê a próxima palavra olhando só para trás; BERT preenche uma lacuna olhando os dois lados" font-family="Inter, system-ui, sans-serif">
+<title>GPT prevê a próxima palavra olhando só para trás; BERT preenche uma lacuna olhando os dois lados</title>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="480" height="414" rx="14" fill="#1e293b"/>
+<text x="240.0" y="32" font-size="16" fill="#f1f5f9" font-weight="700" text-anchor="middle">GPT lê só para a frente. BERT olha os dois lados.</text>
+<text x="24" y="66" font-size="14" fill="#e76624" font-weight="700" text-anchor="start">GPT: prever a próxima palavra</text>
+<rect x="24" y="120" width="50" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="49.0" y="145" font-size="15" fill="#f1f5f9" font-weight="400" text-anchor="middle">Um</text>
+<rect x="84" y="120" width="78" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="123.0" y="145" font-size="15" fill="#f1f5f9" font-weight="400" text-anchor="middle">homem</text>
+<rect x="172" y="120" width="80" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="212.0" y="145" font-size="15" fill="#f1f5f9" font-weight="400" text-anchor="middle">estava</text>
+<rect x="262" y="120" width="44" height="38" rx="10" fill="#e76624" fill-opacity="0.20" stroke="#e76624" stroke-width="1.5"/>
+<text x="284.0" y="145" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">?</text>
+<path d="M49.0 120 Q 166.5 84 270 118" fill="none" stroke="#e76624" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M123.0 120 Q 203.5 92 278 118" fill="none" stroke="#e76624" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M212.0 120 Q 248.0 100 286 118" fill="none" stroke="#e76624" stroke-width="2" marker-end="url(#seta)"/>
+<text x="318" y="145" font-size="12.5" fill="#94a3b8" font-weight="400" text-anchor="start">só vê o que veio antes</text>
+<text x="24" y="192" font-size="14" fill="#338ced" font-weight="700" text-anchor="start">BERT: adivinhar a palavra escondida</text>
+<rect x="20" y="252" width="46" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="43.0" y="277" font-size="14" fill="#f1f5f9" font-weight="400" text-anchor="middle">Um</text>
+<rect x="74" y="252" width="70" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="109.0" y="277" font-size="14" fill="#f1f5f9" font-weight="400" text-anchor="middle">homem</text>
+<rect x="152" y="252" width="70" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="187.0" y="277" font-size="14" fill="#f1f5f9" font-weight="400" text-anchor="middle">estava</text>
+<rect x="230" y="252" width="82" height="38" rx="10" fill="#338ced" fill-opacity="0.20" stroke="#338ced" stroke-width="1.5"/>
+<text x="271.0" y="277" font-size="14" fill="#f1f5f9" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">[MASK]</text>
+<rect x="320" y="252" width="40" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="340.0" y="277" font-size="14" fill="#f1f5f9" font-weight="400" text-anchor="middle">no</text>
+<rect x="368" y="252" width="44" height="38" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+<text x="390.0" y="277" font-size="14" fill="#f1f5f9" font-weight="400" text-anchor="middle">rio</text>
+<path d="M43.0 252 Q 157.0 179.0 252.0 250" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M109.0 252 Q 190.0 195.5 257.5 250" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M187.0 252 Q 229.0 215.0 264.0 250" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M340.0 252 Q 305.5 218.8 276.8 250" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<path d="M390.0 252 Q 330.5 206.2 280.9 250" fill="none" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<line x1="271.0" y1="292" x2="271.0" y2="320" stroke="#338ced" stroke-width="2" marker-end="url(#seta)"/>
+<rect x="209.0" y="322" width="124" height="36" rx="10" fill="#338ced" fill-opacity="0.20" stroke="#338ced" stroke-width="1.5"/>
+<text x="271.0" y="346" font-size="15" fill="#f1f5f9" font-weight="700" text-anchor="middle">pescando</text>
+<text x="24" y="392" font-size="12.5" fill="#94a3b8" font-weight="400" text-anchor="start">Cada palavra é lida à luz das vizinhas da esquerda e da direita.</text>
+</svg>

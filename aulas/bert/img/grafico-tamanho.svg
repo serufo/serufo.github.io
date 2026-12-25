@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 276" width="480" height="276" role="img" aria-label="Parâmetros: DistilBERT 66 milhões, BERT Base 110, BERTimbau Base 110, BERT Large 340" font-family="Inter, system-ui, sans-serif">
+<title>Parâmetros: DistilBERT 66 milhões, BERT Base 110, BERTimbau Base 110, BERT Large 340</title>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="480" height="276" rx="14" fill="#1e293b"/>
+<text x="24" y="32" font-size="16" fill="#f1f5f9" font-weight="700" text-anchor="start">Tamanho em milhões de parâmetros</text>
+<text x="130" y="77" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="end">DistilBERT</text>
+<rect x="140" y="60" width="52" height="24" rx="4" fill="#338ced"/>
+<text x="200.41176470588235" y="77" font-size="13.5" fill="#f1f5f9" font-weight="700" text-anchor="start">66</text>
+<text x="130" y="121" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="end">BERT Base</text>
+<rect x="140" y="104" width="87" height="24" rx="4" fill="#338ced"/>
+<text x="235.35294117647058" y="121" font-size="13.5" fill="#f1f5f9" font-weight="700" text-anchor="start">110</text>
+<text x="130" y="165" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="end">BERTimbau Base</text>
+<rect x="140" y="148" width="87" height="24" rx="4" fill="#338ced"/>
+<text x="235.35294117647058" y="165" font-size="13.5" fill="#f1f5f9" font-weight="700" text-anchor="start">110</text>
+<text x="130" y="209" font-size="13.5" fill="#f1f5f9" font-weight="400" text-anchor="end">BERT Large</text>
+<rect x="140" y="192" width="270" height="24" rx="4" fill="#338ced"/>
+<text x="418.0" y="209" font-size="13.5" fill="#f1f5f9" font-weight="700" text-anchor="start">340</text>
+<line x1="140" y1="52" x2="140" y2="232" stroke="#334155" stroke-width="1.5"/>
+<text x="24" y="256" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="start">Fontes: artigo do BERT (2019), DistilBERT (2019), cartão do BERTimbau.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="Fluxograma de decisão para usar BERT na prática" font-family="Inter, system-ui, sans-serif">
+<title>Fluxograma de decisão para usar BERT na prática</title>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+<rect x="0" y="0" width="480" height="600" rx="14" fill="#1e293b"/>
+<text x="240.0" y="32" font-size="17" fill="#f1f5f9" font-weight="700" text-anchor="middle">Vou usar BERT? Um roteiro rápido</text>
+<polygon points="170,57.0 285.0,92 170,127.0 55.0,92" fill="#338ced" fill-opacity="0.2" stroke="#338ced" stroke-width="1.5"/><text x="170" y="92" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">A tarefa é gerar</text><text x="170" y="108" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">texto novo?</text>
+<line x1="285" y1="92" x2="318" y2="92" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="300" y="84" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">sim</text>
+<rect x="320" y="70" width="146" height="46" rx="10" fill="#e76624" fill-opacity="0.13" stroke="#e76624" stroke-width="1.5"/><text x="393.0" y="91" font-size="12.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Use um LLM</text><text x="393.0" y="107" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">gerador (GPT etc.)</text>
+<line x1="170" y1="127" x2="170" y2="156" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="184" y="145" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="start">não</text>
+<rect x="40" y="158" width="400" height="68" rx="10" fill="#15803d" fill-opacity="0.20" stroke="#86efac" stroke-width="1.5"/>
+<text x="240" y="182" font-size="13.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">Escolha o modelo de partida</text>
+<text x="240" y="201" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">português: BERTimbau · texto clínico: BioBERTpt</text>
+<text x="240" y="217" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">inglês: bert-base</text>
+<line x1="170" y1="228" x2="170" y2="264" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<polygon points="170,267.0 285.0,302 170,337.0 55.0,302" fill="#338ced" fill-opacity="0.2" stroke="#338ced" stroke-width="1.5"/><text x="170" y="302" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">Já existe modelo</text><text x="170" y="318" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">ajustado no Hub?</text>
+<line x1="285" y1="302" x2="318" y2="302" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="300" y="294" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">sim</text>
+<rect x="320" y="280" width="146" height="46" rx="10" fill="#86efac" fill-opacity="0.13" stroke="#86efac" stroke-width="1.5"/><text x="393.0" y="301" font-size="12.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Use direto</text><text x="393.0" y="317" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">com o pipeline</text>
+<line x1="170" y1="337" x2="170" y2="366" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="184" y="355" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="start">não</text>
+<polygon points="170,364.0 295.0,402 170,440.0 45.0,402" fill="#338ced" fill-opacity="0.2" stroke="#338ced" stroke-width="1.5"/><text x="170" y="402" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">Tem centenas de</text><text x="170" y="418" font-size="12.5" fill="#f1f5f9" font-weight="700" text-anchor="middle">exemplos rotulados?</text>
+<line x1="295" y1="402" x2="318" y2="402" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="300" y="394" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">sim</text>
+<rect x="320" y="380" width="146" height="46" rx="10" fill="#86efac" fill-opacity="0.13" stroke="#86efac" stroke-width="1.5"/><text x="393.0" y="401" font-size="12.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Faça o ajuste fino</text><text x="393.0" y="417" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">como no notebook</text>
+<line x1="170" y1="437" x2="170" y2="466" stroke="#94a3b8" stroke-width="2" marker-end="url(#seta)"/>
+<text x="184" y="455" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="start">não</text>
+<rect x="60" y="468" width="220" height="46" rx="10" fill="#e76624" fill-opacity="0.13" stroke="#e76624" stroke-width="1.5"/><text x="170.0" y="489" font-size="12.5" fill="#f1f5f9" font-weight="600" text-anchor="middle">Rotule mais exemplos</text><text x="170.0" y="505" font-size="11.5" fill="#94a3b8" font-weight="400" text-anchor="middle">ou teste um LLM com instruções</text>
+<rect x="24" y="534" width="432" height="50" rx="10" fill="#15803d" fill-opacity="0.20" stroke="#86efac" stroke-width="1.5"/>
+<text x="240" y="555" font-size="13" fill="#f1f5f9" font-weight="700" text-anchor="middle">Em todos os caminhos: valide com dados seus</text>
+<text x="240" y="573" font-size="12" fill="#94a3b8" font-weight="400" text-anchor="middle">e confira o desempenho por grupo antes de usar.</text>
+</svg>

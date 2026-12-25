@@ -651,7 +651,7 @@ def pagina_index(lista):
     </div>
     <div class="numeros">
       <div class="numero"><b>{len(base)}</b><span>notebooks na trilha base</span></div>
-      <div class="numero"><b>{len([m for m in lista if m["trilha"] == "saude"])}</b><span>estudos de caso em saúde</span></div>
+      <div class="numero"><b>{len([m for m in lista if m["trilha"] == "saude"])}</b><span>notebooks de saúde</span></div>
       <div class="numero"><b>{len([m for m in lista if m["trilha"] == "empresarial"])}</b><span>estudos de caso em empresas</span></div>
       <div class="numero"><b>{len(APPS)}</b><span>apps em Streamlit</span></div>
     </div>

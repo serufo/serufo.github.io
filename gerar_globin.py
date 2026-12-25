@@ -56,9 +56,9 @@ LICOES = [
 ]
 
 PERSONAGENS = [
-    ("cartaz.webp", "Globin", "O glóbulo vermelho surfista é o avatar do jovem. Dá para trocar cabelo, óculos, camiseta e tênis."),
-    ("dialogo.webp", "O guia", "Um personagem em forma de fita de DNA, de bengala, conversa com o jovem em balões de fala."),
-    ("esboco-robo-h2o.webp", "O robô", "O robô com a letra H, que nos esboços se chama H2O, aparece no cartaz ao lado do Globin."),
+    ("cartaz.webp", "center 45%", "Globin", "O glóbulo vermelho surfista é o avatar do jovem. Dá para trocar cabelo, óculos, camiseta e tênis."),
+    ("dialogo.webp", "center 72%", "O guia", "Um personagem em forma de fita de DNA, de bengala, conversa com o jovem em balões de fala."),
+    ("esboco-robo-h2o.webp", "center", "O robô", "O robô com a letra H, que nos esboços se chama H2O, aparece no cartaz ao lado do Globin."),
 ]
 
 
@@ -90,8 +90,8 @@ def licoes():
 
 def personagens():
     return '<div class="personagens">' + "".join(
-        f'<figure class="personagem"><img src="img/{img}" alt="{nome}: {tx}" loading="lazy" decoding="async">'
-        f'<figcaption><b>{nome}</b>{tx}</figcaption></figure>' for img, nome, tx in PERSONAGENS) + "</div>"
+        f'<figure class="personagem"><img src="img/{img}" style="object-position:{pos}" alt="{nome}: {tx}" loading="lazy" decoding="async">'
+        f'<figcaption><b>{nome}</b>{tx}</figcaption></figure>' for img, pos, nome, tx in PERSONAGENS) + "</div>"
 
 
 FLUXO_SVG = """
@@ -439,7 +439,7 @@ CSS = CSS_COMUM + r"""
 .demo-celular{position:sticky;top:calc(var(--header-height) + 16px)}
 .celular{position:relative;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;border-radius:36px;border:10px solid #1b1b22;background:#2a0b0b;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .tela{position:absolute;inset:0}
-.tela[hidden]{display:none}
+.tela[hidden]{display:none!important}
 .tela>img{width:100%;height:100%;object-fit:cover;display:block}
 .hot{position:absolute;border:0;background:transparent;border-radius:14px;cursor:pointer;outline-offset:2px}
 .hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px rgba(255,236,170,.9),0 0 18px rgba(255,236,170,.6)}

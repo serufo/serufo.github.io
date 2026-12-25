@@ -439,6 +439,13 @@ def pagina_portfolio(n_cert, cont, horas):
     <h2>Destaques recentes</h2>
     <p class="sub">O que aconteceu de mais importante em 2025 e 2026.</p>
     <div class="destaques">{dst_html}</div>
+    <a class="caso-card" href="../globin/">
+      <img src="../globin/img/tela-inicial.webp" alt="" width="540" height="960" loading="lazy">
+      <div><span class="tag"><i class="fas fa-gamepad" aria-hidden="true"></i>Estudo de caso · 2017–2018</span>
+      <h3>GLOBIN: app em forma de jogo para jovens com doença falciforme</h3>
+      <p>Codesign com 21 jovens, as telas reais do app e uma demonstração de como ele funcionava.</p>
+      <span class="link">Ver o estudo de caso <i class="fas fa-arrow-right" aria-hidden="true"></i></span></div>
+    </a>
   </div>
 </section>
 
@@ -502,6 +509,13 @@ def pagina_portfolio(n_cert, cont, horas):
 .pilar-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(var(--tint),.12);color:var(--secondary);font-size:1.15rem}
 .pilar h3{font-size:1.15rem;color:var(--text)}
 .pilar p{color:var(--text-muted);font-size:.93rem;flex:1}
+.caso-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);text-decoration:none;transition:var(--transition)}
+.caso-card:hover{border-color:var(--secondary);box-shadow:var(--shadow)}
+.caso-card img{width:120px;height:160px;object-fit:cover;object-position:top;border-radius:12px}
+.caso-card h3{font-size:1.15rem;margin:8px 0 4px}
+.caso-card p{color:var(--text-muted);font-size:.93rem;margin-bottom:6px}
+.caso-card .link{color:var(--secondary);font-weight:600}
+@media (max-width:480px){.caso-card{grid-template-columns:80px minmax(0,1fr);gap:14px;padding:14px}.caso-card .tag{white-space:normal}.caso-card img{width:80px;height:110px}}
 .destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
 .destaque{border:1px solid var(--border);border-radius:var(--radius);padding:20px;background:var(--bg);position:relative}
 .destaque h3{font-size:1.05rem;margin:12px 0 6px;color:var(--text);line-height:1.35}

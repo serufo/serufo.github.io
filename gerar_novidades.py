@@ -318,6 +318,16 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "25/12/2026",
+        "titulo": "A IA inventa coisas com cara de verdade",
+        "resumo": "Alucinação em IA: a resposta vem com confiança mesmo quando é "
+                  "inventada. Antes de usar um dado, peça a fonte e confira — "
+                  "velocidade sem checagem de fonte vira erro caro.",
+        "youtube": "yu3PB0BSNRk",
+        "fonte": "Tema do Ep. 4 de IA sem complicação, do próprio site: "
+                 "alucinação em IA e a checagem de fonte antes de usar um dado.",
+    },
+    {
         "data": "24/12/2026",
         "titulo": "Prompt bom não salva agente sem contexto",
         "resumo": "Um prompt caprichado não compensa contexto errado, incompleto ou "

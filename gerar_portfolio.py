@@ -327,8 +327,8 @@ def blocos_publicacoes():
             lis.append(f'<li class="pub"><div class="pub-topo"><span class="mini-ano">{p["ano"]}</span>'
                        f'<span class="pub-tipo t-{p["tipo"]}">{e(TIPOS_PUB[p["tipo"]])}</span></div>'
                        f'<h4>{e(p["titulo"])}</h4>{aut}<p class="pub-onde">{e(p["onde"])}</p>{res}{bt}</li>')
-        blocos.append(f'<article class="pub-linha" id="linha-{ln["id"]}"><header><div class="pilar-ic"><i class="fas {ln["ic"]}" aria-hidden="true"></i></div>'
-                      f'<div><h3>{e(ln["nome"])}</h3><p>{e(ln["texto"])}</p></div></header><ol class="pub-lista">{"".join(lis)}</ol></article>')
+        blocos.append(f'<article class="pub-linha" id="linha-{ln["id"]}"><div class="pub-linha-topo"><div class="pilar-ic"><i class="fas {ln["ic"]}" aria-hidden="true"></i></div>'
+                      f'<div><h3>{e(ln["nome"])}</h3><p>{e(ln["texto"])}</p></div></div><ol class="pub-lista">{"".join(lis)}</ol></article>')
     return "".join(blocos), "".join(mapa)
 
 
@@ -470,7 +470,7 @@ def pagina_portfolio(n_cert, cont, horas):
   <div class="container">
     <h2>Publicações e projetos</h2>
     <p class="sub">{len(PUBLICACOES)} trabalhos em {len(LINHAS_PESQUISA)} linhas de pesquisa, do mestrado ao pós-doutorado. Toque numa linha para ir direto a ela.</p>
-    <nav class="pub-mapa" aria-label="Linhas de pesquisa">{mapa_html}</nav>
+    <div class="pub-mapa" role="navigation" aria-label="Linhas de pesquisa">{mapa_html}</div>
     <div class="pub-linhas">{pubs_html}</div>
     <p class="pub-mais"><a class="link" href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener">Ver a lista completa no ORCID <i class="fas fa-arrow-right" aria-hidden="true"></i></a> <a class="link" href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Currículo Lattes <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
   </div>
@@ -538,10 +538,10 @@ def pagina_portfolio(n_cert, cont, horas):
 .pub-mapa-item small{display:block;font-size:.8rem;color:var(--text-muted)}
 .pub-linhas{display:grid;gap:22px}
 .pub-linha{border:1px solid var(--border);border-radius:calc(var(--radius) + 2px);background:var(--bg-card);padding:20px;box-shadow:var(--shadow);scroll-margin-top:90px}
-.pub-linha>header{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
-.pub-linha>header .pilar-ic{flex:0 0 auto}
+.pub-linha-topo{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.pub-linha-topo .pilar-ic{flex:0 0 auto}
 .pub-linha h3{font-size:1.15rem;color:var(--text);line-height:1.3}
-.pub-linha header p{font-size:.9rem;color:var(--text-muted);margin-top:3px}
+.pub-linha-topo p{font-size:.9rem;color:var(--text-muted);margin-top:3px}
 .pub-lista{list-style:none;display:grid;gap:12px;position:relative;padding-left:18px;border-left:2px solid rgba(var(--tint),.25);margin-left:22px}
 .pub{position:relative;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
 .pub::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--secondary);border:2px solid var(--bg-card)}

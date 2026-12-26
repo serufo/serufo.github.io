@@ -124,7 +124,8 @@ SERIES = [
       (4, "Dado limpo também falha", "serie-ia-dados/carrossel-4", "dez/2026"),
       (5, "Dataset shift", "serie-ia-dados/carrossel-5", "dez/2026"),
       (6, "Testar só \u201cem casa\u201d", "serie-ia-dados/carrossel-6", "dez/2026"),
-      (7, "O silêncio dos dados faltantes", "serie-ia-dados/carrossel-7", "dez/2026")]),
+      (7, "O silêncio dos dados faltantes", "serie-ia-dados/carrossel-7", "dez/2026"),
+      (8, "Imputar sem pensar cria pacientes fictícios", "serie-ia-dados/carrossel-8", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -195,7 +196,6 @@ PROXIMOS = {
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "o-que-a-ia-aprende-com-os-dados": [
-        (8, "Imputar sem pensar", "26/12/2026"),
         (9, "Relógios vs. nuvens", "27/12/2026"),
         (10, "Governar a incerteza", "28/12/2026"),
     ],

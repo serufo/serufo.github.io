@@ -325,6 +325,16 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "26/12/2026",
+        "titulo": "IA sem freio é risco: onde o humano precisa decidir?",
+        "resumo": "Guardrails e humano no controle: em decisão crítica, a IA precisa de "
+                  "limites claros e validação humana antes de agir. Automatizar tudo "
+                  "não é eficiência — é risco sem freio.",
+        "youtube": "HO86EJNOvtQ",
+        "fonte": "Conceito estabelecido de governança de IA: o NIST AI Risk Management "
+                 "Framework prevê supervisão humana definida e documentada para sistemas de IA.",
+    },
+    {
         "data": "25/12/2026",
         "titulo": "A IA inventa coisas com cara de verdade",
         "resumo": "Alucinação em IA: a resposta vem com confiança mesmo quando é "

@@ -76,6 +76,9 @@ CSS = """
   .saudacao{margin:0}
   .saudacao video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:#d9d9d9;object-fit:cover}
   .saudacao figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
+  .trellis-video{margin:16px 0 0}
+  .trellis-video video{display:block;width:100%;aspect-ratio:2/1;border-radius:16px;border:1px solid var(--border);background:#000;object-fit:cover}
+  .trellis-video figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
   .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
 """
 
@@ -325,6 +328,15 @@ CONTEUDO = """<main>
     <div class="nota-prov"><strong>Sobre os três modelos.</strong> <em>IA com textura</em> veio do TRELLIS: uma imagem entra e sai a forma (6 mil triângulos) com uma imagem de textura que veste o modelo, como um papel de presente; troquei a textura para JPEG e comprimi tudo para 147 KB. <em>IA pintado</em> veio do Hunyuan3D só com a forma (100 mil triângulos); as cores eu coloquei por projeção das imagens de frente, costas e perfis, ponto a ponto. <em>Feito em código</em> não usa IA: o rosto é uma esfera deformada por funções matemáticas. Os botões acima trocam um pelo outro sem recarregar a página.</div>
   </section>
 
+  <section aria-labelledby="t-normais">
+    <h2 id="t-normais">Cor e mapa de normais</h2>
+    <p class="intro">Junto com o arquivo, o TRELLIS devolve este vídeo de conferência. À esquerda, o modelo com a textura. À direita, o mesmo modelo pintado pela direção de cada parte da superfície: cada cor é um lado para onde a superfície aponta, e é assim que a luz sabe onde bater.</p>
+    <figure class="trellis-video">
+      <video id="trellisVideo" src="../assets/avatar-3d/trellis-giro.mp4" poster="../assets/avatar-3d/trellis-giro.jpg" muted loop playsinline preload="none" aria-label="Avatar girando duas vezes: à esquerda com a textura, à direita com as cores do mapa de normais"></video>
+      <figcaption>Vídeo gerado pelo TRELLIS · 8 segundos · {TAM_VID}</figcaption>
+    </figure>
+  </section>
+
   <section aria-labelledby="t-giro">
     <h2 id="t-giro">Giro em vídeo 2D × modelo 3D</h2>
     <p class="intro">Ao lado, um vídeo do avatar gerado no Gemini, cortado em 30 quadros. Arraste sobre ele: parece 3D, mas são só fotos em sequência.</p>
@@ -384,6 +396,10 @@ CONTEUDO = """<main>
 GIRO_JS = """
 <script>
 {
+  const tv = document.getElementById('trellisVideo');
+  const calmoV = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calmoV) tv.controls = true;
+  else new IntersectionObserver(([e]) => { if (e.isIntersecting) tv.play().catch(() => {}); else tv.pause(); }).observe(tv);
   const sv = document.getElementById('saudacao');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sv.removeAttribute('autoplay'); sv.pause(); sv.controls = true; }
 }
@@ -432,7 +448,7 @@ def gerar():
     cab = cab.replace('</style>', CSS + '</style>', 1)
     corpo = (CONTEUDO.replace('{FLUXO}', fluxo_html()).replace('{CODIGO}', CODIGO)
              .replace('{ORIGEM}', MODELO['origem']).replace('{CREDITO}', (' ' + MODELO['credito']) if MODELO['credito'] else '')
-             .replace('{TAM_IA}', tamanho_glb('avatar-ia.glb')).replace('{TAM_TR}', tamanho_glb('avatar-trellis.glb')).replace('{TAM_COD}', tamanho_glb('avatar-codigo.glb')).replace('{V}', THREE_VERSAO))
+             .replace('{TAM_IA}', tamanho_glb('avatar-ia.glb')).replace('{TAM_TR}', tamanho_glb('avatar-trellis.glb')).replace('{TAM_VID}', tamanho_glb('trellis-giro.mp4')).replace('{TAM_COD}', tamanho_glb('avatar-codigo.glb')).replace('{V}', THREE_VERSAO))
     visor = GIRO_JS + VISOR_JS.replace('{V}', THREE_VERSAO).replace('{MODELO}', MODELO['arquivo'])
     pe = re.sub(r'<footer>.*?</footer>',
                 '<footer>\n  Serufo · Avatar 3D com Three.js · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>\n'

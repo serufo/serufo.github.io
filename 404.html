@@ -6,33 +6,61 @@
 <meta name="robots" content="noindex">
 <title>Página não encontrada | Serufo</title>
 <style>
-  :root{--bg:#f6f8f6;--card:#fff;--ink:#14211a;--muted:#4b5a51;--acc:#166534;--borda:#dfe7e1}
+  :root{--bg:#f6f8f6;--card:#fff;--ink:#14211a;--muted:#4b5a51;--acc:#166534;--borda:#dfe7e1;}
   @media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#17201b;--ink:#e8f0ea;--muted:#a9b8ae;--acc:#4ade80;--borda:#26332b}}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:grid;place-items:center;padding:24px}
-  main{max-width:560px;width:100%;background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:36px 32px}
+  main{max-width:960px;width:100%;background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:36px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
   .cod{color:var(--acc);font-weight:800;letter-spacing:.08em;font-size:.9rem}
-  h1{font-size:1.8rem;line-height:1.2;margin:8px 0 12px}
+  h1{font-size:1.9rem;line-height:1.2;margin:8px 0 12px}
   p{color:var(--muted)}
   ul{list-style:none;display:grid;gap:10px;margin-top:22px}
   a{color:var(--acc);font-weight:700;text-decoration:none}
   a:hover,a:focus-visible{text-decoration:underline}
   li a{display:block;padding:12px 16px;border:1px solid var(--borda);border-radius:12px;min-height:48px}
+  figure{position:relative;margin:0}
+  figure img{display:block;width:100%;height:auto;border-radius:16px;aspect-ratio:640/801;object-fit:cover}
+  @media (max-width:720px){
+    main{grid-template-columns:1fr;padding:28px 20px;gap:24px}
+    figure{order:-1;max-width:320px;justify-self:center}
+    h1{font-size:1.6rem}
+  }
 </style>
 </head>
 <body>
 <main>
-  <p class="cod">ERRO 404</p>
-  <h1>Esta página não existe ou mudou de endereço</h1>
-  <p>O conteúdo pode ter ido para outra seção do site. Estes caminhos levam ao que há de mais procurado:</p>
-  <ul>
-    <li><a href="/">Página inicial</a></li>
-    <li><a href="/series/">Séries diárias</a></li>
-    <li><a href="/aulas/">Aulas e materiais</a></li>
-    <li><a href="/praticas/">Práticas com notebooks</a></li>
-    <li><a href="/novidades/">Novidades e guias</a></li>
-    <li><a href="/consultoria/">Consultoria em IA para saúde</a></li>
-  </ul>
+  <div>
+    <p class="cod">ERRO 404</p>
+    <h1 data-t="titulo">Esta página saiu de cena</h1>
+    <p data-t="texto">O endereço não existe ou mudou de lugar. Escolha um caminho e siga em frente:</p>
+    <ul>
+      <li><a data-t="inicio" data-href="inicio" href="/">Página inicial</a></li>
+      <li><a data-t="series" href="/series/">Séries diárias</a></li>
+      <li><a data-t="aulas" data-href="aulas" href="/aulas/">Aulas e materiais</a></li>
+      <li><a data-t="praticas" href="/praticas/">Práticas com notebooks</a></li>
+      <li><a data-t="novidades" href="/novidades/">Novidades e guias</a></li>
+      <li><a data-t="consultoria" data-href="consultoria" href="/consultoria/">Consultoria em IA para saúde</a></li>
+    </ul>
+  </div>
+  <figure>
+    <img src="/assets/404-avatar.webp" width="640" height="801" data-t-alt="alt" alt="Caricatura de Serufo de óculos escuros e jaqueta de couro, com uma escopeta no ombro, dizendo num balão: Hasta la vista, baby.">
+  </figure>
 </main>
+<script>
+(function(){
+  var m = location.pathname.match(/^\/(en|es|it)(\/|$)/); if(!m) return;
+  var L = m[1];
+  var T = {
+    en:{titulo:"This page has left the scene",texto:"The address doesn't exist or has moved. Pick a path and keep going:",inicio:"Home",series:"Daily series (Portuguese)",aulas:"Classes and materials",praticas:"Notebook practice (Portuguese)",novidades:"News and guides (Portuguese)",consultoria:"AI consulting for healthcare",alt:"Cartoon of Serufo in dark sunglasses and a leather jacket, a shotgun on his shoulder, saying in a speech bubble: Hasta la vista, baby.",title:"Page not found | Serufo",lang:"en"},
+    es:{titulo:"Esta página salió de escena",texto:"La dirección no existe o cambió de lugar. Elige un camino y sigue adelante:",inicio:"Inicio",series:"Series diarias (en portugués)",aulas:"Clases y materiales",praticas:"Prácticas con notebooks (en portugués)",novidades:"Novedades y guías (en portugués)",consultoria:"Consultoría en IA para la salud",alt:"Caricatura de Serufo con gafas oscuras y chaqueta de cuero, una escopeta al hombro, diciendo en un globo: Hasta la vista, baby.",title:"Página no encontrada | Serufo",lang:"es"},
+    it:{titulo:"Questa pagina è uscita di scena",texto:"L'indirizzo non esiste o è cambiato. Scegli una strada e vai avanti:",inicio:"Home",series:"Serie quotidiane (in portoghese)",aulas:"Lezioni e materiali",praticas:"Pratiche con notebook (in portoghese)",novidades:"Novità e guide (in portoghese)",consultoria:"Consulenza in IA per la sanità",alt:"Caricatura di Serufo con occhiali scuri e giacca di pelle, un fucile in spalla, che dice in un fumetto: Hasta la vista, baby.",title:"Pagina non trovata | Serufo",lang:"it"}
+  }[L];
+  document.documentElement.lang = T.lang; document.title = T.title;
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = T[el.getAttribute("data-t")]; });
+  document.querySelectorAll("[data-t-alt]").forEach(function(el){ el.alt = T[el.getAttribute("data-t-alt")]; });
+  var rotas = {inicio:"/"+L+"/", aulas:"/"+L+"/aulas/", consultoria:"/"+L+"/consultoria/"};
+  document.querySelectorAll("[data-href]").forEach(function(el){ el.href = rotas[el.getAttribute("data-href")]; });
+})();
+</script>
 </body>
 </html>

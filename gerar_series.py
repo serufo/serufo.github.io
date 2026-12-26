@@ -800,6 +800,7 @@ def cabecalho(titulo, descricao, url):
 <meta name="twitter:image:alt" content="{html.escape(og_alt)}">
 <title>{html.escape(titulo)} | Serufo</title>
 {HEAD_LINKS}{TELEMETRIA}<style>{CSS}</style>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"{html.escape(titulo)} | Serufo","description":"{html.escape(descricao)}","url":"https://serufo.github.io/series/{url}","inLanguage":"pt-BR","author":{{"@type":"Person","name":"José Carlos Serufo Filho","email":"serufo@ufmg.br","url":"https://serufo.github.io/"}}}}</script>
 </head>
 <body>
 {HEADER}"""

@@ -413,6 +413,7 @@ def cabecalho(titulo, descricao, pagina, og_titulo, og_descricao, og_img=None, o
 <meta name="twitter:image:alt" content="{e(og_alt)}">
 <title>{e(titulo)} | Serufo</title>
 {gs.HEAD_LINKS}{gs.TELEMETRIA}<style>{gs.CSS}{CSS_EXTRA}{css_extra}</style>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{e(titulo)}","description":"{e(descricao)}","url":"{url}","inLanguage":"pt-BR","author":{{"@type":"Person","name":"José Carlos Serufo Filho","email":"serufo@ufmg.br","url":"https://serufo.github.io/"}}}}</script>
 </head>
 <body>
 {header_novidades()}"""

@@ -21,7 +21,7 @@ THREE_VERSAO = '0.170.0'
 # Informações do modelo exibidas na página. Troque quando o GLB vier de outra ferramenta.
 MODELO = {
     'arquivo': '../assets/avatar-3d/avatar.glb',
-    'origem': 'Versão provisória, montada com formas geométricas do próprio Three.js a partir do avatar 2D (Gemini).',
+    'origem': 'Versão provisória, esculpida em código com o próprio Three.js a partir do avatar 2D (Gemini).',
     'credito': '',
 }
 
@@ -136,12 +136,13 @@ function mostrarImagem(msg) {
 
 async function iniciar() {
   if (semWebGL()) { mostrarImagem('Seu navegador não liberou o WebGL, então mostro o avatar em 2D.'); return; }
-  let THREE, GLTFLoader, OrbitControls, RoomEnvironment;
+  let THREE, GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder;
   try {
     THREE = await import('three');
     ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
     ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
     ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+    ({ MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js'));
   } catch (e) { mostrarImagem('Não consegui carregar o Three.js agora. Tente recarregar a página.'); return; }
 
   const render = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -186,6 +187,7 @@ async function iniciar() {
 
   let cabeca = null; const malhas = [];
   const carregador = new GLTFLoader();
+  carregador.setMeshoptDecoder(MeshoptDecoder);
   carregador.load('{MODELO}', gltf => {
     const m = gltf.scene;
     m.traverse(o => { if (o.isMesh) { o.castShadow = true; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
@@ -261,14 +263,14 @@ CONTEUDO = """<main>
     <div class="fluxo3d" role="list">
       {FLUXO}
     </div>
-    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta primeira versão não passou pelo passo 2: montei o avatar com esferas, cilindros e formas extrudadas do próprio Three.js, copiando o cabelo, a barba, os óculos aviador e a jaqueta do avatar 2D, e salvei tudo num GLB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
+    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta versão ainda não passou pelo passo 2. O rosto é uma esfera deformada por funções matemáticas (mandíbula, nariz, sobrancelhas, maçãs do rosto), a barba é pintada nos próprios vértices e o cabelo é uma casca com volume e ondas. Os óculos aviador e a jaqueta vêm do avatar 2D. Depois o GLB foi comprimido com Meshopt, de 734 KB para 162 KB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
   </section>
 
   <section aria-labelledby="t-pecas">
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
       <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 13 mil triângulos deste avatar.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 30 mil triângulos deste avatar.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o couro brilha um pouco, a barba é fosca e as lentes refletem o ambiente como metal.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>

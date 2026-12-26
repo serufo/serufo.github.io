@@ -1,6 +1,7 @@
 // Avatar estilizado do Serufo montado com formas do Three.js (modelo provisório).
 // Gera um THREE.Group; o build.mjs exporta para GLB.
 import * as THREE from 'three';
+import { pele as peleGeo, cabelo as cabeloGeo, placa as placaGeo, formaPele } from './cabeca.js';
 
 export function montarAvatar() {
   const g = new THREE.Group();
@@ -73,29 +74,15 @@ export function montarAvatar() {
     cabeca.add(m);
     return m;
   };
-  addC(new THREE.SphereGeometry(0.3, 32, 24), pele, [0, 0, 0], null, [0.86, 1.08, 0.95], 'Rosto');
+  addC(peleGeo(), new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.6, name: 'PeleRosto' }), [0, 0, 0], null, null, 'Rosto');
   // orelhas
-  addC(new THREE.SphereGeometry(0.06, 16, 12), pele, [-0.255, -0.01, -0.01], null, [0.5, 1, 0.8], 'OrelhaE');
-  addC(new THREE.SphereGeometry(0.06, 16, 12), pele, [0.255, -0.01, -0.01], null, [0.5, 1, 0.8], 'OrelhaD');
-  // nariz
-  addC(new THREE.SphereGeometry(0.05, 16, 12), pele, [0, -0.03, 0.28], null, [0.7, 1, 0.9], 'Nariz');
-  // barba curta (meia esfera inferior)
-  addC(new THREE.SphereGeometry(0.305, 32, 16, Math.PI * 0.02, Math.PI * 0.96, Math.PI * 0.6, Math.PI * 0.32), barba,
-    [0, -0.01, 0.006], null, [0.875, 1.09, 0.96], 'Barba');
-  // bigode
-  addC(new THREE.TorusGeometry(0.07, 0.016, 8, 20, Math.PI), barba, [0, -0.125, 0.262], [0, 0, 0], [1, 0.4, 1], 'Bigode');
-  // sorriso de lado
-  addC(new THREE.TorusGeometry(0.05, 0.008, 8, 20, Math.PI * 0.7), boca, [0.012, -0.14, 0.274], [0, 0, Math.PI * 1.2], null, 'Sorriso');
-
-  // cabelo: calota + mechas onduladas
-  addC(new THREE.SphereGeometry(0.315, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.45), cabelo, [0, 0.03, -0.015], [-0.18, 0, 0], [0.9, 1.05, 0.98], 'Cabelo');
-  const mechas = [[-0.14, 0.27, 0.12], [-0.02, 0.3, 0.14], [0.1, 0.29, 0.12], [0.2, 0.22, 0.06], [-0.2, 0.22, 0.05],
-    [0.0, 0.31, 0.02], [-0.12, 0.3, -0.06], [0.12, 0.3, -0.06], [0.05, 0.25, 0.19], [-0.08, 0.24, 0.2]];
-  mechas.forEach(([x, y, z], i) => addC(new THREE.SphereGeometry(0.08, 12, 8), cabelo, [x * 0.95, y * 0.93, z * 0.95], [0.3, i * 0.6, i * 0.4], [1.3, 0.5, 1.05], 'Mecha'));
-  // costeletas
-  addC(new THREE.BoxGeometry(0.03, 0.12, 0.06), cabelo, [-0.245, 0.06, 0.04], null, null, 'CosteletaE');
-  addC(new THREE.BoxGeometry(0.03, 0.12, 0.06), cabelo, [0.245, 0.06, 0.04], null, null, 'CosteletaD');
-
+  const orelha = new THREE.SphereGeometry(0.066, 16, 12);
+  addC(orelha, pele, [-0.24, 0.0, -0.025], [0, -0.35, 0], [0.4, 1, 0.68], 'OrelhaE');
+  addC(orelha, pele, [0.24, 0.0, -0.025], [0, 0.35, 0], [0.4, 1, 0.68], 'OrelhaD');
+  addC(cabeloGeo(), cabelo, null, null, null, 'Cabelo');
+  // lábio de cima e boca (meio sorriso)
+  const lp = formaPele(0, -0.45, Math.sqrt(1 - 0.45 * 0.45));
+  addC(new THREE.TorusGeometry(0.05, 0.007, 8, 24, Math.PI * 0.75), boca, [0.006, lp.y + 0.03, lp.z - 0.006], [0, 0, Math.PI * 1.13], [1, 0.55, 1], 'Sorriso');
   // óculos aviador espelhados
   const gota = new THREE.Shape();
   gota.moveTo(-0.085, 0.045);
@@ -112,8 +99,7 @@ export function montarAvatar() {
   addC(new THREE.TorusGeometry(0.025, 0.005, 6, 16, Math.PI), metal, [0, 0.09, 0.285], null, null, 'Ponte');
 
   // placa metálica na têmpora (detalhe do avatar 2D)
-  addC(new THREE.SphereGeometry(0.305, 24, 16, Math.PI * 0.6, Math.PI * 0.22, Math.PI * 0.28, Math.PI * 0.16), metal,
-    [0, 0, 0.004], null, [0.87, 1.09, 0.96], 'PlacaMetal');
+  addC(placaGeo(), metal, null, null, null, 'PlacaMetal');
 
   g.position.y = 0.1;
   return g;

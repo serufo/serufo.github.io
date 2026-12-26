@@ -1,0 +1,13 @@
+import fs from 'fs';
+globalThis.FileReader = class { readAsArrayBuffer(b){ b.arrayBuffer().then(r=>{this.result=r; this.onloadend&&this.onloadend();}); } readAsDataURL(b){ b.arrayBuffer().then(r=>{this.result='data:application/octet-stream;base64,'+Buffer.from(r).toString('base64'); this.onloadend&&this.onloadend();}); } };
+const THREE = await import('three');
+const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+const { GLTFExporter } = await import('three/examples/jsm/exporters/GLTFExporter.js');
+const [entrada, cores, saida] = process.argv.slice(2);
+const b = fs.readFileSync(entrada); const g = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), '');
+let malha; g.scene.traverse(o => { if (o.isMesh && !malha) malha = o; });
+malha.geometry.setAttribute('color', new THREE.Float32BufferAttribute(JSON.parse(fs.readFileSync(cores)), 3));
+malha.material = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.62, metalness: 0, name: 'PinturaProjetada' });
+const cena = new THREE.Scene(); cena.add(malha);
+const buf = await new GLTFExporter().parseAsync(cena, { binary: true });
+fs.writeFileSync(saida, Buffer.from(buf)); console.log('ok', buf.byteLength);

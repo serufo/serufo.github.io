@@ -309,7 +309,7 @@ CONTEUDO = """<main>
       <button type="button" id="btMalha" aria-pressed="false"><i class="fas fa-border-all" aria-hidden="true"></i>Ver a malha</button>
       <button type="button" id="btCentro"><i class="fas fa-crosshairs" aria-hidden="true"></i>Voltar ao início</button>
     </div>
-    <p class="ficha"><strong>Gerado por IA:</strong> malha criada no Hunyuan3D 2.1 (Tencent) a partir de uma imagem do avatar feita no Gemini, ainda sem textura; GLB de {TAM_IA}. <strong>Feito em código:</strong> esculpido com o próprio Three.js; GLB de {TAM_COD}. Biblioteca: Three.js {V} (licença MIT).</p>
+    <p class="ficha"><strong>Gerado por IA:</strong> forma criada no Hunyuan3D 2.1 (Tencent) a partir de uma imagem do avatar feita no Gemini, com cores projetadas de quatro imagens do Gemini (frente, costas e os dois perfis); GLB de {TAM_IA}. <strong>Feito em código:</strong> esculpido com o próprio Three.js; GLB de {TAM_COD}. Biblioteca: Three.js {V} (licença MIT).</p>
   </section>
 
   <section aria-labelledby="t-fluxo">
@@ -318,7 +318,7 @@ CONTEUDO = """<main>
     <div class="fluxo3d" role="list">
       {FLUXO}
     </div>
-    <div class="nota-prov"><strong>Sobre os dois modelos.</strong> O modelo gerado por IA passou pelo passo 2: o Hunyuan3D 2.1 recebeu a imagem de corpo inteiro e devolveu uma malha de 100 mil triângulos (1,8 MB). Para o celular, reduzi para 40 mil triângulos e comprimi com Meshopt, chegando a 152 KB. Ele ainda está sem textura, por isso aparece em cor de argila. O modelo feito em código não usa IA: o rosto é uma esfera deformada por funções matemáticas, e a barba é pintada nos vértices. Os botões acima trocam um pelo outro sem recarregar a página.</div>
+    <div class="nota-prov"><strong>Sobre os dois modelos.</strong> O modelo gerado por IA passou pelo passo 2: o Hunyuan3D 2.1 recebeu a imagem de corpo inteiro e devolveu só a forma, com 100 mil triângulos e sem cor. As cores eu coloquei por projeção: cada ponto da malha recebe a cor das imagens de frente, de costas e dos dois perfis, com mais peso para a vista que olha o ponto de frente e sem contar o que fica escondido. O ângulo de cada perfil foi conferido pelo encaixe da silhueta, e a cabeça foi alinhada à parte. Depois de comprimido com Meshopt, o arquivo caiu de 2,4 MB para 413 KB. O modelo feito em código não usa IA: o rosto é uma esfera deformada por funções matemáticas. Os botões acima trocam um pelo outro sem recarregar a página.</div>
   </section>
 
   <section aria-labelledby="t-giro">
@@ -342,7 +342,7 @@ CONTEUDO = """<main>
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
       <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os triângulos: cerca de 40 mil no modelo gerado por IA e 32 mil no feito em código.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os triângulos: cerca de 100 mil no modelo gerado por IA e 32 mil no feito em código.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o blazer é fosco, a pele reflete pouco, o meio rosto de metal espelha o ambiente e o olho vermelho emite luz própria.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>

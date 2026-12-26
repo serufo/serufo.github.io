@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://serufo.github.io/privacidade/">
+<meta name="description" content="Como o site serufo.github.io trata os seus dados: estatísticas de visita, resumo semanal, contato e atendimento, com base na LGPD.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/privacidade/">
+<meta property="og:title" content="Política de privacidade | Serufo">
+<meta property="og:description" content="Como o site serufo.github.io trata os seus dados: estatísticas de visita, resumo semanal, contato e atendimento, com base na LGPD.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serufo: IA responsável para saúde e trabalho">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de privacidade | Serufo">
+<meta name="twitter:description" content="Como o site serufo.github.io trata os seus dados: estatísticas de visita, resumo semanal, contato e atendimento, com base na LGPD.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+<meta name="twitter:image:alt" content="Serufo: IA responsável para saúde e trabalho">
+<title>Política de privacidade | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  /* 10 itens no menu (aba Vídeos): mais justo entre 1321 e 1560 px */
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+
+  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+  .resumo div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .resumo i{color:var(--secondary);font-size:1.2rem;margin-bottom:6px;display:block}
+  .resumo p{font-size:.95rem;color:var(--muted)}
+  .resumo strong{color:var(--ink)}
+  .fluxo{display:flex;flex-direction:column;gap:12px}
+  .fluxo-cab,.trilha{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;align-items:stretch;gap:6px}
+  .fluxo-cab span{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary);padding:0 4px}
+  .fluxo-cab span:empty{padding:0}
+  .etapa{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:0;overflow-wrap:break-word}
+  .etapa.voce{border-left:4px solid var(--secondary)}
+  .etapa.quem{border-left:4px solid var(--accent)}
+  .seta{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  .etapa small{display:none}
+  .local{background:var(--card);border:1px dashed var(--border);border-radius:12px;padding:12px 14px;font-size:.92rem}
+  .tabela{width:100%;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:620px}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--border)}
+  th{font-family:'Space Grotesk',sans-serif;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .texto p,.texto li{max-width:760px}
+  .texto p+p{margin-top:10px}
+  .texto ul{margin:8px 0 0 20px}
+  .texto li{margin:4px 0}
+  .atualizada{color:var(--muted);font-size:.9rem;margin-top:8px}
+  mark.pendente{background:#fde68a;color:#422006;border-radius:4px;padding:0 4px}
+  @media(max-width:760px){
+    .fluxo-cab{display:none}
+    .trilha{grid-template-columns:1fr;gap:4px}
+    .seta{transform:rotate(90deg);height:18px}
+    .etapa small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary);margin-bottom:2px}
+    .trilha{padding-bottom:10px;border-bottom:1px solid var(--border)}
+  }
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tema-verde.css">
+<!--i18n:inicio-->
+<link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/privacidade/">
+<link rel="alternate" hreflang="en" href="https://serufo.github.io/en/privacidade/">
+<link rel="alternate" hreflang="es" href="https://serufo.github.io/es/privacidade/">
+<link rel="alternate" hreflang="it" href="https://serufo.github.io/it/privacidade/">
+<link rel="alternate" hreflang="x-default" href="https://serufo.github.io/privacidade/">
+<style id="i18n-css">
+details.lang-switch{position:relative;display:inline-block;width:auto;height:auto;padding:0;border:0;border-radius:0;background:none;font:600 .85rem/1 Inter,system-ui,sans-serif;margin-right:6px}
+.lang-switch summary{list-style:none;white-space:nowrap;height:40px;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:999px;color:var(--text,inherit);background:transparent;user-select:none}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:6px;list-style:none;background:var(--bg-card,#fff);border:1px solid var(--border,#e2e8f0);border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12);z-index:2000}
+.lang-switch li a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text,#0f172a);text-decoration:none;font-weight:500}
+.lang-switch li a:hover,.lang-switch li a:focus-visible{background:rgba(37,99,235,.1)}
+.lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
+.lang-switch li a span{opacity:.6;font-size:.75rem}
+</style>
+<!--i18n:fim--></head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/">Práticas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/privacidade/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/privacidade/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/privacidade/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/privacidade/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+<main>
+  <div class="hero">
+    <div class="kicker">Privacidade</div>
+    <h1>Como este site trata os seus dados</h1>
+    <p>Explico em linguagem simples o que o site serufo.github.io coleta, para quê, com quem compartilha e como você pode pedir acesso, correção ou exclusão, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+    <p class="atualizada">Atualizada em 26 de dezembro de 2026.</p>
+  </div>
+
+  <section aria-labelledby="t-resumo">
+    <h2 id="t-resumo">Em resumo</h2>
+    <div class="resumo">
+      <div><i class="fas fa-chart-line" aria-hidden="true"></i><p><strong>Estatísticas de visita.</strong> Uso Google Analytics e Microsoft Clarity para saber quais conteúdos ajudam e onde o site atrapalha.</p></div>
+      <div><i class="fas fa-envelope-open-text" aria-hidden="true"></i><p><strong>Nome e e-mail só se você pedir.</strong> Eles chegam a mim quando você se inscreve no resumo semanal ou me escreve.</p></div>
+      <div><i class="fas fa-comments" aria-hidden="true"></i><p><strong>O atendimento não guarda nada.</strong> A mensagem só sai do seu aparelho quando você mesmo envia.</p></div>
+      <div><i class="fas fa-ban" aria-hidden="true"></i><p><strong>Não vendo dados.</strong> Também não peço dados de saúde nem de pacientes.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-fluxo">
+    <h2 id="t-fluxo">O caminho dos seus dados</h2>
+    <p class="intro">Cada linha mostra uma coisa que você faz no site, o que sai do seu aparelho, quem recebe e por quanto tempo fica guardado.</p>
+    <div class="fluxo" role="list">
+      <div class="fluxo-cab" aria-hidden="true"><span>Você</span><span></span><span>O que sai</span><span></span><span>Quem recebe</span><span></span><span>Por quanto tempo</span></div>
+      <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Você</small>Navega pelas páginas</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>O que sai</small>Páginas vistas, cliques, tipo de aparelho e região aproximada</div><span class="seta" aria-hidden="true">→</span><div class="etapa quem"><small>Quem recebe</small>Google Analytics e Microsoft Clarity</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>Por quanto tempo</small>Gravações do Clarity: 30 dias. Estatísticas: até 14 meses <mark class="pendente">a confirmar</mark></div></div></div>
+      <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Você</small>Pede o resumo semanal</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>O que sai</small>Nome (opcional) e e-mail, numa mensagem que você mesmo envia</div><span class="seta" aria-hidden="true">→</span><div class="etapa quem"><small>Quem recebe</small>Minha caixa de e-mail</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>Por quanto tempo</small>Enquanto você estiver inscrito <mark class="pendente">a confirmar</mark></div></div></div>
+      <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Você</small>Usa o “Fale comigo” ou me escreve</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>O que sai</small>Só o que você escrever, quando tocar em enviar</div><span class="seta" aria-hidden="true">→</span><div class="etapa quem"><small>Quem recebe</small>Meu WhatsApp ou meu e-mail</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>Por quanto tempo</small>Até 2 anos depois do último contato <mark class="pendente">a confirmar</mark></div></div></div>
+      <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Você</small>Assiste a um vídeo ou abre um notebook</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>O que sai</small>Dados do seu acesso a esse serviço</div><span class="seta" aria-hidden="true">→</span><div class="etapa quem"><small>Quem recebe</small>YouTube, Google Colab e outros serviços</div><span class="seta" aria-hidden="true">→</span><div class="etapa"><small>Por quanto tempo</small>Pelas regras de cada serviço</div></div></div>
+      <div class="local" role="listitem"><i class="fas fa-laptop" aria-hidden="true"></i> O tema que você escolhe (claro, escuro ou terminal) fica guardado só no seu navegador e não chega a mim.</div>
+    </div>
+  </section>
+
+  <section class="texto" aria-labelledby="t-quem">
+    <h2 id="t-quem">Quem é o responsável</h2>
+    <p>O responsável pelos dados (controlador, na linguagem da LGPD) é José Carlos Serufo Filho, professor e pesquisador, dono deste site. Eu mesmo respondo aos pedidos sobre dados pessoais pelo e-mail <a href="mailto:serufo@ufmg.br?subject=Privacidade">serufo@ufmg.br</a>.</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-dados">
+    <h2 id="t-dados">Que dados, para quê e com qual base legal</h2>
+    <div class="tabela" tabindex="0" role="region" aria-labelledby="t-dados">
+      <table>
+        <thead><tr><th scope="col">Dados</th><th scope="col">Para quê</th><th scope="col">Base legal (LGPD)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Navegação:</strong> páginas vistas, cliques em links e botões de compartilhar, página de origem, tipo de aparelho e navegador, região aproximada estimada pelo endereço IP.</td><td>Saber quais conteúdos são mais úteis e melhorar o site, com o Google Analytics.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
+          <tr><td><strong>Uso da página:</strong> cliques, rolagem e movimento do cursor, que viram mapas de calor e gravações da sessão.</td><td>Achar partes do site difíceis de usar, com o Microsoft Clarity. A janela de atendimento fica oculta nessas gravações.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
+          <tr><td><strong>Resumo semanal:</strong> nome (opcional), e-mail e a página em que você se inscreveu.</td><td>Enviar o resumo semanal das séries, o material de apoio dos episódios e avisos de turmas e cursos.</td><td>Consentimento (art. 7º, I). Você pode cancelar quando quiser.</td></tr>
+          <tr><td><strong>Contato e consultoria:</strong> o que você escrever no e-mail ou no WhatsApp, com o seu nome, e-mail ou número.</td><td>Responder ao seu pedido e, na consultoria, preparar uma proposta.</td><td>Procedimentos antes de um contrato, a seu pedido (art. 7º, V), e legítimo interesse nos demais contatos (art. 7º, IX).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">Hoje, o formulário do resumo semanal abre o seu aplicativo de e-mail com uma mensagem pronta para mim. Nada é enviado até você tocar em enviar.</p>
+    <p>O atendimento “Fale comigo” roda no seu navegador e não guarda o que você digita. A conversa só sai do seu aparelho quando você toca em Abrir no WhatsApp ou Enviar por e-mail. Por favor, não envie dados de pacientes ou de saúde por esses canais.</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-cookies">
+    <h2 id="t-cookies">Cookies e como desligar as estatísticas</h2>
+    <p>O Google Analytics e o Microsoft Clarity gravam cookies no seu navegador para reconhecer uma mesma visita, como os que começam por _ga (Google) e _clck e _clsk (Microsoft). O site não usa cookies de publicidade.</p>
+    <p>Para não ser contado nas estatísticas, você pode:</p>
+    <ul>
+      <li>bloquear cookies de terceiros nas configurações do navegador;</li>
+      <li>usar uma janela anônima ou um bloqueador de rastreamento;</li>
+      <li>instalar o complemento de desativação do Google Analytics, oferecido pelo próprio Google.</li>
+    </ul>
+    <p>O site continua funcionando normalmente em todos esses casos.</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-terceiros">
+    <h2 id="t-terceiros">Com quem os dados são compartilhados</h2>
+    <p>Não vendo, alugo nem cedo os seus dados. Eles passam por estes serviços, que funcionam como fornecedores do site:</p>
+    <ul>
+      <li><strong>GitHub (Microsoft):</strong> hospeda o site. Como em todo site, o servidor recebe o endereço IP e dados técnicos de cada acesso.</li>
+      <li><strong>Google:</strong> Google Analytics, fontes do Google Fonts, vídeos do YouTube, o catálogo de materiais da página Aulas e o Google Colab, quando você abre um notebook.</li>
+      <li><strong>Microsoft:</strong> Microsoft Clarity.</li>
+      <li><strong>Cloudflare, jsDelivr e unpkg:</strong> entregam ícones, fórmulas matemáticas e as bibliotecas dos apps de Práticas. Recebem o endereço IP de quem carrega a página.</li>
+      <li><strong>Meta (WhatsApp) e o serviço de e-mail que recebe serufo@ufmg.br:</strong> só quando você me envia uma mensagem.</li>
+    </ul>
+    <p>Quando você abre um link para outro site, como redes sociais, YouTube, Colab ou apps no Streamlit, vale a política de privacidade daquele site.</p>
+    <p>Algumas dessas empresas tratam dados fora do Brasil, principalmente nos Estados Unidos, com as garantias que cada uma oferece (LGPD, art. 33).</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-tempo">
+    <h2 id="t-tempo">Por quanto tempo os dados ficam guardados</h2>
+    <ul>
+      <li><strong>Gravações do Microsoft Clarity:</strong> 30 dias. Mapas de calor e dados de cliques: 9 meses.</li>
+      <li><strong>Estatísticas do Google Analytics:</strong> até 14 meses <mark class="pendente">a confirmar</mark>. Depois disso, ficam só números agregados, sem ligação com um visitante.</li>
+      <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar, apago o seu e-mail da lista em até 30 dias <mark class="pendente">a confirmar</mark>.</li>
+      <li><strong>Mensagens de contato e consultoria:</strong> até 2 anos depois do último contato, ou pelo prazo que a lei exigir quando houver contrato <mark class="pendente">a confirmar</mark>.</li>
+    </ul>
+  </section>
+
+  <section class="texto" aria-labelledby="t-direitos">
+    <h2 id="t-direitos">Seus direitos e como usá-los</h2>
+    <p>Pela LGPD (art. 18), você pode me pedir a qualquer momento:</p>
+    <ul>
+      <li>confirmação de que trato dados seus e acesso a eles;</li>
+      <li>correção de dados incompletos, errados ou desatualizados;</li>
+      <li>anonimização, bloqueio ou exclusão de dados desnecessários ou tratados em desacordo com a lei;</li>
+      <li>exclusão dos dados tratados com o seu consentimento, como o e-mail do resumo semanal;</li>
+      <li>portabilidade dos seus dados para outro serviço;</li>
+      <li>informação sobre com quem compartilho os seus dados;</li>
+      <li>revogação do consentimento, e oposição ao tratamento feito por legítimo interesse.</li>
+    </ul>
+    <p>Para pedir, escreva para <a href="mailto:serufo@ufmg.br?subject=Privacidade">serufo@ufmg.br</a> com o assunto “Privacidade”. Respondo em até 15 dias.</p>
+    <p>Se achar que a sua solicitação não foi atendida, você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD), pelo site gov.br/anpd.</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-outros">
+    <h2 id="t-outros">Segurança, crianças e mudanças</h2>
+    <p><strong>Segurança.</strong> O site é estático, usa conexão segura (HTTPS) e não tem banco de dados próprio. As mensagens que você me envia ficam na minha caixa de e-mail ou no meu WhatsApp.</p>
+    <p><strong>Crianças e adolescentes.</strong> O conteúdo é feito para adultos e profissionais. Não coleto de propósito dados de menores de 18 anos.</p>
+    <p><strong>Mudanças.</strong> Quando eu mudar a forma de tratar dados, por exemplo ao passar o resumo semanal para um serviço de envio de e-mails, atualizo esta página antes e troco a data lá no alto.</p>
+  </section>
+</main>
+<footer>
+  Serufo · Política de privacidade · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+<!--i18n:inicio--><script id="i18n-js">
+document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
+</script>
+<!--i18n:fim--></body>
+</html>

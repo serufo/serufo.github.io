@@ -1,11 +1,11 @@
 {
   "analises_detalhadas": {
-    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 25/12/2026 ~17:00",
+    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 26/12/2026 ~17:01",
     "formato_livre": {
       "eventos": [
         {
           "evento": "clique_secao",
-          "total": 125
+          "total": 130
         },
         {
           "evento": "clique_rede_social",
@@ -13,7 +13,7 @@
         },
         {
           "evento": "clique_consultoria",
-          "total": 21
+          "total": 22
         },
         {
           "evento": "clique_compartilhar",
@@ -27,28 +27,28 @@
       "origens": [
         {
           "origem": "Direto (direct)",
-          "sessoes": 219,
-          "visualizacoes": 825
+          "sessoes": 231,
+          "visualizacoes": 830
         },
         {
           "origem": "m.facebook.com",
           "sessoes": 22,
-          "visualizacoes": 60
+          "visualizacoes": 117
         },
         {
-          "origem": "www.threads.net",
+          "origem": "threads.net",
           "sessoes": 18,
-          "visualizacoes": 33
+          "visualizacoes": 67
         },
         {
-          "origem": "www.facebook.com",
+          "origem": "facebook.com",
           "sessoes": 13,
-          "visualizacoes": 52
+          "visualizacoes": 59
         },
         {
-          "origem": "instagram / social",
+          "origem": "instagram.com",
           "sessoes": 11,
-          "visualizacoes": 56
+          "visualizacoes": 35
         },
         {
           "origem": "l.instagram.com",
@@ -58,74 +58,74 @@
         {
           "origem": "(not set)",
           "sessoes": 2,
-          "visualizacoes": 3
+          "visualizacoes": 2
         }
       ],
       "paginas": [
         {
           "caminho": "/",
-          "visualizacoes": 352
+          "visualizacoes": 422
         },
         {
           "caminho": "/series/",
-          "visualizacoes": 144
-        },
-        {
-          "caminho": "/videos/",
-          "visualizacoes": 119
-        },
-        {
-          "caminho": "/novidades/",
-          "visualizacoes": 69
+          "visualizacoes": 87
         },
         {
           "caminho": "/praticas/",
-          "visualizacoes": 59
+          "visualizacoes": 78
         },
         {
-          "caminho": "/certificados/",
-          "visualizacoes": 45
+          "caminho": "/videos/",
+          "visualizacoes": 76
         },
         {
-          "caminho": "/novidades/video-diario.html",
-          "visualizacoes": 40
+          "caminho": "/portfolio/",
+          "visualizacoes": 71
+        },
+        {
+          "caminho": "/novidades/",
+          "visualizacoes": 68
         },
         {
           "caminho": "/novidades/prompts-que-acertam-e-gastam-menos.html",
+          "visualizacoes": 40
+        },
+        {
+          "caminho": "/series/revisao-completa-em-ia.html",
           "visualizacoes": 37
         }
       ],
-      "paginas_nota": "Demais páginas: até 31 visualizações cada.",
+      "paginas_nota": "Demais páginas: até 33 visualizações cada.",
       "totais": {
-        "sessoes": 288,
+        "sessoes": 300,
         "usuarios": 168,
-        "visualizacoes": 1053
+        "visualizacoes": 1134
       }
     },
     "funil": {
       "etapas": [
         {
-          "detalhe": "celular 93 · computador 44",
+          "detalhe": "",
           "pct": 100,
-          "rotulo": "Visualizou página (início/séries)",
+          "rotulo": "Acessou o site (page_view)",
           "usuarios": 137
         },
         {
-          "detalhe": "celular 8 · computador 6",
-          "pct": 10.22,
-          "rotulo": "Clicou em seção, rede social ou compartilhar",
-          "usuarios": 14
+          "detalhe": "celular 28 · tablet 0 · computador 0",
+          "pct": 20.44,
+          "rotulo": "Clicou em seção ou compartilhar",
+          "usuarios": 28
         },
         {
-          "detalhe": "celular 2 · computador 3",
-          "pct": 3.65,
+          "detalhe": "celular 10 · tablet 0 · computador 0",
+          "pct": 7.3,
           "rotulo": "Clicou em consultoria ou e-mail",
-          "usuarios": 5
+          "usuarios": 10
         }
       ],
-      "titulo": "Início/séries → clique em seção/rede/compartilhar → consultoria/e-mail"
+      "titulo": "Acessou o site → clique em seção/compartilhar → consultoria/e-mail"
     },
-    "periodo": "12–25/12/2026",
+    "periodo": "12–26/12/2026",
     "sobreposicao": {
       "conjuntos": [
         {
@@ -162,22 +162,22 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 40,
+    "cliques_mortos_pct": 36.11,
     "desempenho": 92,
-    "paginas_por_sessao": 5.57,
-    "rolagem_media_pct": 46.95,
-    "sessoes": 30,
-    "tempo_ativo_medio_seg": 216,
-    "usuarios_unicos": 4
+    "paginas_por_sessao": 5.19,
+    "rolagem_media_pct": 47.1,
+    "sessoes": 36,
+    "tempo_ativo_medio_seg": 198,
+    "usuarios_unicos": 5
   },
-  "coletado_em": "2026-12-26T10:57:00-03:00",
-  "fonte": "Microsoft Clarity atualizado; GA4 mantido da coleta de 25/12/2026 ~17:00 (painel bloqueado: permissões ausentes), coleta automática do Muse",
+  "coletado_em": "2026-12-26T17:01:10-03:00",
+  "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse",
   "ga4": {
     "cliques": [
       {
         "evento": "clique_secao",
         "rotulo": "Seções do menu",
-        "total": 125
+        "total": 130
       },
       {
         "evento": "clique_rede_social",
@@ -192,7 +192,7 @@
       {
         "evento": "clique_consultoria",
         "rotulo": "Consultoria",
-        "total": 21
+        "total": 22
       },
       {
         "evento": "clique_email",
@@ -203,22 +203,22 @@
     "origens": [
       {
         "origem": "Direto",
-        "sessoes": 219
+        "sessoes": 231
       },
       {
         "origem": "Facebook (m.facebook.com)",
         "sessoes": 22
       },
       {
-        "origem": "Threads (www.threads.net)",
+        "origem": "Threads (threads.net)",
         "sessoes": 18
       },
       {
-        "origem": "Facebook (www.facebook.com)",
+        "origem": "Facebook (facebook.com)",
         "sessoes": 13
       },
       {
-        "origem": "Instagram (instagram/social)",
+        "origem": "Instagram (instagram.com)",
         "sessoes": 11
       },
       {
@@ -234,57 +234,57 @@
       {
         "caminho": "/",
         "rotulo": "Página inicial",
-        "visualizacoes": 352
+        "visualizacoes": 422
       },
       {
         "caminho": "/series/",
         "rotulo": "Séries",
-        "visualizacoes": 144
-      },
-      {
-        "caminho": "/videos/",
-        "rotulo": "Vídeos",
-        "visualizacoes": 119
-      },
-      {
-        "caminho": "/novidades/",
-        "rotulo": "Novidades",
-        "visualizacoes": 69
+        "visualizacoes": 87
       },
       {
         "caminho": "/praticas/",
         "rotulo": "Práticas",
-        "visualizacoes": 59
+        "visualizacoes": 78
       },
       {
-        "caminho": "/certificados/",
-        "rotulo": "Certificados",
-        "visualizacoes": 45
+        "caminho": "/videos/",
+        "rotulo": "Vídeos",
+        "visualizacoes": 76
       },
       {
-        "caminho": "/novidades/video-diario.html",
-        "rotulo": "Vídeo diário",
-        "visualizacoes": 40
+        "caminho": "/portfolio/",
+        "rotulo": "Portfólio",
+        "visualizacoes": 71
+      },
+      {
+        "caminho": "/novidades/",
+        "rotulo": "Novidades",
+        "visualizacoes": 68
       },
       {
         "caminho": "/novidades/prompts-que-acertam-e-gastam-menos.html",
         "rotulo": "Prompts que acertam e gastam menos",
+        "visualizacoes": 40
+      },
+      {
+        "caminho": "/series/revisao-completa-em-ia.html",
+        "rotulo": "Revisão Completa em IA",
         "visualizacoes": 37
       },
       {
         "caminho": "/series/ia-que-da-resultado.html",
         "rotulo": "IA que dá resultado",
-        "visualizacoes": 31
+        "visualizacoes": 33
       },
       {
-        "caminho": "/series/revisao-completa-em-ia.html",
-        "rotulo": "Revisão Completa em IA",
-        "visualizacoes": 25
+        "caminho": "/praticas/curso-ciencia-de-dados.html",
+        "rotulo": "Práticas: curso de ciência de dados",
+        "visualizacoes": 31
       }
     ],
-    "sessoes": 288,
+    "sessoes": 300,
     "usuarios": 168,
-    "visualizacoes": 1053
+    "visualizacoes": 1134
   },
-  "periodo": "GA4: acumulado 12–25/12/2026; Clarity: últimos 3 dias"
+  "periodo": "GA4: acumulado 12–26/12/2026; Clarity: últimos 3 dias"
 }

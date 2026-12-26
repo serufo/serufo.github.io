@@ -271,11 +271,13 @@
       <div class="palco-dica" id="palcoDica"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Arraste para girar · pince para aproximar</div>
     </div>
     <div class="controles">
+      <button type="button" data-modelo="../assets/avatar-3d/avatar-ia.glb" aria-pressed="true"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Gerado por IA</button>
+      <button type="button" data-modelo="../assets/avatar-3d/avatar-codigo.glb" aria-pressed="false"><i class="fas fa-code" aria-hidden="true"></i>Feito em código</button>
       <button type="button" id="btGirar" aria-pressed="true"><i class="fas fa-rotate" aria-hidden="true"></i>Girar sozinho</button>
       <button type="button" id="btMalha" aria-pressed="false"><i class="fas fa-border-all" aria-hidden="true"></i>Ver a malha</button>
       <button type="button" id="btCentro"><i class="fas fa-crosshairs" aria-hidden="true"></i>Voltar ao início</button>
     </div>
-    <p class="ficha">Versão provisória, esculpida em código com o próprio Three.js a partir do avatar realista do Gemini. Modelo: arquivo GLB de 157 KB. Biblioteca: Three.js 0.170.0 (licença MIT).</p>
+    <p class="ficha"><strong>Gerado por IA:</strong> malha criada no Hunyuan3D 2.1 (Tencent) a partir de uma imagem do avatar feita no Gemini, ainda sem textura; GLB de 152 KB. <strong>Feito em código:</strong> esculpido com o próprio Three.js; GLB de 157 KB. Biblioteca: Three.js 0.170.0 (licença MIT).</p>
   </section>
 
   <section aria-labelledby="t-fluxo">
@@ -294,7 +296,7 @@
       <div class="fluxo3d-seta" aria-hidden="true">→</div>
       <div class="f3-etapa"><i class="fas fa-mobile-screen" aria-hidden="true"></i><h3>6. Seu navegador</h3><p>A placa de vídeo desenha a cena 60 vezes por segundo (WebGL).</p><span class="onde">celular ou PC</span></div>
     </div>
-    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta versão ainda não passou pelo passo 2. O rosto é uma esfera deformada por funções matemáticas (mandíbula, nariz, sobrancelhas, maçãs do rosto), a barba é pintada nos próprios vértices e o cabelo é uma casca com volume e ondas. O meio rosto de metal, o olho vermelho, o blazer cinza e a camiseta branca seguem o avatar realista do Gemini. Depois o GLB foi comprimido com Meshopt, de 749 KB para 157 KB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
+    <div class="nota-prov"><strong>Sobre os dois modelos.</strong> O modelo gerado por IA passou pelo passo 2: o Hunyuan3D 2.1 recebeu a imagem de corpo inteiro e devolveu uma malha de 100 mil triângulos (1,8 MB). Para o celular, reduzi para 40 mil triângulos e comprimi com Meshopt, chegando a 152 KB. Ele ainda está sem textura, por isso aparece em cor de argila. O modelo feito em código não usa IA: o rosto é uma esfera deformada por funções matemáticas, e a barba é pintada nos vértices. Os botões acima trocam um pelo outro sem recarregar a página.</div>
   </section>
 
   <section aria-labelledby="t-giro">
@@ -318,7 +320,7 @@
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
       <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 32 mil triângulos deste avatar.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os triângulos: cerca de 40 mil no modelo gerado por IA e 32 mil no feito em código.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o blazer é fosco, a pele reflete pouco, o meio rosto de metal espelha o ambiente e o olho vermelho emite luz própria.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>
@@ -516,29 +518,50 @@ async function iniciar() {
   controles.update();
   botoes.girar.setAttribute('aria-pressed', String(controles.autoRotate));
 
-  let cabeca = null; const malhas = [];
+  let cabeca = null, malhas = [], atual = null, primeira = true;
   const carregador = new GLTFLoader();
   carregador.setMeshoptDecoder(MeshoptDecoder);
-  carregador.load('../assets/avatar-3d/avatar.glb', gltf => {
-    const m = gltf.scene;
-    m.traverse(o => { if (o.isMesh) { o.castShadow = true; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
+  const cache = {};
+  function enquadrar(m) {
     // enquadra qualquer GLB: altura 1,8, apoiado no chão, câmera na distância certa
     const caixa = new THREE.Box3().setFromObject(m), tam = caixa.getSize(new THREE.Vector3());
     const esc = 1.8 / tam.y; m.scale.multiplyScalar(esc);
     caixa.setFromObject(m); const centro = caixa.getCenter(new THREE.Vector3());
     m.position.x -= centro.x; m.position.z -= centro.z; m.position.y += chao.position.y - caixa.min.y;
-    caixa.setFromObject(m); caixa.getCenter(ALVO);
+    caixa.setFromObject(m);
     const corpoInteiro = tam.y / Math.max(tam.x, tam.z) > 2.2;
-    if (!corpoInteiro) ALVO.y = caixa.max.y - 0.55;
-    const dist = corpoInteiro ? 4.4 : 3.9;
-    INICIO.set(dist * 0.2, ALVO.y + 0.35, dist);
-    camera.position.copy(INICIO); controles.target.copy(ALVO); controles.maxDistance = dist * 1.6; controles.update();
-    cena.add(m);
-    aviso.remove();
-    setTimeout(() => dica.classList.add('some'), 4500);
-  }, ev => {
-    if (ev.total) { const p = Math.round(ev.loaded / ev.total * 100); barra.style.width = p + '%'; texto.textContent = 'Carregando o avatar… ' + p + '%'; }
-  }, () => mostrarImagem('Não consegui carregar o modelo 3D agora. Tente recarregar a página.'));
+    m.userData.alvo = caixa.getCenter(new THREE.Vector3());
+    if (!corpoInteiro) m.userData.alvo.y = caixa.max.y - 0.55;
+    m.userData.dist = corpoInteiro ? 4.4 : 3.9;
+    m.userData.corpoInteiro = corpoInteiro;
+  }
+  function mostrarModelo(m) {
+    if (atual) cena.remove(atual);
+    atual = m; cena.add(m);
+    malhas = []; cabeca = null;
+    const malha = botoes.malha.getAttribute('aria-pressed') === 'true';
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material.wireframe = malha; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
+    ALVO.copy(m.userData.alvo);
+    const d = m.userData.dist;
+    INICIO.set(d * 0.2, ALVO.y + 0.35, d);
+    controles.minDistance = m.userData.corpoInteiro ? 1.1 : 2.2;
+    controles.maxDistance = d * 1.6;
+    controles.enablePan = m.userData.corpoInteiro; controles.screenSpacePanning = true;
+    camera.position.copy(INICIO); controles.target.copy(ALVO); controles.update();
+    document.querySelectorAll('[data-modelo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modelo === m.userData.url)));
+  }
+  function carregar(url) {
+    if (cache[url]) { mostrarModelo(cache[url]); return; }
+    carregador.load(url, gltf => {
+      const m = gltf.scene; m.userData.url = url;
+      enquadrar(m); cache[url] = m; mostrarModelo(m);
+      if (primeira) { primeira = false; aviso.remove(); setTimeout(() => dica.classList.add('some'), 4500); }
+    }, ev => {
+      if (primeira && ev.total) { const p = Math.round(ev.loaded / ev.total * 100); barra.style.width = p + '%'; texto.textContent = 'Carregando o avatar… ' + p + '%'; }
+    }, () => { if (primeira) mostrarImagem('Não consegui carregar o modelo 3D agora. Tente recarregar a página.'); });
+  }
+  document.querySelectorAll('[data-modelo]').forEach(b => b.addEventListener('click', () => carregar(b.dataset.modelo)));
+  carregar('../assets/avatar-3d/avatar-ia.glb');
 
   function ajustar() {
     const w = palco.clientWidth, h = palco.clientHeight;

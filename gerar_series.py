@@ -113,7 +113,8 @@ SERIES = [
       (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026"),
       (7, "Por que a IA empresarial importa agora", "serie-ia-que-da-resultado/episodio-ibm-02-por-que-importa", "dez/2026"),
       (8, "Ferramentas da IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-03-ferramentas", "dez/2026"),
-      (9, "Como implementar: 10 componentes", "serie-ia-que-da-resultado/episodio-ibm-04-implementacao", "dez/2026")]),
+      (9, "Como implementar: 10 componentes", "serie-ia-que-da-resultado/episodio-ibm-04-implementacao", "dez/2026"),
+      (10, "Desafios da IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-05-desafios", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -175,7 +176,6 @@ PROXIMOS = {
         (14, "Plano acionável: apresentação executiva", "05/01/2027"),
     ],
     "ia-que-da-resultado": [
-        (10, "Desafios da IA empresarial (IBM Think)", "26/12/2026"),
         (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "27/12/2026"),
         (12, "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora", "28/12/2026"),
         (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "29/12/2026"),

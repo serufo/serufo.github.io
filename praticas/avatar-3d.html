@@ -448,6 +448,7 @@ async function iniciar() {
   cena.environmentIntensity = 0.55;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  // ALVO e INICIO são recalculados para caber o modelo carregado (busto ou corpo inteiro)
   const ALVO = new THREE.Vector3(0, 0.62, 0);
   const INICIO = new THREE.Vector3(0.9, 1.0, 4.3);
   camera.position.copy(INICIO);
@@ -479,6 +480,17 @@ async function iniciar() {
   carregador.load('../assets/avatar-3d/avatar.glb', gltf => {
     const m = gltf.scene;
     m.traverse(o => { if (o.isMesh) { o.castShadow = true; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
+    // enquadra qualquer GLB: altura 1,8, apoiado no chão, câmera na distância certa
+    const caixa = new THREE.Box3().setFromObject(m), tam = caixa.getSize(new THREE.Vector3());
+    const esc = 1.8 / tam.y; m.scale.multiplyScalar(esc);
+    caixa.setFromObject(m); const centro = caixa.getCenter(new THREE.Vector3());
+    m.position.x -= centro.x; m.position.z -= centro.z; m.position.y += chao.position.y - caixa.min.y;
+    caixa.setFromObject(m); caixa.getCenter(ALVO);
+    const corpoInteiro = tam.y / Math.max(tam.x, tam.z) > 2.2;
+    if (!corpoInteiro) ALVO.y = caixa.max.y - 0.55;
+    const dist = corpoInteiro ? 4.4 : 3.9;
+    INICIO.set(dist * 0.2, ALVO.y + 0.35, dist);
+    camera.position.copy(INICIO); controles.target.copy(ALVO); controles.maxDistance = dist * 1.6; controles.update();
     cena.add(m);
     aviso.remove();
     setTimeout(() => dica.classList.add('some'), 4500);

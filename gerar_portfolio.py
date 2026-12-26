@@ -205,7 +205,7 @@ def pagina_certificados():
     <p class="cert-contagem" id="certContagem" role="status" aria-live="polite">{len(itens)} registros</p>
     {''.join(blocos)}
     <p class="cert-vazio" id="certVazio" hidden>Nenhum registro com esse filtro. <button type="button" class="link-btn" id="certLimpar">Ver todos</button></p>
-    <p class="cert-rodape"><i class="fas fa-shield-halved" aria-hidden="true"></i>Os PDFs dos certificados não ficam no site, porque trazem dados pessoais. Para comprovar algum item, escreva para <a class="link" href="mailto:serufo@ufmg.br?subject=Comprova%C3%A7%C3%A3o%20de%20certificado">serufo@ufmg.br</a>. O currículo completo está no <a class="link" href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Lattes</a>.</p>
+    <p class="cert-rodape"><i class="fas fa-shield-halved" aria-hidden="true"></i>Os PDFs dos certificados não ficam no site, porque trazem dados pessoais. Para comprovar algum item, escreva para <a class="link" href="mailto:serufo@ufmg.br?subject=Comprova%C3%A7%C3%A3o%20de%20certificado">serufo@ufmg.br</a>. O currículo completo está no <a class="link" href="https://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Lattes</a>.</p>
   </div>
 </section>
 <section class="cta-final">
@@ -402,7 +402,7 @@ def pagina_portfolio(n_cert, cont, horas):
       <div class="pg-acoes">
         <a class="btn btn-primary" href="../certificados/"><i class="fas fa-award" aria-hidden="true"></i><span>Ver certificados</span></a>
         <a class="btn btn-outline" href="../consultoria/"><span>Conversar sobre um projeto</span></a>
-        <a class="btn btn-outline" href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Lattes</span></a>
+        <a class="btn btn-outline" href="https://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Lattes</span></a>
       </div>
     </div>
     <aside class="cartao-id" aria-label="Resumo">
@@ -479,7 +479,7 @@ def pagina_portfolio(n_cert, cont, horas):
     <p class="sub">{len(PUBLICACOES)} trabalhos em {len(LINHAS_PESQUISA)} linhas de pesquisa, do mestrado ao pós-doutorado. Toque numa linha para ir direto a ela.</p>
     <div class="pub-mapa" role="navigation" aria-label="Linhas de pesquisa">{mapa_html}</div>
     <div class="pub-linhas">{pubs_html}</div>
-    <p class="pub-mais"><a class="link" href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener">Ver a lista completa no ORCID <i class="fas fa-arrow-right" aria-hidden="true"></i></a> <a class="link" href="http://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Currículo Lattes <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+    <p class="pub-mais"><a class="link" href="https://orcid.org/0000-0002-5758-687X" target="_blank" rel="noopener">Ver a lista completa no ORCID <i class="fas fa-arrow-right" aria-hidden="true"></i></a> <a class="link" href="https://lattes.cnpq.br/6493186083666611" target="_blank" rel="noopener">Currículo Lattes <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
   </div>
 </section>
 

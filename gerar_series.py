@@ -71,7 +71,8 @@ SERIES = [
       (7, "Canary: testar em produção, com rede", "serie-engenharia-profundidade/episodio-07", "dez/2026"),
       (8, "Rolling: trocar o avião em voo", "serie-engenharia-profundidade/episodio-08", "dez/2026"),
       (9, "Blue-green, canary ou rolling?", "serie-engenharia-profundidade/episodio-09", "dez/2026"),
-      (10, "Replicação e sharding", "serie-engenharia-profundidade/episodio-10", "dez/2026")]),
+      (10, "Replicação e sharding", "serie-engenharia-profundidade/episodio-10", "dez/2026"),
+      (11, "Hash consistente", "serie-engenharia-profundidade/episodio-11", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -200,7 +201,6 @@ PROXIMOS = {
         (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
-        (11, "Hash consistente", "26/12/2026"),
         (12, "PubSub: publicar e assinar", "27/12/2026"),
         (13, "Circuit breaker e retry", "28/12/2026"),
         (14, "Eleição de líder e quórum", "29/12/2026"),

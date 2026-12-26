@@ -156,14 +156,14 @@ SERIES = [
      "estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.",
      [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026"),
       (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026"),
-      (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026")]),
+      (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
+      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-agentica-na-empresa": [
-        (4, "Engajamento de clientes com agentes", "26/12/2026"),
         (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
         (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
         (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),

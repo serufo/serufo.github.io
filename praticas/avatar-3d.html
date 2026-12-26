@@ -282,13 +282,14 @@
       <div class="palco-dica" id="palcoDica"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Arraste para girar · pince para aproximar</div>
     </div>
     <div class="controles">
-      <button type="button" data-modelo="../assets/avatar-3d/avatar-ia.glb" aria-pressed="true"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Gerado por IA</button>
+      <button type="button" data-modelo="../assets/avatar-3d/avatar-trellis.glb" aria-pressed="true"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>IA com textura</button>
+      <button type="button" data-modelo="../assets/avatar-3d/avatar-ia.glb" aria-pressed="false"><i class="fas fa-paintbrush" aria-hidden="true"></i>IA pintado</button>
       <button type="button" data-modelo="../assets/avatar-3d/avatar-codigo.glb" aria-pressed="false"><i class="fas fa-code" aria-hidden="true"></i>Feito em código</button>
       <button type="button" id="btGirar" aria-pressed="true"><i class="fas fa-rotate" aria-hidden="true"></i>Girar sozinho</button>
       <button type="button" id="btMalha" aria-pressed="false"><i class="fas fa-border-all" aria-hidden="true"></i>Ver a malha</button>
       <button type="button" id="btCentro"><i class="fas fa-crosshairs" aria-hidden="true"></i>Voltar ao início</button>
     </div>
-    <p class="ficha"><strong>Gerado por IA:</strong> forma criada no Hunyuan3D 2.1 (Tencent) a partir de uma imagem do avatar feita no Gemini, com cores projetadas de quatro imagens do Gemini (frente, costas e os dois perfis); GLB de 413 KB. <strong>Feito em código:</strong> esculpido com o próprio Three.js; GLB de 157 KB. Biblioteca: Three.js 0.170.0 (licença MIT).</p>
+    <p class="ficha"><strong>IA com textura:</strong> criado no TRELLIS (Microsoft, licença MIT) a partir da imagem de corpo inteiro com óculos, com textura própria; GLB de 147 KB. <strong>IA pintado:</strong> forma criada no Hunyuan3D 2.1 (Tencent) a partir de uma imagem do avatar feita no Gemini, com cores projetadas de quatro imagens do Gemini (frente, costas e os dois perfis); GLB de 413 KB. <strong>Feito em código:</strong> esculpido com o próprio Three.js; GLB de 157 KB. Biblioteca: Three.js 0.170.0 (licença MIT).</p>
   </section>
 
   <section aria-labelledby="t-fluxo">
@@ -307,7 +308,7 @@
       <div class="fluxo3d-seta" aria-hidden="true">→</div>
       <div class="f3-etapa"><i class="fas fa-mobile-screen" aria-hidden="true"></i><h3>6. Seu navegador</h3><p>A placa de vídeo desenha a cena 60 vezes por segundo (WebGL).</p><span class="onde">celular ou PC</span></div>
     </div>
-    <div class="nota-prov"><strong>Sobre os dois modelos.</strong> O modelo gerado por IA passou pelo passo 2: o Hunyuan3D 2.1 recebeu a imagem de corpo inteiro e devolveu só a forma, com 100 mil triângulos e sem cor. As cores eu coloquei por projeção: cada ponto da malha recebe a cor das imagens de frente, de costas e dos dois perfis, com mais peso para a vista que olha o ponto de frente e sem contar o que fica escondido. O ângulo de cada perfil foi conferido pelo encaixe da silhueta, e a cabeça foi alinhada à parte. Depois de comprimido com Meshopt, o arquivo caiu de 2,4 MB para 413 KB. O modelo feito em código não usa IA: o rosto é uma esfera deformada por funções matemáticas. Os botões acima trocam um pelo outro sem recarregar a página.</div>
+    <div class="nota-prov"><strong>Sobre os três modelos.</strong> <em>IA com textura</em> veio do TRELLIS: uma imagem entra e sai a forma (6 mil triângulos) com uma imagem de textura que veste o modelo, como um papel de presente; troquei a textura para JPEG e comprimi tudo para 147 KB. <em>IA pintado</em> veio do Hunyuan3D só com a forma (100 mil triângulos); as cores eu coloquei por projeção das imagens de frente, costas e perfis, ponto a ponto. <em>Feito em código</em> não usa IA: o rosto é uma esfera deformada por funções matemáticas. Os botões acima trocam um pelo outro sem recarregar a página.</div>
   </section>
 
   <section aria-labelledby="t-giro">
@@ -331,7 +332,7 @@
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
       <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os triângulos: cerca de 100 mil no modelo gerado por IA e 32 mil no feito em código.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os triângulos: 6 mil no modelo do TRELLIS, 100 mil no do Hunyuan3D e 32 mil no feito em código.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o blazer é fosco, a pele reflete pouco, o meio rosto de metal espelha o ambiente e o olho vermelho emite luz própria.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>
@@ -483,13 +484,14 @@ function mostrarImagem(msg) {
 
 async function iniciar() {
   if (semWebGL()) { mostrarImagem('Seu navegador não liberou o WebGL, então mostro o avatar em 2D.'); return; }
-  let THREE, GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder;
+  let THREE, GLTFLoader, OrbitControls, RoomEnvironment, MeshoptDecoder, toCreasedNormals;
   try {
     THREE = await import('three');
     ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
     ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
     ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
     ({ MeshoptDecoder } = await import('three/addons/libs/meshopt_decoder.module.js'));
+    ({ toCreasedNormals } = await import('three/addons/utils/BufferGeometryUtils.js'));
   } catch (e) { mostrarImagem('Não consegui carregar o Three.js agora. Tente recarregar a página.'); return; }
 
   const render = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -569,6 +571,8 @@ async function iniciar() {
     if (cache[url]) { mostrarModelo(cache[url]); return; }
     carregador.load(url, gltf => {
       const m = gltf.scene; m.userData.url = url;
+      // modelos sem normais (TRELLIS): normais suaves calculadas aqui, juntando as costuras da textura
+      m.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) { o.geometry = toCreasedNormals(o.geometry, Math.PI / 3); o.material.flatShading = false; o.material.needsUpdate = true; } });
       enquadrar(m); cache[url] = m; mostrarModelo(m);
       if (primeira) { primeira = false; aviso.remove(); setTimeout(() => dica.classList.add('some'), 4500); }
     }, ev => {
@@ -576,7 +580,7 @@ async function iniciar() {
     }, () => { if (primeira) mostrarImagem('Não consegui carregar o modelo 3D agora. Tente recarregar a página.'); });
   }
   document.querySelectorAll('[data-modelo]').forEach(b => b.addEventListener('click', () => carregar(b.dataset.modelo)));
-  carregar('../assets/avatar-3d/avatar-ia.glb');
+  carregar('../assets/avatar-3d/avatar-trellis.glb');
 
   function ajustar() {
     const w = palco.clientWidth, h = palco.clientHeight;

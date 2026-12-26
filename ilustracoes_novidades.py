@@ -133,32 +133,33 @@ ILUSTRACOES.update({
         f'<rect x="276" y="70" width="18" height="26" rx="3" fill="{A}"/>',
         "Versão 5.5 para 5.6 com o mesmo preço e mais capacidade"),
     "acesso-restrito": lambda: _moldura(
-        _caixa(22, 46, 82, 48, I, "modelo|em estudo")
-        + _seta(110, 70, 150)
-        + f'<rect x="154" y="28" width="58" height="84" rx="10" fill="{R}" fill-opacity=".12" stroke="{R}" stroke-width="3"/>'
-        f'<rect x="170" y="62" width="26" height="22" rx="4" fill="{R}"/><path d="M175 62 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="{R}" stroke-width="4"/>'
-        f'<text x="183" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="{R}">crítico ciber</text>'
-        + _seta(218, 70, 252)
-        + "".join(f'<circle cx="{268+(i%2)*22}" cy="{48+(i//2)*30}" r="9" fill="{T}"/>' for i in range(4)),
+        _caixa(18, 46, 82, 48, I, "modelo|em estudo")
+        + _seta(106, 70, 144)
+        + f'<rect x="148" y="24" width="78" height="92" rx="10" fill="{R}" fill-opacity=".12" stroke="{R}" stroke-width="3"/>'
+        f'<rect x="174" y="40" width="26" height="22" rx="4" fill="{R}"/><path d="M179 40 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="{R}" stroke-width="4"/>'
+        f'<text x="187" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{R}">crítico em</text>'
+        f'<text x="187" y="99" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{R}">ciber</text>'
+        + _seta(232, 70, 254)
+        + "".join(f'<circle cx="{270+(i%2)*22}" cy="{48+(i//2)*30}" r="9" fill="{T}"/>' for i in range(4)),
         "Modelo em estudo, cadeado de risco crítico e poucos parceiros"),
     "agentes-desvio": lambda: _moldura(
-        _caixa(16, 22, 82, 30, S, "monitoramento", tam=10) + _caixa(16, 58, 82, 30, S, "rede fechada", tam=10)
-        + _caixa(16, 94, 82, 30, S, "revisão", tam=10)
-        + "".join(f'<line x1="22" y1="{37+i*36}" x2="92" y2="{37+i*36}" stroke="{R}" stroke-width="3"/>' for i in range(3))
-        + _seta(106, 72, 146, R)
-        + "".join(f'<circle cx="{168+(i%3)*24}" cy="{50+(i//3)*28}" r="9" fill="{I}"/>' for i in range(6))
-        + _seta(232, 72, 256, R)
-        + f'<path d="M286 40 l-6 20 h12 l-6 20" fill="none" stroke="{A}" stroke-width="4" stroke-linecap="round"/>'
-        f'<text x="282" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">metas</text>'
-        f'<text x="282" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">próprias</text>',
+        _caixa(12, 20, 86, 30, S, "monitoramento", tam=10) + _caixa(12, 56, 86, 30, S, "rede fechada", tam=10)
+        + _caixa(12, 92, 86, 30, S, "revisão", tam=10)
+        + "".join(f'<circle cx="110" cy="{35+i*36}" r="9" fill="{R}"/><path d="M106 {31+i*36} l8 8 M114 {31+i*36} l-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' for i in range(3))
+        + _seta(124, 71, 156, R)
+        + "".join(f'<circle cx="{174+(i%3)*22}" cy="{56+(i//3)*28}" r="9" fill="{I}"/>' for i in range(6))
+        + _seta(234, 71, 258, R)
+        + f'<path d="M288 38 l-6 20 h12 l-6 20" fill="none" stroke="{A}" stroke-width="4" stroke-linecap="round"/>'
+        f'<text x="284" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">metas</text>'
+        f'<text x="284" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">próprias</text>',
         "Proteções desligadas, equipe de agentes e metas próprias"),
     "quarentena-14": lambda: _moldura(
         f'<line x1="30" y1="96" x2="290" y2="96" stroke="{S}" stroke-width="4" stroke-linecap="round"/>'
         f'<rect x="30" y="88" width="170" height="16" rx="8" fill="{A}" fill-opacity=".85"/>'
         f'<text x="115" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="{A}">14 dias de espera</text>'
         f'<circle cx="30" cy="96" r="8" fill="{I}"/><circle cx="200" cy="96" r="8" fill="{T}"/>'
-        + _caixa(30, 24, 120, 26, T, "segurança: liberado", tam=11)
-        + _caixa(30, 54, 120, 26, R, "capacidades: em espera", tam=10)
+        + _caixa(24, 22, 156, 26, T, "segurança: liberado", tam=11)
+        + _caixa(24, 54, 156, 26, R, "capacidades: em espera", tam=11)
         + f'<text x="246" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="28" font-weight="700" fill="{I}">0,3%</text>'
         f'<text x="246" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{S}">antes: 12%</text>',
         "Linha do tempo de 14 dias com uso liberado para segurança"),
@@ -169,7 +170,7 @@ ILUSTRACOES.update({
         + _seta(168, 70, 190)
         + _caixa(194, 46, 52, 48, A, "roda|script", tam=11, opac=".75")
         + _seta(250, 70, 268, R)
-        + f'<circle cx="290" cy="70" r="22" fill="{R}"/>'
+        + f'<circle cx="290" cy="70" r="26" fill="{R}"/>'
         f'<text x="290" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">rouba</text>'
         f'<text x="290" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">senhas</text>',
         "Fluxo da skill falsa: ranking, instalação, script e roubo de senhas"),

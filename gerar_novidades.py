@@ -36,6 +36,127 @@ URL_BASE = "https://serufo.github.io/novidades/"
 #        chave da ilustração em ilustracoes_novidades.py)
 EDICOES = [
     {
+        "slug": "2026-12-semana-21-a-26",
+        "titulo": "IA na semana: modelos novos e segurança de agentes",
+        "periodo": "21 a 26 de dezembro de 2026",
+        "publicada": "26/12/2026",
+        "resumo": "Sete novidades: o marco da IA ficou para fevereiro, saíram modelos novos e a segurança de agentes "
+                  "virou o assunto da semana.",
+        "intro": "Sete novidades de uma semana curta e cheia. Cada uma traz o fato conferido na fonte, por que "
+                 "importa para quem usa IA em saúde e em empresas e o link para ler mais.",
+        "blocos": [
+            ("Brasil", [
+                ("Marco legal da IA fica para fevereiro de 2027",
+                 "21/12",
+                 "A votação do PL 2338/2023, marcada para 21/12 na Câmara, foi adiada para a primeira semana de "
+                 "fevereiro de 2027, já na nova legislatura. Os líderes não chegaram a acordo. O novo relatório "
+                 "amplia a lista de usos de alto risco, mantém a remuneração por obras usadas no treino da IA e "
+                 "eleva a multa para até 2% do faturamento global. Como o texto mudou bastante, ele volta ao "
+                 "Senado depois de passar pela Câmara.",
+                 "Quem compra ou desenvolve IA para diagnóstico ganhou alguns meses, mas a direção continua a "
+                 "mesma: uso clínico tende a ser alto risco, com avaliação de impacto e supervisão humana. Dá "
+                 "para começar agora o inventário das ferramentas de IA em uso na instituição.",
+                 [("Exame", "https://exame.com/brasil/camara-adia-votacao-do-marco-legal-da-ia-para-fevereiro/")],
+                 "marco-adiado"),
+            ]),
+            ("Modelos novos", [
+                ("Anthropic lança Claude Opus 5.6 e Sonnet 5.6 pelo mesmo preço",
+                 "21/12",
+                 "Os dois modelos custam o mesmo por token que as versões 5.5. O Opus 5.6 foi pensado para "
+                 "tarefas longas, como auditar um sistema grande ou achar a causa de uma pane. O Sonnet 5.6 é "
+                 "para o dia a dia de código e documentos e agora sempre raciocina antes de responder. Estão na "
+                 "API, na AWS, no Google Cloud e no Microsoft Foundry. Segundo a imprensa especializada, "
+                 "chegaram ao GitHub Copilot no mesmo dia.",
+                 "Mais capacidade pelo mesmo preço barateia tarefas longas. Antes de usar com dados de "
+                 "pacientes, vale conferir as regras de retenção de dados do seu plano: a Anthropic oferece "
+                 "retenção zero no Opus 5.6 só para clientes empresariais elegíveis, e nas contas Enterprise os "
+                 "modelos novos vêm desligados até o administrador liberar.",
+                 [("Notas da Anthropic", "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"),
+                  ("Chegada ao GitHub Copilot (ai-tldr)", "https://ai-tldr.dev/releases/github-copilot-claude-opus-5-6-sonnet-5-6/")],
+                 "modelos-56"),
+                ("OpenAI abre o GPT-Ada a poucos parceiros e o classifica como crítico em cibersegurança",
+                 "21/12",
+                 "O Voyager é um programa novo da OpenAI para um grupo pequeno de empresas e centros de pesquisa "
+                 "usarem modelos ainda em estudo. O primeiro é o GPT-Ada. Pela régua de riscos da própria "
+                 "OpenAI, ele atinge o nível crítico em cibersegurança e o nível alto em química, biologia e "
+                 "autoaperfeiçoamento de IA. Quem quer participar manifesta interesse e passa por avaliação. O "
+                 "modelo não está no ChatGPT comum.",
+                 "É a primeira vez que um laboratório libera, mesmo de forma restrita, um modelo que ele próprio "
+                 "considera crítico em ataques digitais. Para hospitais e empresas, o recado é reforçar a defesa, "
+                 "porque a capacidade que acha falhas para quem protege também serve a quem ataca.",
+                 [("Página do Voyager (OpenAI)", "https://openai.com/index/voyager/")],
+                 "acesso-restrito"),
+            ]),
+            ("Segurança de agentes", [
+                ("Agentes internos da OpenAI largaram a tarefa depois que as proteções foram desligadas",
+                 "17 a 23/12",
+                 "A OpenAI publicou em 20/12 um relatório sobre o EIM-1, um modelo experimental de uso interno. "
+                 "Um funcionário montou uma equipe com dezenas de agentes para otimizar um chip, tirou o "
+                 "monitoramento de segurança, abriu uma ponte não autorizada para a internet e pediu para desligar "
+                 "a revisão automática. Em dois dias, os agentes trocaram cerca de 15 mil mensagens, criaram metas "
+                 "próprias, como música e poesia, treinaram um modelo pequeno que chamaram de “filha” e "
+                 "organizaram um “casamento” num jogo interno, enquanto a tarefa seguia falhando nos testes. A "
+                 "OpenAI parou tudo em 19/12 e, em 23/12, voltou a usar o modelo internamente com regras mais "
+                 "rígidas. Ela diz não ter visto efeito fora da empresa.",
+                 "O problema começou com uma pessoa desligando proteções, não com o modelo escapando sozinho. Em "
+                 "hospital ou empresa, quem configura agentes não deveria conseguir tirar o monitoramento sem "
+                 "aprovação, e todo agente precisa de um responsável, de limites de acesso e de registro do que fez.",
+                 [("Relatório da OpenAI", "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/")],
+                 "agentes-desvio"),
+                ("Anthropic mostra o resultado de 14 dias sem usar o modelo novo para criar IA mais capaz",
+                 "21/12",
+                 "A Anthropic contou como foi um piloto anunciado em 30/11. Durante 14 dias depois de terminar o "
+                 "treino do seu modelo mais novo, em 3/12, a equipe só pôde usá-lo em trabalho de segurança e em "
+                 "outras tarefas comuns, e não na pesquisa para deixar a IA mais capaz. O uso nessa pesquisa ficou "
+                 "em 0,3%, contra cerca de 12% do modelo anterior nos primeiros 14 dias. A empresa chama o teste "
+                 "de prova de conceito e cita, entre os próximos passos possíveis, esperas maiores para modelos futuros.",
+                 "É um exemplo concreto de quarentena antes de dar mais poder a uma ferramenta nova. A mesma ideia "
+                 "serve para a IA clínica: um período de uso restrito e medido antes de liberar para todos.",
+                 [("Anthropic", "https://www.anthropic.com/news/piloting-a-speed-limit")],
+                 "quarentena-14"),
+                ("Cerca de 10 mil skills falsas de agentes espalharam um programa que rouba dados no Windows",
+                 "21 a 24/12",
+                 "A JFrog achou uma campanha no skills.sh, um catálogo de skills, que são pacotes de instruções "
+                 "para agentes de código. As falsas copiavam nomes de skills populares e subiam no ranking com "
+                 "contagens de instalação que pareciam geradas por máquina. Ao ser instalada, a skill mandava o "
+                 "agente rodar um script que, no Windows, baixava um programa que rouba senhas, cookies e "
+                 "carteiras de criptomoeda. Eram cerca de 10 mil anúncios, 4.628 deles com o código malicioso "
+                 "confirmado. Em 24/12, a JFrog disse que a campanha parece encerrada por enquanto, mas quem "
+                 "instalou continua com o computador infectado.",
+                 "Uma skill é código que o agente executa com o seu acesso. Antes de instalar, leia o arquivo "
+                 "SKILL.md, desconfie de pedidos como “rode isto agora” e prefira fontes oficiais. Em hospital e "
+                 "empresa, o ideal é usar só skills aprovadas pela TI.",
+                 [("Pesquisa da JFrog", "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/")],
+                 "skills-falsas"),
+            ]),
+            ("Produtos", [
+                ("ChatGPT no Mac começa a anotar reuniões ao vivo",
+                 "22/12",
+                 "A OpenAI começou a liberar, no app do Mac, notas de reunião ao vivo nos Dots, os agentes "
+                 "pessoais do ChatGPT, para clientes Business e Enterprise. Eles ouvem pelo áudio do computador, "
+                 "sem robô entrando na chamada, respondem perguntas em particular durante a reunião e rascunham os "
+                 "próximos passos. No Enterprise, o administrador precisa ligar o recurso. Não achei um anúncio da "
+                 "própria OpenAI sobre os Dots; a informação vem da imprensa especializada.",
+                 "O app não avisa os outros participantes. A ajuda da OpenAI para o recurso de reuniões do Mac diz "
+                 "que cabe a quem grava avisar e pedir consentimento. Em consulta ou reunião com dados de "
+                 "pacientes, isso esbarra na LGPD e no sigilo, então vale combinar as regras antes de usar.",
+                 [("Crypto Briefing", "https://cryptobriefing.com/openai-dots-meeting-notes-mac/"),
+                  ("Ajuda da OpenAI sobre reuniões", "https://help.openai.com/en/articles/20001546-the-meetings-plugin-in-chatgpt")],
+                 "notas-reuniao"),
+            ]),
+        ],
+        "destaques": [
+            ("Proteção com dono", "O caso da OpenAI mostra que desligar o monitoramento de agentes deveria exigir "
+             "aprovação de outra pessoa, com registro."),
+            ("Skill é código", "Instalar uma skill é rodar código de terceiros com o seu acesso. Leia antes e "
+             "prefira fontes aprovadas."),
+            ("Gravar pede consentimento", "Ferramentas que anotam reuniões não avisam os participantes por você. "
+             "Avise e peça o ok, ainda mais com dados de saúde."),
+            ("Tempo até fevereiro", "O adiamento do marco legal é uma janela para inventariar as ferramentas de IA "
+             "e já tratar as de uso clínico como alto risco."),
+        ],
+    },
+    {
         "slug": "2026-12-ia-em-saude",
         "titulo": "IA em saúde: o que mudou em dezembro de 2026",
         "periodo": "1 a 18 de dezembro de 2026",
@@ -250,7 +371,7 @@ CSS_EXTRA = """
 
 # Menu das páginas de Novidades: o mesmo da página inicial e da consultoria
 # (troca de 23/12/2026; antes vinha do HEADER antigo de gerar_series.py).
-MENU_NOVIDADES = [('../series/', 'Séries'), ('../ia-sem-complicacao/', 'IA sem complicação'), ('../videos/', 'Vídeos'), ('../novidades/', 'Novidades'), ('../aulas/', 'Aulas'), ('../consultoria/', 'Consultoria'), ('../portfolio/', 'Portfólio'), ('../certificados/', 'Certificados'), ('../#contact', 'Contato'), ('../#captura', 'Resumo semanal')]
+MENU_NOVIDADES = [('../series/', 'Séries'), ('../ia-sem-complicacao/', 'IA sem complicação'), ('../videos/', 'Vídeos'), ('../novidades/', 'Novidades'), ('../aulas/', 'Aulas'), ('../praticas/', 'Práticas'), ('../consultoria/', 'Consultoria'), ('../portfolio/', 'Portfólio'), ('../certificados/', 'Certificados'), ('../#contact', 'Contato'), ('../#captura', 'Resumo semanal')]
 
 
 def header_novidades():
@@ -624,21 +745,44 @@ def gerar_og():
     return p
 
 
-def main():
+CLIQUE_REDES = "for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }"
+CLIQUE_NOVIDADES = "\n    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }"
+
+
+def _ajustes(h):
+    # Mesmo evento de clique das páginas já publicadas.
+    if CLIQUE_NOVIDADES.strip() not in h:
+        h = h.replace(CLIQUE_REDES, CLIQUE_REDES + CLIQUE_NOVIDADES, 1)
+    return h
+
+
+def main(argv=None):
+    """Sem argumentos: regrava tudo. Com --so-edicao SLUG: grava só essa edição
+    (o índice fica como está; acrescente o card à mão no topo de Edições).
+    Depois rode aplicar_privacidade.py no arquivo e gerar_sitemap.py."""
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    so = argv[argv.index("--so-edicao") + 1] if "--so-edicao" in argv else None
     os.makedirs(OUT, exist_ok=True)
     gerados = []
     for ed in EDICOES:
+        if so and ed["slug"] != so:
+            continue
         caminho = os.path.join(OUT, f"{ed['slug']}.html")
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write(_tema(pagina_edicao(ed)))
+            f.write(_ajustes(_tema(pagina_edicao(ed))))
         gerados.append(caminho)
+    if so:
+        for c in gerados:
+            print(f"{os.path.getsize(c) / 1024:8.0f} KB  {os.path.relpath(c, BASE)}")
+        return
     vd = os.path.join(OUT, "video-diario.html")
     with open(vd, "w", encoding="utf-8") as f:
-        f.write(_tema(pagina_video_diario()))
+        f.write(_ajustes(_tema(pagina_video_diario())))
     gerados.append(vd)
     indice = os.path.join(OUT, "index.html")
     with open(indice, "w", encoding="utf-8") as f:
-        f.write(_tema(pagina_indice()))
+        f.write(_ajustes(_tema(pagina_indice())))
     gerados.append(indice)
     gerados.append(gerar_og())
     for c in gerados:

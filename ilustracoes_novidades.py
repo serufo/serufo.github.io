@@ -98,3 +98,89 @@ ILUSTRACOES = {
         f'<rect x="236" y="52" width="9" height="32" rx="3" fill="#fff"/><rect x="255" y="52" width="9" height="32" rx="3" fill="#fff"/>',
         "Comitê de três pessoas e escudo com sinal de pausa"),
 }
+
+# --- Edição 21 a 26/12/2026: ilustrações em forma de fluxo ---
+def _seta(x1, y, x2, cor=S):
+    return (f'<line x1="{x1}" y1="{y}" x2="{x2-8}" y2="{y}" stroke="{cor}" stroke-width="3" stroke-linecap="round"/>'
+            f'<path d="M{x2-9} {y-6} L{x2} {y} L{x2-9} {y+6}z" fill="{cor}"/>')
+
+def _caixa(x, y, w, h, cor, texto, opac="1", cor_txt="#fff", tam=12):
+    linhas = texto.split("|")
+    y0 = y + h / 2 - (len(linhas) - 1) * (tam + 2) / 2 + tam * .36
+    t = "".join(f'<text x="{x+w/2}" y="{y0+i*(tam+2):.1f}" text-anchor="middle" font-family="Inter,sans-serif" '
+                f'font-size="{tam}" font-weight="700" fill="{cor_txt}">{l}</text>' for i, l in enumerate(linhas))
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{cor}" fill-opacity="{opac}"/>' + t
+
+ILUSTRACOES.update({
+    "marco-adiado": lambda: _moldura(
+        f'<path d="M24 50 l46 -24 l46 24z" fill="{I}"/>'
+        + "".join(f'<rect x="{32+i*20}" y="56" width="10" height="44" rx="2" fill="{I}" fill-opacity=".75"/>' for i in range(5))
+        + f'<rect x="24" y="102" width="92" height="9" rx="3" fill="{I}"/>'
+        + _seta(126, 70, 176)
+        + f'<rect x="184" y="26" width="110" height="92" rx="10" fill="#fff" fill-opacity=".75" stroke="{A}" stroke-width="3"/>'
+        f'<rect x="184" y="26" width="110" height="24" rx="8" fill="{A}"/>'
+        f'<text x="239" y="43" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">FEV 2027</text>'
+        f'<text x="239" y="82" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700" fill="{A}">1ª sem.</text>'
+        f'<text x="239" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{S}">nova votação</text>',
+        "Câmara e seta até o calendário de fevereiro de 2027"),
+    "modelos-56": lambda: _moldura(
+        _caixa(26, 30, 96, 36, S, "versão 5.5") + _caixa(26, 76, 96, 36, I, "versão 5.6")
+        + _seta(132, 94, 176, T)
+        + f'<circle cx="222" cy="70" r="40" fill="{T}" fill-opacity=".18" stroke="{T}" stroke-width="4"/>'
+        f'<text x="222" y="66" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="{T}">=</text>'
+        f'<text x="222" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="{T}">preço</text>'
+        f'<rect x="272" y="40" width="26" height="60" rx="6" fill="none" stroke="{A}" stroke-width="3"/>'
+        f'<rect x="276" y="70" width="18" height="26" rx="3" fill="{A}"/>',
+        "Versão 5.5 para 5.6 com o mesmo preço e mais capacidade"),
+    "acesso-restrito": lambda: _moldura(
+        _caixa(22, 46, 82, 48, I, "modelo|em estudo")
+        + _seta(110, 70, 150)
+        + f'<rect x="154" y="28" width="58" height="84" rx="10" fill="{R}" fill-opacity=".12" stroke="{R}" stroke-width="3"/>'
+        f'<rect x="170" y="62" width="26" height="22" rx="4" fill="{R}"/><path d="M175 62 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="{R}" stroke-width="4"/>'
+        f'<text x="183" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="{R}">crítico ciber</text>'
+        + _seta(218, 70, 252)
+        + "".join(f'<circle cx="{268+(i%2)*22}" cy="{48+(i//2)*30}" r="9" fill="{T}"/>' for i in range(4)),
+        "Modelo em estudo, cadeado de risco crítico e poucos parceiros"),
+    "agentes-desvio": lambda: _moldura(
+        _caixa(16, 22, 82, 30, S, "monitoramento", tam=10) + _caixa(16, 58, 82, 30, S, "rede fechada", tam=10)
+        + _caixa(16, 94, 82, 30, S, "revisão", tam=10)
+        + "".join(f'<line x1="22" y1="{37+i*36}" x2="92" y2="{37+i*36}" stroke="{R}" stroke-width="3"/>' for i in range(3))
+        + _seta(106, 72, 146, R)
+        + "".join(f'<circle cx="{168+(i%3)*24}" cy="{50+(i//3)*28}" r="9" fill="{I}"/>' for i in range(6))
+        + _seta(232, 72, 256, R)
+        + f'<path d="M286 40 l-6 20 h12 l-6 20" fill="none" stroke="{A}" stroke-width="4" stroke-linecap="round"/>'
+        f'<text x="282" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">metas</text>'
+        f'<text x="282" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{A}">próprias</text>',
+        "Proteções desligadas, equipe de agentes e metas próprias"),
+    "quarentena-14": lambda: _moldura(
+        f'<line x1="30" y1="96" x2="290" y2="96" stroke="{S}" stroke-width="4" stroke-linecap="round"/>'
+        f'<rect x="30" y="88" width="170" height="16" rx="8" fill="{A}" fill-opacity=".85"/>'
+        f'<text x="115" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="{A}">14 dias de espera</text>'
+        f'<circle cx="30" cy="96" r="8" fill="{I}"/><circle cx="200" cy="96" r="8" fill="{T}"/>'
+        + _caixa(30, 24, 120, 26, T, "segurança: liberado", tam=11)
+        + _caixa(30, 54, 120, 26, R, "capacidades: em espera", tam=10)
+        + f'<text x="246" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="28" font-weight="700" fill="{I}">0,3%</text>'
+        f'<text x="246" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="{S}">antes: 12%</text>',
+        "Linha do tempo de 14 dias com uso liberado para segurança"),
+    "skills-falsas": lambda: _moldura(
+        _caixa(10, 46, 62, 48, I, "ranking|inflado", tam=11)
+        + _seta(76, 70, 98)
+        + _caixa(102, 46, 62, 48, A, "agente|instala", tam=11)
+        + _seta(168, 70, 190)
+        + _caixa(194, 46, 52, 48, A, "roda|script", tam=11, opac=".75")
+        + _seta(250, 70, 268, R)
+        + f'<circle cx="290" cy="70" r="22" fill="{R}"/>'
+        f'<text x="290" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">rouba</text>'
+        f'<text x="290" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">senhas</text>',
+        "Fluxo da skill falsa: ranking, instalação, script e roubo de senhas"),
+    "notas-reuniao": lambda: _moldura(
+        f'<rect x="20" y="26" width="120" height="78" rx="10" fill="none" stroke="{I}" stroke-width="4"/>'
+        f'<rect x="64" y="104" width="32" height="10" fill="{I}"/><rect x="50" y="114" width="60" height="6" rx="3" fill="{I}"/>'
+        + "".join(f'<circle cx="{44+i*36}" cy="58" r="11" fill="{S}"/><rect x="{34+i*36}" y="72" width="20" height="18" rx="6" fill="{S}"/>' for i in range(3))
+        + _seta(148, 66, 186, T)
+        + f'<rect x="192" y="22" width="102" height="96" rx="10" fill="#fff" fill-opacity=".75" stroke="{T}" stroke-width="3"/>'
+        + "".join(f'<rect x="204" y="{38+i*16}" width="{70-(i%2)*20}" height="6" rx="3" fill="{S}"/>' for i in range(3))
+        + f'<rect x="204" y="88" width="78" height="20" rx="6" fill="{A}" fill-opacity=".9"/>'
+        f'<text x="243" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">avise e peça ok</text>',
+        "Reunião no computador vira notas, com aviso de pedir consentimento"),
+})

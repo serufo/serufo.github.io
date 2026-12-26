@@ -104,7 +104,7 @@ def commits_grandes():
 def datas_git(rel):
     """(primeira publicação, última mudança de conteúdo) em ISO 8601, pelo git; (None, None) sem histórico."""
     try:
-        saida = subprocess.run(["git", "log", "--follow", "--format=%H %cI", "--", rel],
+        saida = subprocess.run(["git", "log", "--follow", "-M90%", "--format=%H %cI", "--", rel],
                                cwd=RAIZ, capture_output=True, text=True, timeout=30).stdout.split("\n")
     except (OSError, subprocess.SubprocessError):
         return None, None

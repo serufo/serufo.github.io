@@ -71,6 +71,11 @@ CSS = """
   .difs{display:grid;gap:10px}
   .difs div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem}
   .difs strong{display:block;font-family:'Space Grotesk',sans-serif;margin-bottom:2px}
+  .hero-duas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+  @media(max-width:860px){.hero-duas{grid-template-columns:1fr}}
+  .saudacao{margin:0}
+  .saudacao video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:#d9d9d9;object-fit:cover}
+  .saudacao figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
   .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
 """
 
@@ -280,10 +285,16 @@ obs.observe(palco);
 """
 
 CONTEUDO = """<main>
-  <section class="hero">
-    <div class="kicker">Práticas · Demonstração 3D</div>
-    <h1>Meu avatar em 3D, direto no navegador</h1>
-    <p>Arraste para girar, pince para aproximar. Esta página mostra como o Three.js desenha um modelo 3D numa página comum, hospedada de graça no GitHub Pages, sem servidor e sem instalar nada.</p>
+  <section class="hero hero-duas">
+    <div>
+      <div class="kicker">Práticas · Demonstração 3D</div>
+      <h1>Meu avatar em 3D, direto no navegador</h1>
+      <p>Arraste para girar, pince para aproximar. Esta página mostra como o Three.js desenha um modelo 3D numa página comum, hospedada de graça no GitHub Pages, sem servidor e sem instalar nada.</p>
+    </div>
+    <figure class="saudacao">
+      <video id="saudacao" src="../assets/avatar-3d/saudacao.mp4" poster="../assets/avatar-3d/saudacao.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Meu avatar ajusta os óculos, caminha até a câmera e faz sinal de positivo"></video>
+      <figcaption>Vídeo do avatar gerado no Gemini · 3 segundos · 56 KB</figcaption>
+    </figure>
   </section>
 
   <section aria-label="Visualizador 3D" style="margin-top:8px">
@@ -368,6 +379,10 @@ CONTEUDO = """<main>
 
 GIRO_JS = """
 <script>
+{
+  const sv = document.getElementById('saudacao');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sv.removeAttribute('autoplay'); sv.pause(); sv.controls = true; }
+}
 {
   const giro = document.getElementById('giro'), faixa = document.getElementById('giroFaixa'), N = 30;
   let q = 0, ativo = false, x0 = 0, q0 = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;

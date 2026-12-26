@@ -117,6 +117,32 @@
   .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
   .captura .btn{background:#fff;color:#14161f;margin-top:18px}
   .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:22px;max-width:760px}
+  .numeros div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .numeros b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--secondary);line-height:1.2}
+  .numeros span{color:var(--muted);font-size:.9rem}
+  .tempo-quadro{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px 8px;box-shadow:var(--shadow);overflow-x:auto;margin-bottom:20px}
+  .linha-tempo{display:block;width:100%;min-width:720px;height:auto}
+  .linha-tempo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .linha-tempo .lt-ano{font-size:12px;fill:var(--muted);font-weight:600}
+  .linha-tempo .lt-faixa{font-size:13px;font-weight:700}
+  .linha-tempo .lt-rotulo{font-size:11.5px;fill:var(--muted)}
+  .linha-tempo .lt-nota{font-size:11px;fill:var(--muted)}
+  .linha-tempo .lt-grade{stroke:var(--border);stroke-width:1}
+  .linha-tempo .f1{fill:#15803d}.linha-tempo .f2{fill:#0891b2}.linha-tempo .f3{fill:#7c3aed}
+  .linha-tempo .f4{fill:#d97706}.linha-tempo .f5{fill:#db2777}.linha-tempo .f6{fill:#2563eb}
+  .linha-tempo .lt-confirmar{fill-opacity:.25;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3}
+  .linha-tempo .f3.lt-confirmar{color:#7c3aed}.linha-tempo .f4.lt-confirmar{color:#d97706}.linha-tempo .f5.lt-confirmar{color:#db2777}
+  .linha-tempo .lt-legenda{fill:var(--muted);color:var(--muted)}
+  [data-theme="terminal"] .linha-tempo .lt-barra{fill:#00ff41;color:#00ff41}
+  .dica-rolar{display:none;color:var(--muted);font-size:.85rem;margin:-12px 0 16px}
+  @media(max-width:760px){.dica-rolar{display:block}}
+  .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+  .areas .cartao ul{list-style:none;margin:10px 0 0;padding:0}
+  .areas .cartao li{padding:8px 0;border-top:1px solid var(--border)}
+  .areas .cartao li:first-child{border-top:0}
+  .areas .ano{display:block;color:var(--secondary);font-weight:700;font-size:.82rem;letter-spacing:.03em}
+  .confirmar{display:inline-block;border:1px dashed var(--muted);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--muted);font-weight:600}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
 </style>
 <!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
@@ -204,10 +230,44 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="kicker">Consulenza sull'IA in sanità</div>
 <h1>IA responsabile e utile per i servizi sanitari</h1>
 <p>Aiuto cliniche, ospedali, healthtech e assicurazioni sanitarie a usare l'intelligenza artificiale con sicurezza clinica, governance dei dati e risultati operativi — senza mode e senza promesse vuote. Qualcuno che parla la lingua del medico e quella dell'ingegnere, nella stessa conversazione.</p>
+<div class="numeros">
+<div><b>Dal 1994</b><span>sviluppo sistemi per sanità, laboratori, ospedali e aziende</span></div>
+<div><b>145.710 dimissioni</b><span>di 116 ospedali analizzate nel mio master, con la metodologia DRG</span></div>
+<div><b>Dottorato alla UFMG</b><span>e ricercatore in IA con dati clinici</span></div>
+</div>
 <div class="botoes">
 <a class="btn" data-evento="clique_consultoria" href="mailto:serufo@ufmg.br?subject=Consulenza%20sull%27IA%20in%20sanit%C3%A0%20%E2%80%94%20primo%20colloquio&amp;body=Ciao%2C%20Serufo%21%0A%0AVorrei%20richiedere%20il%20primo%20colloquio%20gratuito%20di%20consulenza%20sull%27IA%20in%20sanit%C3%A0.%0A%0AOrganizzazione%3A%20%0AIl%20mio%20ruolo%3A%20%0AIl%20problema%20che%20vogliamo%20risolvere%3A%20%0ATempi%20o%20urgenza%3A%20%0A%0AGrazie%21">Richiedi un primo colloquio gratuito</a> <a class="btn sec" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" rel="noopener" target="_blank">Collegati su LinkedIn</a>
 </div>
 </div>
+<section id="agora">
+<h2>A cosa lavoro adesso</h2>
+<p class="intro">Lavoro recente e aperto, da verificare prima del primo colloquio.</p>
+<div class="grade">
+<article class="cartao">
+<div class="selo">Ricerca · 2025–2026</div>
+<h3>IA con dati clinici alla UFMG</h3>
+<p>Imputazione di dati clinici mancanti con il modello fondazionale TabPFN (MIST-Saúde, SBCAS 2026) e con kNN (SBBD 2025), al CI-IA Saúde della UFMG.</p>
+<p class="acao"><a href="/portfolio/">Vedi pubblicazioni →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">Prodotti di dati · dal 2020</div>
+<h3>Direttore tecnologico (CTO) in sanità</h3>
+<p>Architettura analitica, BI, modelli predittivi e prodotti di dati per la gestione sanitaria, con governance e sicurezza.</p>
+</article>
+<article class="cartao">
+<div class="selo">Didattica · 2026</div>
+<h3>Professore volontario nel dottorato della Facoltà di Medicina della UFMG</h3>
+<p>Programma di Dottorato in Scienze della Salute: Infettivologia e Medicina Tropicale, oltre alle lezioni aperte di IA e informatica sanitaria qui sul sito.</p>
+<p class="acao"><a href="/it/aulas/">Vedi lezioni →</a></p>
+</article>
+<article class="cartao">
+<div class="selo">Da provare</div>
+<h3>App ed esercitazioni aperte</h3>
+<p>GLOBIN, app con avatar per giovani con anemia falciforme, la prova di concetto PREDRIFT e decine di esercitazioni in Python con dati sanitari e aziendali.</p>
+<p class="acao"><a href="/praticas/">Vedi esercitazioni →</a> · <a href="/globin/">GLOBIN</a></p>
+</article>
+</div>
+</section>
 <section>
 <h2>A chi si rivolge</h2>
 <div class="grade">
@@ -225,6 +285,11 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <i aria-hidden="true" class="fas fa-network-wired icone"></i>
 <h3>Assicurazioni e reti sanitarie</h3>
 <p>Organizzazioni con programmi di innovazione che devono dare priorità ai casi d'uso, valutare i fornitori e governare l'IA su larga scala.</p>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-briefcase icone"></i>
+<h3>Aziende di altri settori</h3>
+<p>Studi legali, associazioni e commercio che hanno bisogno di dati ordinati, automazione e sistemi su misura, con la stessa cura che richiede la sanità.</p>
 </article>
 </div>
 </section>
@@ -300,6 +365,108 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="passo"><span class="num">3</span><h3>Piano</h3><p>Una roadmap con priorità: cosa fare, in quale ordine, con quali fornitori e quali indicatori di successo.</p></div>
 <div class="passo"><span class="num">4</span><h3>Affiancamento</h3><p>Una presenza continua perché l'implementazione non deragli, e perché la governance accompagni la crescita.</p></div>
 </div>
+</section>
+<section id="trajetoria">
+<h2>Oltre 25 anni a costruire sistemi</h2>
+<p class="intro">Prima dell'IA ci sono i sistemi che conservano e organizzano i dati. Dal primo sistema dello screening neonatale al Nupad all'IA di oggi, il metodo è lo stesso: capire il processo, curare il dato e consegnare qualcosa che il team usa ogni giorno.</p>
+<figure class="tempo-quadro">
+<svg aria-labelledby="lt-titulo" class="linha-tempo" role="img" viewbox="0 0 900 314" xmlns="http://www.w3.org/2000/svg">
+<title id="lt-titulo">Linea del tempo dal 1994 al 2026</title>
+<line class="lt-grade" x1="190.0" x2="190.0" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="190.0" y="20">1994</text>
+<line class="lt-grade" x1="319.4" x2="319.4" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="319.4" y="20">2000</text>
+<line class="lt-grade" x1="427.2" x2="427.2" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="427.2" y="20">2005</text>
+<line class="lt-grade" x1="535.0" x2="535.0" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="535.0" y="20">2010</text>
+<line class="lt-grade" x1="642.8" x2="642.8" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="642.8" y="20">2015</text>
+<line class="lt-grade" x1="750.6" x2="750.6" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="750.6" y="20">2020</text>
+<line class="lt-grade" x1="880.0" x2="880.0" y1="26" y2="290"></line>
+<text class="lt-ano" text-anchor="middle" x="880.0" y="20">2026</text>
+<text class="lt-faixa" x="8" y="67">Sanità e laboratorio</text>
+<rect class="lt-barra f1" height="14" rx="7" width="43.1" x="190.0" y="58"></rect>
+<text class="lt-rotulo" x="190.0" y="53">Nupad</text>
+<rect class="lt-barra f1" height="14" rx="7" width="280.3" x="233.1" y="58"></rect>
+<text class="lt-rotulo" x="233.1" y="53">Micra Biotecnologia</text>
+<text class="lt-faixa" x="8" y="111">Ospedale e qualità</text>
+<rect class="lt-barra f2" height="14" rx="7" width="30.2" x="340.9" y="102"></rect>
+<text class="lt-rotulo" x="340.9" y="97">Hospital Evangélico</text>
+<rect class="lt-barra f2" height="14" rx="7" width="43.1" x="535.0" y="102"></rect>
+<text class="lt-rotulo" x="535.0" y="97">IAG Saúde</text>
+<text class="lt-faixa" x="8" y="155">Gestione, ERP e BI</text>
+<rect class="lt-barra f3" height="14" rx="7" width="64.7" x="384.1" y="146"></rect>
+<text class="lt-rotulo" x="384.1" y="141">Software libero</text>
+<rect class="lt-barra f3" height="14" rx="7" width="366.6" x="513.4" y="146"></rect>
+<text class="lt-rotulo" x="513.4" y="141">Santa Clara ed ERP con POS</text>
+<text class="lt-faixa" x="8" y="199">Legale e fiscale</text>
+<rect class="lt-barra f4" height="14" rx="7" width="366.6" x="513.4" y="190"></rect>
+<text class="lt-rotulo" x="513.4" y="185">Recupero crediti</text>
+<text class="lt-faixa" x="8" y="243">Associazioni</text>
+<rect class="lt-barra f5" height="14" rx="7" width="366.6" x="513.4" y="234"></rect>
+<text class="lt-rotulo" x="513.4" y="229">Happy</text>
+<text class="lt-faixa" x="8" y="287">Dati, ricerca e IA</text>
+<rect class="lt-barra f6" height="14" rx="7" width="129.4" x="599.7" y="278"></rect>
+<text class="lt-rotulo" x="599.7" y="273">Master e dottorato</text>
+<rect class="lt-barra f6" height="14" rx="7" width="129.4" x="750.6" y="278"></rect>
+<text class="lt-rotulo" x="750.6" y="273">CTO e CI-IA UFMG</text>
+</svg>
+</figure>
+<p class="dica-rolar">Scorri la linea del tempo di lato per vedere tutti gli anni.</p>
+<div class="areas">
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-vial icone"></i>
+<h3>Sanità e laboratorio</h3>
+<ul>
+<li><span class="ano">1994–1996</span>Nupad, Facoltà di Medicina della UFMG: il primo sistema dello screening neonatale (test del tallone).</li>
+<li><span class="ano">1996–2009</span>Micra Biotecnologia: sistemi di gestione degli esami di laboratorio, cruscotti di business intelligence e controllo del patrimonio. Direttore tecnologico dal 2002 al 2009.</li>
+</ul>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-hospital icone"></i>
+<h3>Ospedale e controllo delle infezioni</h3>
+<ul>
+<li><span class="ano">2001–2002</span>Hospital Evangélico: consultazione degli esami in tempo reale, con lo storico del paziente, e sistema di controllo delle infezioni ospedaliere realizzato con il comitato per le infezioni (CCIH).</li>
+<li><span class="ano">2010–2012</span>IAG Saúde: sicurezza dei sistemi secondo le norme SBIS e BI con Pentaho.</li>
+<li><span class="ano">2014</span>Master alla UFMG: produttività di 116 ospedali brasiliani con la metodologia DRG.</li>
+</ul>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-chart-line icone"></i>
+<h3>Gestione, ERP e BI</h3>
+<ul>
+<li><span class="ano">2003–2006</span>Laboratorio di Calcolo Parallelo della UFMG: migrazione al software libero negli enti pubblici.</li>
+<li><span class="ano">2009–2011</span>Santa Clara Construção e Incorporação: strumenti gestionali e tecnici.</li>
+<li><span class="ano">Dal 2009</span>Sistemi ERP con punto vendita (POS) per il commercio.</li>
+<li><span class="ano">2020–oggi</span>CTO in sanità: architettura analitica, BI e modelli predittivi.</li>
+</ul>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-scale-balanced icone"></i>
+<h3>Legale e fiscale</h3>
+<ul>
+<li><span class="ano">Dal 2009</span>Consulenza per studi legali: dati e sistemi per il recupero di crediti fiscali e tributari.</li>
+</ul>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-car icone"></i>
+<h3>Associazioni</h3>
+<ul>
+<li><span class="ano">Dal 2009</span>Happy, associazione di protezione veicoli: sistema di adesione autonoma e di gestione.</li>
+</ul>
+</article>
+<article class="cartao">
+<i aria-hidden="true" class="fas fa-brain icone"></i>
+<h3>Dati, ricerca e IA</h3>
+<ul>
+<li><span class="ano">2013–2019</span>Master e dottorato in Infettivologia e Medicina Tropicale alla UFMG, con dati ospedalieri e cartella clinica elettronica.</li>
+<li><span class="ano">2024–oggi</span>CI-IA Saúde della UFMG: IA con dati clinici, pubblicata al SBBD e al SBCAS.</li>
+</ul>
+</article>
+</div>
+<p style="margin-top:16px;color:var(--muted)">E altri lavori. Il percorso completo è nel <a href="/portfolio/">Portfolio</a> e nel <a href="http://lattes.cnpq.br/6493186083666611" rel="noopener" target="_blank">Curriculum Lattes</a>.</p>
 </section>
 <section>
 <h2>Chi è Serufo</h2>

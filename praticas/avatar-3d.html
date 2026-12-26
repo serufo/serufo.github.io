@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://serufo.github.io/praticas/avatar-3d.html">
+<meta name="description" content="Demonstração de 3D na web: o avatar do Serufo em 3D, feito com Three.js e hospedado no GitHub Pages. Gire com o dedo e veja como a tecnologia funciona.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/praticas/avatar-3d.html">
+<meta property="og:title" content="Meu avatar em 3D no navegador | Serufo">
+<meta property="og:description" content="Demonstração de 3D na web: o avatar do Serufo em 3D, feito com Three.js e hospedado no GitHub Pages. Gire com o dedo e veja como a tecnologia funciona.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/principal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serufo: IA responsável para saúde e trabalho">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meu avatar em 3D no navegador | Serufo">
+<meta name="twitter:description" content="Demonstração de 3D na web: o avatar do Serufo em 3D, feito com Three.js e hospedado no GitHub Pages. Gire com o dedo e veja como a tecnologia funciona.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/principal.jpg">
+<meta name="twitter:image:alt" content="Serufo: IA responsável para saúde e trabalho">
+<title>Meu avatar em 3D no navegador, com Three.js | Práticas | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  /* 10 itens no menu (aba Vídeos): mais justo entre 1321 e 1560 px */
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:22px;max-width:760px}
+  .numeros div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .numeros b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--secondary);line-height:1.2}
+  .numeros span{color:var(--muted);font-size:.9rem}
+  .tempo-quadro{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px 8px;box-shadow:var(--shadow);overflow-x:auto;margin-bottom:20px}
+  .linha-tempo{display:block;width:100%;min-width:720px;height:auto}
+  .linha-tempo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .linha-tempo .lt-ano{font-size:12px;fill:var(--muted);font-weight:600}
+  .linha-tempo .lt-faixa{font-size:13px;font-weight:700}
+  .linha-tempo .lt-rotulo{font-size:11.5px;fill:var(--muted)}
+  .linha-tempo .lt-nota{font-size:11px;fill:var(--muted)}
+  .linha-tempo .lt-grade{stroke:var(--border);stroke-width:1}
+  .linha-tempo .f1{fill:#15803d}.linha-tempo .f2{fill:#0891b2}.linha-tempo .f3{fill:#7c3aed}
+  .linha-tempo .f4{fill:#d97706}.linha-tempo .f5{fill:#db2777}.linha-tempo .f6{fill:#2563eb}
+  .linha-tempo .lt-confirmar{fill-opacity:.25;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3}
+  .linha-tempo .f3.lt-confirmar{color:#7c3aed}.linha-tempo .f4.lt-confirmar{color:#d97706}.linha-tempo .f5.lt-confirmar{color:#db2777}
+  .linha-tempo .lt-legenda{fill:var(--muted);color:var(--muted)}
+  [data-theme="terminal"] .linha-tempo .lt-barra{fill:#00ff41;color:#00ff41}
+  .dica-rolar{display:none;color:var(--muted);font-size:.85rem;margin:-12px 0 16px}
+  @media(max-width:760px){.dica-rolar{display:block}}
+  .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+  .areas .cartao ul{list-style:none;margin:10px 0 0;padding:0}
+  .areas .cartao li{padding:8px 0;border-top:1px solid var(--border)}
+  .areas .cartao li:first-child{border-top:0}
+  .areas .ano{display:block;color:var(--secondary);font-weight:700;font-size:.82rem;letter-spacing:.03em}
+  .confirmar{display:inline-block;border:1px dashed var(--muted);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--muted);font-weight:600}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+
+  .palco{position:relative;background:radial-gradient(120% 90% at 50% 20%,rgba(59,130,246,.10),transparent 60%),var(--card);
+    border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;
+    touch-action:none;user-select:none;-webkit-user-select:none}
+  @media(min-width:760px){.palco{aspect-ratio:16/11}}
+  [data-theme="terminal"] .palco{background:radial-gradient(120% 90% at 50% 20%,rgba(0,255,65,.10),transparent 60%),#050a05;border-color:#1f3a23}
+  .palco canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+  .palco canvas:active{cursor:grabbing}
+  .palco-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--muted);font-size:.95rem;text-align:center;padding:20px;pointer-events:none}
+  .palco-aviso .barra{width:180px;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+  .palco-aviso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .2s}
+  .palco-aviso img{max-height:70%;border-radius:14px;opacity:.9}
+  .palco-dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(15,23,42,.72);color:#fff;
+    font-size:.82rem;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+  .palco-dica.some{opacity:0}
+  .controles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .controles button{font:inherit;font-weight:600;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--border);
+    border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:var(--transition)}
+  .controles button:hover{border-color:var(--secondary);color:var(--secondary)}
+  .controles button[aria-pressed="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
+  .ficha{margin-top:12px;color:var(--muted);font-size:.9rem}
+  .fluxo3d{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+  .f3-etapa{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  .f3-etapa i{font-size:1.25rem;background:linear-gradient(135deg,var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .f3-etapa h3{font-size:.98rem;margin:6px 0 4px}
+  .f3-etapa p{font-size:.84rem;color:var(--muted);line-height:1.45}
+  .f3-etapa .onde{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--secondary)}
+  .fluxo3d-seta{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  @media(max-width:1000px){.fluxo3d{grid-template-columns:1fr}.fluxo3d-seta{transform:rotate(90deg);height:22px}}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+  pre.codigo{background:var(--code-bg);border:1px solid var(--border);border-radius:14px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.55}
+  pre.codigo code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .texto p,.texto li{max-width:760px}
+  .texto p+p{margin-top:10px}
+  .texto ul{margin:8px 0 12px 20px}
+  .texto li{margin:4px 0}
+  .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tema-verde.css">
+<!--seo:inicio-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Meu avatar em 3D no navegador, com Three.js","description":"Demonstração de 3D na web: o avatar do Serufo em 3D, feito com Three.js e hospedado no GitHub Pages. Gire com o dedo e veja como a tecnologia funciona.","url":"https://serufo.github.io/praticas/avatar-3d.html","mainEntityOfPage":"https://serufo.github.io/praticas/avatar-3d.html","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"publisher":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"image":"https://serufo.github.io/assets/og/principal.jpg"}</script>
+<!--seo:fim-->
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active">Práticas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+<main>
+  <section class="hero">
+    <div class="kicker">Práticas · Demonstração 3D</div>
+    <h1>Meu avatar em 3D, direto no navegador</h1>
+    <p>Arraste para girar, pince para aproximar. Esta página mostra como o Three.js desenha um modelo 3D numa página comum, hospedada de graça no GitHub Pages, sem servidor e sem instalar nada.</p>
+  </section>
+
+  <section aria-label="Visualizador 3D" style="margin-top:8px">
+    <div class="palco" id="palco">
+      <div class="palco-aviso" id="palcoAviso"><div class="barra"><i></i></div><span>Carregando o avatar…</span></div>
+      <div class="palco-dica" id="palcoDica"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Arraste para girar · pince para aproximar</div>
+    </div>
+    <div class="controles">
+      <button type="button" id="btGirar" aria-pressed="true"><i class="fas fa-rotate" aria-hidden="true"></i>Girar sozinho</button>
+      <button type="button" id="btMalha" aria-pressed="false"><i class="fas fa-border-all" aria-hidden="true"></i>Ver a malha</button>
+      <button type="button" id="btCentro"><i class="fas fa-crosshairs" aria-hidden="true"></i>Voltar ao início</button>
+    </div>
+    <p class="ficha">Versão provisória, montada com formas geométricas do próprio Three.js a partir do avatar 2D (Gemini). Modelo: arquivo GLB de 396 KB. Biblioteca: Three.js 0.170.0 (licença MIT).</p>
+  </section>
+
+  <section aria-labelledby="t-fluxo">
+    <h2 id="t-fluxo">Da imagem ao 3D no seu celular</h2>
+    <p class="intro">O caminho tem seis passos. Os três primeiros acontecem uma vez, no computador de quem cria. Os três últimos acontecem a cada visita.</p>
+    <div class="fluxo3d" role="list">
+      <div class="f3-etapa"><i class="fas fa-image" aria-hidden="true"></i><h3>1. Imagem 2D</h3><p>O avatar nasce de fotos no Gemini: uma imagem de frente, fundo liso.</p><span class="onde">Gemini</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa"><i class="fas fa-cube" aria-hidden="true"></i><h3>2. Imagem para 3D</h3><p>Um modelo de IA estima a forma e a textura e devolve uma malha 3D.</p><span class="onde">Meshy, Tripo, Hunyuan3D</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa"><i class="fas fa-file-zipper" aria-hidden="true"></i><h3>3. Arquivo GLB</h3><p>Malha, materiais e texturas num único arquivo, o “JPEG do 3D”.</p><span class="onde">formato glTF</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa"><i class="fas fa-code" aria-hidden="true"></i><h3>4. Three.js</h3><p>Monta cena, câmera e luzes, carrega o GLB e trata o toque.</p><span class="onde">JavaScript</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa"><i class="fas fa-server" aria-hidden="true"></i><h3>5. GitHub Pages</h3><p>Entrega a página e o GLB como arquivos comuns, sem servidor.</p><span class="onde">grátis</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa"><i class="fas fa-mobile-screen" aria-hidden="true"></i><h3>6. Seu navegador</h3><p>A placa de vídeo desenha a cena 60 vezes por segundo (WebGL).</p><span class="onde">celular ou PC</span></div>
+    </div>
+    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta primeira versão não passou pelo passo 2: montei o avatar com esferas, cilindros e formas extrudadas do próprio Three.js, copiando o cabelo, a barba, os óculos aviador e a jaqueta do avatar 2D, e salvei tudo num GLB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
+  </section>
+
+  <section aria-labelledby="t-pecas">
+    <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
+    <div class="pecas">
+      <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 13 mil triângulos deste avatar.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o couro brilha um pouco, a barba é fosca e as lentes refletem o ambiente como metal.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-codigo">
+    <h2 id="t-codigo">O código mínimo</h2>
+    <p class="intro">Uma página HTML com estas linhas já mostra um modelo GLB que gira com o dedo. Coloque o <code>avatar.glb</code> na mesma pasta e publique no GitHub Pages.</p>
+    <pre class="codigo"><code>&lt;script type="importmap"&gt;
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+&lt;/script&gt;
+&lt;script type="module"&gt;
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const cena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 50);
+camera.position.set(0, 1, 4);
+const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+render.setSize(innerWidth, innerHeight);
+document.body.appendChild(render.domElement);
+
+cena.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.2));  // luz ambiente
+const sol = new THREE.DirectionalLight(0xffffff, 2.5);          // luz principal
+sol.position.set(2, 3, 4); cena.add(sol);
+
+new GLTFLoader().load('avatar.glb', gltf =&gt; cena.add(gltf.scene));
+const controles = new OrbitControls(camera, render.domElement);  // arrastar e pinçar
+
+render.setAnimationLoop(() =&gt; { controles.update(); render.render(cena, camera); });
+&lt;/script&gt;</code></pre>
+  </section>
+
+  <section class="texto" aria-labelledby="t-pages">
+    <h2 id="t-pages">Por que funciona no GitHub Pages</h2>
+    <p>O GitHub Pages só entrega arquivos prontos: HTML, JavaScript, imagens e o GLB. Todo o trabalho de desenhar o 3D acontece no navegador de quem visita, então não é preciso servidor, banco de dados nem plano pago.</p>
+    <ul>
+      <li><strong>Three.js por CDN:</strong> a biblioteca vem do jsDelivr com a versão fixa (0.170.0), para uma atualização não quebrar a página.</li>
+      <li><strong>Arquivo leve:</strong> modelos abaixo de 5 MB abrem bem no celular. Para modelos maiores, a compressão Draco ou Meshopt reduz o GLB em até 90%.</li>
+      <li><strong>Economia no celular:</strong> o 3D só carrega quando o visualizador aparece na tela, para de desenhar quando você rola para longe e limita a resolução em telas muito densas.</li>
+      <li><strong>Sem WebGL:</strong> se o navegador não liberar a placa de vídeo, a página mostra o avatar em 2D.</li>
+    </ul>
+  </section>
+
+  <section class="texto" aria-labelledby="t-fontes">
+    <h2 id="t-fontes">Para ir além</h2>
+    <ul>
+      <li><a href="https://threejs.org/docs/" target="_blank" rel="noopener">Documentação do Three.js</a> e <a href="https://threejs.org/examples/" target="_blank" rel="noopener">exemplos oficiais</a>.</li>
+      <li><a href="https://www.khronos.org/gltf/" target="_blank" rel="noopener">Formato glTF/GLB</a>, mantido pelo Khronos Group.</li>
+      <li><a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener">glTF Viewer</a>, para conferir um GLB antes de publicar.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  Serufo · Avatar 3D com Three.js · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+const palco = document.getElementById('palco');
+const aviso = document.getElementById('palcoAviso');
+const barra = aviso.querySelector('.barra i');
+const texto = aviso.querySelector('span');
+const dica = document.getElementById('palcoDica');
+const botoes = { girar: document.getElementById('btGirar'), malha: document.getElementById('btMalha'), centro: document.getElementById('btCentro') };
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function semWebGL() {
+  try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; }
+}
+function mostrarImagem(msg) {
+  aviso.innerHTML = '<img src="../assets/404-avatar.webp" alt="Avatar do Serufo em 2D: óculos escuros e jaqueta de couro"><span></span>';
+  aviso.querySelector('span').textContent = msg;
+}
+
+async function iniciar() {
+  if (semWebGL()) { mostrarImagem('Seu navegador não liberou o WebGL, então mostro o avatar em 2D.'); return; }
+  let THREE, GLTFLoader, OrbitControls, RoomEnvironment;
+  try {
+    THREE = await import('three');
+    ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+  } catch (e) { mostrarImagem('Não consegui carregar o Three.js agora. Tente recarregar a página.'); return; }
+
+  const render = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  render.setPixelRatio(Math.min(devicePixelRatio, 2));
+  render.toneMapping = THREE.ACESFilmicToneMapping;
+  render.outputColorSpace = THREE.SRGBColorSpace;
+  render.shadowMap.enabled = true;
+  palco.prepend(render.domElement);
+  render.domElement.setAttribute('aria-label', 'Avatar do Serufo em 3D. Arraste para girar e pince para aproximar.');
+  render.domElement.setAttribute('role', 'img');
+
+  const cena = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(render);
+  cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  cena.environmentIntensity = 0.55;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  const ALVO = new THREE.Vector3(0, 0.62, 0);
+  const INICIO = new THREE.Vector3(0.9, 1.0, 4.3);
+  camera.position.copy(INICIO);
+
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x2b3445, 0.9));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.4);
+  sol.position.set(2.5, 4, 3.5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+  sol.shadow.camera.left = -2; sol.shadow.camera.right = 2; sol.shadow.camera.top = 2; sol.shadow.camera.bottom = -2;
+  cena.add(sol);
+  const contra = new THREE.DirectionalLight(0x8b5cf6, 1.6); contra.position.set(-3, 2, -3); cena.add(contra);
+  const contra2 = new THREE.DirectionalLight(0x3b82f6, 1.2); contra2.position.set(3, 1, -2.5); cena.add(contra2);
+
+  const chao = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = -0.86; chao.receiveShadow = true; cena.add(chao);
+
+  const controles = new OrbitControls(camera, render.domElement);
+  controles.target.copy(ALVO);
+  controles.enableDamping = true; controles.dampingFactor = 0.08;
+  controles.enablePan = false;
+  controles.minDistance = 2.2; controles.maxDistance = 7;
+  controles.minPolarAngle = 0.35; controles.maxPolarAngle = 1.75;
+  controles.autoRotate = !calmo; controles.autoRotateSpeed = 1.6;
+  controles.update();
+  botoes.girar.setAttribute('aria-pressed', String(controles.autoRotate));
+
+  let cabeca = null; const malhas = [];
+  const carregador = new GLTFLoader();
+  carregador.load('../assets/avatar-3d/avatar.glb', gltf => {
+    const m = gltf.scene;
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
+    cena.add(m);
+    aviso.remove();
+    setTimeout(() => dica.classList.add('some'), 4500);
+  }, ev => {
+    if (ev.total) { const p = Math.round(ev.loaded / ev.total * 100); barra.style.width = p + '%'; texto.textContent = 'Carregando o avatar… ' + p + '%'; }
+  }, () => mostrarImagem('Não consegui carregar o modelo 3D agora. Tente recarregar a página.'));
+
+  function ajustar() {
+    const w = palco.clientWidth, h = palco.clientHeight;
+    render.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w / h < 0.9 ? 38 : 32; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(ajustar).observe(palco); ajustar();
+
+  // botões
+  botoes.girar.addEventListener('click', () => {
+    controles.autoRotate = !controles.autoRotate;
+    botoes.girar.setAttribute('aria-pressed', String(controles.autoRotate));
+  });
+  botoes.malha.addEventListener('click', () => {
+    const ligar = botoes.malha.getAttribute('aria-pressed') !== 'true';
+    malhas.forEach(o => { o.material.wireframe = ligar; });
+    botoes.malha.setAttribute('aria-pressed', String(ligar));
+  });
+  botoes.centro.addEventListener('click', () => { camera.position.copy(INICIO); controles.target.copy(ALVO); controles.update(); });
+  render.domElement.addEventListener('pointerdown', () => dica.classList.add('some'), { once: true });
+
+  // só desenha quando o palco está na tela e a aba está aberta
+  let visivel = true;
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(palco);
+  const relogio = new THREE.Clock();
+  render.setAnimationLoop(() => {
+    if (!visivel || document.hidden) return;
+    const t = relogio.getElapsedTime();
+    if (cabeca && !calmo) { cabeca.rotation.y = Math.sin(t * 0.7) * 0.12; cabeca.rotation.x = Math.sin(t * 0.9) * 0.03; }
+    controles.update();
+    render.render(cena, camera);
+  });
+}
+
+// carrega o 3D só quando o palco chega perto da tela
+const obs = new IntersectionObserver(es => { if (es[0].isIntersecting) { obs.disconnect(); iniciar(); } }, { rootMargin: '200px' });
+obs.observe(palco);
+</script>
+</body>
+</html>

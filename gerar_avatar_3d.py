@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Gera praticas/avatar-3d.html (avatar 3D do Serufo com Three.js) a partir do molde da Consultoria.
+
+Uso (na raiz do repositório):
+  python3 gerar_avatar_3d.py
+  python3 gerar_sitemap.py
+
+O modelo fica em assets/avatar-3d/avatar.glb. Para trocar o avatar, basta
+substituir esse arquivo por outro GLB (por exemplo, gerado de uma imagem em
+Meshy, Tripo ou Hunyuan3D) e ajustar MODELO abaixo (crédito e licença).
+Página só em português (idiomas enxutos, decisão de 22/12/2026).
+"""
+import os, re
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+URL = 'https://serufo.github.io/praticas/avatar-3d.html'
+TITULO = 'Meu avatar em 3D no navegador, com Three.js | Práticas | Serufo'
+DESCRICAO = ('Demonstração de 3D na web: o avatar do Serufo em 3D, feito com Three.js e '
+             'hospedado no GitHub Pages. Gire com o dedo e veja como a tecnologia funciona.')
+THREE_VERSAO = '0.170.0'
+# Informações do modelo exibidas na página. Troque quando o GLB vier de outra ferramenta.
+MODELO = {
+    'arquivo': '../assets/avatar-3d/avatar.glb',
+    'origem': 'Versão provisória, montada com formas geométricas do próprio Three.js a partir do avatar 2D (Gemini).',
+    'credito': '',
+}
+
+CSS = """
+  .palco{position:relative;background:radial-gradient(120% 90% at 50% 20%,rgba(59,130,246,.10),transparent 60%),var(--card);
+    border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;
+    touch-action:none;user-select:none;-webkit-user-select:none}
+  @media(min-width:760px){.palco{aspect-ratio:16/11}}
+  [data-theme="terminal"] .palco{background:radial-gradient(120% 90% at 50% 20%,rgba(0,255,65,.10),transparent 60%),#050a05;border-color:#1f3a23}
+  .palco canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+  .palco canvas:active{cursor:grabbing}
+  .palco-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--muted);font-size:.95rem;text-align:center;padding:20px;pointer-events:none}
+  .palco-aviso .barra{width:180px;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+  .palco-aviso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .2s}
+  .palco-aviso img{max-height:70%;border-radius:14px;opacity:.9}
+  .palco-dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(15,23,42,.72);color:#fff;
+    font-size:.82rem;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+  .palco-dica.some{opacity:0}
+  .controles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .controles button{font:inherit;font-weight:600;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--border);
+    border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:var(--transition)}
+  .controles button:hover{border-color:var(--secondary);color:var(--secondary)}
+  .controles button[aria-pressed="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
+  .ficha{margin-top:12px;color:var(--muted);font-size:.9rem}
+  .fluxo3d{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+  .f3-etapa{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  .f3-etapa i{font-size:1.25rem;background:linear-gradient(135deg,var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .f3-etapa h3{font-size:.98rem;margin:6px 0 4px}
+  .f3-etapa p{font-size:.84rem;color:var(--muted);line-height:1.45}
+  .f3-etapa .onde{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--secondary)}
+  .fluxo3d-seta{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  @media(max-width:1000px){.fluxo3d{grid-template-columns:1fr}.fluxo3d-seta{transform:rotate(90deg);height:22px}}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+  pre.codigo{background:var(--code-bg);border:1px solid var(--border);border-radius:14px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.55}
+  pre.codigo code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .texto p,.texto li{max-width:760px}
+  .texto p+p{margin-top:10px}
+  .texto ul{margin:8px 0 12px 20px}
+  .texto li{margin:4px 0}
+  .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
+"""
+
+FLUXO = [
+    ('fa-image', 'Imagem 2D', 'O avatar nasce de fotos no Gemini: uma imagem de frente, fundo liso.', 'Gemini'),
+    ('fa-cube', 'Imagem para 3D', 'Um modelo de IA estima a forma e a textura e devolve uma malha 3D.', 'Meshy, Tripo, Hunyuan3D'),
+    ('fa-file-zipper', 'Arquivo GLB', 'Malha, materiais e texturas num único arquivo, o “JPEG do 3D”.', 'formato glTF'),
+    ('fa-code', 'Three.js', 'Monta cena, câmera e luzes, carrega o GLB e trata o toque.', 'JavaScript'),
+    ('fa-server', 'GitHub Pages', 'Entrega a página e o GLB como arquivos comuns, sem servidor.', 'grátis'),
+    ('fa-mobile-screen', 'Seu navegador', 'A placa de vídeo desenha a cena 60 vezes por segundo (WebGL).', 'celular ou PC'),
+]
+
+
+def fluxo_html():
+    partes = []
+    for i, (ic, t, p, onde) in enumerate(FLUXO):
+        if i:
+            partes.append('<div class="fluxo3d-seta" aria-hidden="true">→</div>')
+        partes.append(f'<div class="f3-etapa"><i class="fas {ic}" aria-hidden="true"></i><h3>{i + 1}. {t}</h3>'
+                      f'<p>{p}</p><span class="onde">{onde}</span></div>')
+    return '\n      '.join(partes)
+
+
+CODIGO = """&lt;script type="importmap"&gt;
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@{V}/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@{V}/examples/jsm/" } }
+&lt;/script&gt;
+&lt;script type="module"&gt;
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const cena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 50);
+camera.position.set(0, 1, 4);
+const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+render.setSize(innerWidth, innerHeight);
+document.body.appendChild(render.domElement);
+
+cena.add(new THREE.HemisphereLight(0xffffff, 0x334155, 1.2));  // luz ambiente
+const sol = new THREE.DirectionalLight(0xffffff, 2.5);          // luz principal
+sol.position.set(2, 3, 4); cena.add(sol);
+
+new GLTFLoader().load('avatar.glb', gltf =&gt; cena.add(gltf.scene));
+const controles = new OrbitControls(camera, render.domElement);  // arrastar e pinçar
+
+render.setAnimationLoop(() =&gt; { controles.update(); render.render(cena, camera); });
+&lt;/script&gt;""".replace('{V}', THREE_VERSAO)
+
+VISOR_JS = """
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@{V}/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@{V}/examples/jsm/"}}
+</script>
+<script type="module">
+const palco = document.getElementById('palco');
+const aviso = document.getElementById('palcoAviso');
+const barra = aviso.querySelector('.barra i');
+const texto = aviso.querySelector('span');
+const dica = document.getElementById('palcoDica');
+const botoes = { girar: document.getElementById('btGirar'), malha: document.getElementById('btMalha'), centro: document.getElementById('btCentro') };
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function semWebGL() {
+  try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; }
+}
+function mostrarImagem(msg) {
+  aviso.innerHTML = '<img src="../assets/404-avatar.webp" alt="Avatar do Serufo em 2D: óculos escuros e jaqueta de couro"><span></span>';
+  aviso.querySelector('span').textContent = msg;
+}
+
+async function iniciar() {
+  if (semWebGL()) { mostrarImagem('Seu navegador não liberou o WebGL, então mostro o avatar em 2D.'); return; }
+  let THREE, GLTFLoader, OrbitControls, RoomEnvironment;
+  try {
+    THREE = await import('three');
+    ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    ({ RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'));
+  } catch (e) { mostrarImagem('Não consegui carregar o Three.js agora. Tente recarregar a página.'); return; }
+
+  const render = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  render.setPixelRatio(Math.min(devicePixelRatio, 2));
+  render.toneMapping = THREE.ACESFilmicToneMapping;
+  render.outputColorSpace = THREE.SRGBColorSpace;
+  render.shadowMap.enabled = true;
+  palco.prepend(render.domElement);
+  render.domElement.setAttribute('aria-label', 'Avatar do Serufo em 3D. Arraste para girar e pince para aproximar.');
+  render.domElement.setAttribute('role', 'img');
+
+  const cena = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(render);
+  cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  cena.environmentIntensity = 0.55;
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  const ALVO = new THREE.Vector3(0, 0.62, 0);
+  const INICIO = new THREE.Vector3(0.9, 1.0, 4.3);
+  camera.position.copy(INICIO);
+
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x2b3445, 0.9));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.4);
+  sol.position.set(2.5, 4, 3.5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+  sol.shadow.camera.left = -2; sol.shadow.camera.right = 2; sol.shadow.camera.top = 2; sol.shadow.camera.bottom = -2;
+  cena.add(sol);
+  const contra = new THREE.DirectionalLight(0x8b5cf6, 1.6); contra.position.set(-3, 2, -3); cena.add(contra);
+  const contra2 = new THREE.DirectionalLight(0x3b82f6, 1.2); contra2.position.set(3, 1, -2.5); cena.add(contra2);
+
+  const chao = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = -0.86; chao.receiveShadow = true; cena.add(chao);
+
+  const controles = new OrbitControls(camera, render.domElement);
+  controles.target.copy(ALVO);
+  controles.enableDamping = true; controles.dampingFactor = 0.08;
+  controles.enablePan = false;
+  controles.minDistance = 2.2; controles.maxDistance = 7;
+  controles.minPolarAngle = 0.35; controles.maxPolarAngle = 1.75;
+  controles.autoRotate = !calmo; controles.autoRotateSpeed = 1.6;
+  controles.update();
+  botoes.girar.setAttribute('aria-pressed', String(controles.autoRotate));
+
+  let cabeca = null; const malhas = [];
+  const carregador = new GLTFLoader();
+  carregador.load('{MODELO}', gltf => {
+    const m = gltf.scene;
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; malhas.push(o); } if (o.name === 'Cabeca') cabeca = o; });
+    cena.add(m);
+    aviso.remove();
+    setTimeout(() => dica.classList.add('some'), 4500);
+  }, ev => {
+    if (ev.total) { const p = Math.round(ev.loaded / ev.total * 100); barra.style.width = p + '%'; texto.textContent = 'Carregando o avatar… ' + p + '%'; }
+  }, () => mostrarImagem('Não consegui carregar o modelo 3D agora. Tente recarregar a página.'));
+
+  function ajustar() {
+    const w = palco.clientWidth, h = palco.clientHeight;
+    render.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w / h < 0.9 ? 38 : 32; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(ajustar).observe(palco); ajustar();
+
+  // botões
+  botoes.girar.addEventListener('click', () => {
+    controles.autoRotate = !controles.autoRotate;
+    botoes.girar.setAttribute('aria-pressed', String(controles.autoRotate));
+  });
+  botoes.malha.addEventListener('click', () => {
+    const ligar = botoes.malha.getAttribute('aria-pressed') !== 'true';
+    malhas.forEach(o => { o.material.wireframe = ligar; });
+    botoes.malha.setAttribute('aria-pressed', String(ligar));
+  });
+  botoes.centro.addEventListener('click', () => { camera.position.copy(INICIO); controles.target.copy(ALVO); controles.update(); });
+  render.domElement.addEventListener('pointerdown', () => dica.classList.add('some'), { once: true });
+
+  // só desenha quando o palco está na tela e a aba está aberta
+  let visivel = true;
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(palco);
+  const relogio = new THREE.Clock();
+  render.setAnimationLoop(() => {
+    if (!visivel || document.hidden) return;
+    const t = relogio.getElapsedTime();
+    if (cabeca && !calmo) { cabeca.rotation.y = Math.sin(t * 0.7) * 0.12; cabeca.rotation.x = Math.sin(t * 0.9) * 0.03; }
+    controles.update();
+    render.render(cena, camera);
+  });
+}
+
+// carrega o 3D só quando o palco chega perto da tela
+const obs = new IntersectionObserver(es => { if (es[0].isIntersecting) { obs.disconnect(); iniciar(); } }, { rootMargin: '200px' });
+obs.observe(palco);
+</script>
+"""
+
+CONTEUDO = """<main>
+  <section class="hero">
+    <div class="kicker">Práticas · Demonstração 3D</div>
+    <h1>Meu avatar em 3D, direto no navegador</h1>
+    <p>Arraste para girar, pince para aproximar. Esta página mostra como o Three.js desenha um modelo 3D numa página comum, hospedada de graça no GitHub Pages, sem servidor e sem instalar nada.</p>
+  </section>
+
+  <section aria-label="Visualizador 3D" style="margin-top:8px">
+    <div class="palco" id="palco">
+      <div class="palco-aviso" id="palcoAviso"><div class="barra"><i></i></div><span>Carregando o avatar…</span></div>
+      <div class="palco-dica" id="palcoDica"><i class="fas fa-hand-pointer" aria-hidden="true"></i> Arraste para girar · pince para aproximar</div>
+    </div>
+    <div class="controles">
+      <button type="button" id="btGirar" aria-pressed="true"><i class="fas fa-rotate" aria-hidden="true"></i>Girar sozinho</button>
+      <button type="button" id="btMalha" aria-pressed="false"><i class="fas fa-border-all" aria-hidden="true"></i>Ver a malha</button>
+      <button type="button" id="btCentro"><i class="fas fa-crosshairs" aria-hidden="true"></i>Voltar ao início</button>
+    </div>
+    <p class="ficha">{ORIGEM}{CREDITO} Modelo: arquivo GLB de {TAMANHO}. Biblioteca: Three.js {V} (licença MIT).</p>
+  </section>
+
+  <section aria-labelledby="t-fluxo">
+    <h2 id="t-fluxo">Da imagem ao 3D no seu celular</h2>
+    <p class="intro">O caminho tem seis passos. Os três primeiros acontecem uma vez, no computador de quem cria. Os três últimos acontecem a cada visita.</p>
+    <div class="fluxo3d" role="list">
+      {FLUXO}
+    </div>
+    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta primeira versão não passou pelo passo 2: montei o avatar com esferas, cilindros e formas extrudadas do próprio Three.js, copiando o cabelo, a barba, os óculos aviador e a jaqueta do avatar 2D, e salvei tudo num GLB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
+  </section>
+
+  <section aria-labelledby="t-pecas">
+    <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
+    <div class="pecas">
+      <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 13 mil triângulos deste avatar.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o couro brilha um pouco, a barba é fosca e as lentes refletem o ambiente como metal.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-codigo">
+    <h2 id="t-codigo">O código mínimo</h2>
+    <p class="intro">Uma página HTML com estas linhas já mostra um modelo GLB que gira com o dedo. Coloque o <code>avatar.glb</code> na mesma pasta e publique no GitHub Pages.</p>
+    <pre class="codigo"><code>{CODIGO}</code></pre>
+  </section>
+
+  <section class="texto" aria-labelledby="t-pages">
+    <h2 id="t-pages">Por que funciona no GitHub Pages</h2>
+    <p>O GitHub Pages só entrega arquivos prontos: HTML, JavaScript, imagens e o GLB. Todo o trabalho de desenhar o 3D acontece no navegador de quem visita, então não é preciso servidor, banco de dados nem plano pago.</p>
+    <ul>
+      <li><strong>Three.js por CDN:</strong> a biblioteca vem do jsDelivr com a versão fixa ({V}), para uma atualização não quebrar a página.</li>
+      <li><strong>Arquivo leve:</strong> modelos abaixo de 5 MB abrem bem no celular. Para modelos maiores, a compressão Draco ou Meshopt reduz o GLB em até 90%.</li>
+      <li><strong>Economia no celular:</strong> o 3D só carrega quando o visualizador aparece na tela, para de desenhar quando você rola para longe e limita a resolução em telas muito densas.</li>
+      <li><strong>Sem WebGL:</strong> se o navegador não liberar a placa de vídeo, a página mostra o avatar em 2D.</li>
+    </ul>
+  </section>
+
+  <section class="texto" aria-labelledby="t-fontes">
+    <h2 id="t-fontes">Para ir além</h2>
+    <ul>
+      <li><a href="https://threejs.org/docs/" target="_blank" rel="noopener">Documentação do Three.js</a> e <a href="https://threejs.org/examples/" target="_blank" rel="noopener">exemplos oficiais</a>.</li>
+      <li><a href="https://www.khronos.org/gltf/" target="_blank" rel="noopener">Formato glTF/GLB</a>, mantido pelo Khronos Group.</li>
+      <li><a href="https://gltf-viewer.donmccurdy.com/" target="_blank" rel="noopener">glTF Viewer</a>, para conferir um GLB antes de publicar.</li>
+    </ul>
+  </section>
+</main>"""
+
+
+def tamanho_glb():
+    p = os.path.join(RAIZ, 'assets/avatar-3d/avatar.glb')
+    n = os.path.getsize(p)
+    return f'{n / 1024:.0f} KB' if n < 1024 * 1024 else f'{n / 1024 / 1024:.1f} MB'.replace('.', ',')
+
+
+def gerar():
+    molde = open(os.path.join(RAIZ, 'consultoria/index.html'), encoding='utf-8').read()
+    molde = re.sub(r'<!--i18n:inicio-->.*?<!--i18n:fim-->', '', molde, flags=re.S)
+    cab = molde[:molde.index('<main>')]
+    pe = molde[molde.index('</main>') + len('</main>'):]
+    cab = cab.replace('https://serufo.github.io/consultoria/', URL)
+    cab = re.sub(r'<title>.*?</title>', f'<title>{TITULO}</title>', cab)
+    cab = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{DESCRICAO}">', cab)
+    for p in ('og:title', 'twitter:title'):
+        cab = re.sub(rf'(<meta (?:property|name)="{p}" content=")[^"]*(">)', lambda m: m.group(1) + 'Meu avatar em 3D no navegador | Serufo' + m.group(2), cab)
+    for p in ('og:description', 'twitter:description'):
+        cab = re.sub(rf'(<meta (?:property|name)="{p}" content=")[^"]*(">)', lambda m: m.group(1) + DESCRICAO + m.group(2), cab)
+    cab = cab.replace('assets/og/consultoria.jpg', 'assets/og/principal.jpg')
+    for p in ('og:image:alt', 'twitter:image:alt'):
+        cab = re.sub(rf'(<meta (?:property|name)="{p}" content=")[^"]*(">)', r'\g<1>Serufo: IA responsável para saúde e trabalho\2', cab)
+    # JSON-LD da Consultoria não vale aqui
+    cab = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', cab, flags=re.S)
+    cab = cab.replace(' class="active">Consultoria', '>Consultoria')
+    cab = cab.replace('<a href="../praticas/">Práticas</a>', '<a href="../praticas/" class="active">Práticas</a>')
+    cab = cab.replace('</style>', CSS + '</style>', 1)
+    corpo = (CONTEUDO.replace('{FLUXO}', fluxo_html()).replace('{CODIGO}', CODIGO)
+             .replace('{ORIGEM}', MODELO['origem']).replace('{CREDITO}', (' ' + MODELO['credito']) if MODELO['credito'] else '')
+             .replace('{TAMANHO}', tamanho_glb()).replace('{V}', THREE_VERSAO))
+    visor = VISOR_JS.replace('{V}', THREE_VERSAO).replace('{MODELO}', MODELO['arquivo'])
+    pe = re.sub(r'<footer>.*?</footer>',
+                '<footer>\n  Serufo · Avatar 3D com Three.js · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>\n'
+                '<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>\n</footer>',
+                pe, count=1, flags=re.S)
+    pe = pe.replace('</body>', visor + '</body>', 1)
+    with open(os.path.join(RAIZ, 'praticas/avatar-3d.html'), 'w', encoding='utf-8') as f:
+        f.write(cab + corpo + pe)
+    print('praticas/avatar-3d.html')
+
+
+if __name__ == '__main__':
+    gerar()

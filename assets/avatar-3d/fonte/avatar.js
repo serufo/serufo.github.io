@@ -1,19 +1,19 @@
 // Avatar estilizado do Serufo montado com formas do Three.js (modelo provisório).
 // Gera um THREE.Group; o build.mjs exporta para GLB.
 import * as THREE from 'three';
-import { pele as peleGeo, cabelo as cabeloGeo, placa as placaGeo, formaPele } from './cabeca.js';
+import { pele as peleGeo, cabelo as cabeloGeo, metade as metadeGeo, formaPele } from './cabeca.js';
 
 export function montarAvatar() {
   const g = new THREE.Group();
   g.name = 'AvatarSerufo';
 
-  const pele = new THREE.MeshStandardMaterial({ color: 0xd9a27c, roughness: 0.62, name: 'Pele' });
-  const cabelo = new THREE.MeshStandardMaterial({ color: 0x4a2e1d, roughness: 0.85, name: 'Cabelo' });
+  const pele = new THREE.MeshStandardMaterial({ color: 0xcf9a7c, roughness: 0.6, name: 'Pele' });
+  const cabelo = new THREE.MeshStandardMaterial({ color: 0x2e2019, roughness: 0.85, name: 'Cabelo' });
   const barba = new THREE.MeshStandardMaterial({ color: 0x6b4a35, roughness: 1, name: 'Barba' });
-  const couro = new THREE.MeshStandardMaterial({ color: 0x1b1b1e, roughness: 0.32, metalness: 0.15, name: 'Couro' });
-  const lapela = new THREE.MeshStandardMaterial({ color: 0x232328, roughness: 0.25, metalness: 0.2, name: 'Lapela' });
-  const camiseta = new THREE.MeshStandardMaterial({ color: 0x0e0e10, roughness: 0.95, name: 'Camiseta' });
-  const metal = new THREE.MeshStandardMaterial({ color: 0xcfd3d8, roughness: 0.22, metalness: 1, name: 'Metal' });
+  const couro = new THREE.MeshStandardMaterial({ color: 0x8d8c88, roughness: 0.88, metalness: 0, name: 'Blazer' });
+  const lapela = new THREE.MeshStandardMaterial({ color: 0x85847f, roughness: 0.8, metalness: 0, name: 'Lapela' });
+  const camiseta = new THREE.MeshStandardMaterial({ color: 0xf1efea, roughness: 0.95, name: 'Camiseta' });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc9ccd1, roughness: 0.28, metalness: 1, name: 'Metal' });
   const lente = new THREE.MeshStandardMaterial({ color: 0x1d2a35, roughness: 0.04, metalness: 1, name: 'Lente' });
   const boca = new THREE.MeshStandardMaterial({ color: 0xb8735f, roughness: 0.7, name: 'Boca' });
 
@@ -50,21 +50,16 @@ export function montarAvatar() {
   const lap = new THREE.Shape();
   lap.moveTo(0, 0); lap.lineTo(0.2, 0.02); lap.lineTo(0.3, -0.2); lap.lineTo(0.12, -0.55); lap.lineTo(0.03, -0.5); lap.closePath();
   const lapGeo = new THREE.ExtrudeGeometry(lap, { depth: 0.02, bevelEnabled: false });
-  add(lapGeo, lapela, [0.17, 0.24, 0.385], [-0.08, 0.32, 0.12], null, 'LapelaD');
-  add(lapGeo, lapela, [-0.17, 0.24, 0.385], [-0.08, Math.PI - 0.32, -0.12], [1, 1, -1], 'LapelaE');
-  // gola alta da jaqueta
-  add(new THREE.CylinderGeometry(0.21, 0.26, 0.14, 28, 1, true, Math.PI * 0.62, Math.PI * 1.76), couro, [0, 0.33, -0.01], null, null, 'Gola');
+  add(lapGeo, lapela, [0.17, 0.24, 0.375], [-0.08, 0.42, 0.12], null, 'LapelaD');
+  add(lapGeo, lapela, [-0.17, 0.24, 0.375], [-0.08, Math.PI - 0.42, -0.12], [1, 1, -1], 'LapelaE');
 
-  // zíper diagonal e botões de pressão
-  add(new THREE.BoxGeometry(0.016, 0.7, 0.01), metal, [0.2, -0.47, 0.392], [0, 0, 0.12], null, 'Ziper');
-  add(new THREE.BoxGeometry(0.012, 0.2, 0.01), metal, [0.4, -0.3, 0.33], [0, 0.6, 0.5], null, 'ZiperBolso');
-  for (const [x, y] of [[0.43, 0.02], [-0.43, 0.02], [0.27, -0.34], [-0.27, -0.34]]) {
-    add(new THREE.SphereGeometry(0.022, 12, 8), metal, [x, y, x === 0.43 || x === -0.43 ? 0.37 : 0.41], null, null, 'Botao');
-  }
+  // gola redonda da camiseta
+  add(new THREE.TorusGeometry(0.18, 0.022, 10, 36), camiseta, [0, 0.3, 0.0], [Math.PI / 2 - 0.12, 0, 0], [1, 0.85, 1], 'GolaCamiseta');
 
   // ---------- Pescoço e cabeça ----------
-  add(new THREE.CylinderGeometry(0.14, 0.16, 0.3, 20), pele, [0, 0.42, 0], null, null, 'Pescoco');
-  const cabeca = new THREE.Group(); cabeca.name = 'Cabeca'; cabeca.position.set(0, 0.84, 0.02); cabeca.scale.setScalar(1.22); g.add(cabeca);
+  add(new THREE.CylinderGeometry(0.15, 0.175, 0.26, 24), pele, [0, 0.39, 0], null, null, 'Pescoco');
+  add(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 10), metal, [0.1, 0.4, 0.1], [0.15, 0, 0.1], null, 'Pistao');
+  const cabeca = new THREE.Group(); cabeca.name = 'Cabeca'; cabeca.position.set(0, 0.77, 0.02); cabeca.scale.setScalar(1.22); g.add(cabeca);
   const addC = (geo, mat, pos, rot, esc, nome) => {
     const m = new THREE.Mesh(geo, mat);
     if (pos) m.position.set(...pos);
@@ -83,23 +78,29 @@ export function montarAvatar() {
   // lábio de cima e boca (meio sorriso)
   const lp = formaPele(0, -0.45, Math.sqrt(1 - 0.45 * 0.45));
   addC(new THREE.TorusGeometry(0.05, 0.007, 8, 24, Math.PI * 0.75), boca, [0.006, lp.y + 0.03, lp.z - 0.006], [0, 0, Math.PI * 1.13], [1, 0.55, 1], 'Sorriso');
-  // óculos aviador espelhados
-  const gota = new THREE.Shape();
-  gota.moveTo(-0.085, 0.045);
-  gota.bezierCurveTo(-0.03, 0.06, 0.06, 0.06, 0.085, 0.04);
-  gota.bezierCurveTo(0.1, 0.0, 0.07, -0.07, 0.01, -0.075);
-  gota.bezierCurveTo(-0.06, -0.075, -0.1, -0.02, -0.085, 0.045);
-  const lenteGeo = new THREE.ExtrudeGeometry(gota, { depth: 0.012, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 16 });
-  const aroGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gota.getSpacedPoints(40).map(p => new THREE.Vector3(p.x * 1.06, p.y * 1.06, 0)), true), 60, 0.005, 6, true);
-  for (const lado of [-1, 1]) {
-    addC(lenteGeo, lente, [lado * 0.098, 0.055, 0.262], [0, lado * 0.18, 0], [lado, 1, 1], lado < 0 ? 'LenteE' : 'LenteD');
-    addC(aroGeo, metal, [lado * 0.098, 0.055, 0.276], [0, lado * 0.18, 0], [lado, 1, 1], 'Aro');
-    addC(new THREE.BoxGeometry(0.006, 0.008, 0.25), metal, [lado * 0.25, 0.085, 0.14], [0, lado * -0.1, 0], null, 'Haste');
-  }
-  addC(new THREE.TorusGeometry(0.025, 0.005, 6, 16, Math.PI), metal, [0, 0.09, 0.285], null, null, 'Ponte');
+  // metade de metal (lado direito do rosto dele)
+  addC(metadeGeo(), metal, null, null, null, 'MeioRostoMetal');
 
-  // placa metálica na têmpora (detalhe do avatar 2D)
-  addC(placaGeo(), metal, null, null, null, 'PlacaMetal');
+  // olhos: o humano à esquerda dele (-x), o vermelho no lado de metal (+x)
+  const olhoHumano = formaPele(-0.32, 0.13, Math.sqrt(1 - 0.32 * 0.32 - 0.13 * 0.13));
+  const olhoMetal = formaPele(0.32, 0.13, Math.sqrt(1 - 0.32 * 0.32 - 0.13 * 0.13));
+  const branco = new THREE.MeshStandardMaterial({ color: 0xf3efe9, roughness: 0.25, name: 'Esclera' });
+  const iris = new THREE.MeshStandardMaterial({ color: 0x6f8796, roughness: 0.3, name: 'Iris' });
+  const pupila = new THREE.MeshStandardMaterial({ color: 0x0b0b0b, roughness: 0.2, name: 'Pupila' });
+  const vermelho = new THREE.MeshStandardMaterial({ color: 0xff2a1a, emissive: 0xff1a0a, emissiveIntensity: 3, roughness: 0.2, name: 'OlhoVermelho' });
+  const zh = olhoHumano.z - 0.016;
+  addC(new THREE.SphereGeometry(0.031, 24, 16), branco, [olhoHumano.x, olhoHumano.y, zh], null, null, 'OlhoE');
+  addC(new THREE.CircleGeometry(0.0145, 24), iris, [olhoHumano.x, olhoHumano.y, zh + 0.0312], null, null, 'IrisE');
+  addC(new THREE.CircleGeometry(0.006, 16), pupila, [olhoHumano.x, olhoHumano.y, zh + 0.0316], null, null, 'PupilaE');
+  // pálpebra de cima
+  addC(new THREE.SphereGeometry(0.0335, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.36), new THREE.MeshStandardMaterial({ color: 0xc08a6c, roughness: 0.6, name: 'Palpebra' }),
+    [olhoHumano.x, olhoHumano.y, zh], [0.35, 0, 0], null, 'PalpebraE');
+  // olho vermelho com anel mecânico
+  const zm = olhoMetal.z - 0.012;
+  addC(new THREE.TorusGeometry(0.036, 0.009, 10, 32), metal, [olhoMetal.x, olhoMetal.y, zm + 0.02], null, null, 'AnelOlho');
+  addC(new THREE.SphereGeometry(0.027, 24, 16), vermelho, [olhoMetal.x, olhoMetal.y, zm], null, null, 'OlhoVermelho');
+  // sobrancelha do lado humano
+  addC(new THREE.BoxGeometry(0.07, 0.012, 0.012), cabelo, [olhoHumano.x - 0.003, olhoHumano.y + 0.042, olhoHumano.z - 0.004], [0, 0.25, -0.08], null, 'Sobrancelha');
 
   g.position.y = 0.1;
   return g;

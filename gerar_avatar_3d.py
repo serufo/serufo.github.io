@@ -21,7 +21,7 @@ THREE_VERSAO = '0.170.0'
 # Informações do modelo exibidas na página. Troque quando o GLB vier de outra ferramenta.
 MODELO = {
     'arquivo': '../assets/avatar-3d/avatar.glb',
-    'origem': 'Versão provisória, esculpida em código com o próprio Three.js a partir do avatar 2D (Gemini).',
+    'origem': 'Versão provisória, esculpida em código com o próprio Three.js a partir do avatar realista do Gemini.',
     'credito': '',
 }
 
@@ -263,15 +263,15 @@ CONTEUDO = """<main>
     <div class="fluxo3d" role="list">
       {FLUXO}
     </div>
-    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta versão ainda não passou pelo passo 2. O rosto é uma esfera deformada por funções matemáticas (mandíbula, nariz, sobrancelhas, maçãs do rosto), a barba é pintada nos próprios vértices e o cabelo é uma casca com volume e ondas. Os óculos aviador e a jaqueta vêm do avatar 2D. Depois o GLB foi comprimido com Meshopt, de 734 KB para 162 KB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
+    <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta versão ainda não passou pelo passo 2. O rosto é uma esfera deformada por funções matemáticas (mandíbula, nariz, sobrancelhas, maçãs do rosto), a barba é pintada nos próprios vértices e o cabelo é uma casca com volume e ondas. O meio rosto de metal, o olho vermelho, o blazer cinza e a camiseta branca seguem o avatar realista do Gemini. Depois o GLB foi comprimido com Meshopt, de 749 KB para 157 KB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
   </section>
 
   <section aria-labelledby="t-pecas">
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
       <div class="cartao"><span class="icone"><i class="fas fa-video" aria-hidden="true"></i></span><h3>Cena e câmera</h3><p>A cena guarda tudo o que existe no mundo 3D. A câmera define de onde olhamos e com que abertura, como uma lente.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 30 mil triângulos deste avatar.</p></div>
-      <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o couro brilha um pouco, a barba é fosca e as lentes refletem o ambiente como metal.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-shapes" aria-hidden="true"></i></span><h3>Malha</h3><p>Todo objeto é uma malha de triângulos. O botão “Ver a malha” mostra os cerca de 32 mil triângulos deste avatar.</p></div>
+      <div class="cartao"><span class="icone"><i class="fas fa-palette" aria-hidden="true"></i></span><h3>Materiais</h3><p>Dizem como a superfície reage à luz: o blazer é fosco, a pele reflete pouco, o meio rosto de metal espelha o ambiente e o olho vermelho emite luz própria.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-lightbulb" aria-hidden="true"></i></span><h3>Luzes</h3><p>Uma luz principal faz a sombra no chão, uma luz ambiente clareia o rosto e duas luzes coloridas desenham o contorno por trás.</p></div>
       <div class="cartao"><span class="icone"><i class="fas fa-hand-pointer" aria-hidden="true"></i></span><h3>Controles e renderização</h3><p>O OrbitControls traduz o arrastar e a pinça em movimento de câmera. O renderizador WebGL redesenha a cena a cada quadro.</p></div>
     </div>

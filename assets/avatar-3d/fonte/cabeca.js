@@ -99,13 +99,13 @@ export function pesoBarba(nx, ny, nz) {
 export function pele() {
   const geo = deformar(esfera(64), formaPele);
   const p = geo.attributes.position, cor = [], v = new THREE.Vector3();
-  const tom = new THREE.Color(0xd9a27c), pelo = new THREE.Color(0x6a4632), labio = new THREE.Color(0xb06a58), c = new THREE.Color();
+  const tom = new THREE.Color(0xcf9a7c), pelo = new THREE.Color(0x4a3426), ferida = new THREE.Color(0x8a2a22), labio = new THREE.Color(0xb06a58), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
     // usa a direção original (antes da deformação) recalculada pelo ângulo da esfera
     const u = geo.userData.dir[i];
     const wl = g(u.x, 0.12) * g(u.y + 0.45, 0.035) * sm(0.5, 0.9, u.z) * 0.8;
-    c.copy(tom).lerp(labio, wl).lerp(pelo, pesoBarba(u.x, u.y, u.z) * 0.86);
+    c.copy(tom).lerp(labio, wl).lerp(pelo, pesoBarba(u.x, u.y, u.z) * 0.6).lerp(ferida, pesoFerida(u.x, u.y, u.z) * 0.8);
     cor.push(c.r, c.g, c.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3));
@@ -127,8 +127,8 @@ function cabeloBruto() {
     const base = formaPele(nx, ny, nz);
     const borda = sm(-0.06, 0.16, linhaCabelo(nx, ny, nz));
     // volume: mais no alto e um topete na frente, ondas
-    let t = -0.012 + 0.02 * borda + borda * (0.03 + 0.03 * sm(0.3, 1, ny) + 0.05 * g(nx, 0.35) * g(ny - 0.72, 0.18) * sm(-0.1, 0.6, nz));
-    t += borda * 0.012 * Math.sin(nx * 18 + ny * 6) * Math.sin(nz * 14 + ny * 9);
+    let t = -0.012 + 0.018 * borda + borda * (0.012 + 0.018 * sm(0.3, 1, ny) + 0.025 * g(nx, 0.35) * g(ny - 0.72, 0.18) * sm(-0.1, 0.6, nz));
+    t += borda * 0.007 * Math.sin(nx * 18 + ny * 6) * Math.sin(nz * 14 + ny * 9);
     const n = base.clone().normalize();
     return base.add(n.multiplyScalar(t));
   });
@@ -148,4 +148,25 @@ export function barba() {
     const n = base.clone().normalize();
     return base.add(n.multiplyScalar(0.007));
   });
+}
+
+// borda do metal: um pouco depois do meio do rosto, recortada de forma irregular
+const bordaMetal = (nx, ny, nz) => 0.1 + 0.035 * Math.sin(ny * 23) + 0.025 * Math.sin(ny * 51 + 1.3) - 0.05 * sm(0.2, -0.6, ny);
+export function naMetal(nx, ny, nz) {
+  return nx > bordaMetal(nx, ny, nz) && ny < 0.6 && ny > -0.82 && nz > -0.15 && !(nx > 0.85 && ny < 0.25 && ny > -0.3);
+}
+export function metade() {
+  const geo = recortar(esfera(64), naMetal);
+  return compactar(deformar(geo, (nx, ny, nz) => {
+    const b = formaPele(nx, ny, nz);
+    // placas: pequenos degraus para parecer peças
+    const degrau = 0.004 + 0.003 * (Math.sin(ny * 30) > 0.6 ? 1 : 0) + 0.002 * (Math.sin(nx * 40 + ny * 8) > 0.7 ? 1 : 0);
+    return b.add(b.clone().normalize().multiplyScalar(degrau));
+  }));
+}
+// faixa de pele rasgada (avermelhada) junto à borda
+export function pesoFerida(nx, ny, nz) {
+  if (ny > 0.62 || ny < -0.85 || nz < -0.15) return 0;
+  const d = nx - bordaMetal(nx, ny, nz);
+  return d < 0 ? g(d, 0.03) : 0;
 }

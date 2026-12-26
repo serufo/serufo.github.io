@@ -62,6 +62,15 @@ CSS = """
   .texto p+p{margin-top:10px}
   .texto ul{margin:8px 0 12px 20px}
   .texto li{margin:4px 0}
+  .comparar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+  @media(max-width:760px){.comparar{grid-template-columns:1fr}}
+  .giro{position:relative;height:min(420px,70vh);aspect-ratio:129/288;margin:0 auto;border-radius:16px;overflow:hidden;
+    background:url(../assets/avatar-3d/giro.webp) 0 0/3000% 100% no-repeat #d6d6d6;cursor:ew-resize;touch-action:pan-y;border:1px solid var(--border);box-shadow:var(--shadow)}
+  .giro-faixa{width:100%;margin-top:10px}
+  .giro-legenda{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
+  .difs{display:grid;gap:10px}
+  .difs div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem}
+  .difs strong{display:block;font-family:'Space Grotesk',sans-serif;margin-bottom:2px}
   .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
 """
 
@@ -278,6 +287,23 @@ CONTEUDO = """<main>
     <div class="nota-prov"><strong>Sobre este modelo.</strong> Esta versão ainda não passou pelo passo 2. O rosto é uma esfera deformada por funções matemáticas (mandíbula, nariz, sobrancelhas, maçãs do rosto), a barba é pintada nos próprios vértices e o cabelo é uma casca com volume e ondas. O meio rosto de metal, o olho vermelho, o blazer cinza e a camiseta branca seguem o avatar realista do Gemini. Depois o GLB foi comprimido com Meshopt, de 749 KB para 157 KB. A página não muda quando o arquivo é trocado por um modelo gerado de imagem.</div>
   </section>
 
+  <section aria-labelledby="t-giro">
+    <h2 id="t-giro">Giro em vídeo 2D × modelo 3D</h2>
+    <p class="intro">Ao lado, um vídeo do avatar gerado no Gemini, cortado em 30 quadros. Arraste sobre ele: parece 3D, mas são só fotos em sequência.</p>
+    <div class="comparar">
+      <div>
+        <div class="giro" id="giro" role="img" aria-label="Avatar de corpo inteiro girando 360 graus, em 30 quadros de vídeo"></div>
+        <input class="giro-faixa" id="giroFaixa" type="range" min="0" max="29" value="0" aria-label="Girar o vídeo do avatar">
+        <p class="giro-legenda">Vídeo gerado no Gemini · 30 quadros · 96 KB</p>
+      </div>
+      <div class="difs">
+        <div><strong>Vídeo 2D: 30 fotos</strong>Só mostra os ângulos que foram filmados. Não aproxima sem perder nitidez, não muda a luz e não deixa ver de cima.</div>
+        <div><strong>Modelo 3D: forma de verdade</strong>Guarda a superfície do objeto. O navegador desenha qualquer ângulo, distância e iluminação, e o mesmo arquivo serve para jogos, realidade aumentada e impressão 3D.</div>
+        <div><strong>Do vídeo ao modelo</strong>Quadros de frente, de lado e de costas como estes são a entrada das ferramentas que transformam imagens em 3D (passo 2 do fluxo).</div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="t-pecas">
     <h2 id="t-pecas">As cinco peças de uma cena 3D</h2>
     <div class="pecas">
@@ -317,6 +343,25 @@ CONTEUDO = """<main>
 </main>"""
 
 
+GIRO_JS = """
+<script>
+{
+  const giro = document.getElementById('giro'), faixa = document.getElementById('giroFaixa'), N = 30;
+  let q = 0, ativo = false, x0 = 0, q0 = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mostrar = i => { q = ((Math.round(i) % N) + N) % N; giro.style.backgroundPosition = (q / (N - 1) * 100) + '% 0'; faixa.value = q; };
+  giro.addEventListener('pointerdown', e => { ativo = true; auto = false; x0 = e.clientX; q0 = q; giro.setPointerCapture(e.pointerId); });
+  giro.addEventListener('pointermove', e => { if (ativo) mostrar(q0 - (e.clientX - x0) / 8); });
+  giro.addEventListener('pointerup', () => { ativo = false; });
+  faixa.addEventListener('input', () => { auto = false; mostrar(+faixa.value); });
+  let t = 0;
+  const vis = new IntersectionObserver(([e]) => { giro.dataset.vis = e.isIntersecting ? '1' : ''; });
+  vis.observe(giro);
+  setInterval(() => { if (auto && giro.dataset.vis && !document.hidden) mostrar(q + 1); }, 110);
+}
+</script>
+"""
+
+
 def tamanho_glb():
     p = os.path.join(RAIZ, 'assets/avatar-3d/avatar.glb')
     n = os.path.getsize(p)
@@ -346,7 +391,7 @@ def gerar():
     corpo = (CONTEUDO.replace('{FLUXO}', fluxo_html()).replace('{CODIGO}', CODIGO)
              .replace('{ORIGEM}', MODELO['origem']).replace('{CREDITO}', (' ' + MODELO['credito']) if MODELO['credito'] else '')
              .replace('{TAMANHO}', tamanho_glb()).replace('{V}', THREE_VERSAO))
-    visor = VISOR_JS.replace('{V}', THREE_VERSAO).replace('{MODELO}', MODELO['arquivo'])
+    visor = GIRO_JS + VISOR_JS.replace('{V}', THREE_VERSAO).replace('{MODELO}', MODELO['arquivo'])
     pe = re.sub(r'<footer>.*?</footer>',
                 '<footer>\n  Serufo · Avatar 3D com Three.js · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>\n'
                 '<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>\n</footer>',

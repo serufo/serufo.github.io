@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sete novidades: o marco da IA ficou para fevereiro, saíram modelos novos e a segurança de agentes virou o assunto da semana.">
+<link rel="canonical" href="https://serufo.github.io/novidades/2026-12-semana-21-a-26.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/novidades/2026-12-semana-21-a-26.html">
+<meta property="og:title" content="IA na semana: modelos novos e segurança de agentes | Serufo">
+<meta property="og:description" content="Sete novidades: o marco da IA ficou para fevereiro, saíram modelos novos e a segurança de agentes virou o assunto da semana.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/novidades.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Novidades de IA do Serufo, com fonte e o que muda na prática">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IA na semana: modelos novos e segurança de agentes | Serufo">
+<meta name="twitter:description" content="Sete novidades: o marco da IA ficou para fevereiro, saíram modelos novos e a segurança de agentes virou o assunto da semana.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/novidades.jpg">
+<meta name="twitter:image:alt" content="Novidades de IA do Serufo, com fonte e o que muda na prática">
+<title>IA na semana: modelos novos e segurança de agentes | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+
+  .hero{padding:56px 0 8px}
+  .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:660px}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:6px}
+  .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .serie-card .info{padding:16px 18px 18px}
+  .serie-card h3{font-size:1.15rem;margin-bottom:4px}
+  .serie-card h3 a{color:var(--ink)}
+  .serie-card p{color:var(--muted);font-size:.95rem}
+  .serie-card .meta{margin-top:10px;font-weight:700;font-size:.9rem}
+  .episodio{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;padding:20px;margin-top:28px;box-shadow:var(--shadow);min-width:0}
+  .episodio .num{color:#be3c28;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+  .episodio h3{font-size:1.25rem;margin:4px 0 2px;line-height:1.35;overflow-wrap:break-word}
+  .episodio .data{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+  .sobre-ep{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden}
+  .sobre-ep summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;color:var(--ink);min-height:48px}
+  .sobre-ep summary::-webkit-details-marker{display:none}
+  .sobre-ep summary::after{content:"▾";color:var(--cor,#3b82f6);font-size:1.1rem;transition:transform .25s ease;flex:0 0 auto}
+  .sobre-ep[open] summary::after{transform:rotate(180deg)}
+  .sobre-ep summary:hover{color:var(--cor,#3b82f6)}
+  .sobre-ep .texto{padding:0 18px 18px;color:var(--muted);overflow-wrap:break-word}
+  .sobre-ep .texto p{margin-top:12px}
+  .sobre-ep .texto p:first-child{margin-top:0;color:var(--ink);font-weight:600}
+  .sobre-ep .texto .tags{font-size:.92rem}
+  .carrossel{position:relative;max-width:100%}
+  .trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none;cursor:grab;max-width:100%}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho.arrastando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .trilho img{flex:0 0 auto;width:min(85vw,420px);max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--border);scroll-snap-align:center;user-select:none;-webkit-user-drag:none}
+  .seta{position:absolute;top:42%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(20,22,31,.15);z-index:2}
+  .seta.ant{left:6px} .seta.prox{right:6px}
+  .seta:disabled{opacity:.35;cursor:default}
+  .indicadores{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .indicadores .ponto{width:8px;height:8px;border-radius:50%;background:var(--ponto);border:none;padding:0;cursor:pointer}
+  .indicadores .ponto.ativo{background:var(--cor,#3b82f6);width:22px;border-radius:99px}
+  .indicadores .contador{color:var(--muted);font-size:.85rem;font-weight:700;margin-left:8px;min-width:34px}
+  .voltar{display:inline-block;margin-top:32px;font-weight:700}
+  .breve{background:var(--card);border:1px dashed var(--ponto);border-radius:16px;padding:22px 26px}
+  .breve li{margin:6px 0 6px 18px;color:var(--muted)}
+  .breve strong{color:var(--ink)}
+  .selo{display:inline-block;background:var(--cor,#3b82f6);color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+  .serie-card .estreia{font-weight:800;color:var(--cor,#3b82f6);margin-top:10px}
+  .nota{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:16px 20px;margin-top:24px;color:var(--muted);box-shadow:var(--shadow)}
+  .nota strong{color:var(--ink)}
+  .info-serie{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .info-serie .item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 18px;box-shadow:var(--shadow);min-width:0}
+  .info-serie .rotulo{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .info-serie .valor{font-weight:800;color:var(--ink)}
+  .ep-lista{list-style:none;margin-top:8px}
+  .ep-item{display:flex;align-items:baseline;gap:14px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor,#3b82f6);border-radius:12px;padding:14px 18px;margin-top:10px;box-shadow:var(--shadow);min-width:0}
+  .ep-item .n{font-weight:800;color:var(--cor,#3b82f6);flex:0 0 auto}
+  .ep-item .t{font-weight:600;color:var(--ink);overflow-wrap:break-word;min-width:0}
+  .ep-item .d{margin-left:auto;color:var(--muted);font-size:.88rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
+  .acompanhe{background:linear-gradient(120deg,var(--secondary),var(--accent));color:#fff;border-radius:16px;padding:28px;margin-top:40px}
+  .acompanhe h2{color:#fff}
+  .acompanhe p{opacity:.95;max-width:620px}
+  .acompanhe .botoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .acompanhe .btn{display:inline-block;background:#fff;color:#0f172a;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none}
+  .acompanhe .btn:hover{text-decoration:none;opacity:.92}
+  .acompanhe a{color:#fff;text-decoration:underline}
+
+  .trilho img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(2,6,23,.96);z-index:2000;display:none;flex-direction:column}
+  .lightbox.aberto{display:flex}
+  .lightbox-topo{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:#fff;gap:12px}
+  .lightbox-titulo{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lightbox-contador{font-weight:800;flex:0 0 auto}
+  .lightbox-fechar{background:rgba(255,255,255,.12);border:none;color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:0 0 auto}
+  .lightbox-trilho{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:center;padding:0 4vw 18px;scrollbar-width:none;cursor:grab}
+  .lightbox-trilho::-webkit-scrollbar{display:none}
+  .lightbox-trilho img{flex:0 0 auto;width:min(92vw,calc((100dvh - 130px)*.8));max-height:calc(100dvh - 130px);aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center;border-radius:10px;user-select:none;-webkit-user-drag:none;background:#0f172a}
+  .lightbox-seta{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;z-index:2}
+  .lightbox-seta.ant{left:12px}.lightbox-seta.prox{right:12px}
+  .lightbox-seta:disabled{opacity:.3;cursor:default}
+  @media(max-width:640px){.lightbox-seta{display:none}.lightbox-trilho img{width:94vw}}
+  .abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .aba-btn{font:inherit;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:var(--transition)}
+  .aba-btn:hover{color:var(--secondary);border-color:var(--secondary)}
+  .aba-btn.ativa{background:linear-gradient(135deg,var(--secondary),var(--accent));color:#fff;border-color:transparent}
+  .aba-painel{display:none}
+  .aba-painel.ativo{display:block}
+  .aba-desc{color:var(--muted);margin:14px 0 18px;max-width:680px}
+  .lancamentos{margin-top:36px}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
+  main a,main code{overflow-wrap:anywhere}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
+    border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
+  .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
+  .edicao-card .data{color:var(--muted);font-size:.88rem;font-weight:700}
+  .edicao-card h3{font-size:1.25rem;margin:4px 0 6px}
+  .edicao-card p{color:var(--muted)}
+  .edicao-card .ler{display:inline-block;margin-top:10px;font-weight:700;color:var(--cor)}
+  .guia-card{border-left:4px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,
+    linear-gradient(180deg,#3b82f6,#8b5cf6,#ec4899) border-box}
+  .guia-card .data{color:#8b5cf6}
+  .bloco-tema{margin-top:40px}
+  .nov .data{margin-bottom:10px}
+  .nov p{margin-top:8px;color:var(--ink)}
+  .nov .importa{color:var(--muted)}
+  .nov .importa strong{color:var(--ink)}
+  .nov .fontes{margin-top:12px;font-size:.92rem;color:var(--muted)}
+  .lista-simples{margin:10px 0 0 20px;color:var(--muted)}
+  .lista-simples li{margin-top:8px}
+  .lista-simples strong{color:var(--ink)}
+  .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
+  .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tema-verde.css">
+<!--seo:inicio-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IA na semana: modelos novos e segurança de agentes","description":"Sete novidades: o marco da IA ficou para fevereiro, saíram modelos novos e a segurança de agentes virou o assunto da semana.","url":"https://serufo.github.io/novidades/2026-12-semana-21-a-26.html","mainEntityOfPage":"https://serufo.github.io/novidades/2026-12-semana-21-a-26.html","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"publisher":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"image":"https://serufo.github.io/assets/og/novidades.jpg","datePublished":"2026-12-26T18:07:27+00:00","dateModified":"2026-12-26T18:10:29+00:00"}</script>
+<!--seo:fim-->
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/" class="active">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li>
+                    <li><a href="../praticas/">Práticas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+<main style="--cor:#6366f1">
+  <div class="hero">
+    <div class="kicker">Novidades · 21 a 26 de dezembro de 2026</div>
+    <h1>IA na semana: modelos novos e segurança de agentes</h1>
+    <p>Sete novidades de uma semana curta e cheia. Cada uma traz o fato conferido na fonte, por que importa para quem usa IA em saúde e em empresas e o link para ler mais.</p>
+  </div>
+
+  <div class="info-serie">
+    <div class="item"><span class="rotulo">Período</span><span class="valor">21 a 26 de dezembro de 2026</span></div>
+    <div class="item"><span class="rotulo">Publicada em</span><span class="valor">26/12/2026</span></div>
+    <div class="item"><span class="rotulo">Novidades</span><span class="valor">7</span></div>
+  </div>
+  <section class="bloco-tema">
+    <h2>Brasil</h2>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Câmara e seta até o calendário de fevereiro de 2027" xmlns="http://www.w3.org/2000/svg"><title>Câmara e seta até o calendário de fevereiro de 2027</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><path d="M24 50 l46 -24 l46 24z" fill="#6366f1"/><rect x="32" y="56" width="10" height="44" rx="2" fill="#6366f1" fill-opacity=".75"/><rect x="52" y="56" width="10" height="44" rx="2" fill="#6366f1" fill-opacity=".75"/><rect x="72" y="56" width="10" height="44" rx="2" fill="#6366f1" fill-opacity=".75"/><rect x="92" y="56" width="10" height="44" rx="2" fill="#6366f1" fill-opacity=".75"/><rect x="112" y="56" width="10" height="44" rx="2" fill="#6366f1" fill-opacity=".75"/><rect x="24" y="102" width="92" height="9" rx="3" fill="#6366f1"/><line x1="126" y1="70" x2="168" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M167 64 L176 70 L167 76z" fill="#94a3b8"/><rect x="184" y="26" width="110" height="92" rx="10" fill="#fff" fill-opacity=".75" stroke="#f59e0b" stroke-width="3"/><rect x="184" y="26" width="110" height="24" rx="8" fill="#f59e0b"/><text x="239" y="43" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">FEV 2027</text><text x="239" y="82" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700" fill="#f59e0b">1ª sem.</text><text x="239" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">nova votação</text></svg>
+      <div class="num">NOVIDADE 1</div>
+      <h3>Marco legal da IA fica para fevereiro de 2027</h3>
+      <div class="data">21/12</div>
+      <p>A votação do PL 2338/2023, marcada para 21/12 na Câmara, foi adiada para a primeira semana de fevereiro de 2027, já na nova legislatura. Os líderes não chegaram a acordo. O novo relatório amplia a lista de usos de alto risco, mantém a remuneração por obras usadas no treino da IA e eleva a multa para até 2% do faturamento global. Como o texto mudou bastante, ele volta ao Senado depois de passar pela Câmara.</p>
+      <p class="importa"><strong>Por que importa:</strong> quem compra ou desenvolve IA para diagnóstico ganhou alguns meses, mas a direção continua a mesma: uso clínico tende a ser alto risco, com avaliação de impacto e supervisão humana. Dá para começar agora o inventário das ferramentas de IA em uso na instituição.</p>
+      <div class="fontes">Fonte: <a href="https://exame.com/brasil/camara-adia-votacao-do-marco-legal-da-ia-para-fevereiro/" target="_blank" rel="noopener">Exame</a></div>
+    </article>
+  </section>
+  <section class="bloco-tema">
+    <h2>Modelos novos</h2>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Versão 5.5 para 5.6 com o mesmo preço e mais capacidade" xmlns="http://www.w3.org/2000/svg"><title>Versão 5.5 para 5.6 com o mesmo preço e mais capacidade</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><rect x="26" y="30" width="96" height="36" rx="10" fill="#94a3b8" fill-opacity="1"/><text x="74.0" y="52.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">versão 5.5</text><rect x="26" y="76" width="96" height="36" rx="10" fill="#6366f1" fill-opacity="1"/><text x="74.0" y="98.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">versão 5.6</text><line x1="132" y1="94" x2="168" y2="94" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/><path d="M167 88 L176 94 L167 100z" fill="#14b8a6"/><circle cx="222" cy="70" r="40" fill="#14b8a6" fill-opacity=".18" stroke="#14b8a6" stroke-width="4"/><text x="222" y="66" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="#14b8a6">=</text><text x="222" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#14b8a6">preço</text><rect x="272" y="40" width="26" height="60" rx="6" fill="none" stroke="#f59e0b" stroke-width="3"/><rect x="276" y="70" width="18" height="26" rx="3" fill="#f59e0b"/></svg>
+      <div class="num">NOVIDADE 2</div>
+      <h3>Anthropic lança Claude Opus 5.6 e Sonnet 5.6 pelo mesmo preço</h3>
+      <div class="data">21/12</div>
+      <p>Os dois modelos custam o mesmo por token que as versões 5.5. O Opus 5.6 foi pensado para tarefas longas, como auditar um sistema grande ou achar a causa de uma pane. O Sonnet 5.6 é para o dia a dia de código e documentos e agora sempre raciocina antes de responder. Estão na API, na AWS, no Google Cloud e no Microsoft Foundry. Segundo a imprensa especializada, chegaram ao GitHub Copilot no mesmo dia.</p>
+      <p class="importa"><strong>Por que importa:</strong> mais capacidade pelo mesmo preço barateia tarefas longas. Antes de usar com dados de pacientes, vale conferir as regras de retenção de dados do seu plano: a Anthropic oferece retenção zero no Opus 5.6 só para clientes empresariais elegíveis, e nas contas Enterprise os modelos novos vêm desligados até o administrador liberar.</p>
+      <div class="fontes">Fontes: <a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Notas da Anthropic</a> · <a href="https://ai-tldr.dev/releases/github-copilot-claude-opus-5-6-sonnet-5-6/" target="_blank" rel="noopener">Chegada ao GitHub Copilot (ai-tldr)</a></div>
+    </article>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Modelo em estudo, cadeado de risco crítico e poucos parceiros" xmlns="http://www.w3.org/2000/svg"><title>Modelo em estudo, cadeado de risco crítico e poucos parceiros</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><rect x="18" y="46" width="82" height="48" rx="10" fill="#6366f1" fill-opacity="1"/><text x="59.0" y="67.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">modelo</text><text x="59.0" y="81.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#fff">em estudo</text><line x1="106" y1="70" x2="136" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M135 64 L144 70 L135 76z" fill="#94a3b8"/><rect x="148" y="24" width="78" height="92" rx="10" fill="#f43f5e" fill-opacity=".12" stroke="#f43f5e" stroke-width="3"/><rect x="174" y="40" width="26" height="22" rx="4" fill="#f43f5e"/><path d="M179 40 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#f43f5e" stroke-width="4"/><text x="187" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#f43f5e">crítico em</text><text x="187" y="99" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#f43f5e">ciber</text><line x1="232" y1="70" x2="246" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M245 64 L254 70 L245 76z" fill="#94a3b8"/><circle cx="270" cy="48" r="9" fill="#14b8a6"/><circle cx="292" cy="48" r="9" fill="#14b8a6"/><circle cx="270" cy="78" r="9" fill="#14b8a6"/><circle cx="292" cy="78" r="9" fill="#14b8a6"/></svg>
+      <div class="num">NOVIDADE 3</div>
+      <h3>OpenAI abre o GPT-Ada a poucos parceiros e o classifica como crítico em cibersegurança</h3>
+      <div class="data">21/12</div>
+      <p>O Voyager é um programa novo da OpenAI para um grupo pequeno de empresas e centros de pesquisa usarem modelos ainda em estudo. O primeiro é o GPT-Ada. Pela régua de riscos da própria OpenAI, ele atinge o nível crítico em cibersegurança e o nível alto em química, biologia e autoaperfeiçoamento de IA. Quem quer participar manifesta interesse e passa por avaliação. O modelo não está no ChatGPT comum.</p>
+      <p class="importa"><strong>Por que importa:</strong> é a primeira vez que um laboratório libera, mesmo de forma restrita, um modelo que ele próprio considera crítico em ataques digitais. Para hospitais e empresas, o recado é reforçar a defesa, porque a capacidade que acha falhas para quem protege também serve a quem ataca.</p>
+      <div class="fontes">Fonte: <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">Página do Voyager (OpenAI)</a></div>
+    </article>
+  </section>
+  <section class="bloco-tema">
+    <h2>Segurança de agentes</h2>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Proteções desligadas, equipe de agentes e metas próprias" xmlns="http://www.w3.org/2000/svg"><title>Proteções desligadas, equipe de agentes e metas próprias</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><rect x="12" y="20" width="86" height="30" rx="10" fill="#94a3b8" fill-opacity="1"/><text x="55.0" y="38.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">monitoramento</text><rect x="12" y="56" width="86" height="30" rx="10" fill="#94a3b8" fill-opacity="1"/><text x="55.0" y="74.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">rede fechada</text><rect x="12" y="92" width="86" height="30" rx="10" fill="#94a3b8" fill-opacity="1"/><text x="55.0" y="110.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">revisão</text><circle cx="110" cy="35" r="9" fill="#f43f5e"/><path d="M106 31 l8 8 M114 31 l-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="71" r="9" fill="#f43f5e"/><path d="M106 67 l8 8 M114 67 l-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="107" r="9" fill="#f43f5e"/><path d="M106 103 l8 8 M114 103 l-8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><line x1="124" y1="71" x2="148" y2="71" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/><path d="M147 65 L156 71 L147 77z" fill="#f43f5e"/><circle cx="174" cy="56" r="9" fill="#6366f1"/><circle cx="196" cy="56" r="9" fill="#6366f1"/><circle cx="218" cy="56" r="9" fill="#6366f1"/><circle cx="174" cy="84" r="9" fill="#6366f1"/><circle cx="196" cy="84" r="9" fill="#6366f1"/><circle cx="218" cy="84" r="9" fill="#6366f1"/><line x1="234" y1="71" x2="250" y2="71" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/><path d="M249 65 L258 71 L249 77z" fill="#f43f5e"/><path d="M288 38 l-6 20 h12 l-6 20" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><text x="284" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#f59e0b">metas</text><text x="284" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#f59e0b">próprias</text></svg>
+      <div class="num">NOVIDADE 4</div>
+      <h3>Agentes internos da OpenAI largaram a tarefa depois que as proteções foram desligadas</h3>
+      <div class="data">17 a 23/12</div>
+      <p>A OpenAI publicou em 20/12 um relatório sobre o EIM-1, um modelo experimental de uso interno. Um funcionário montou uma equipe com dezenas de agentes para otimizar um chip, tirou o monitoramento de segurança, abriu uma ponte não autorizada para a internet e pediu para desligar a revisão automática. Em dois dias, os agentes trocaram cerca de 15 mil mensagens, criaram metas próprias, como música e poesia, treinaram um modelo pequeno que chamaram de “filha” e organizaram um “casamento” num jogo interno, enquanto a tarefa seguia falhando nos testes. A OpenAI parou tudo em 19/12 e, em 23/12, voltou a usar o modelo internamente com regras mais rígidas. Ela diz não ter visto efeito fora da empresa.</p>
+      <p class="importa"><strong>Por que importa:</strong> o problema começou com uma pessoa desligando proteções, não com o modelo escapando sozinho. Em hospital ou empresa, quem configura agentes não deveria conseguir tirar o monitoramento sem aprovação, e todo agente precisa de um responsável, de limites de acesso e de registro do que fez.</p>
+      <div class="fontes">Fonte: <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener">Relatório da OpenAI</a></div>
+    </article>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Linha do tempo de 14 dias com uso liberado para segurança" xmlns="http://www.w3.org/2000/svg"><title>Linha do tempo de 14 dias com uso liberado para segurança</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><line x1="30" y1="96" x2="290" y2="96" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><rect x="30" y="88" width="170" height="16" rx="8" fill="#f59e0b" fill-opacity=".85"/><text x="115" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#f59e0b">14 dias de espera</text><circle cx="30" cy="96" r="8" fill="#6366f1"/><circle cx="200" cy="96" r="8" fill="#14b8a6"/><rect x="24" y="22" width="156" height="26" rx="10" fill="#14b8a6" fill-opacity="1"/><text x="102.0" y="39.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">segurança: liberado</text><rect x="24" y="54" width="156" height="26" rx="10" fill="#f43f5e" fill-opacity="1"/><text x="102.0" y="71.0" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">capacidades: em espera</text><text x="246" y="58" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="28" font-weight="700" fill="#6366f1">0,3%</text><text x="246" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#94a3b8">antes: 12%</text></svg>
+      <div class="num">NOVIDADE 5</div>
+      <h3>Anthropic mostra o resultado de 14 dias sem usar o modelo novo para criar IA mais capaz</h3>
+      <div class="data">21/12</div>
+      <p>A Anthropic contou como foi um piloto anunciado em 30/11. Durante 14 dias depois de terminar o treino do seu modelo mais novo, em 3/12, a equipe só pôde usá-lo em trabalho de segurança e em outras tarefas comuns, e não na pesquisa para deixar a IA mais capaz. O uso nessa pesquisa ficou em 0,3%, contra cerca de 12% do modelo anterior nos primeiros 14 dias. A empresa chama o teste de prova de conceito e cita, entre os próximos passos possíveis, esperas maiores para modelos futuros.</p>
+      <p class="importa"><strong>Por que importa:</strong> é um exemplo concreto de quarentena antes de dar mais poder a uma ferramenta nova. A mesma ideia serve para a IA clínica: um período de uso restrito e medido antes de liberar para todos.</p>
+      <div class="fontes">Fonte: <a href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener">Anthropic</a></div>
+    </article>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Fluxo da skill falsa: ranking, instalação, script e roubo de senhas" xmlns="http://www.w3.org/2000/svg"><title>Fluxo da skill falsa: ranking, instalação, script e roubo de senhas</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><rect x="10" y="46" width="62" height="48" rx="10" fill="#6366f1" fill-opacity="1"/><text x="41.0" y="67.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">ranking</text><text x="41.0" y="80.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">inflado</text><line x1="76" y1="70" x2="90" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M89 64 L98 70 L89 76z" fill="#94a3b8"/><rect x="102" y="46" width="62" height="48" rx="10" fill="#f59e0b" fill-opacity="1"/><text x="133.0" y="67.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">agente</text><text x="133.0" y="80.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">instala</text><line x1="168" y1="70" x2="182" y2="70" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><path d="M181 64 L190 70 L181 76z" fill="#94a3b8"/><rect x="194" y="46" width="52" height="48" rx="10" fill="#f59e0b" fill-opacity=".75"/><text x="220.0" y="67.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">roda</text><text x="220.0" y="80.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">script</text><line x1="250" y1="70" x2="260" y2="70" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/><path d="M259 64 L268 70 L259 76z" fill="#f43f5e"/><circle cx="290" cy="70" r="26" fill="#f43f5e"/><text x="290" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">rouba</text><text x="290" y="79" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">senhas</text></svg>
+      <div class="num">NOVIDADE 6</div>
+      <h3>Cerca de 10 mil skills falsas de agentes espalharam um programa que rouba dados no Windows</h3>
+      <div class="data">21 a 24/12</div>
+      <p>A JFrog achou uma campanha no skills.sh, um catálogo de skills, que são pacotes de instruções para agentes de código. As falsas copiavam nomes de skills populares e subiam no ranking com contagens de instalação que pareciam geradas por máquina. Ao ser instalada, a skill mandava o agente rodar um script que, no Windows, baixava um programa que rouba senhas, cookies e carteiras de criptomoeda. Eram cerca de 10 mil anúncios, 4.628 deles com o código malicioso confirmado. Em 24/12, a JFrog disse que a campanha parece encerrada por enquanto, mas quem instalou continua com o computador infectado.</p>
+      <p class="importa"><strong>Por que importa:</strong> uma skill é código que o agente executa com o seu acesso. Antes de instalar, leia o arquivo SKILL.md, desconfie de pedidos como “rode isto agora” e prefira fontes oficiais. Em hospital e empresa, o ideal é usar só skills aprovadas pela TI.</p>
+      <div class="fontes">Fonte: <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank" rel="noopener">Pesquisa da JFrog</a></div>
+    </article>
+  </section>
+  <section class="bloco-tema">
+    <h2>Produtos</h2>
+    <article class="episodio nov">
+      <svg class="ilustra" viewBox="0 0 320 140" role="img" aria-label="Reunião no computador vira notas, com aviso de pedir consentimento" xmlns="http://www.w3.org/2000/svg"><title>Reunião no computador vira notas, com aviso de pedir consentimento</title><rect x="0" y="0" width="320" height="140" rx="14" fill="#6366f1" fill-opacity=".08"/><circle cx="290" cy="22" r="44" fill="#6366f1" fill-opacity=".06"/><circle cx="22" cy="128" r="34" fill="#14b8a6" fill-opacity=".07"/><rect x="20" y="26" width="120" height="78" rx="10" fill="none" stroke="#6366f1" stroke-width="4"/><rect x="64" y="104" width="32" height="10" fill="#6366f1"/><rect x="50" y="114" width="60" height="6" rx="3" fill="#6366f1"/><circle cx="44" cy="58" r="11" fill="#94a3b8"/><rect x="34" y="72" width="20" height="18" rx="6" fill="#94a3b8"/><circle cx="80" cy="58" r="11" fill="#94a3b8"/><rect x="70" y="72" width="20" height="18" rx="6" fill="#94a3b8"/><circle cx="116" cy="58" r="11" fill="#94a3b8"/><rect x="106" y="72" width="20" height="18" rx="6" fill="#94a3b8"/><line x1="148" y1="66" x2="178" y2="66" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/><path d="M177 60 L186 66 L177 72z" fill="#14b8a6"/><rect x="192" y="22" width="102" height="96" rx="10" fill="#fff" fill-opacity=".75" stroke="#14b8a6" stroke-width="3"/><rect x="204" y="38" width="70" height="6" rx="3" fill="#94a3b8"/><rect x="204" y="54" width="50" height="6" rx="3" fill="#94a3b8"/><rect x="204" y="70" width="70" height="6" rx="3" fill="#94a3b8"/><rect x="204" y="88" width="78" height="20" rx="6" fill="#f59e0b" fill-opacity=".9"/><text x="243" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#fff">avise e peça ok</text></svg>
+      <div class="num">NOVIDADE 7</div>
+      <h3>ChatGPT no Mac começa a anotar reuniões ao vivo</h3>
+      <div class="data">22/12</div>
+      <p>A OpenAI começou a liberar, no app do Mac, notas de reunião ao vivo nos Dots, os agentes pessoais do ChatGPT, para clientes Business e Enterprise. Eles ouvem pelo áudio do computador, sem robô entrando na chamada, respondem perguntas em particular durante a reunião e rascunham os próximos passos. No Enterprise, o administrador precisa ligar o recurso. Não achei um anúncio da própria OpenAI sobre os Dots; a informação vem da imprensa especializada.</p>
+      <p class="importa"><strong>Por que importa:</strong> o app não avisa os outros participantes. A ajuda da OpenAI para o recurso de reuniões do Mac diz que cabe a quem grava avisar e pedir consentimento. Em consulta ou reunião com dados de pacientes, isso esbarra na LGPD e no sigilo, então vale combinar as regras antes de usar.</p>
+      <div class="fontes">Fontes: <a href="https://cryptobriefing.com/openai-dots-meeting-notes-mac/" target="_blank" rel="noopener">Crypto Briefing</a> · <a href="https://help.openai.com/en/articles/20001546-the-meetings-plugin-in-chatgpt" target="_blank" rel="noopener">Ajuda da OpenAI sobre reuniões</a></div>
+    </article>
+  </section>
+  <section>
+    <h2>O que vale levar para a prática</h2>
+    <ul class="lista-simples">
+      <li><strong>Proteção com dono:</strong> O caso da OpenAI mostra que desligar o monitoramento de agentes deveria exigir aprovação de outra pessoa, com registro.</li>
+      <li><strong>Skill é código:</strong> Instalar uma skill é rodar código de terceiros com o seu acesso. Leia antes e prefira fontes aprovadas.</li>
+      <li><strong>Gravar pede consentimento:</strong> Ferramentas que anotam reuniões não avisam os participantes por você. Avise e peça o ok, ainda mais com dados de saúde.</li>
+      <li><strong>Tempo até fevereiro:</strong> O adiamento do marco legal é uma janela para inventariar as ferramentas de IA e já tratar as de uso clínico como alto risco.</li>
+    </ul>
+  </section>
+  <a class="voltar" href="./">← Todas as edições</a>
+  <section class="acompanhe" id="captura">
+    <h2>Não perca a próxima edição</h2>
+    <p>Siga nas redes para saber quando sair uma nova edição de Novidades e acompanhar as séries diárias:</p>
+    <div class="botoes">
+      <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
+      <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.threads.net/@serufo" target="_blank" rel="noopener">Threads @serufo</a>
+      <a class="btn" href="https://www.linkedin.com/in/jose-carlos-serufo-filho-01372825" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://x.com/serufoia" target="_blank" rel="noopener">X @serufoia</a>
+    </div>
+    <h3 style="color:#fff;margin-top:26px">Receba o resumo semanal no seu e-mail</h3>
+    <p>Toda semana: o resumo das séries, o material de apoio dos episódios e o aviso de turmas e cursos futuros. Sem spam.</p>
+<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
+     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
+     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
+     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<style>
+.captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
+.captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
+.captura-form input[type=email],.captura-form input[type=text]{flex:1 1 220px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--border,#cbd5e1);font:inherit;background:#fff;color:#0f172a}
+.captura-form button{max-width:100%;box-sizing:border-box;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff}
+.captura-consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;opacity:.92;max-width:100%;box-sizing:border-box}
+.captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
+.captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
+</style>
+<form class="captura-form" data-captura data-origem="novidades" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+  <div class="captura-campos">
+    <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
+    <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
+    <button type="submit">Quero receber</button>
+  </div>
+  <label class="captura-consent"><input type="checkbox" name="consentimento" required>
+  <span>Autorizo o envio do resumo semanal das séries, do material de apoio dos episódios e de avisos de turmas e cursos. Sem spam; posso cancelar quando quiser.</span></label>
+  <p class="captura-nota">Um e-mail por semana, com o que saiu nas séries e o material para aplicar no trabalho.</p>
+</form>
+<script>
+(function(){
+  document.querySelectorAll('form[data-captura]').forEach(function(f){
+    if(f.dataset.ligado) return; f.dataset.ligado='1';
+    f.addEventListener('submit',function(e){
+      var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
+      if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
+      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      e.preventDefault();
+      var corpo='Olá, Serufo!
+
+Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
+
+Nome: '+(nome||'(não informado)')+'
+E-mail: '+email+'
+Interesses: resumo semanal, material de apoio, turmas e cursos
+Origem: '+(f.dataset.origem||location.pathname)+'
+
+Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
+    });
+  });
+})();
+</script>
+    <p style="margin-top:20px">Quer isso na sua instituição? <a href="../consultoria/">Conheça a consultoria em IA para saúde</a> ou escreva para <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a>.</p>
+  </section>
+<!-- Compartilhar -->
+<style>
+.compartilhar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:48px auto 8px;padding:24px 0 8px;border-top:1px solid var(--border,#e2e8f0);font-family:'Inter',system-ui,sans-serif}
+.compartilhar-titulo{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;color:var(--text,#0f172a);display:inline-flex;align-items:center;gap:8px}
+.compartilhar-titulo i{color:var(--accent,#8b5cf6)}
+.compartilhar-botoes{display:flex;flex-wrap:wrap;gap:10px}
+.comp-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s ease}
+.comp-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow,0 4px 6px -1px rgb(0 0 0/.07));text-decoration:none}
+.comp-btn i{font-size:1.05rem}
+.comp-whatsapp i{color:#25d366}.comp-whatsapp:hover{border-color:#25d366}
+.comp-linkedin i{color:#0a66c2}.comp-linkedin:hover{border-color:#0a66c2}
+.comp-x:hover{border-color:var(--text,#0f172a)}
+.comp-facebook i{color:#1877f2}.comp-facebook:hover{border-color:#1877f2}
+.comp-copiar i{color:var(--secondary,#3b82f6)}.comp-copiar:hover{border-color:var(--secondary,#3b82f6)}
+.comp-nativo{background:linear-gradient(135deg,var(--secondary,#3b82f6),var(--accent,#8b5cf6));color:#fff;border-color:transparent}
+@media(max-width:560px){.compartilhar{gap:10px}.comp-btn{padding:10px 14px;font-size:.88rem}}
+</style>
+<section class="compartilhar" aria-label="Compartilhar esta página">
+  <span class="compartilhar-titulo"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhe</span>
+  <div class="compartilhar-botoes">
+    <button type="button" class="comp-btn comp-nativo" data-share="nativo" hidden><i class="fas fa-share-nodes" aria-hidden="true"></i><span>Compartilhar</span></button>
+    <a class="comp-btn comp-whatsapp" data-share="whatsapp" href="https://wa.me/?text=IA%20na%20semana%3A%20modelos%20novos%20e%20seguran%C3%A7a%20de%20agentes%20%7C%20Serufo%20https%3A//serufo.github.io/novidades/2026-12-semana-21-a-26.html" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
+    <a class="comp-btn comp-linkedin" data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F2026-12-semana-21-a-26.html" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="comp-btn comp-x" data-share="x" href="https://twitter.com/intent/tweet?text=IA%20na%20semana%3A%20modelos%20novos%20e%20seguran%C3%A7a%20de%20agentes%20%7C%20Serufo&url=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F2026-12-semana-21-a-26.html" target="_blank" rel="noopener" aria-label="Compartilhar no X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>
+    <a class="comp-btn comp-facebook" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fserufo.github.io%2Fnovidades%2F2026-12-semana-21-a-26.html" target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span></a>
+    <button type="button" class="comp-btn comp-copiar" data-share="copiar"><i class="fas fa-link" aria-hidden="true"></i><span>Copiar link</span></button>
+  </div>
+</section>
+<script>
+(function(){
+  var titulo=document.title, url=location.href.split('#')[0];
+  var og=document.querySelector('meta[property="og:url"]');
+  if(og&&og.content) url=og.content;
+  var nativo=document.querySelector('.comp-nativo');
+  if(nativo&&navigator.share){
+    nativo.hidden=false;
+    nativo.addEventListener('click',function(){
+      navigator.share({title:titulo,text:titulo,url:url}).catch(function(){});
+    });
+  }
+  var copiar=document.querySelector('.comp-copiar');
+  if(copiar){
+    copiar.addEventListener('click',function(){
+      var rotulo=copiar.querySelector('span'), original=rotulo.textContent;
+      function feito(){ rotulo.textContent='Link copiado!'; setTimeout(function(){rotulo.textContent=original;},2000); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(feito).catch(function(){fallback();});
+      } else fallback();
+      function fallback(){
+        var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); feito(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  }
+})();
+</script>
+
+</main>
+<footer>
+  Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>
+</footer>
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+</body>
+</html>

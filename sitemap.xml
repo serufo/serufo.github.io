@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://serufo.github.io/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://serufo.github.io/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/aulas/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/aulas/bert/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/aulas/conceitos-de-ia/</loc><lastmod>2026-12-23</lastmod></url>
@@ -26,14 +26,15 @@
   <url><loc>https://serufo.github.io/aulas/informatica-em-saude/drg-e-produtividade.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/aulas/informatica-em-saude/padroes-e-prontuario.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/aulas/informatica-em-saude/passagem-de-plantao.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://serufo.github.io/certificados/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://serufo.github.io/certificados/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/consultoria/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/globin/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://serufo.github.io/ia-sem-complicacao/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://serufo.github.io/novidades/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://serufo.github.io/ia-sem-complicacao/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://serufo.github.io/novidades/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/10-termos-novos-de-ia.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/15-agentes-de-ia-para-engenheiros.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/2026-12-ia-em-saude.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://serufo.github.io/novidades/2026-12-semana-21-a-26.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/agentes-de-ia-na-saude.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/construir-projetos-de-ia-do-zero.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/da-especificacao-a-investigacao-de-incidentes.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -43,7 +44,7 @@
   <url><loc>https://serufo.github.io/novidades/plataforma-corporativa-de-agentes-de-ia.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/prompts-que-acertam-e-gastam-menos.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/novidades/video-diario.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://serufo.github.io/portfolio/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://serufo.github.io/portfolio/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/praticas/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/praticas/01-python-para-dados.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://serufo.github.io/praticas/02-numpy-e-pandas.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -237,24 +238,24 @@
   <url><loc>https://serufo.github.io/series/ia-de-confianca.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/series/ia-que-da-resultado.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/series/ia-responsavel-pesquisa-clinica.html</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://serufo.github.io/series/novos-cargos-da-ia.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://serufo.github.io/series/novos-cargos-da-ia.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/series/o-que-a-ia-aprende-com-os-dados.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/series/playbook-de-ia.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/series/revisao-completa-em-ia.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/series/tfm-gradient-boosting.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/series/xai-2026.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/videos/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://serufo.github.io/en/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://serufo.github.io/en/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/en/aulas/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/en/consultoria/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/en/novidades/prompts-que-acertam-e-gastam-menos.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/en/privacidade/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://serufo.github.io/es/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://serufo.github.io/es/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/es/aulas/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/es/consultoria/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/es/novidades/prompts-que-acertam-e-gastam-menos.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/es/privacidade/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://serufo.github.io/it/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://serufo.github.io/it/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/it/aulas/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://serufo.github.io/it/consultoria/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://serufo.github.io/it/novidades/prompts-que-acertam-e-gastam-menos.html</loc><lastmod>2026-12-25</lastmod></url>

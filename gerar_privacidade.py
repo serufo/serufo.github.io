@@ -55,7 +55,6 @@ CSS = """
   }
 """
 
-PEND = '<mark class="pendente">a confirmar</mark>'
 
 
 def trilha(voce, sai, quem, tempo):
@@ -90,9 +89,9 @@ CONTEUDO = f"""<main>
     <p class="intro">Cada linha mostra uma coisa que você faz no site, o que sai do seu aparelho, quem recebe e por quanto tempo fica guardado.</p>
     <div class="fluxo" role="list">
       <div class="fluxo-cab" aria-hidden="true"><span>Você</span><span></span><span>O que sai</span><span></span><span>Quem recebe</span><span></span><span>Por quanto tempo</span></div>
-      <div role="listitem">{trilha('Navega pelas páginas', 'Páginas vistas, cliques, tipo de aparelho e região aproximada', 'Google Analytics e Microsoft Clarity', f'Gravações do Clarity: 30 dias. Estatísticas: até 14 meses {PEND}')}</div>
-      <div role="listitem">{trilha('Pede o resumo semanal', 'Nome (opcional) e e-mail, numa mensagem que você mesmo envia', 'Minha caixa de e-mail', f'Enquanto você estiver inscrito {PEND}')}</div>
-      <div role="listitem">{trilha('Usa o “Fale comigo” ou me escreve', 'Só o que você escrever, quando tocar em enviar', 'Meu WhatsApp ou meu e-mail', f'Até 2 anos depois do último contato {PEND}')}</div>
+      <div role="listitem">{trilha('Navega pelas páginas', 'Páginas vistas, cliques, tipo de aparelho e região aproximada', 'Google Analytics e Microsoft Clarity', 'Gravações do Clarity: 30 dias. Estatísticas: até 14 meses')}</div>
+      <div role="listitem">{trilha('Pede o resumo semanal', 'Nome (opcional) e e-mail, numa mensagem que você mesmo envia', 'Minha caixa de e-mail', f'Enquanto você estiver inscrito')}</div>
+      <div role="listitem">{trilha('Usa o “Fale comigo” ou me escreve', 'Só o que você escrever, quando tocar em enviar', 'Meu WhatsApp ou meu e-mail', f'Até 2 anos depois do último contato')}</div>
       <div role="listitem">{trilha('Assiste a um vídeo ou abre um notebook', 'Dados do seu acesso a esse serviço', 'YouTube, Google Colab e outros serviços', 'Pelas regras de cada serviço')}</div>
       <div class="local" role="listitem"><i class="fas fa-laptop" aria-hidden="true"></i> O tema que você escolhe (claro, escuro ou terminal) fica guardado só no seu navegador e não chega a mim.</div>
     </div>
@@ -150,9 +149,9 @@ CONTEUDO = f"""<main>
     <h2 id="t-tempo">Por quanto tempo os dados ficam guardados</h2>
     <ul>
       <li><strong>Gravações do Microsoft Clarity:</strong> 30 dias. Mapas de calor e dados de cliques: 9 meses.</li>
-      <li><strong>Estatísticas do Google Analytics:</strong> até 14 meses {PEND}. Depois disso, ficam só números agregados, sem ligação com um visitante.</li>
-      <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar, apago o seu e-mail da lista em até 30 dias {PEND}.</li>
-      <li><strong>Mensagens de contato e consultoria:</strong> até 2 anos depois do último contato, ou pelo prazo que a lei exigir quando houver contrato {PEND}.</li>
+      <li><strong>Estatísticas do Google Analytics:</strong> até 14 meses. Depois disso, ficam só números agregados, sem ligação com um visitante.</li>
+      <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar, apago o seu e-mail da lista em até 30 dias.</li>
+      <li><strong>Mensagens de contato e consultoria:</strong> até 2 anos depois do último contato, ou pelo prazo que a lei exigir quando houver contrato.</li>
     </ul>
   </section>
 

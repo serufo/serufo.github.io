@@ -32,6 +32,8 @@ PAGINAS = [
     'aulas/index.html',
     'consultoria/index.html',
     'novidades/prompts-que-acertam-e-gastam-menos.html',
+    # Política de privacidade (26/12/2026): página fixa, nas quatro línguas.
+    'privacidade/index.html',
 ]
 # scripts locais que também ganham cópia traduzida
 SCRIPTS = ['aulas/app.js']

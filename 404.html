@@ -30,7 +30,7 @@
 <body>
 <main>
   <div>
-    <p class="cod">ERRO 404</p>
+    <p class="cod" data-t="cod">ERRO 404</p>
     <h1 data-t="titulo">Esta página saiu de cena</h1>
     <p data-t="texto">O endereço não existe ou mudou de lugar. Escolha um caminho e siga em frente:</p>
     <ul>
@@ -51,9 +51,9 @@
   var m = location.pathname.match(/^\/(en|es|it)(\/|$)/); if(!m) return;
   var L = m[1];
   var T = {
-    en:{titulo:"This page has left the scene",texto:"The address doesn't exist or has moved. Pick a path and keep going:",inicio:"Home",series:"Daily series (Portuguese)",aulas:"Classes and materials",praticas:"Notebook practice (Portuguese)",novidades:"News and guides (Portuguese)",consultoria:"AI consulting for healthcare",alt:"Cartoon of Serufo in dark sunglasses and a leather jacket, a shotgun on his shoulder, saying in a speech bubble: Hasta la vista, baby.",title:"Page not found | Serufo",lang:"en"},
-    es:{titulo:"Esta página salió de escena",texto:"La dirección no existe o cambió de lugar. Elige un camino y sigue adelante:",inicio:"Inicio",series:"Series diarias (en portugués)",aulas:"Clases y materiales",praticas:"Prácticas con notebooks (en portugués)",novidades:"Novedades y guías (en portugués)",consultoria:"Consultoría en IA para la salud",alt:"Caricatura de Serufo con gafas oscuras y chaqueta de cuero, una escopeta al hombro, diciendo en un globo: Hasta la vista, baby.",title:"Página no encontrada | Serufo",lang:"es"},
-    it:{titulo:"Questa pagina è uscita di scena",texto:"L'indirizzo non esiste o è cambiato. Scegli una strada e vai avanti:",inicio:"Home",series:"Serie quotidiane (in portoghese)",aulas:"Lezioni e materiali",praticas:"Pratiche con notebook (in portoghese)",novidades:"Novità e guide (in portoghese)",consultoria:"Consulenza in IA per la sanità",alt:"Caricatura di Serufo con occhiali scuri e giacca di pelle, un fucile in spalla, che dice in un fumetto: Hasta la vista, baby.",title:"Pagina non trovata | Serufo",lang:"it"}
+    en:{cod:"ERROR 404",titulo:"This page has left the scene",texto:"The address doesn't exist or has moved. Pick a path and keep going:",inicio:"Home",series:"Daily series (Portuguese)",aulas:"Classes and materials",praticas:"Notebook practice (Portuguese)",novidades:"News and guides (Portuguese)",consultoria:"AI consulting for healthcare",alt:"Cartoon of Serufo in dark sunglasses and a leather jacket, a shotgun on his shoulder, saying in a speech bubble: Hasta la vista, baby.",title:"Page not found | Serufo",lang:"en"},
+    es:{cod:"ERROR 404",titulo:"Esta página salió de escena",texto:"La dirección no existe o cambió de lugar. Elige un camino y sigue adelante:",inicio:"Inicio",series:"Series diarias (en portugués)",aulas:"Clases y materiales",praticas:"Prácticas con notebooks (en portugués)",novidades:"Novedades y guías (en portugués)",consultoria:"Consultoría en IA para la salud",alt:"Caricatura de Serufo con gafas oscuras y chaqueta de cuero, una escopeta al hombro, diciendo en un globo: Hasta la vista, baby.",title:"Página no encontrada | Serufo",lang:"es"},
+    it:{cod:"ERRORE 404",titulo:"Questa pagina è uscita di scena",texto:"L'indirizzo non esiste o è cambiato. Scegli una strada e vai avanti:",inicio:"Home",series:"Serie quotidiane (in portoghese)",aulas:"Lezioni e materiali",praticas:"Pratiche con notebook (in portoghese)",novidades:"Novità e guide (in portoghese)",consultoria:"Consulenza in IA per la sanità",alt:"Caricatura di Serufo con occhiali scuri e giacca di pelle, un fucile in spalla, che dice in un fumetto: Hasta la vista, baby.",title:"Pagina non trovata | Serufo",lang:"it"}
   }[L];
   document.documentElement.lang = T.lang; document.title = T.title;
   document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = T[el.getAttribute("data-t")]; });

@@ -21,7 +21,7 @@ DESCRICAO = ('Como o site serufo.github.io trata os seus dados: estatísticas de
              'resumo semanal, contato e atendimento, com base na LGPD.')
 
 CSS = """
-  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
   .resumo div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
   .resumo i{color:var(--secondary);font-size:1.2rem;margin-bottom:6px;display:block}
   .resumo p{font-size:.95rem;color:var(--muted)}
@@ -42,7 +42,7 @@ CSS = """
   th{font-family:'Space Grotesk',sans-serif;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .texto p,.texto li{max-width:760px}
   .texto p+p{margin-top:10px}
-  .texto ul{margin:8px 0 0 20px}
+  .texto ul{margin:8px 0 12px 20px}
   .texto li{margin:4px 0}
   .atualizada{color:var(--muted);font-size:.9rem;margin-top:8px}
   mark.pendente{background:#fde68a;color:#422006;border-radius:4px;padding:0 4px}

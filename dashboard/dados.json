@@ -162,15 +162,15 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 35.9,
-    "desempenho": 92,
-    "paginas_por_sessao": 5.05,
-    "rolagem_media_pct": 47.78,
-    "sessoes": 39,
-    "tempo_ativo_medio_seg": 192,
-    "usuarios_unicos": 6
+    "cliques_mortos_pct": 32.26,
+    "desempenho": 91,
+    "paginas_por_sessao": 3.29,
+    "rolagem_media_pct": 48.56,
+    "sessoes": 31,
+    "tempo_ativo_medio_seg": 186,
+    "usuarios_unicos": 7
   },
-  "coletado_em": "2026-12-26T22:58:02-03:00",
+  "coletado_em": "2026-12-27T05:00:06-03:00",
   "fonte": "Microsoft Clarity atualizado; GA4 bloqueado (permissões ausentes), dados de 26/12/2026 ~17:01 mantidos — coleta automática do Muse",
   "ga4": {
     "cliques": [

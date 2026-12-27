@@ -80,6 +80,14 @@ APPS = [
      "url": "avatar-3d.html", "ic": "fa-cube",
      "desc": "O meu avatar em 3D, girando com o dedo no navegador: uma demonstração de Three.js e do formato GLB numa página estática do GitHub Pages, com o fluxo da imagem ao 3D e o código mínimo.",
      "nota": "Página interativa do próprio site. Funciona no celular."},
+    {"id": "patrulha-antidengue", "nome": "Patrulha Antidengue", "tipo": "site",
+     "url": "patrulha-antidengue.html", "ic": "fa-mosquito",
+     "desc": "Jogo 2D educativo contra o mosquito da dengue: acabe com a água parada em pneus, baldes, vasos e calhas com a bomba de larvicida e derrube os mosquitos com o fumacê, ao longo de 5 semanas de chuva.",
+     "nota": "Jogo do próprio site, desenhado em código. Funciona no celular e em tela cheia."},
+    {"id": "patrulha-antidengue-2", "nome": "Patrulha Antidengue 2: vista de cima", "tipo": "site",
+     "url": "patrulha-antidengue-2.html", "ic": "fa-map-location-dot",
+     "desc": "A versão 2 do jogo, com o bairro visto de cima: ande por 12 quarteirões, ache os focos pelo mapa e use o caminhão do fumacê só nos surtos, como recomenda o Ministério da Saúde.",
+     "nota": "Jogo do próprio site. No celular, use o joystick e a tela cheia."},
     {"id": "painel-vendas", "nome": "Painel de vendas", "tipo": "stlite",
      "arquivo": "painel_vendas.py", "requisitos": ["plotly"], "ic": "fa-chart-line",
      "trilha": "e1-bi-painel-de-vendas",
@@ -657,7 +665,7 @@ def pagina_index(lista):
       <div class="numero"><b>{len(base)}</b><span>notebooks na trilha base</span></div>
       <div class="numero"><b>{len([m for m in lista if m["trilha"] == "saude"])}</b><span>notebooks de saúde</span></div>
       <div class="numero"><b>{len([m for m in lista if m["trilha"] == "empresarial"])}</b><span>estudos de caso em empresas</span></div>
-      <div class="numero"><b>{len(APPS)}</b><span>apps em Streamlit</span></div>
+      <div class="numero"><b>{len(APPS)}</b><span>apps e jogos</span></div>
     </div>
     <div class="pr-ir" role="navigation" aria-label="Ir para">
       <a href="#base"><i class="fas fa-route" aria-hidden="true"></i>Trilha base</a>

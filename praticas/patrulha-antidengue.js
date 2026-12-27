@@ -53,7 +53,7 @@
   function confArcade(n) {
     const k = Math.exp(-(n - 1) / 10);
     return {
-      enchentes: Math.round(Math.min(30, 6 + 2.2 * Math.pow(n - 1, 0.85)) + Math.max(0, n - 40) * 0.25),
+      enchentes: Math.round(Math.min(30, 6 + 2.2 * Math.pow(n - 1, 0.85)) + Math.max(0, n - 40) * 0.25), // arredonda o total, como no banco
       intervalo: 2.4 + 5.6 * Math.exp(-(n - 1) / 9),
       tempo: 75 + Math.min(30, 2 * (n - 1)),
       vel: 62 + 48 * (1 - k) + Math.max(0, n - 30) * 0.4,
@@ -357,7 +357,7 @@
   }
 
   // ---------- Arcade: fim de jogo e mural ----------
-  let resultadoArcade = null;
+  let resultadoArcade = null, ultimaPosicao = null;
   function fimArcade(motivo) {
     const novo = pontos > recordeArcade;
     if (novo) { recordeArcade = pontos; try { localStorage.setItem('patrulha-antidengue-recorde-arcade', String(recordeArcade)); } catch (e) {} }
@@ -372,6 +372,7 @@
         <p class="jc-pontos">${pontos.toLocaleString('pt-BR')} pontos${novo ? ' · novo recorde!' : ' · recorde ' + recordeArcade.toLocaleString('pt-BR')}</p>
         <p class="jc-resumo">${focosTotal} focos eliminados · ${mortosTotal} mosquitos derrubados</p>
         ${temMural ? '<p class="jc-resumo" id="jcMural" aria-live="polite"></p>' : ''}
+        ${window.SerufoConta && SerufoConta.htmlJogo ? SerufoConta.htmlJogo() : ''}
         <div class="jc-botoes">${temMural ? '<button type="button" class="jc-botao" data-acao="mural">Gravar no mural</button>' : ''}
         <button type="button" class="jc-botao ${temMural ? 'sec' : ''}" data-acao="jogar">Jogar de novo</button></div>
       </div>`);
@@ -389,6 +390,10 @@
         const msg = res && res.no_mural ? 'Gravado! Você está em ' + res.posicao + 'º lugar no mural.' : 'Partida gravada, mas ela não entrou no mural porque o placar não bateu com as regras do jogo.';
         textoMural(msg);
         const b = camada.querySelector('[data-acao="mural"]'); if (b) { b.disabled = true; b.textContent = 'No mural'; }
+        if (res && res.no_mural && window.SerufoMural && SerufoMural.compartilhar && b) {
+          ultimaPosicao = { jogo: MURAL_JOGO, nome: 'Patrulha Antidengue', posicao: res.posicao, semana: r.semana, pontos: r.pontos, url: 'https://serufo.github.io/praticas/patrulha-antidengue.html#mural' };
+          b.insertAdjacentHTML('afterend', '<button type="button" class="jc-botao" data-acao="compartilhar-mural"><i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhar minha posição</button>');
+        }
         if (window.SerufoMural) window.SerufoMural.atualizar();
         if (window.gtag) gtag('event', 'mural_arcade', { semana: r.semana });
         return msg;
@@ -440,7 +445,8 @@
         <div class="jc-botoes"><button type="button" class="jc-botao" data-acao="historia">Começar</button>
         <button type="button" class="jc-botao sec" data-acao="pular">Pular a história</button></div>
         <div class="jc-arcade"><p><strong>Modo arcade:</strong> semanas sem fim, cada uma um pouco mais difícil. Quem for mais longe entra no mural.${recordeArcade ? ' Seu recorde: ' + recordeArcade.toLocaleString('pt-BR') + ' pontos.' : ''}</p>
-        <button type="button" class="jc-botao jc-botao-arcade" data-acao="arcade"><i class="fas fa-infinity" aria-hidden="true"></i> Jogar o arcade</button></div>
+        <button type="button" class="jc-botao jc-botao-arcade" data-acao="arcade"><i class="fas fa-infinity" aria-hidden="true"></i> Jogar o arcade</button>
+        ${window.SerufoConta && SerufoConta.htmlJogo ? SerufoConta.htmlJogo() : ''}</div>
       </div>`);
   }
   function telaHistoria() {
@@ -470,6 +476,7 @@
     if (a === 'historia') { arcade = false; passoHistoria = 0; telaHistoria(); }
     else if (a === 'arcade') { arcade = true; novoJogo(); }
     else if (a === 'mural') { gravarNoMural(); return; }
+    else if (a === 'compartilhar-mural') { if (ultimaPosicao && window.SerufoMural) SerufoMural.compartilhar(ultimaPosicao); return; }
     else if (a === 'avancar') { passoHistoria++; telaHistoria(); }
     else if (a === 'pular') { arcade = false; novoJogo(); }
     else if (a === 'jogar' || a === 'reiniciar') novoJogo();

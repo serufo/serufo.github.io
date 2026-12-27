@@ -41,6 +41,7 @@ curl -X POST https://SEU-PROJETO.supabase.co/functions/v1/enviar-aviso \
 O site só guarda quem marcou "Receber por e-mail". Para mandar, exporte a lista (consulta no fim do `esquema.sql`) para o serviço de e-mail que você escolher (Kit, Brevo...). Atualize a página de privacidade se o serviço mudar.
 
 ## 8. Moderação
+- Mural dos jogos 2 e 3 (27/12/2026): se o banco já existia, rode uma vez `atualizacao-2026-12-27-arcade-jogos-2-e-3.sql` no SQL Editor. Sem ele, as partidas dos jogos 2 e 3 dão "Jogo desconhecido".
 - Tela de moderação no site: https://serufo.github.io/moderacao/ (fora do menu e da busca). Entre com a conta marcada como moderadora para aprovar, esconder, apagar e bloquear. Se o banco já existia antes de 27/12/2026, rode uma vez `atualizacao-2026-12-27-moderacao.sql` no SQL Editor.
 - Torne-se moderador: rode a primeira consulta do fim do `esquema.sql` com o seu e-mail.
 - O primeiro comentário de cada pessoa e qualquer comentário com link ficam **pendentes** até você aprovar (Table Editor > comentarios > status = publicado).

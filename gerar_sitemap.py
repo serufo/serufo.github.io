@@ -52,6 +52,8 @@ def main():
     # ajustes de SEO (dados estruturados, cartões, noindex) antes de listar as páginas
     import aplicar_seo
     aplicar_seo.main()
+    import aplicar_conta_menu  # botão de conta no menu das páginas regeradas
+    aplicar_conta_menu.rodar()
     urls = []
     for raiz, dirs, arquivos in os.walk(BASE):
         dirs[:] = [d for d in dirs if d not in EXCLUIR_DIRS and not d.startswith(".")]

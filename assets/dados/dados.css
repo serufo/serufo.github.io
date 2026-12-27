@@ -33,7 +33,7 @@
 .sd-letra{font-size:12px!important;margin-top:12px!important}
 /* Mural */
 .sd-mural ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.sd-mural li{display:grid;grid-template-columns:42px 1fr auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--bg,#f8fafc);font-size:14px}
+.sd-mural li{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto 32px;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--bg,#f8fafc);font-size:14px}
 .sd-mural li.eu{outline:2px solid var(--secondary,#15803d)}
 .sd-mural .pos{font:700 16px 'Space Grotesk',Inter,sans-serif;text-align:center}
 .sd-mural li:nth-child(1) .pos{color:#ca8a04}.sd-mural li:nth-child(2) .pos{color:#64748b}.sd-mural li:nth-child(3) .pos{color:#b45309}
@@ -58,3 +58,15 @@
 
 .sd-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--text-muted,#64748b);font-size:24px;line-height:1;cursor:pointer}
 .sd-x:hover{background:var(--border,#e2e8f0)}
+.sd-comp{width:32px;height:32px;border-radius:50%;border:1px solid var(--secondary,#15803d);background:transparent;color:var(--secondary,#15803d);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.sd-comp:hover{background:var(--secondary,#15803d);color:#fff}
+@media (max-width:480px){.sd-mural li{gap:6px;padding:8px;font-size:13px}.sd-mural .pts{min-width:0}}
+/* Linha de conta dentro dos jogos */
+.sd-jogo-conta{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:14px;margin:6px 0}
+.sd-jogo-entrar{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:7px 14px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.sd-jogo-link{background:none;border:0;color:inherit;font:600 13px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+a.sd-btn{text-decoration:none}
+/* Conta no menu do site */
+.sd-menu-conta{width:40px;height:40px;border-radius:50%;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:700 16px 'Space Grotesk',Inter,sans-serif;flex:0 0 auto;margin-right:8px;padding:0}
+.sd-menu-conta:hover{border-color:var(--secondary,#15803d);color:var(--secondary,#15803d)}
+.sd-menu-conta.logado{background:var(--secondary,#15803d);border-color:var(--secondary,#15803d);color:#fff}

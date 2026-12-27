@@ -5,5 +5,5 @@
 window.SERUFO_DADOS_CONFIG = {
   url: 'https://pikfdfvhaokelevpyjii.supabase.co',          // ex.: https://abcdefgh.supabase.co
   chave: 'sb_publishable_uEVFuSpDeEh_Ai2Tts4K2A_x7fUJwZu',        // chave publicável (sb_publishable_... ou anon)
-  vapidPublica: ''  // chave pública VAPID para notificações push
+  vapidPublica: 'BM6GeMs6YNHHsde3FnNCWDfPNzhBBj_WXf4uK6IXNRV3oNNRu2EZkAmBysS9QCnw-2GBupqJo3ECifMRlBng830'  // chave pública VAPID para notificações push
 };

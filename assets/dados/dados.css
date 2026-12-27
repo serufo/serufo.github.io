@@ -21,6 +21,7 @@
 .sd-prov{display:grid;gap:10px;margin:14px 0}
 .sd-prov .sd-btn{justify-content:center;border-radius:12px;padding:11px 14px}
 .sd-campo{display:grid;gap:6px;margin:10px 0;font-size:14px;font-weight:600}
+.sd-campo small{font-weight:400}
 .sd-campo input,.sd-campo textarea{font:400 15px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#e2e8f0);background:var(--bg,#f8fafc);color:var(--text,#0f172a)}
 .sd-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:10px 0}
 .sd-check input{margin-top:3px;width:18px;height:18px;accent-color:var(--secondary,#15803d)}

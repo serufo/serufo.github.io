@@ -64,15 +64,23 @@
       const apelido = D.limpaApelido(m.querySelector('#sdApelido').value);
       if (!D.apelidoValido(apelido)) { erro.textContent = 'Use de 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.'; erro.hidden = false; return; }
       const querPush = m.querySelector('[name=push]').checked, querEmail = m.querySelector('[name=email]').checked;
-      let push = querPush;
+      const salvar = m.querySelector('button[type=submit]');
       try {
-        if (querPush && !u.avisoPush) await D.ativarPush();
-        if (!querPush && u.avisoPush) await D.desativarPush();
-      } catch (er) { push = false; erro.textContent = er.message; erro.hidden = false; }
-      try {
-        await D.salvarPerfil({ apelido, avisoEmail: querEmail, avisoPush: push });
-        if (erro.hidden) { fechar(); const f = depois; depois = null; if (f) f(); }
-      } catch (er) { erro.textContent = er.message; erro.hidden = false; }
+        // 1) guarda apelido e e-mail na hora; a notificação vem depois, porque depende da permissão do navegador
+        await D.salvarPerfil({ apelido, avisoEmail: querEmail, avisoPush: querPush && u.avisoPush });
+        const f = depois; depois = null; if (f) f();
+        if (!querPush && u.avisoPush) await D.desativarPush().catch(() => {});
+        if (!(querPush && !u.avisoPush)) { fechar(); return; }
+        salvar.disabled = true; salvar.textContent = 'Aguardando permissão...';
+        const ok = m.querySelector('.sd-ok') || erro.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), { className: 'sd-ok' }));
+        ok.textContent = 'Apelido salvo. Agora permita as notificações na janela do navegador.'; ok.hidden = false;
+        await D.ativarPush();
+        await D.salvarPerfil({ avisoPush: true });
+        fechar();
+      } catch (er) {
+        erro.textContent = er.message; erro.hidden = false;
+        salvar.disabled = false; salvar.textContent = 'Salvar';
+      }
     });
     const sair = m.querySelector('[data-sair]'); if (sair) sair.addEventListener('click', async () => { await D.sair(); fechar(); });
     const apagar = m.querySelector('[data-apagar]');

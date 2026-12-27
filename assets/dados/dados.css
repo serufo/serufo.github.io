@@ -70,3 +70,4 @@ a.sd-btn{text-decoration:none}
 .sd-menu-conta{width:40px;height:40px;border-radius:50%;border:1px solid var(--border,#e2e8f0);background:var(--bg-card,#fff);color:var(--text,#0f172a);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:700 16px 'Space Grotesk',Inter,sans-serif;flex:0 0 auto;margin-right:8px;padding:0}
 .sd-menu-conta:hover{border-color:var(--secondary,#15803d);color:var(--secondary,#15803d)}
 .sd-menu-conta.logado{background:var(--secondary,#15803d);border-color:var(--secondary,#15803d);color:#fff}
+@media (max-width:400px){.sd-menu-conta{width:36px;height:36px;margin-right:4px;font-size:15px}}

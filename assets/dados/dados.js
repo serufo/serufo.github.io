@@ -6,11 +6,11 @@
   const CFG = window.SERUFO_DADOS_CONFIG || {};
   // raiz do site a partir deste arquivo (assets/dados/dados.js), para funcionar também em prévias
   const BASE = new URL('../../', (document.currentScript && document.currentScript.src) || location.origin + '/assets/dados/dados.js').href;
-  const SUPA_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+
   const real = !!(CFG.url && CFG.chave);
   const ouvintes = new Set();
   let usuario = null;   // { id, email, apelido, avisoEmail, avisoPush, provedor }
-  let sb = null;
+  let sb = null, erroInicio = null;
 
   const avisar = () => ouvintes.forEach(f => { try { f(usuario); } catch (e) { console.error(e); } });
   const limpaApelido = a => String(a || '').replace(/\s+/g, ' ').trim();
@@ -110,7 +110,7 @@
   };
   const supa = {
     async iniciar() {
-      await carregarScript(SUPA_JS);
+      await carregarScript(BASE + 'assets/dados/supabase-2.121.0.js'); // cópia local da biblioteca oficial (MIT)
       sb = window.supabase.createClient(CFG.url, CFG.chave, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
       const { data } = await sb.auth.getSession();
       usuario = data.session ? await lerPerfil(data.session.user) : null;
@@ -220,23 +220,25 @@
   }
 
   const motor = real ? supa : demo;
-  const pronto = motor.iniciar().then(avisar).catch(e => { console.error(e); });
+  const pronto = motor.iniciar().then(avisar).catch(e => { erroInicio = e; console.error(e); });
+  const exigeBanco = () => { if (real && !sb) throw new Error('O banco não respondeu (' + ((erroInicio && erroInicio.message) || 'sem detalhes') + ').'); };
   window.SerufoDados = {
     modo: real ? 'real' : 'demo', pronto, base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado,
     usuario: () => usuario,
     aoMudar(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
-    entrar: (p, email) => pronto.then(() => motor.entrar(p, email)),
+    erroInicio: () => erroInicio,
+    entrar: (p, email) => pronto.then(exigeBanco).then(() => motor.entrar(p, email)),
     sair: () => pronto.then(() => desativarPush().catch(() => {})).then(() => motor.sair()),
-    salvarPerfil: p => pronto.then(() => motor.salvarPerfil(p)),
+    salvarPerfil: p => pronto.then(exigeBanco).then(() => motor.salvarPerfil(p)),
     apagarConta: () => pronto.then(() => desativarPush().catch(() => {})).then(() => motor.apagarConta()),
-    registrarPartida: r => pronto.then(() => motor.registrarPartida(r)),
-    mural: (j, n) => pronto.then(() => motor.mural(j, n)),
-    curtidas: p => pronto.then(() => motor.curtidas(p)),
-    curtir: (p, s) => pronto.then(() => motor.curtir(p, s)),
-    comentarios: p => pronto.then(() => motor.comentarios(p)),
-    comentar: (p, t) => pronto.then(() => motor.comentar(p, t)),
-    apagarComentario: id => pronto.then(() => motor.apagarComentario(id)),
-    denunciar: id => pronto.then(() => motor.denunciar(id)),
+    registrarPartida: r => pronto.then(exigeBanco).then(() => motor.registrarPartida(r)),
+    mural: (j, n) => pronto.then(exigeBanco).then(() => motor.mural(j, n)),
+    curtidas: p => pronto.then(exigeBanco).then(() => motor.curtidas(p)),
+    curtir: (p, s) => pronto.then(exigeBanco).then(() => motor.curtir(p, s)),
+    comentarios: p => pronto.then(exigeBanco).then(() => motor.comentarios(p)),
+    comentar: (p, t) => pronto.then(exigeBanco).then(() => motor.comentar(p, t)),
+    apagarComentario: id => pronto.then(exigeBanco).then(() => motor.apagarComentario(id)),
+    denunciar: id => pronto.then(exigeBanco).then(() => motor.denunciar(id)),
     aprovarDemo: p => real ? Promise.resolve() : demo.aprovarDemo(p),
     ativarPush, desativarPush
   };

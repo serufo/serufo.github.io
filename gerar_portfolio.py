@@ -75,6 +75,7 @@ def moldura(titulo, descricao, caminho, ativo, corpo, css, js):
     fim = home.index("</footer>", ini) + len("</footer>")
     rod = home[ini:fim]
     rod = re.sub(r'href="\./', 'href="../', rod)
+    rod = rod.replace('href="privacidade/"', 'href="../privacidade/"')  # link da home é relativo à raiz
     rod = re.sub(r'href="#(about|contact|captura)"', r'href="../#\1"', rod)
 
     # script de tema, menu e copiar e-mail da home (o último <script> antes do atendimento)
@@ -445,6 +446,13 @@ def pagina_portfolio(n_cert, cont, horas):
       <h3>GLOBIN: app em forma de jogo para jovens com doença falciforme</h3>
       <p>Codesign com 21 jovens, as telas reais do app e uma demonstração de como ele funcionava.</p>
       <span class="link">Ver o estudo de caso <i class="fas fa-arrow-right" aria-hidden="true"></i></span></div>
+    </a>
+    <a class="caso-card" href="../avatares-inteligentes/">
+      <img src="../avatares-inteligentes/img/avatar-poster.webp" alt="" width="848" height="480" loading="lazy">
+      <div><span class="tag"><i class="fas fa-user-doctor" aria-hidden="true"></i>Jornada de Saúde Digital da SBIS · 2025</span>
+      <h3>Avatares inteligentes para engajar pacientes no tratamento</h3>
+      <p>Um avatar que só responde com informação clínica válida: LLM, RAG e checagem da validade de cada documento, com vídeo.</p>
+      <span class="link">Ver o resumo e o vídeo <i class="fas fa-arrow-right" aria-hidden="true"></i></span></div>
     </a>
   </div>
 </section>

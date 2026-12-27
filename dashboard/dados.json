@@ -170,8 +170,8 @@
     "tempo_ativo_medio_seg": 222,
     "usuarios_unicos": 7
   },
-  "coletado_em": "2026-12-27T11:26:00-03:00",
-  "fonte": "Microsoft Clarity atualizado; GA4 bloqueado (permissões ausentes com serufo.ufmg@gmail.com ativa na propriedade 569383086), dados de 26/12/2026 ~17:01 mantidos — coleta automática do Muse",
+  "coletado_em": "2026-12-27T11:36:50-03:00",
+  "fonte": "Microsoft Clarity atualizado (últimos 3 dias); GA4 bloqueado (permissões ausentes com serufo.ufmg@gmail.com ativa, authuser=0, na propriedade 569383086; profserufo@gmail.com não está na sessão), dados de 26/12/2026 ~17:01 mantidos — coleta automática do Muse",
   "ga4": {
     "cliques": [
       {

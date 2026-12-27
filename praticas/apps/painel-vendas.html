@@ -31,7 +31,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 <meta property="og:image:alt" content="Painel com cartões de receita, pedidos e ticket médio, gráfico de vendas por mês e de canais">
 </head>
 <body>
-<div class="barra"><a href="../#apps">← Práticas</a><b>Painel de vendas</b><a href="painel_vendas.py" download>Código</a></div>
+<div class="barra"><a href="../#apps">← Práticas</a><b>Painel de vendas</b><a href="painel_vendas.py" download>Código</a><button type="button" class="barra-comp" data-compartilhar>Compartilhar</button></div>
 <div id="root"><div class="espera"><h1>Painel de vendas</h1><p>Business intelligence com filtros de período, loja, canal e categoria, cartões de indicadores e gráficos interativos. Dados fictícios.</p><div class="giro" aria-hidden="true"></div>
 <p>Carregando o Python no seu navegador. Na primeira vez leva uns 20 a 40 segundos; depois fica mais rápido. Nada é enviado a servidor: o app roda no seu aparelho.</p></div></div>
 <script type="module">
@@ -42,5 +42,6 @@ mount({
   files: { "app.py": { url: "./painel_vendas.py" } }
 }, document.getElementById("root"));
 </script>
+<script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>

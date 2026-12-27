@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import posixpath
 """Gera a seção Práticas (praticas/) a partir dos notebooks em praticas/notebooks/.
 
 Uso:
@@ -88,6 +89,10 @@ APPS = [
      "url": "patrulha-antidengue-2.html", "ic": "fa-map-location-dot",
      "desc": "A versão 2 do jogo, com o bairro visto de cima: ande por 12 quarteirões, ache os focos pelo mapa e use o caminhão do fumacê só nos surtos, como recomenda o Ministério da Saúde.",
      "nota": "Jogo do próprio site. No celular, use o joystick e a tela cheia."},
+    {"id": "patrulha-antidengue-3", "nome": "Patrulha Antidengue 3: a cidade em 3D", "tipo": "site",
+     "url": "patrulha-antidengue-3.html", "ic": "fa-city",
+     "desc": "A versão 3 do jogo, em 3D com Three.js: 5 missões pela cidade, cada foco resolvido do jeito certo, níveis, conquistas e um modo de vistoria de 10 minutos na sua casa de verdade que dá bônus no jogo.",
+     "nota": "Jogo do próprio site, em 3D. No celular, use o joystick e a tela cheia."},
     {"id": "painel-vendas", "nome": "Painel de vendas", "tipo": "stlite",
      "arquivo": "painel_vendas.py", "requisitos": ["plotly"], "ic": "fa-chart-line",
      "trilha": "e1-bi-painel-de-vendas",
@@ -580,6 +585,19 @@ def cards_fases_iaz(ms):
     return html
 
 
+def url_app(a):
+    if a["tipo"] == "externo":
+        return a["url"]
+    if a["tipo"] == "site":
+        return "https://serufo.github.io/" + posixpath.normpath("praticas/" + a["url"])
+    return "https://serufo.github.io/praticas/apps/" + a["id"] + ".html"
+
+
+def botao_compartilhar(a):
+    return (f'<button type="button" class="pr-comp" data-compartilhar data-url="{e(url_app(a))}" data-titulo="{e(a["nome"])}">'
+            '<i class="fas fa-share-nodes" aria-hidden="true"></i> Compartilhar</button>')
+
+
 def card_app(a, por_slug):
     if a["tipo"] == "externo":
         botao = f'<a class="btn btn-primary" href="{e(a["url"])}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>Abrir o app</span></a>'
@@ -602,7 +620,7 @@ def card_app(a, por_slug):
     return (f'<article class="pr-card pr-app"><div class="pr-topo"><span class="pr-num"><i class="fas {a["ic"]}" aria-hidden="true"></i></span>'
             f'{selo}<span class="tag">{tag}</span></div>'
             f'<h3>{e(a["nome"])}</h3><p>{e(a["desc"])}</p><p class="pr-nota">{e(a["nota"])}</p>'
-            f'<div class="pr-acoes">{botao}{extra}</div></article>')
+            f'<div class="pr-acoes">{botao}{extra}{botao_compartilhar(a)}</div></article>')
 
 
 def pagina_index(lista):
@@ -734,7 +752,8 @@ def pagina_index(lista):
 """
     pg = moldura("Práticas: ciência de dados e IA em notebooks | Serufo",
                  f"{n} notebooks em Python e R, do básico ao avançado, com trilhas de saúde e empresarial e apps em Streamlit. Leia já executado ou abra no Google Colab.",
-                 "praticas/", "praticas", corpo, CSS_INDEX, "")
+                 "praticas/", "praticas", corpo, CSS_INDEX,
+                 "var sc=document.createElement('script');sc.src='/assets/compartilhar.js';sc.defer=true;document.body.appendChild(sc);")
     with open(os.path.join(PASTA, "index.html"), "w", encoding="utf-8") as f:
         f.write(pg)
 
@@ -763,7 +782,7 @@ body{{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}}
 </style>
 </head>
 <body>
-<div class="barra"><a href="../#apps">← Práticas</a><b>{titulo}</b><a href="{a['arquivo']}" download>Código</a></div>
+<div class="barra"><a href="../#apps">← Práticas</a><b>{titulo}</b><a href="{a['arquivo']}" download>Código</a><button type="button" class="barra-comp" data-compartilhar>Compartilhar</button></div>
 <div id="root"><div class="espera"><h1>{titulo}</h1><p>{e(a['desc'])}</p><div class="giro" aria-hidden="true"></div>
 <p>Carregando o Python no seu navegador. Na primeira vez leva uns 20 a 40 segundos; depois fica mais rápido. Nada é enviado a servidor: o app roda no seu aparelho.</p></div></div>
 <script type="module">
@@ -774,6 +793,7 @@ mount({{
   files: {{ "app.py": {{ url: "./{a['arquivo']}" }} }}
 }}, document.getElementById("root"));
 </script>
+<script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>
 """

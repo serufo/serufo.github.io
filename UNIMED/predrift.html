@@ -106,6 +106,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
 <header>
   <h1>PRE<span>DRIFT</span></h1>
   <div class="sub">Predição de desfechos clínicos resiliente a mudanças nos dados ao longo do tempo</div>
+  <button type="button" class="btn-compartilhar" data-compartilhar style="margin:8px 0 4px">Compartilhar</button>
   <nav id="nav">
     <button data-v="overview" class="on" data-tip="Panorama da carteira: volume de atendimentos, taxa do desfecho e distribuição de risco.">Visão geral</button>
     <button data-v="patients" data-tip="Lista de pacientes por risco e a ficha de cada um, com linha do tempo e fatores que mais pesaram.">Pacientes</button>
@@ -725,5 +726,6 @@ document.querySelectorAll(".toc a").forEach(a => a.onclick = e => { e.preventDef
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => show(current), 150); });
 show("overview");
 </script>
+<script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>

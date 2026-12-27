@@ -31,7 +31,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 <meta property="og:image:alt" content="Duas curvas, sem a doença e com a doença, cortadas por um limiar que se move">
 </head>
 <body>
-<div class="barra"><a href="../#apps">← Práticas</a><b>Explorador de limiar de triagem</b><a href="limiar_triagem.py" download>Código</a></div>
+<div class="barra"><a href="../#apps">← Práticas</a><b>Explorador de limiar de triagem</b><a href="limiar_triagem.py" download>Código</a><button type="button" class="barra-comp" data-compartilhar>Compartilhar</button></div>
 <div id="root"><div class="espera"><h1>Explorador de limiar de triagem</h1><p>Mova o limiar de decisão e a prevalência e veja sensibilidade, especificidade, VPP e VPN mudarem. Material didático, não é ferramenta clínica.</p><div class="giro" aria-hidden="true"></div>
 <p>Carregando o Python no seu navegador. Na primeira vez leva uns 20 a 40 segundos; depois fica mais rápido. Nada é enviado a servidor: o app roda no seu aparelho.</p></div></div>
 <script type="module">
@@ -42,5 +42,6 @@ mount({
   files: { "app.py": { url: "./limiar_triagem.py" } }
 }, document.getElementById("root"));
 </script>
+<script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>

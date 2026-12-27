@@ -31,7 +31,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
 <meta property="og:image:alt" content="Controles de app: controle deslizante, botão, gráfico de barras, chat e abas de 1 a 10">
 </head>
 <body>
-<div class="barra"><a href="../#apps">← Práticas</a><b>Recursos do Streamlit</b><a href="recursos_streamlit.py" download>Código</a></div>
+<div class="barra"><a href="../#apps">← Práticas</a><b>Recursos do Streamlit</b><a href="recursos_streamlit.py" download>Código</a><button type="button" class="barra-comp" data-compartilhar>Compartilhar</button></div>
 <div id="root"><div class="espera"><h1>Recursos do Streamlit</h1><p>Um tour em 10 páginas pelos recursos do Streamlit: texto, dados, gráficos, entradas, layout, estado, formulários, status, chat e um mini painel de saúde, cada um com o código ao lado.</p><div class="giro" aria-hidden="true"></div>
 <p>Carregando o Python no seu navegador. Na primeira vez leva uns 20 a 40 segundos; depois fica mais rápido. Nada é enviado a servidor: o app roda no seu aparelho.</p></div></div>
 <script type="module">
@@ -42,5 +42,6 @@ mount({
   files: { "app.py": { url: "./recursos_streamlit.py" } }
 }, document.getElementById("root"));
 </script>
+<script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>

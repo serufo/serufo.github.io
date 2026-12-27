@@ -248,7 +248,7 @@
       : 'As notificações estão bloqueadas neste navegador, e o site não consegue reabrir a janelinha de permissão. Para liberar: clique no cadeado ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.');
     const reg = await navigator.serviceWorker.register(BASE + 'avisos/sw.js', { scope: BASE + 'avisos/' });
     if (!real || !CFG.vapidPublica) return { demo: true }; // demonstração: só pede a permissão
-    await navigator.serviceWorker.ready;
+    if (!reg.active) await new Promise(ok => { const w = reg.installing || reg.waiting; if (!w) return ok(); w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); setTimeout(ok, 5000); });
     const ins = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(CFG.vapidPublica) });
     const j = ins.toJSON();
     const { error } = await sb.from('push_inscricoes').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth_chave: j.keys.auth });

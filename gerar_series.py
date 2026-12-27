@@ -1179,6 +1179,11 @@ def main():
                     continue  # redirecionamento para a página da série (SEO): manter
             os.remove(os.path.join(OUT, nome))
             print("removido (formato antigo):", nome)
+    # curtidas e comentários no fim de cada página de série (assets/dados)
+    from aplicar_interacoes import aplicar as _interacoes
+    for c in gerados:
+        if not c.endswith("index.html"):
+            _interacoes(c)
     for c in sorted(gerados):
         print(f"{os.path.getsize(c)/1024:8.0f} KB  {os.path.relpath(c, OUT)}")
 

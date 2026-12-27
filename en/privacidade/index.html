@@ -5,19 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="https://serufo.github.io/en/privacidade/" rel="canonical"/>
-<meta content="How serufo.github.io handles your data: visitor statistics, weekly digest, contact and chat, based on Brazil's data protection law (LGPD)." name="description"/>
+<meta content="How serufo.github.io handles your data: visit statistics, weekly digest, accounts, game leaderboard, comments, notifications, contact and chat, under Brazil's LGPD." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://serufo.github.io/en/privacidade/" property="og:url"/>
 <meta content="Privacy policy | Serufo" property="og:title"/>
-<meta content="How serufo.github.io handles your data: visitor statistics, weekly digest, contact and chat, based on Brazil's data protection law (LGPD)." property="og:description"/>
+<meta content="How serufo.github.io handles your data: visit statistics, weekly digest, accounts, game leaderboard, comments, notifications, contact and chat, under Brazil's LGPD." property="og:description"/>
 <meta content="https://serufo.github.io/assets/og/principal.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Serufo: responsible AI for healthcare and work" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Privacy policy | Serufo" name="twitter:title"/>
-<meta content="How serufo.github.io handles your data: visitor statistics, weekly digest, contact and chat, based on Brazil's data protection law (LGPD)." name="twitter:description"/>
+<meta content="How serufo.github.io handles your data: visit statistics, weekly digest, accounts, game leaderboard, comments, notifications, contact and chat, under Brazil's LGPD." name="twitter:description"/>
 <meta content="https://serufo.github.io/assets/og/principal.jpg" name="twitter:image"/>
 <meta content="Serufo: responsible AI for healthcare and work" name="twitter:image:alt"/>
 <title>Privacy policy | Serufo</title>
@@ -117,6 +117,32 @@
   .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
   .captura .btn{background:#fff;color:#14161f;margin-top:18px}
   .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:22px;max-width:760px}
+  .numeros div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .numeros b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--secondary);line-height:1.2}
+  .numeros span{color:var(--muted);font-size:.9rem}
+  .tempo-quadro{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px 8px;box-shadow:var(--shadow);overflow-x:auto;margin-bottom:20px}
+  .linha-tempo{display:block;width:100%;min-width:720px;height:auto}
+  .linha-tempo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .linha-tempo .lt-ano{font-size:12px;fill:var(--muted);font-weight:600}
+  .linha-tempo .lt-faixa{font-size:13px;font-weight:700}
+  .linha-tempo .lt-rotulo{font-size:11.5px;fill:var(--muted)}
+  .linha-tempo .lt-nota{font-size:11px;fill:var(--muted)}
+  .linha-tempo .lt-grade{stroke:var(--border);stroke-width:1}
+  .linha-tempo .f1{fill:#15803d}.linha-tempo .f2{fill:#0891b2}.linha-tempo .f3{fill:#7c3aed}
+  .linha-tempo .f4{fill:#d97706}.linha-tempo .f5{fill:#db2777}.linha-tempo .f6{fill:#2563eb}
+  .linha-tempo .lt-confirmar{fill-opacity:.25;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3}
+  .linha-tempo .f3.lt-confirmar{color:#7c3aed}.linha-tempo .f4.lt-confirmar{color:#d97706}.linha-tempo .f5.lt-confirmar{color:#db2777}
+  .linha-tempo .lt-legenda{fill:var(--muted);color:var(--muted)}
+  [data-theme="terminal"] .linha-tempo .lt-barra{fill:#00ff41;color:#00ff41}
+  .dica-rolar{display:none;color:var(--muted);font-size:.85rem;margin:-12px 0 16px}
+  @media(max-width:760px){.dica-rolar{display:block}}
+  .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+  .areas .cartao ul{list-style:none;margin:10px 0 0;padding:0}
+  .areas .cartao li{padding:8px 0;border-top:1px solid var(--border)}
+  .areas .cartao li:first-child{border-top:0}
+  .areas .ano{display:block;color:var(--secondary);font-weight:700;font-size:.82rem;letter-spacing:.03em}
+  .confirmar{display:inline-block;border:1px dashed var(--muted);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--muted);font-weight:600}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
 
   .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
@@ -237,13 +263,14 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="kicker">Privacy</div>
 <h1>How this site handles your data</h1>
 <p>In plain language: what serufo.github.io collects, why, who it is shared with, and how you can ask for access, correction or deletion, under Brazil's General Data Protection Law (LGPD, Law 13,709/2018).</p>
-<p class="atualizada">Updated on December 26, 2026.</p>
+<p class="atualizada">Updated on December 27, 2026.</p>
 </div>
 <section aria-labelledby="t-resumo">
 <h2 id="t-resumo">In short</h2>
 <div class="resumo">
 <div><i aria-hidden="true" class="fas fa-chart-line"></i><p><strong>Visitor statistics.</strong> I use Google Analytics and Microsoft Clarity to see which content helps and where the site gets in the way.</p></div>
 <div><i aria-hidden="true" class="fas fa-envelope-open-text"></i><p><strong>Name and email only if you ask.</strong> They reach me when you sign up for the weekly digest or write to me.</p></div>
+<div><i aria-hidden="true" class="fas fa-user-check"></i><p><strong>An account only if you want one.</strong> To save a score on the leaderboard, like, comment or ask for notifications, you sign in with Google, GitHub or email. The site shows only the nickname you choose.</p></div>
 <div><i aria-hidden="true" class="fas fa-comments"></i><p><strong>The chat keeps nothing.</strong> Your message only leaves your device when you send it yourself.</p></div>
 <div><i aria-hidden="true" class="fas fa-ban"></i><p><strong>I don't sell data.</strong> I also don't ask for health or patient data.</p></div>
 </div>
@@ -256,8 +283,11 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Browse the pages</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Pages viewed, clicks, device type and approximate region</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>Google Analytics and Microsoft Clarity</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Clarity recordings: 30 days. Statistics: up to 14 months</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Ask for the weekly digest</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Name (optional) and email, in a message you send yourself</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>My email inbox</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>As long as you are subscribed</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Use “Talk to me” or write to me</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Only what you write, when you tap send</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>My WhatsApp or my email</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Up to 2 years after the last contact</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Sign in with Google, GitHub or email</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Email and a code that identifies your account</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>Supabase (the site's database) and the service you chose to sign in with</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Until you delete your account</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Save a score, like or comment</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Nickname, week, points and play time; pages you liked; comment text</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>Supabase. Nickname, score and approved comments are public on the site</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Until you delete the comment or the account</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Ask for email or push notifications</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Your notification choice and, for push, your browser's technical delivery address</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>Supabase, the email delivery service and your browser's notification service (Google, Apple or Mozilla)</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Until you turn the notification off</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>You</small>Watch a video or open a notebook</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>What leaves</small>Data about your use of that service</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Who receives it</small>YouTube, Google Colab and other services</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>How long</small>Under each service's own rules</div></div></div>
-<div class="local" role="listitem"><i aria-hidden="true" class="fas fa-laptop"></i> The theme you choose (light, dark or terminal) is stored only in your browser and never reaches me.</div>
+<div class="local" role="listitem"><i aria-hidden="true" class="fas fa-laptop"></i> The theme you choose (light, dark or terminal) and your game record without an account are stored only in your browser and never reach me.</div>
 </div>
 </section>
 <section aria-labelledby="t-quem" class="texto">
@@ -273,6 +303,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <tr><td><strong>Browsing:</strong> pages viewed, clicks on links and share buttons, referring page, device and browser type, approximate region estimated from the IP address.</td><td>To learn which content is most useful and improve the site, with Google Analytics.</td><td>Legitimate interest (art. 7, IX).</td></tr>
 <tr><td><strong>Page use:</strong> clicks, scrolling and pointer movement, which become heatmaps and session recordings.</td><td>To find parts of the site that are hard to use, with Microsoft Clarity. The chat window is hidden in these recordings.</td><td>Legitimate interest (art. 7, IX).</td></tr>
 <tr><td><strong>Weekly digest:</strong> name (optional), email and the page where you signed up.</td><td>To send the weekly digest of the series, the support material for the episodes and notices about classes and courses.</td><td>Consent (art. 7, I). You can unsubscribe at any time.</td></tr>
+<tr><td><strong>Account and participation:</strong> email and sign-in account identifier, nickname, arcade-mode games (week, points, time, breeding sites and mosquitoes), likes, comments and comment reports.</td><td>Show the game leaderboard, likes and comments, check whether a score is possible, moderate comments and prevent abuse.</td><td>Consent (art. 7, I), when you create the account. You can delete the account whenever you want.</td></tr>
+<tr><td><strong>Notifications:</strong> your choice to receive news by email or push and, for push, the browser's technical delivery address.</td><td>Let you know when new series and lessons come out.</td><td>Consent (art. 7, I). You can turn it off in “Minha conta” (My account).</td></tr>
 <tr><td><strong>Contact and consulting:</strong> what you write by email or WhatsApp, with your name, email or number.</td><td>To answer your request and, for consulting, to prepare a proposal.</td><td>Steps before a contract, at your request (art. 7, V), and legitimate interest for other contacts (art. 7, IX).</td></tr>
 </tbody>
 </table>
@@ -298,6 +330,9 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><strong>GitHub (Microsoft):</strong> hosts the site. As with any website, the server receives the IP address and technical data of each visit.</li>
 <li><strong>Google:</strong> Google Analytics, Google Fonts, YouTube videos, the materials catalog on the Classes page, and Google Colab, when you open a notebook.</li>
 <li><strong>Microsoft:</strong> Microsoft Clarity.</li>
+<li><strong>Supabase:</strong> stores accounts, the game leaderboard, likes, comments and notification requests, and handles sign-in by email link.</li>
+<li><strong>Google and GitHub:</strong> when you choose to sign in with their account, they confirm who you are and send your email for sign-in.</li>
+<li><strong>Browser notification services (Google, Apple and Mozilla):</strong> deliver notifications, if you ask for them.</li>
 <li><strong>Cloudflare, jsDelivr and unpkg:</strong> deliver icons, math formulas and the libraries for the Practice apps. They receive the IP address of whoever loads the page.</li>
 <li><strong>Meta (WhatsApp) and the email service that receives serufo@ufmg.br:</strong> only when you send me a message.</li>
 </ul>
@@ -310,6 +345,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><strong>Microsoft Clarity recordings:</strong> 30 days. Heatmaps and click data: 9 months.</li>
 <li><strong>Google Analytics statistics:</strong> up to 14 months. After that, only aggregate numbers remain, with no link to a visitor.</li>
 <li><strong>Weekly digest subscription:</strong> as long as you are subscribed. When you unsubscribe, I delete your email from the list within 30 days.</li>
+<li><strong>Account, scores, likes and comments:</strong> until you delete the account in “Minha conta” (My account), or delete a comment. Accounts with no access for 2 years are deleted.</li>
+<li><strong>Email notifications:</strong> until you uncheck them. After that, I remove your email from the list within 30 days. Push notifications: until you turn them off or the browser cancels them.</li>
 <li><strong>Contact and consulting messages:</strong> up to 2 years after the last contact, or for the period required by law when there is a contract.</li>
 </ul>
 </section>
@@ -325,13 +362,14 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li>information about who I share your data with;</li>
 <li>withdrawal of consent, and objection to processing based on legitimate interest.</li>
 </ul>
-<p>To ask, write to <a href="mailto:serufo@ufmg.br?subject=Privacy">serufo@ufmg.br</a> with the subject “Privacy”. I reply within 15 days.</p>
+<p>You can change your nickname, turn off notifications or delete your account, with everything it saved, in “Minha conta” (My account).</p>
+<p>For other requests, write to <a href="mailto:serufo@ufmg.br?subject=Privacy">serufo@ufmg.br</a> with the subject “Privacy”. I reply within 15 days.</p>
 <p>If you feel your request was not handled, you can also file a complaint with Brazil's National Data Protection Agency (ANPD), at gov.br/anpd.</p>
 </section>
 <section aria-labelledby="t-outros" class="texto">
 <h2 id="t-outros">Security, children and changes</h2>
-<p><strong>Security.</strong> The site is static, uses a secure connection (HTTPS) and has no database of its own. The messages you send me stay in my email inbox or my WhatsApp.</p>
-<p><strong>Children and teenagers.</strong> The content is made for adults and professionals. I do not knowingly collect data from people under 18.</p>
+<p><strong>Security.</strong> The site is static and uses a secure connection (HTTPS). Accounts, the leaderboard and comments are stored in Supabase, protected by access rules: nobody sees your email, and the site shows only the nickname, the score and approved comments. Messages you send me stay in my email inbox or on my WhatsApp.</p>
+<p><strong>Children and teenagers.</strong> The content is made for adults and professionals. I do not knowingly collect data from people under 18. The games work without an account. To sign in, save to the leaderboard or comment, you must be 18 or older, or have permission from a parent or guardian.</p>
 <p><strong>Changes.</strong> When I change how data is handled, for example by moving the weekly digest to an email sending service, I update this page first and change the date at the top.</p>
 </section>
 </main>

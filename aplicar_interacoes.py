@@ -3,7 +3,9 @@
 Roda de novo sem duplicar (marcador <!--interacoes-->). Rode depois dos geradores de páginas.
 Uso: python3 aplicar_interacoes.py            (todas)
      python3 aplicar_interacoes.py arq1 arq2  (só estas)"""
-import glob, sys, re
+import glob, os, sys
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
 
 MARCA = '<!--interacoes-->'
 BLOCO = MARCA + '\n<section data-sd-inter></section>\n'
@@ -12,6 +14,7 @@ SCRIPTS = ('<!--interacoes-scripts--><link rel="stylesheet" href="{r}assets/dado
            '<script src="{r}assets/dados/conta.js?v=1" defer></script><script src="{r}assets/dados/interacoes.js?v=1" defer></script>\n')
 
 def paginas():
+    os.chdir(RAIZ)
     arqs = [a for a in glob.glob('series/*.html') if not a.endswith('index.html')]
     arqs += glob.glob('aulas/*/aula-*.html') + glob.glob('aulas/*/*.html')
     return sorted({a for a in arqs if not a.endswith('/index.html')})
@@ -23,7 +26,8 @@ def aplicar(arq):
     i = s.rfind('</main>')
     s = s[:i] + BLOCO + s[i:]
     j = s.rfind('</body>')
-    raiz = '../' * arq.count('/')  # caminho relativo até a raiz do site
+    rel = os.path.relpath(os.path.abspath(arq), RAIZ).replace(os.sep, '/')
+    raiz = '../' * rel.count('/')  # caminho relativo até a raiz do site
     s = s[:j] + SCRIPTS.format(r=raiz) + s[j:]
     open(arq, 'w', encoding='utf-8').write(s)
     return True

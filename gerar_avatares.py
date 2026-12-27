@@ -113,6 +113,29 @@ FLUXO_SVG = """
 </svg>
 """
 
+FLUXO_VERTICAL = """
+<svg class="fluxo-svg fluxo-v" viewBox="0 0 360 560" role="img" aria-labelledby="fv-t">
+  <title id="fv-t">Como o avatar decide o que responder: pergunta, busca nos documentos, checagem da validade, resposta com base no documento válido ou alerta se vencido, e o avatar responde.</title>
+  <defs>
+    <marker id="fv-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="fx-ponta"/>
+    </marker>
+  </defs>
+  <g class="fx-no"><rect x="70" y="10" width="220" height="70" rx="16"/><text x="180" y="40">1. Pergunta</text><text x="180" y="62" class="fx-sub">texto ou voz</text></g>
+  <g class="fx-no"><rect x="70" y="115" width="220" height="70" rx="16"/><text x="180" y="145">2. Busca (RAG)</text><text x="180" y="167" class="fx-sub">documentos, recentes primeiro</text></g>
+  <g class="fx-no fx-forte"><rect x="70" y="220" width="220" height="70" rx="16"/><text x="180" y="250">3. Validade</text><text x="180" y="272" class="fx-sub">início e expiração</text></g>
+  <g class="fx-no fx-ok"><rect x="10" y="335" width="160" height="80" rx="16"/><text x="90" y="365">4a. Válido</text><text x="90" y="387" class="fx-sub">o LLM responde</text><text x="90" y="404" class="fx-sub">com base nele</text></g>
+  <g class="fx-no fx-alerta"><rect x="190" y="335" width="160" height="80" rx="16"/><text x="270" y="365">4b. Vencido</text><text x="270" y="387" class="fx-sub">alerta e orienta</text><text x="270" y="404" class="fx-sub">procurar o médico</text></g>
+  <g class="fx-no"><rect x="70" y="470" width="220" height="70" rx="16"/><text x="180" y="500">5. Avatar</text><text x="180" y="522" class="fx-sub">voz, rosto e texto</text></g>
+  <path class="fx-linha" d="M180,80 V111" marker-end="url(#fv-seta)"/>
+  <path class="fx-linha" d="M180,185 V216" marker-end="url(#fv-seta)"/>
+  <path class="fx-linha" d="M150,290 C150,310 90,310 90,331" marker-end="url(#fv-seta)"/>
+  <path class="fx-linha fx-trac" d="M210,290 C210,310 270,310 270,331" marker-end="url(#fv-seta)"/>
+  <path class="fx-linha" d="M90,415 C90,440 150,445 150,466" marker-end="url(#fv-seta)"/>
+  <path class="fx-linha fx-trac" d="M270,415 C270,440 210,445 210,466" marker-end="url(#fv-seta)"/>
+</svg>
+"""
+
 SIMULADOR = """
 <div class="sim">
   <div class="sim-controle" role="group" aria-label="Situação da receita no prontuário">
@@ -178,7 +201,7 @@ CORPO = f"""
   <div class="container">
     <h2>Como o avatar decide o que responder</h2>
     <p class="sub">O modelo de linguagem cuida da conversa. Quem decide o conteúdo são os documentos do paciente, e só os que ainda estão válidos.</p>
-    <div class="fluxo">{FLUXO_SVG}</div>
+    <div class="fluxo">{FLUXO_SVG}{FLUXO_VERTICAL}</div>
     <h3 class="tit-sec">Experimente o cenário da receita</h3>
     {SIMULADOR}
     <h3 class="tit-sec">Por que não um chatbot comum</h3>
@@ -271,6 +294,7 @@ CSS = CSS_COMUM + r"""
 .cx-nota{margin-top:14px;font-size:.85rem;color:var(--text-muted)}
 .fluxo{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow-x:auto}
 .fluxo-svg{width:100%;min-width:680px;height:auto;display:block}
+.fluxo-v{display:none;min-width:0;max-width:380px;margin:0 auto}
 .fx-no rect{fill:var(--bg-card);stroke:var(--border);stroke-width:2}
 .fx-forte rect{stroke:var(--secondary);stroke-width:3}
 .fx-ok rect{stroke:#16a34a;stroke-width:3}
@@ -316,7 +340,7 @@ CSS = CSS_COMUM + r"""
 #referencia .duas>div>p{color:var(--text-muted)}
 #referencia .duas>div>p+p{margin-top:12px}
 @media (max-width:960px){.hero-av,.duas,.sim-grade{grid-template-columns:minmax(0,1fr)}.cartoes.quatro{grid-template-columns:repeat(2,1fr)}.cx{margin-top:0}}
-@media (max-width:640px){.cartoes.tres,.cartoes.quatro{grid-template-columns:1fr}}
+@media (max-width:640px){.cartoes.tres,.cartoes.quatro{grid-template-columns:1fr}.fluxo{overflow-x:visible}.fluxo-svg:not(.fluxo-v){display:none}.fluxo-v{display:block}}
 """
 
 JS = r"""

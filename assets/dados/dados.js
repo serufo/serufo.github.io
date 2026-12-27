@@ -7,7 +7,8 @@
   // raiz do site a partir deste arquivo (assets/dados/dados.js), para funcionar também em prévias
   const BASE = new URL('../../', (document.currentScript && document.currentScript.src) || location.origin + '/assets/dados/dados.js').href;
 
-  const real = !!(CFG.url && CFG.chave);
+  // ?demo=1 força a demonstração (só neste aparelho, nada vai ao banco): serve para ver telas novas em prévia
+  const real = !!(CFG.url && CFG.chave) && !/[?&]demo=1(&|$)/.test(location.search);
   const ouvintes = new Set();
   let usuario = null;   // { id, email, apelido, avisoEmail, avisoPush, provedor }
   let sb = null, erroInicio = null;
@@ -18,6 +19,16 @@
   const paginaAtual = () => location.pathname.replace(/^\/+/, '').replace(/(index)?\.html$/, '').replace(/\/$/, '').toLowerCase().replace(/[^a-z0-9/_.-]/g, '-') || 'inicio';
 
   // ---------- Modo de demonstração ----------
+  function modDemo() {
+    const d = demoBase();
+    d.mod = d.mod || { bloqueados: [], comentarios: [
+      { id: 901, pagina: 'series/antes-de-assinar', texto: 'Exemplo: ótima aula, vou usar o checklist com minha equipe!', status: 'pendente', motivo: null, criado_em: '2026-12-27T20:10:00Z', autor: 'ex-ana', apelido: 'Exemplo Ana', denuncias: 0 },
+      { id: 902, pagina: 'praticas/patrulha-antidengue', texto: 'Exemplo: cheguei na semana 9, alguém passa?', status: 'pendente', motivo: null, criado_em: '2026-12-27T21:02:00Z', autor: 'ex-beto', apelido: 'Exemplo Beto', denuncias: 0 },
+      { id: 903, pagina: 'series/ia-sem-complicacao', texto: 'Exemplo: COMPRE SEGUIDORES BARATO em site-qualquer', status: 'publicado', motivo: null, criado_em: '2026-12-26T18:40:00Z', autor: 'ex-spam', apelido: 'Exemplo Spam', denuncias: 2 },
+      { id: 904, pagina: 'series/antes-de-assinar', texto: 'Exemplo: comentário que já foi escondido.', status: 'oculto', motivo: '3 denúncias', criado_em: '2026-12-25T11:00:00Z', autor: 'ex-caio', apelido: 'Exemplo Caio', denuncias: 3 }
+    ] };
+    return d;
+  }
   const CH = 'serufo-dados-demo-v1';
   const ler = () => { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch (e) { return {}; } };
   const gravar = d => { try { localStorage.setItem(CH, JSON.stringify(d)); } catch (e) {} };
@@ -86,7 +97,31 @@
       const d = demoBase(); (d.comentarios[pagina] || []).forEach(c => { if (c.meu) c.status = 'publicado'; }); gravar(d);
     },
     async apagarComentario(id) { const d = demoBase(); for (const k in d.comentarios) d.comentarios[k] = d.comentarios[k].filter(c => !(c.id === id && c.meu)); gravar(d); },
-    async denunciar() { return true; }
+    async denunciar() { return true; },
+    // moderação de exemplo: na demonstração quem entra é tratado como moderador
+    async ehModerador() { return !!usuario; },
+    async modComentarios(filtro) {
+      const d = modDemo(); const f = { pendentes: c => c.status === 'pendente', denunciados: c => c.denuncias > 0 && c.status !== 'oculto',
+        ocultos: c => c.status === 'oculto', publicados: c => c.status === 'publicado' }[filtro] || (() => false);
+      return d.mod.comentarios.filter(f).map(c => Object.assign({}, c, { autor_banido: d.mod.bloqueados.includes(c.autor) }));
+    },
+    async moderar(id, status) {
+      const d = modDemo();
+      if (status === 'apagar') d.mod.comentarios = d.mod.comentarios.filter(c => c.id !== id);
+      else d.mod.comentarios.forEach(c => { if (c.id === id) { c.status = status; c.motivo = status === 'oculto' ? 'moderação' : null; if (status === 'publicado') c.denuncias = 0; } });
+      gravar(d); return status;
+    },
+    async bloqueados() {
+      const d = modDemo();
+      return d.mod.bloqueados.map(id => ({ id, apelido: (d.mod.comentarios.find(c => c.autor === id) || { apelido: id }).apelido,
+        comentarios: d.mod.comentarios.filter(c => c.autor === id).length }));
+    },
+    async bloquear(id, sim) {
+      const d = modDemo();
+      d.mod.bloqueados = d.mod.bloqueados.filter(x => x !== id); if (sim) d.mod.bloqueados.push(id);
+      if (sim) d.mod.comentarios.forEach(c => { if (c.autor === id && c.status !== 'oculto') { c.status = 'oculto'; c.motivo = 'autor bloqueado'; } });
+      gravar(d); return sim;
+    }
   };
 
   // ---------- Supabase ----------
@@ -191,7 +226,13 @@
       return data;
     },
     async apagarComentario(id) { const { error } = await sb.from('comentarios').delete().eq('id', id); if (error) throw erroAmigavel(error); },
-    async denunciar(id) { const { error } = await sb.from('denuncias').insert({ comentario_id: id }); if (error && !/duplicate/.test(error.message)) throw erroAmigavel(error); return true; }
+    async denunciar(id) { const { error } = await sb.from('denuncias').insert({ comentario_id: id }); if (error && !/duplicate/.test(error.message)) throw erroAmigavel(error); return true; },
+    // moderação: cada função confere no banco se quem chama é moderador
+    async ehModerador() { if (!usuario) return false; const { data, error } = await sb.rpc('eh_moderador'); if (error) throw erroAmigavel(error); return !!data; },
+    async modComentarios(filtro) { const { data, error } = await sb.rpc('moderacao_comentarios', { p_filtro: filtro }); if (error) throw erroAmigavel(error); return data || []; },
+    async moderar(id, status) { const { data, error } = await sb.rpc('moderar_comentario', { p_id: id, p_status: status }); if (error) throw erroAmigavel(error); return data; },
+    async bloqueados() { const { data, error } = await sb.rpc('moderacao_perfis_bloqueados'); if (error) throw erroAmigavel(error); return data || []; },
+    async bloquear(id, sim) { const { data, error } = await sb.rpc('bloquear_perfil', { p_id: id, p_bloquear: !!sim }); if (error) throw erroAmigavel(error); return data; }
   };
 
   // ---------- Notificações push ----------
@@ -242,6 +283,13 @@
     apagarComentario: id => pronto.then(exigeBanco).then(() => motor.apagarComentario(id)),
     denunciar: id => pronto.then(exigeBanco).then(() => motor.denunciar(id)),
     aprovarDemo: p => real ? Promise.resolve() : demo.aprovarDemo(p),
+    moderacao: {
+      ehModerador: () => pronto.then(exigeBanco).then(() => motor.ehModerador()),
+      comentarios: f => pronto.then(exigeBanco).then(() => motor.modComentarios(f)),
+      moderar: (id, st) => pronto.then(exigeBanco).then(() => motor.moderar(id, st)),
+      bloqueados: () => pronto.then(exigeBanco).then(() => motor.bloqueados()),
+      bloquear: (id, sim) => pronto.then(exigeBanco).then(() => motor.bloquear(id, sim))
+    },
     ativarPush, desativarPush
   };
 })();

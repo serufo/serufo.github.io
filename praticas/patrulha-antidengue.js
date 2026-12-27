@@ -89,7 +89,7 @@
   let slots = [], mosquitos = [], fumaca = [], bombas = [], parts = [], textos = [], chuva = [];
   let fila = [], proxEnchente = 0, chovendo = 0, risco = 0, riscoMax = 0;
   let picadasOnda = 0, avisoFumaca = 0, tutorialVisto = {}, abalo = 0, relogio = 0;
-  let mortosTotal = 0, focosTotal = 0, arcade = false, tempoJogo = 0, recordeArcade = 0;
+  let mortosTotal = 0, focosTotal = 0, arcade = false, tempoJogo = 0, recordeArcade = 0, visita = 1.5;
   const conf = () => arcade ? confArcade(onda) : CONF[onda];
   const mult = () => arcade ? 1 + 0.1 * (onda - 1) : 1;
   const ganhar = v => { const g = Math.round(v * mult()); pontos += g; return g; };
@@ -264,7 +264,7 @@
   }
   function limpar(s, porBomba) {
     const ganho = ganhar(s.estado === 'agua' ? 60 : s.estado === 'larvas' ? 45 : 35); focosTotal++;
-    s.estado = 'limpo'; s.t = 0; s.brilho = 1.2;
+    s.estado = 'limpo'; s.t = 0; s.brilho = 1.2; s.limpoEm = relogio;
     flutuar(FEITO[s.tipo] + ' +' + ganho, s.x, s.y - 50, '#15803d', 1.6);
     for (let i = 0; i < 16; i++) parts.push({ x: s.x, y: s.y - 4, vx: rnd(-120, 120), vy: rnd(-160, -30), vida: 0.8, t: 0, r: rnd(2, 4), cor: i % 2 ? '#ffffff' : '#86efac', gr: 260 });
     if (porBomba) SOM.limpa();
@@ -512,11 +512,27 @@
     tempoOnda -= dt; tempoJogo += dt;
     // enchentes programadas
     while (proxEnchente < fila.length && c.tempo - tempoOnda >= fila[proxEnchente]) {
-      const livres = slots.filter(s => s.estado === 'seco' && s.onda <= onda);
+      let livres = slots.filter(s => s.estado === 'seco' && s.onda <= onda);
+      // Arcade: com tudo limpo, a chuva volta a encher o que foi limpo há algum tempo (nada de esperar o dia acabar)
+      if (!livres.length && arcade) {
+        livres = slots.filter(s => s.estado === 'limpo' && relogio - (s.limpoEm || 0) > 8);
+        if (livres.length) flutuar('A chuva voltou a encher a rua!', 480, 140, '#1d4ed8', 2.4);
+      }
       if (livres.length) encher(livres[Math.floor(Math.random() * livres.length)]);
       if (proxEnchente > 2 && proxEnchente % 4 === 0) chovendo = 2;
       proxEnchente++;
     }
+
+    // Arcade: com a rua limpa entre uma chuva e outra, chegam mosquitos de quintais vizinhos
+    const voando = mosquitos.filter(m => m.estado !== 'morto').length;
+    if (arcade && onda > 3 && proxEnchente < fila.length && !slots.some(ativo) && voando < 1 + Math.floor(onda / 8)) {
+      visita -= dt;
+      if (visita <= 0) {
+        novoMosquito(Math.random() < 0.5 ? -10 : W + 10, rnd(200, 300));
+        visita = Math.max(3, 6 - 0.1 * (onda - 1));
+        if (!tutorialVisto.vizinho) { tutorialVisto.vizinho = 1; flutuar('Mosquitos chegando dos quintais vizinhos!', 480, 170, '#b45309', 2.6); }
+      }
+    } else visita = Math.min(visita, 2);
 
     // jogador
     const mover = (teclas.dir ? 1 : 0) - (teclas.esq ? 1 : 0);

@@ -143,6 +143,15 @@
   .painel-aba section:first-child{margin-top:36px}
   #painel-looker .looker-moldura{padding:8px}
   #painel-looker .looker-moldura iframe{height:clamp(620px,84vh,980px)}
+  #painel-looker .mapa-moldura{padding:8px}
+  #painel-looker .mapa-moldura iframe{height:clamp(680px,92vh,1100px)}
+  #painel-looker .mapa-moldura:fullscreen{background:var(--card);padding:0}
+  #painel-looker .mapa-moldura:fullscreen iframe{height:100%;border-radius:0}
+  .btn-tela-cheia{appearance:none;border:1px solid var(--border);background:var(--card);
+    color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;
+    padding:10px 18px;border-radius:10px;cursor:pointer;min-height:44px;margin:0 0 12px}
+  .btn-tela-cheia:hover{border-color:var(--secondary)}
+  .btn-tela-cheia:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
   @media(max-width:640px){.abas{gap:6px}.aba{flex:1 1 0;padding:12px 8px;font-size:1rem;text-align:center}
     #painel-looker .looker-moldura{padding:4px}
     #painel-looker .looker-moldura iframe{height:clamp(600px,86vh,900px)}}
@@ -338,6 +347,14 @@
       <iframe width="600" height="450" src="https://datastudio.google.com/embed/reporting/b218a064-d4ab-4999-bb84-59d10f31c826/page/qEUFG" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Relatório de acessos do site no Looker Studio" loading="lazy"></iframe>
     </div>
   </section>
+  <section id="mapa-looker">
+    <h2>Mapa de visitas</h2>
+    <p class="intro">De onde vêm as visitas — sessões por cidade, em tamanho grande para observar melhor. Use o botão para ver em tela cheia e o seletor de período dentro do quadro para mudar o recorte.</p>
+    <button type="button" class="btn-tela-cheia" id="btn-mapa-tela-cheia">Ver mapa em tela cheia</button>
+    <div class="looker-moldura mapa-moldura" id="mapa-moldura">
+      <iframe width="1200" height="950" src="https://datastudio.google.com/embed/reporting/b218a064-d4ab-4999-bb84-59d10f31c826/page/p_84rh3w4lae" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Mapa de visitas do site no Looker Studio" loading="lazy"></iframe>
+    </div>
+  </section>
   </div>
 </main>
 <footer>
@@ -501,6 +518,14 @@
   });
   window.addEventListener('hashchange', pelaHash);
   pelaHash();
+  var btnMapa = document.getElementById('btn-mapa-tela-cheia');
+  var molduraMapa = document.getElementById('mapa-moldura');
+  if(btnMapa && molduraMapa && molduraMapa.requestFullscreen){
+    btnMapa.addEventListener('click', function(){
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else { molduraMapa.requestFullscreen(); }
+    });
+  } else if(btnMapa){ btnMapa.hidden = true; }
 })();
 </script>
 </body>

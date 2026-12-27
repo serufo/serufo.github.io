@@ -48,6 +48,22 @@
     { enchentes: 15, intervalo: 4.5, tempo: 90, vel: 98, estagio: 6, cria: 3.8, entram: 6 }
   ];
 
+  // Modo arcade: semanas sem fim, cada uma um pouco mais difícil (a semana 1 é igual à do modo normal).
+  // As mesmas fórmulas estão em supabase/esquema.sql (teto_semana) para conferir o placar no servidor.
+  function confArcade(n) {
+    const k = Math.exp(-(n - 1) / 10);
+    return {
+      enchentes: Math.round(Math.min(30, 6 + 2.2 * Math.pow(n - 1, 0.85)) + Math.max(0, n - 40) * 0.25),
+      intervalo: 2.4 + 5.6 * Math.exp(-(n - 1) / 9),
+      tempo: 75 + Math.min(30, 2 * (n - 1)),
+      vel: 62 + 48 * (1 - k) + Math.max(0, n - 30) * 0.4,
+      estagio: 4.2 + 4.3 * k,
+      cria: 2.8 + 2.7 * k,
+      entram: Math.min(12, 2 + Math.floor((n - 1) * 0.6))
+    };
+  }
+  const MURAL_JOGO = 'patrulha-antidengue', PENDENTE = 'patrulha-antidengue-arcade-pendente';
+
   const DICAS = [
     null,
     { titulo: 'Pneus e baldes', texto: 'Pneus parados acumulam água e viram criadouro. Guarde pneus em local coberto ou leve a um ponto de descarte. Baldes ficam secos e de boca para baixo.',
@@ -73,11 +89,14 @@
   let slots = [], mosquitos = [], fumaca = [], bombas = [], parts = [], textos = [], chuva = [];
   let fila = [], proxEnchente = 0, chovendo = 0, risco = 0, riscoMax = 0;
   let picadasOnda = 0, avisoFumaca = 0, tutorialVisto = {}, abalo = 0, relogio = 0;
-  let mortosTotal = 0, focosTotal = 0;
+  let mortosTotal = 0, focosTotal = 0, arcade = false, tempoJogo = 0, recordeArcade = 0;
+  const conf = () => arcade ? confArcade(onda) : CONF[onda];
+  const mult = () => arcade ? 1 + 0.1 * (onda - 1) : 1;
+  const ganhar = v => { const g = Math.round(v * mult()); pontos += g; return g; };
   const jog = { x: 480, vx: 0, dir: 1, vida: 5, invul: 0, passo: 0, tanque: 100, bloqueado: false,
     semUso: 0, bombas: 3, recarga: 0, lanca: 0, borrifa: false, emitir: 0 };
   const teclas = { esq: false, dir: false, fumaca: false };
-  try { recorde = +localStorage.getItem('patrulha-antidengue-recorde') || 0; } catch (e) {}
+  try { recorde = +localStorage.getItem('patrulha-antidengue-recorde') || 0; recordeArcade = +localStorage.getItem('patrulha-antidengue-recorde-arcade') || 0; } catch (e) {}
 
   // ---------- Som (WebAudio, só depois de um toque) ----------
   let audio = null, mudo = false, ruido = null, chiado = null;
@@ -244,8 +263,7 @@
     if (!tutorialVisto.agua) { tutorialVisto.agua = 1; flutuar('Água parada! Jogue a bomba antes que vire criadouro', s.x, s.y - 60, '#1d4ed8', 3.2); }
   }
   function limpar(s, porBomba) {
-    const ganho = s.estado === 'agua' ? 60 : s.estado === 'larvas' ? 45 : 35;
-    pontos += ganho; focosTotal++;
+    const ganho = ganhar(s.estado === 'agua' ? 60 : s.estado === 'larvas' ? 45 : 35); focosTotal++;
     s.estado = 'limpo'; s.t = 0; s.brilho = 1.2;
     flutuar(FEITO[s.tipo] + ' +' + ganho, s.x, s.y - 50, '#15803d', 1.6);
     for (let i = 0; i < 16; i++) parts.push({ x: s.x, y: s.y - 4, vx: rnd(-120, 120), vy: rnd(-160, -30), vida: 0.8, t: 0, r: rnd(2, 4), cor: i % 2 ? '#ffffff' : '#86efac', gr: 260 });
@@ -255,13 +273,13 @@
   // ---------- Mosquitos ----------
   function novoMosquito(x, y) {
     if (mosquitos.filter(m => m.estado !== 'morto').length >= 34) return;
-    const c = CONF[onda];
+    const c = conf();
     mosquitos.push({ x, y, vx: rnd(-40, 40), vy: rnd(-80, -40), estado: 'voa', t: 0, fase: rnd(0, 6.28),
       vel: c.vel * rnd(0.85, 1.15), caca: rnd(0, 2), alvoX: rnd(60, 900), alvoY: rnd(170, 420), troca: rnd(1, 3), gira: 0, a: 1 });
   }
   function matar(m) {
-    m.estado = 'morto'; m.t = 0; m.vy = -60; m.vx *= 0.3; pontos += 10; mortosTotal++;
-    flutuar('+10', m.x, m.y - 12, '#334155', 0.8, 13);
+    m.estado = 'morto'; m.t = 0; m.vy = -60; m.vx *= 0.3; const g = ganhar(10); mortosTotal++;
+    flutuar('+' + g, m.x, m.y - 12, '#334155', 0.8, 13);
     SOM.mata();
   }
 
@@ -273,14 +291,14 @@
 
   // ---------- Fluxo do jogo ----------
   function novoJogo() {
-    onda = 1; pontos = 0; mortosTotal = 0; focosTotal = 0;
+    onda = 1; pontos = 0; mortosTotal = 0; focosTotal = 0; tempoJogo = 0;
     slots = novosSlots(); mosquitos = []; fumaca = []; bombas = []; parts = []; textos = [];
     Object.assign(jog, { x: 480, vx: 0, dir: 1, vida: 5, invul: 0, tanque: 100, bloqueado: false, bombas: 3, recarga: 0 });
     tutorialVisto = {}; riscoMax = 0;
     iniciarOnda();
   }
   function iniciarOnda() {
-    const c = CONF[onda];
+    const c = conf();
     tempoOnda = c.tempo; picadasOnda = 0; chovendo = 3.2; avisoFumaca = 0;
     fila = []; for (let i = 0; i < c.enchentes; i++) fila.push(i === 0 ? 2.6 : i < 3 ? 2.6 + i * 1.4 : 2.6 + 2.8 + (i - 2) * c.intervalo);
     proxEnchente = 0;
@@ -293,20 +311,20 @@
     for (let i = 0; i < c.entram; i++) novoMosquito(Math.random() < 0.5 ? -10 : W + 10, rnd(180, 360));
     jog.bombas = 3; jog.tanque = 100; jog.bloqueado = false;
     estado = 'jogando';
-    flutuar('Semana ' + onda + ' de ' + ONDAS, 480, 200, '#0f172a', 2.2, 26);
+    flutuar(arcade ? 'Arcade · semana ' + onda + (onda > 1 ? ' · pontos x' + mult().toFixed(1).replace('.', ',') : '') : 'Semana ' + onda + ' de ' + ONDAS, 480, 200, '#0f172a', 2.2, 26);
     mostrar(null);
   }
   function fimOnda(limpa) {
     let bonus = 0;
     if (limpa) bonus += 100 + Math.round(tempoOnda * 3);
     if (picadasOnda === 0) bonus += 100;
-    pontos += bonus;
+    bonus = bonus ? ganhar(bonus) : 0;
     if (limpa || picadasOnda === 0) SOM.onda();
     jog.vida = Math.min(5, jog.vida + 1);
     chiar(false); jog.borrifa = false;
-    if (onda >= ONDAS) { fimJogo(true); return; }
+    if (!arcade && onda >= ONDAS) { fimJogo(true); return; }
     estado = 'entreOndas';
-    const d = DICAS[onda];
+    const d = DICAS[((onda - 1) % 4) + 1];
     const restam = slots.filter(ativo).length;
     mostrar(`
       <div class="jc-cartao">
@@ -321,6 +339,7 @@
   function fimJogo(venceu, motivo) {
     estado = 'fim'; chiar(false); jog.borrifa = false;
     if (!venceu) SOM.perde();
+    if (arcade) { fimArcade(motivo); return; }
     const novo = pontos > recorde;
     if (novo) { recorde = pontos; try { localStorage.setItem('patrulha-antidengue-recorde', String(recorde)); } catch (e) {} }
     placarFinal = { venceu, motivo, novo };
@@ -337,14 +356,69 @@
       </div>`);
   }
 
+  // ---------- Arcade: fim de jogo e mural ----------
+  let resultadoArcade = null;
+  function fimArcade(motivo) {
+    const novo = pontos > recordeArcade;
+    if (novo) { recordeArcade = pontos; try { localStorage.setItem('patrulha-antidengue-recorde-arcade', String(recordeArcade)); } catch (e) {} }
+    placarFinal = { venceu: false, motivo, novo };
+    resultadoArcade = { jogo: MURAL_JOGO, semana: onda, pontos, duracao: Math.round(tempoJogo), focos: focosTotal, mosquitos: mortosTotal, versao: 'v1-arcade-1' };
+    const temMural = !!window.SerufoDados;
+    mostrar(`
+      <div class="jc-cartao">${window.CartaoDengue ? window.CartaoDengue.botao() : ''}
+        <p class="jc-selo">Fim do arcade</p>
+        <h3>Você chegou à semana ${onda}!</h3>
+        <p class="jc-resumo">${motivo}</p>
+        <p class="jc-pontos">${pontos.toLocaleString('pt-BR')} pontos${novo ? ' · novo recorde!' : ' · recorde ' + recordeArcade.toLocaleString('pt-BR')}</p>
+        <p class="jc-resumo">${focosTotal} focos eliminados · ${mortosTotal} mosquitos derrubados</p>
+        ${temMural ? '<p class="jc-resumo" id="jcMural" aria-live="polite"></p>' : ''}
+        <div class="jc-botoes">${temMural ? '<button type="button" class="jc-botao" data-acao="mural">Gravar no mural</button>' : ''}
+        <button type="button" class="jc-botao ${temMural ? 'sec' : ''}" data-acao="jogar">Jogar de novo</button></div>
+      </div>`);
+    if (temMural) { const u = window.SerufoDados.usuario(); if (u && u.apelido) gravarNoMural(); }
+  }
+  function textoMural(t) { const el = document.getElementById('jcMural'); if (el) el.textContent = t; }
+  async function gravarNoMural(r) {
+    r = r || resultadoArcade; if (!r || !window.SerufoDados) return;
+    const D = window.SerufoDados, C = window.SerufoConta;
+    const enviar = async () => {
+      textoMural('Gravando no mural...');
+      try {
+        const res = await D.registrarPartida(r);
+        try { localStorage.removeItem(PENDENTE); } catch (e) {}
+        const msg = res && res.no_mural ? 'Gravado! Você está em ' + res.posicao + 'º lugar no mural.' : 'Partida gravada, mas ela não entrou no mural porque o placar não bateu com as regras do jogo.';
+        textoMural(msg);
+        const b = camada.querySelector('[data-acao="mural"]'); if (b) { b.disabled = true; b.textContent = 'No mural'; }
+        if (window.SerufoMural) window.SerufoMural.atualizar();
+        if (window.gtag) gtag('event', 'mural_arcade', { semana: r.semana });
+        return msg;
+      } catch (e) { textoMural(e.message); return e.message; }
+    };
+    try { localStorage.setItem(PENDENTE, JSON.stringify({ ...r, em: Date.now() })); } catch (e) {} // se o login sair da página
+    if (C) C.exigir(enviar, 'Entre para gravar sua semana ' + r.semana + ' no mural.'); else enviar();
+  }
+  // Volta do login com uma partida guardada: grava e avisa embaixo do jogo
+  if (window.SerufoDados) window.SerufoDados.pronto.then(() => {
+    let r = null; try { r = JSON.parse(localStorage.getItem(PENDENTE)); } catch (e) {}
+    if (!r || Date.now() - r.em > 3600e3) { try { localStorage.removeItem(PENDENTE); } catch (e) {} return; }
+    const u = window.SerufoDados.usuario(); if (!u || !u.apelido) return;
+    delete r.em;
+    window.SerufoDados.registrarPartida(r).then(res => {
+      try { localStorage.removeItem(PENDENTE); } catch (e) {}
+      const el = document.getElementById('muralAviso');
+      if (el) { el.hidden = false; el.textContent = res && res.no_mural ? 'Sua semana ' + r.semana + ' foi gravada: ' + res.posicao + 'º lugar no mural.' : 'Sua partida foi gravada, mas não entrou no mural.'; }
+      if (window.SerufoMural) window.SerufoMural.atualizar();
+    }).catch(() => {});
+  });
+
   // ---------- Telas sobre o jogo ----------
   let passoHistoria = 0, placarFinal = null;
   function dadosPlacar() {
     const p = placarFinal || {}, n = pontos.toLocaleString('pt-BR'), link = 'https://serufo.github.io/praticas/patrulha-antidengue.html';
     return { tipo: 'placar', venceu: !!p.venceu, recorde: !!p.novo, jogo: 'PATRULHA ANTIDENGUE', url: 'serufo.github.io/praticas/patrulha-antidengue.html', link,
-      selo: p.venceu ? 'MISSÃO CUMPRIDA' : 'MEU PLACAR', titulo: p.venceu ? 'Bairro livre da dengue!' : 'Cheguei à semana ' + onda + '!',
+      selo: p.venceu ? 'MISSÃO CUMPRIDA' : arcade ? 'MODO ARCADE' : 'MEU PLACAR', titulo: p.venceu ? 'Bairro livre da dengue!' : 'Cheguei à semana ' + onda + (arcade ? ' no arcade!' : '!'),
       subtitulo: p.venceu ? 'Venci as ' + ONDAS + ' semanas contra o mosquito da dengue' + (p.novo ? ' e bati meu recorde.' : '.') : 'Fiz ' + n + ' pontos' + (p.novo ? ', meu novo recorde.' : '.') + ' Você chega mais longe?',
-      numeros: [[n, 'pontos'], [focosTotal, 'focos'], [mortosTotal, 'mosquitos']], semana: onda, nivel: 'Semana ' + onda + ' de ' + ONDAS,
+      numeros: [[n, 'pontos'], [focosTotal, 'focos'], [mortosTotal, 'mosquitos']], semana: onda, nivel: arcade ? 'Arcade · semana ' + onda : 'Semana ' + onda + ' de ' + ONDAS,
       fato: 'O fumacê só pega o mosquito que voa na hora. O que resolve é a ronda de 10 minutos por semana em casa.',
       texto: (p.venceu ? 'Livrei o bairro da dengue' : 'Fiz ' + n + ' pontos') + ' no Patrulha Antidengue, o jogo contra o mosquito da dengue. Consegue me superar? Jogue grátis: ' + link,
       arquivo: 'patrulha-antidengue-placar.png' };
@@ -365,6 +439,8 @@
         ${recorde ? `<p class="jc-resumo">Seu recorde: ${recorde.toLocaleString('pt-BR')} pontos</p>` : ''}
         <div class="jc-botoes"><button type="button" class="jc-botao" data-acao="historia">Começar</button>
         <button type="button" class="jc-botao sec" data-acao="pular">Pular a história</button></div>
+        <div class="jc-arcade"><p><strong>Modo arcade:</strong> semanas sem fim, cada uma um pouco mais difícil. Quem for mais longe entra no mural.${recordeArcade ? ' Seu recorde: ' + recordeArcade.toLocaleString('pt-BR') + ' pontos.' : ''}</p>
+        <button type="button" class="jc-botao jc-botao-arcade" data-acao="arcade"><i class="fas fa-infinity" aria-hidden="true"></i> Jogar o arcade</button></div>
       </div>`);
   }
   function telaHistoria() {
@@ -391,9 +467,12 @@
     const b = e.target.closest('button[data-acao]'); if (!b) return;
     iniciarAudio();
     const a = b.dataset.acao;
-    if (a === 'historia') { passoHistoria = 0; telaHistoria(); }
+    if (a === 'historia') { arcade = false; passoHistoria = 0; telaHistoria(); }
+    else if (a === 'arcade') { arcade = true; novoJogo(); }
+    else if (a === 'mural') { gravarNoMural(); return; }
     else if (a === 'avancar') { passoHistoria++; telaHistoria(); }
-    else if (a === 'pular' || a === 'jogar' || a === 'reiniciar') novoJogo();
+    else if (a === 'pular') { arcade = false; novoJogo(); }
+    else if (a === 'jogar' || a === 'reiniciar') novoJogo();
     else if (a === 'proxima') { onda++; iniciarOnda(); }
     else if (a === 'continuar') pausar(false);
     else if (a === 'card' && window.CartaoDengue) { window.CartaoDengue.abrir(area, dadosPlacar()); return; }
@@ -429,8 +508,8 @@
       return;
     }
 
-    const c = CONF[onda];
-    tempoOnda -= dt;
+    const c = conf();
+    tempoOnda -= dt; tempoJogo += dt;
     // enchentes programadas
     while (proxEnchente < fila.length && c.tempo - tempoOnda >= fila[proxEnchente]) {
       const livres = slots.filter(s => s.estado === 'seco' && s.onda <= onda);
@@ -715,7 +794,7 @@
     if (at) marcador(g, s);
   }
   function marcador(g, s) {
-    const c = CONF[onda], alto = s.y < 300;
+    const c = conf(), alto = s.y < 300;
     const mx = s.x, my = s.y - (alto ? 34 : 58) + Math.sin(relogio * 4 + s.id) * 2.5;
     const cor = s.estado === 'agua' ? '#2563eb' : s.estado === 'larvas' ? '#d97706' : '#dc2626';
     const pulso = s.estado === 'criadouro' ? 1 + Math.sin(relogio * 10) * 0.12 : 1;
@@ -837,10 +916,10 @@
       if (i === jog.bombas) { g.strokeStyle = '#86efac'; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, 76, 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (jog.recarga / 4.5)); g.stroke(); }
     }
     // centro: semana e tempo
-    const c = CONF[onda];
+    const c = conf();
     g.fillStyle = 'rgba(15,23,42,.62)'; retR(g, 380, 10, 200, 44, 12); g.fill();
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '700 14px Inter, system-ui, sans-serif';
-    g.fillText('Semana ' + onda + ' de ' + ONDAS, 480, 25);
+    g.fillText(arcade ? 'Arcade · semana ' + onda : 'Semana ' + onda + ' de ' + ONDAS, 480, 25);
     g.fillStyle = 'rgba(255,255,255,.2)'; retR(g, 396, 38, 168, 8, 4); g.fill();
     g.fillStyle = '#facc15'; retR(g, 396, 38, Math.max(4, 168 * tempoOnda / c.tempo), 8, 4); g.fill();
     // direita: pontos e risco
@@ -992,5 +1071,6 @@
   slots[12].estado = 'larvas';
   for (let i = 0; i < 3; i++) novoMosquito(rnd(200, 760), rnd(200, 360));
   ajustar(); telaInicio(); atualizarBotaoPausa(); ligar();
-  if (window.__testeJogo) window.__testeJogo({ jog, mosquitos: () => mosquitos, slots: () => slots, estado: () => estado });
+  if (window.__testeJogo) window.__testeJogo({ jog, mosquitos: () => mosquitos, slots: () => slots, estado: () => estado,
+    arcade: (v) => { arcade = v; }, info: () => ({ onda, pontos, tempoJogo, focosTotal, mortosTotal, arcade, c: conf() }), acao: (a) => { const b = document.createElement('button'); b.dataset.acao = a; camada.appendChild(b); b.click(); } });
 })();

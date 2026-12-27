@@ -263,6 +263,11 @@
   .jc-botao{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.6em 1.3em;cursor:pointer;background:#15803d;color:#fff;margin-top:.4em}
   .jc-botao:hover{background:#166534}
   .jc-botao.sec{background:#e2e8f0;color:#0f172a}
+  .jc-botao[disabled]{opacity:.6;cursor:default}
+  .jc-arcade{margin-top:1em;padding:.8em 1em;border-radius:.8em;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#713f12;font-size:.92em}
+  .jc-arcade p{margin:0 0 .3em}
+  .jc-botao-arcade{background:#b45309}.jc-botao-arcade:hover{background:#92400e}
+  .mural-aviso{background:#dcfce7;color:#14532d;border-radius:10px;padding:8px 12px;font-size:14px}
   .jc-botao:focus-visible{outline:3px solid #facc15;outline-offset:2px}
   .jogo-toque,.jogo-barra{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
   .jogo-toque{z-index:1}.jogo-camada{z-index:2}.jogo-barra{z-index:3}
@@ -377,13 +382,21 @@
     <p class="aviso-girar"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> No celular, gire a tela e toque em <i class="fas fa-expand" aria-hidden="true"></i> para jogar em tela cheia.</p>
   </section>
 
+  <section class="sd-caixa" id="mural" aria-labelledby="t-mural">
+    <h2 id="t-mural"><i class="fas fa-trophy" aria-hidden="true" style="color:#ca8a04"></i> Mural do modo arcade</h2>
+    <p class="sd-sub">No arcade as semanas não acabam: a chuva aperta um pouco a cada semana e os pontos valem mais. Aqui fica a melhor partida de cada pessoa, primeiro quem foi mais longe e depois quem fez mais pontos. Para entrar no mural, entre com Google, GitHub ou e-mail e escolha um apelido.</p>
+    <p class="mural-aviso" id="muralAviso" hidden></p>
+    <span data-sd-conta></span>
+    <div data-sd-mural="patrulha-antidengue" data-limite="20"></div>
+  </section>
+
   <section aria-labelledby="t-como">
     <h2 id="t-como">Como jogar</h2>
     <div class="passos">
       <div class="passo"><div class="num">1</div><h3>Ache a água parada</h3><p>Depois da chuva, um marcador azul aparece em cima do foco. O anel em volta mostra quanto falta para os ovos virarem larvas (laranja) e depois mosquitos (vermelho).</p></div>
       <div class="passo"><div class="num">2</div><h3>Jogue a bomba</h3><p>A bomba de larvicida vai sozinha para o foco mais próximo à sua frente, até a distância de meia rua. Você tem 3; cada uma volta em alguns segundos.</p></div>
       <div class="passo"><div class="num">3</div><h3>Segure o fumacê</h3><p>A fumaça derruba os mosquitos que estão voando, mas não chega às larvas. O tanque esvazia e recarrega quando você solta.</p></div>
-      <div class="passo"><div class="num">4</div><h3>Vença 5 semanas</h3><p>Cada picada tira um coração. Se o risco do bairro chegar a 100%, o jogo acaba. Limpar a semana inteira dá bônus.</p></div>
+      <div class="passo"><div class="num">4</div><h3>Vença 5 semanas</h3><p>Cada picada tira um coração. Se o risco do bairro chegar a 100%, o jogo acaba. Limpar a semana inteira dá bônus. No modo arcade, as semanas não acabam.</p></div>
     </div>
   </section>
 
@@ -534,7 +547,12 @@
 </script>
 <!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
 <script src="/assets/cartao-dengue.js"></script>
-<script src="patrulha-antidengue.js?v=2"></script>
+<link rel="stylesheet" href="../assets/dados/dados.css?v=1">
+<script src="../assets/dados/config.js?v=1"></script>
+<script src="../assets/dados/dados.js?v=1"></script>
+<script src="../assets/dados/conta.js?v=1"></script>
+<script src="../assets/dados/mural.js?v=1"></script>
+<script src="patrulha-antidengue.js?v=3"></script>
 <script src="/assets/compartilhar.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,243 @@
+/* Camada de dados do serufo.github.io.
+   Com chaves em config.js usa o Supabase; sem chaves, simula tudo no localStorage
+   (modo de demonstração, para testar as telas antes de criar as contas). */
+(() => {
+  'use strict';
+  const CFG = window.SERUFO_DADOS_CONFIG || {};
+  // raiz do site a partir deste arquivo (assets/dados/dados.js), para funcionar também em prévias
+  const BASE = new URL('../../', (document.currentScript && document.currentScript.src) || location.origin + '/assets/dados/dados.js').href;
+  const SUPA_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+  const real = !!(CFG.url && CFG.chave);
+  const ouvintes = new Set();
+  let usuario = null;   // { id, email, apelido, avisoEmail, avisoPush, provedor }
+  let sb = null;
+
+  const avisar = () => ouvintes.forEach(f => { try { f(usuario); } catch (e) { console.error(e); } });
+  const limpaApelido = a => String(a || '').replace(/\s+/g, ' ').trim();
+  const apelidoValido = a => /^[A-Za-zÀ-ÿ0-9 _.-]{3,20}$/.test(a);
+  const paginaAtual = () => location.pathname.replace(/^\/+/, '').replace(/(index)?\.html$/, '').replace(/\/$/, '').toLowerCase().replace(/[^a-z0-9/_.-]/g, '-') || 'inicio';
+
+  // ---------- Modo de demonstração ----------
+  const CH = 'serufo-dados-demo-v1';
+  const ler = () => { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch (e) { return {}; } };
+  const gravar = d => { try { localStorage.setItem(CH, JSON.stringify(d)); } catch (e) {} };
+  function demoBase() {
+    const d = ler();
+    d.partidas = d.partidas || [
+      { apelido: 'Exemplo Ana', semana: 14, pontos: 41230, data: '2026-12-26' },
+      { apelido: 'Exemplo Beto', semana: 11, pontos: 30110, data: '2026-12-26' },
+      { apelido: 'Exemplo Caio', semana: 9, pontos: 22870, data: '2026-12-27' },
+      { apelido: 'Exemplo Duda', semana: 6, pontos: 12040, data: '2026-12-27' }
+    ];
+    d.curtidas = d.curtidas || {};       // pagina -> { total, eu }
+    d.comentarios = d.comentarios || {}; // pagina -> [ { id, apelido, texto, data, status, meu } ]
+    return d;
+  }
+  const demo = {
+    async iniciar() { const d = demoBase(); usuario = d.usuario || null; gravar(d); },
+    async entrar(provedor, email) {
+      const d = demoBase();
+      d.usuario = d.usuario || { id: 'demo', email: email || 'voce@exemplo.com', apelido: null, avisoEmail: false, avisoPush: false, provedor };
+      gravar(d); usuario = d.usuario; avisar(); return { ok: true, mensagem: provedor === 'email' ? 'Na versão real chega um link no seu e-mail. Aqui na demonstração você já entrou.' : null };
+    },
+    async sair() { const d = demoBase(); delete d.usuario; gravar(d); usuario = null; avisar(); },
+    async salvarPerfil(p) {
+      const d = demoBase(); if (!d.usuario) throw new Error('Entre primeiro.');
+      Object.assign(d.usuario, p); gravar(d); usuario = d.usuario; avisar();
+    },
+    async apagarConta() { localStorage.removeItem(CH); usuario = null; avisar(); },
+    async registrarPartida(r) {
+      const d = demoBase(); if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
+      d.partidas.push({ apelido: usuario.apelido, semana: r.semana, pontos: r.pontos, data: new Date().toISOString().slice(0, 10), meu: true });
+      gravar(d);
+      const m = await demo.mural(r.jogo, 1000);
+      const pos = m.findIndex(x => x.apelido === usuario.apelido) + 1;
+      return { gravada: true, no_mural: true, posicao: pos };
+    },
+    async mural(jogo, limite = 20) {
+      const melhores = {};
+      for (const p of demoBase().partidas) {
+        const a = melhores[p.apelido];
+        if (!a || p.semana > a.semana || (p.semana === a.semana && p.pontos > a.pontos)) melhores[p.apelido] = p;
+      }
+      return Object.values(melhores).sort((a, b) => b.semana - a.semana || b.pontos - a.pontos).slice(0, limite)
+        .map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.data, eu: !!usuario && p.apelido === usuario.apelido }));
+    },
+    async curtidas(pagina) { const c = demoBase().curtidas[pagina] || { total: 0, eu: false }; return { total: c.total, curtiu: !!usuario && c.eu }; },
+    async curtir(pagina, sim) {
+      const d = demoBase(); const c = d.curtidas[pagina] || { total: 0, eu: false };
+      if (sim !== c.eu) { c.total += sim ? 1 : -1; c.eu = sim; }
+      d.curtidas[pagina] = c; gravar(d); return { total: c.total, curtiu: c.eu };
+    },
+    async comentarios(pagina) {
+      return (demoBase().comentarios[pagina] || []).filter(c => c.status === 'publicado' || c.meu)
+        .map(c => ({ ...c, meu: !!usuario && c.meu }));
+    },
+    async comentar(pagina, texto) {
+      const d = demoBase(); if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
+      const lista = d.comentarios[pagina] = d.comentarios[pagina] || [];
+      const primeiro = !Object.values(d.comentarios).flat().some(c => c.meu && c.status === 'publicado');
+      const link = /(https?:\/\/|www\.|\.com\b|@[a-z0-9-]+\.[a-z])/i.test(texto);
+      const status = primeiro || link ? 'pendente' : 'publicado';
+      lista.push({ id: Date.now(), apelido: usuario.apelido, texto, data: new Date().toISOString(), status, meu: true });
+      gravar(d); return { status };
+    },
+    async aprovarDemo(pagina) { // só existe na demonstração, para ver o fluxo completo
+      const d = demoBase(); (d.comentarios[pagina] || []).forEach(c => { if (c.meu) c.status = 'publicado'; }); gravar(d);
+    },
+    async apagarComentario(id) { const d = demoBase(); for (const k in d.comentarios) d.comentarios[k] = d.comentarios[k].filter(c => !(c.id === id && c.meu)); gravar(d); },
+    async denunciar() { return true; }
+  };
+
+  // ---------- Supabase ----------
+  function carregarScript(src) {
+    return new Promise((ok, erro) => {
+      if (window.supabase && window.supabase.createClient) return ok();
+      const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => erro(new Error('Não deu para carregar o banco de dados.'));
+      document.head.appendChild(s);
+    });
+  }
+  async function lerPerfil(u) {
+    const { data } = await sb.from('perfis').select('apelido, aviso_email, aviso_push').eq('id', u.id).maybeSingle();
+    return { id: u.id, email: u.email, provedor: (u.app_metadata || {}).provider, apelido: data ? data.apelido : null,
+      avisoEmail: data ? data.aviso_email : false, avisoPush: data ? data.aviso_push : false };
+  }
+  const erroAmigavel = e => {
+    const m = (e && e.message) || String(e);
+    if (/duplicate key|perfis_apelido_key/.test(m)) return new Error('Esse apelido já está em uso. Tente outro.');
+    if (/check constraint/.test(m)) return new Error('Use de 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.');
+    return new Error(m);
+  };
+  const supa = {
+    async iniciar() {
+      await carregarScript(SUPA_JS);
+      sb = window.supabase.createClient(CFG.url, CFG.chave, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
+      const { data } = await sb.auth.getSession();
+      usuario = data.session ? await lerPerfil(data.session.user) : null;
+      sb.auth.onAuthStateChange(async (_ev, sessao) => {
+        const antes = usuario && usuario.id;
+        usuario = sessao ? (antes === sessao.user.id ? usuario : await lerPerfil(sessao.user)) : null;
+        avisar();
+      });
+    },
+    async entrar(provedor, email) {
+      const volta = location.href.split('#')[0];
+      if (provedor === 'email') {
+        const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: volta } });
+        if (error) throw erroAmigavel(error);
+        return { ok: true, mensagem: 'Enviamos um link para ' + email + '. Abra o e-mail neste aparelho para entrar.' };
+      }
+      const { error } = await sb.auth.signInWithOAuth({ provider: provedor, options: { redirectTo: volta } });
+      if (error) throw erroAmigavel(error);
+      return { ok: true };
+    },
+    async sair() { await sb.auth.signOut(); usuario = null; avisar(); },
+    async salvarPerfil(p) {
+      if (!usuario) throw new Error('Entre primeiro.');
+      const linha = { id: usuario.id };
+      if ('apelido' in p) linha.apelido = p.apelido;
+      if ('avisoEmail' in p) linha.aviso_email = !!p.avisoEmail;
+      if ('avisoPush' in p) linha.aviso_push = !!p.avisoPush;
+      const { error } = await sb.from('perfis').upsert(linha);
+      if (error) throw erroAmigavel(error);
+      Object.assign(usuario, p); avisar();
+    },
+    async apagarConta() { // apaga perfil, partidas, curtidas, comentários e inscrições (cascata)
+      if (!usuario) return;
+      const { error } = await sb.from('perfis').delete().eq('id', usuario.id);
+      if (error) throw erroAmigavel(error);
+      await supa.sair();
+    },
+    async registrarPartida(r) {
+      const { data, error } = await sb.rpc('registrar_partida', { p_jogo: r.jogo, p_semana: r.semana, p_pontos: r.pontos,
+        p_duracao: Math.round(r.duracao), p_focos: r.focos || 0, p_mosquitos: r.mosquitos || 0, p_versao: r.versao || null });
+      if (error) throw erroAmigavel(error);
+      return data;
+    },
+    async mural(jogo, limite = 20) {
+      const { data, error } = await sb.from('mural_arcade').select('apelido, semana, pontos, criado_em').eq('jogo', jogo)
+        .order('semana', { ascending: false }).order('pontos', { ascending: false }).limit(limite);
+      if (error) throw erroAmigavel(error);
+      return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.criado_em.slice(0, 10), eu: !!usuario && p.apelido === usuario.apelido }));
+    },
+    async curtidas(pagina) {
+      const { data } = await sb.from('curtidas_total').select('total').eq('pagina', pagina).maybeSingle();
+      let curtiu = false;
+      if (usuario) { const r = await sb.from('curtidas').select('pagina').eq('pagina', pagina).eq('user_id', usuario.id).maybeSingle(); curtiu = !!r.data; }
+      return { total: data ? data.total : 0, curtiu };
+    },
+    async curtir(pagina, sim) {
+      if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
+      const r = sim ? await sb.from('curtidas').insert({ pagina }) : await sb.from('curtidas').delete().eq('pagina', pagina).eq('user_id', usuario.id);
+      if (r.error && !/duplicate/.test(r.error.message)) throw erroAmigavel(r.error);
+      return supa.curtidas(pagina);
+    },
+    async comentarios(pagina) {
+      const pub = await sb.from('comentarios_publicos').select('id, apelido, texto, criado_em').eq('pagina', pagina).order('criado_em').limit(200);
+      if (pub.error) throw erroAmigavel(pub.error);
+      let lista = pub.data.map(c => ({ id: c.id, apelido: c.apelido, texto: c.texto, data: c.criado_em, status: 'publicado', meu: false }));
+      if (usuario) {
+        const meus = await sb.from('comentarios').select('id, texto, status, criado_em').eq('pagina', pagina).eq('user_id', usuario.id);
+        const ids = new Set((meus.data || []).map(c => c.id));
+        lista = lista.map(c => ({ ...c, meu: ids.has(c.id) }));
+        (meus.data || []).filter(c => c.status === 'pendente').forEach(c => lista.push({ id: c.id, apelido: usuario.apelido, texto: c.texto, data: c.criado_em, status: 'pendente', meu: true }));
+        lista.sort((a, b) => a.data < b.data ? -1 : 1);
+      }
+      return lista;
+    },
+    async comentar(pagina, texto) {
+      const { data, error } = await sb.rpc('comentar', { p_pagina: pagina, p_texto: texto });
+      if (error) throw erroAmigavel(error);
+      return data;
+    },
+    async apagarComentario(id) { const { error } = await sb.from('comentarios').delete().eq('id', id); if (error) throw erroAmigavel(error); },
+    async denunciar(id) { const { error } = await sb.from('denuncias').insert({ comentario_id: id }); if (error && !/duplicate/.test(error.message)) throw erroAmigavel(error); return true; }
+  };
+
+  // ---------- Notificações push ----------
+  const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+  const pushSuportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  async function ativarPush() {
+    if (!pushSuportado()) throw new Error(/iPhone|iPad/.test(navigator.userAgent)
+      ? 'No iPhone, as notificações só funcionam com o site adicionado à Tela de Início (Compartilhar > Adicionar à Tela de Início).'
+      : 'Este navegador não aceita notificações.');
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error('As notificações ficaram bloqueadas. Você pode liberar nas configurações do navegador.');
+    const reg = await navigator.serviceWorker.register(BASE + 'avisos/sw.js', { scope: BASE + 'avisos/' });
+    if (!real || !CFG.vapidPublica) return { demo: true }; // demonstração: só pede a permissão
+    await navigator.serviceWorker.ready;
+    const ins = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(CFG.vapidPublica) });
+    const j = ins.toJSON();
+    const { error } = await sb.from('push_inscricoes').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth_chave: j.keys.auth });
+    if (error) throw erroAmigavel(error);
+    return { ok: true };
+  }
+  async function desativarPush() {
+    if (!pushSuportado()) return;
+    const reg = await navigator.serviceWorker.getRegistration(BASE + 'avisos/');
+    const ins = reg && await reg.pushManager.getSubscription();
+    if (ins) { if (real && sb) await sb.from('push_inscricoes').delete().eq('endpoint', ins.endpoint); await ins.unsubscribe(); }
+  }
+
+  const motor = real ? supa : demo;
+  const pronto = motor.iniciar().then(avisar).catch(e => { console.error(e); });
+  window.SerufoDados = {
+    modo: real ? 'real' : 'demo', pronto, base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado,
+    usuario: () => usuario,
+    aoMudar(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
+    entrar: (p, email) => pronto.then(() => motor.entrar(p, email)),
+    sair: () => pronto.then(() => desativarPush().catch(() => {})).then(() => motor.sair()),
+    salvarPerfil: p => pronto.then(() => motor.salvarPerfil(p)),
+    apagarConta: () => pronto.then(() => desativarPush().catch(() => {})).then(() => motor.apagarConta()),
+    registrarPartida: r => pronto.then(() => motor.registrarPartida(r)),
+    mural: (j, n) => pronto.then(() => motor.mural(j, n)),
+    curtidas: p => pronto.then(() => motor.curtidas(p)),
+    curtir: (p, s) => pronto.then(() => motor.curtir(p, s)),
+    comentarios: p => pronto.then(() => motor.comentarios(p)),
+    comentar: (p, t) => pronto.then(() => motor.comentar(p, t)),
+    apagarComentario: id => pronto.then(() => motor.apagarComentario(id)),
+    denunciar: id => pronto.then(() => motor.denunciar(id)),
+    aprovarDemo: p => real ? Promise.resolve() : demo.aprovarDemo(p),
+    ativarPush, desativarPush
+  };
+})();

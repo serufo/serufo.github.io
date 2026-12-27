@@ -1,0 +1,113 @@
+/* Janela de entrar, apelido e avisos. Usa window.SerufoDados (dados.js). */
+(() => {
+  'use strict';
+  const D = window.SerufoDados; if (!D) return;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let fundo = null, depois = null;
+
+  function fechar() { if (fundo) { fundo.remove(); fundo = null; document.removeEventListener('keydown', tecla); } }
+  function tecla(e) { if (e.key === 'Escape') fechar(); }
+  function abrir(html) {
+    fechar();
+    fundo = document.createElement('div'); fundo.className = 'sd-fundo';
+    fundo.innerHTML = `<div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="sdTit">${html}</div>`;
+    fundo.addEventListener('click', e => { if (e.target === fundo) fechar(); });
+    document.body.appendChild(fundo); document.addEventListener('keydown', tecla);
+    const f = fundo.querySelector('input,button.pri,button'); if (f) f.focus();
+    return fundo.querySelector('.sd-modal');
+  }
+  const aviso = () => D.modo === 'demo' ? '<p class="sd-demo">Demonstração: o banco ainda não foi ligado. Nada sai deste aparelho e nenhuma conta é criada.</p>' : '';
+
+  function telaEntrar(motivo) {
+    const m = abrir(`${aviso()}<h3 id="sdTit">Entrar</h3>
+      <p>${esc(motivo || 'Entre para gravar seu recorde no mural, curtir e comentar.')}</p>
+      <div class="sd-prov">
+        <button type="button" class="sd-btn" data-p="google"><i class="fab fa-google" aria-hidden="true"></i>Entrar com Google</button>
+        <button type="button" class="sd-btn" data-p="github"><i class="fab fa-github" aria-hidden="true"></i>Entrar com GitHub</button>
+      </div>
+      <div class="sd-ou">ou receba um link por e-mail</div>
+      <form class="sd-campo" data-email><label for="sdEmail">Seu e-mail</label>
+        <input id="sdEmail" type="email" required autocomplete="email" placeholder="nome@exemplo.com">
+        <button type="submit" class="sd-btn">Enviar link</button></form>
+      <p class="sd-erro" hidden></p><p class="sd-ok" hidden></p>
+      <p class="sd-letra">Ao entrar, você concorda com a <a href="${D.base}privacidade/" target="_blank" rel="noopener">política de privacidade</a>. Seu e-mail não aparece para ninguém: no site só aparece o apelido que você escolher.</p>
+      <div class="sd-acoes"><button type="button" class="sd-btn" data-fechar>Agora não</button></div>`);
+    const erro = m.querySelector('.sd-erro'), ok = m.querySelector('.sd-ok');
+    const tratar = async (p, email) => {
+      erro.hidden = ok.hidden = true;
+      try { const r = await D.entrar(p, email); if (r && r.mensagem) { ok.textContent = r.mensagem; ok.hidden = false; } }
+      catch (e) { erro.textContent = e.message; erro.hidden = false; }
+    };
+    m.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => tratar(b.dataset.p)));
+    m.querySelector('[data-email]').addEventListener('submit', e => { e.preventDefault(); tratar('email', m.querySelector('#sdEmail').value.trim()); });
+    m.querySelector('[data-fechar]').addEventListener('click', fechar);
+  }
+
+  function telaPerfil(primeira) {
+    const u = D.usuario(); if (!u) return telaEntrar();
+    const m = abrir(`${aviso()}<h3 id="sdTit">${primeira ? 'Escolha seu apelido' : 'Sua conta'}</h3>
+      <p>${primeira ? 'É o nome que aparece no mural e nos comentários. Evite seu nome completo.' : 'Você entrou como ' + esc(u.email || 'usuário') + '. Esse e-mail não aparece no site.'}</p>
+      <form data-perfil>
+        <div class="sd-campo"><label for="sdApelido">Apelido</label>
+          <input id="sdApelido" maxlength="20" required value="${esc(u.apelido || '')}" placeholder="Ex.: Caçadora de Focos" autocomplete="nickname">
+          <small class="sd-sub" style="margin:0">De 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.</small></div>
+        <p style="margin:14px 0 4px;font-weight:600;color:inherit">Quer saber quando sair conteúdo novo?</p>
+        <label class="sd-check"><input type="checkbox" name="email" ${u.avisoEmail ? 'checked' : ''}><span>Receber as novidades das séries e aulas por e-mail. Dá para sair quando quiser.</span></label>
+        <label class="sd-check"><input type="checkbox" name="push" ${u.avisoPush ? 'checked' : ''} ${D.pushSuportado() ? '' : 'disabled'}><span>Receber notificação neste aparelho${D.pushSuportado() ? '' : ' (este navegador não aceita; no iPhone, adicione o site à Tela de Início)'}.</span></label>
+        <p class="sd-erro" hidden></p>
+        <div class="sd-acoes">${primeira ? '' : '<button type="button" class="sd-link" data-sair>Sair</button><button type="button" class="sd-link" data-apagar style="color:#b91c1c">Apagar minha conta</button>'}
+          <button type="submit" class="sd-btn pri">Salvar</button></div>
+      </form>`);
+    const erro = m.querySelector('.sd-erro');
+    m.querySelector('[data-perfil]').addEventListener('submit', async e => {
+      e.preventDefault(); erro.hidden = true;
+      const apelido = D.limpaApelido(m.querySelector('#sdApelido').value);
+      if (!D.apelidoValido(apelido)) { erro.textContent = 'Use de 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.'; erro.hidden = false; return; }
+      const querPush = m.querySelector('[name=push]').checked, querEmail = m.querySelector('[name=email]').checked;
+      let push = querPush;
+      try {
+        if (querPush && !u.avisoPush) await D.ativarPush();
+        if (!querPush && u.avisoPush) await D.desativarPush();
+      } catch (er) { push = false; erro.textContent = er.message; erro.hidden = false; }
+      try {
+        await D.salvarPerfil({ apelido, avisoEmail: querEmail, avisoPush: push });
+        if (erro.hidden) { fechar(); const f = depois; depois = null; if (f) f(); }
+      } catch (er) { erro.textContent = er.message; erro.hidden = false; }
+    });
+    const sair = m.querySelector('[data-sair]'); if (sair) sair.addEventListener('click', async () => { await D.sair(); fechar(); });
+    const apagar = m.querySelector('[data-apagar]');
+    if (apagar) apagar.addEventListener('click', async () => {
+      if (!confirm('Apagar sua conta? Saem do site seu apelido, recordes, curtidas, comentários e avisos.')) return;
+      try { await D.apagarConta(); fechar(); } catch (er) { erro.textContent = er.message; erro.hidden = false; }
+    });
+  }
+
+  // Garante login + apelido e então roda a ação (ou guarda para depois do retorno do Google).
+  async function exigir(acao, motivo) {
+    await D.pronto;
+    const u = D.usuario();
+    if (u && u.apelido) return acao();
+    depois = acao;
+    if (u) telaPerfil(true); else telaEntrar(motivo);
+  }
+  D.aoMudar(u => {
+    if (u && !u.apelido && !fundo) telaPerfil(true);
+    else if (u && u.apelido && depois && fundo && fundo.querySelector('#sdEmail')) { fechar(); const f = depois; depois = null; f(); }
+    else if (u && !u.apelido && fundo && fundo.querySelector('#sdEmail')) telaPerfil(true);
+  });
+
+  // Chip de conta: <span data-sd-conta></span>
+  function chip(el) {
+    const pintar = u => {
+      el.innerHTML = u ? `<span>Você: <strong>${esc(u.apelido || 'sem apelido')}</strong></span> <button type="button" class="sd-link" data-c="perfil">Minha conta</button>`
+        : `<button type="button" class="sd-btn" data-c="entrar"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>Entrar</button>`;
+    };
+    el.classList.add('sd-conta-linha');
+    el.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; b.dataset.c === 'perfil' ? telaPerfil(false) : telaEntrar(); });
+    D.aoMudar(pintar); D.pronto.then(() => pintar(D.usuario()));
+  }
+  const montar = () => document.querySelectorAll('[data-sd-conta]').forEach(chip);
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', montar) : montar();
+
+  window.SerufoConta = { entrar: telaEntrar, perfil: telaPerfil, exigir, esc };
+})();

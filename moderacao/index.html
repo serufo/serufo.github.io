@@ -15,6 +15,7 @@
   :root{--secondary:#15803d;--secondary-hover:#166534;--text:#0f172a;--text-muted:#64748b;--bg:#f1f5f9;--bg-card:#fff;--border:#e2e8f0;--perigo:#b91c1c}
   [data-theme="dark"]{--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;--bg-card:#1e293b;--border:#334155;--perigo:#f87171}
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;
     padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
   .topo{position:sticky;top:0;z-index:10;background:var(--bg-card);border-bottom:1px solid var(--border);padding:10px 14px}
@@ -81,7 +82,7 @@
   'use strict';
   const D = window.SerufoDados, M = D.moderacao;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const area = document.getElementById('area'), aviso = document.getElementById('aviso'), abas = document.querySelector('.abas');
+  const contaEl = document.querySelector('.conta'), area = document.getElementById('area'), aviso = document.getElementById('aviso'), abas = document.querySelector('.abas');
   let aba = 'pendentes', moderador = false, verificando = 0;
   const dataBR = iso => { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
   const faltaSQL = e => /could not find the function|PGRST202|does not exist/i.test((e && e.message) || '');
@@ -94,6 +95,7 @@
     await D.pronto;
     if (D.erroInicio()) { abas.hidden = true; return estado('O banco não respondeu', D.erroInicio().message || 'Tente recarregar a página.'); }
     const u = D.usuario();
+    contaEl.hidden = !u;
     if (!u) { moderador = false; abas.hidden = true;
       return estado('Entre com a sua conta de moderador', 'Use a mesma conta (Google, GitHub ou e-mail) que foi marcada como moderadora no banco.',
         '<button type="button" class="sd-btn pri" id="btEntrar"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>Entrar</button>'),

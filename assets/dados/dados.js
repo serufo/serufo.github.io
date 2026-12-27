@@ -202,7 +202,9 @@
       ? 'No iPhone, as notificações só funcionam com o site adicionado à Tela de Início (Compartilhar > Adicionar à Tela de Início).'
       : 'Este navegador não aceita notificações.');
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') throw new Error('As notificações ficaram bloqueadas. Você pode liberar nas configurações do navegador.');
+    if (perm !== 'granted') throw new Error(/Android/.test(navigator.userAgent)
+      ? 'As notificações estão bloqueadas neste navegador, e o site não consegue reabrir a janelinha de permissão. Para liberar: toque no cadeado ao lado do endereço, depois em Permissões, Notificações e Permitir. Aí recarregue a página e ative de novo.'
+      : 'As notificações estão bloqueadas neste navegador, e o site não consegue reabrir a janelinha de permissão. Para liberar: clique no cadeado ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.');
     const reg = await navigator.serviceWorker.register(BASE + 'avisos/sw.js', { scope: BASE + 'avisos/' });
     if (!real || !CFG.vapidPublica) return { demo: true }; // demonstração: só pede a permissão
     await navigator.serviceWorker.ready;

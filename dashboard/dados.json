@@ -1,11 +1,11 @@
 {
   "analises_detalhadas": {
-    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 26/12/2026 ~17:01",
+    "fonte": "Google Analytics 4 — Análises detalhadas (explorações), coletado em 27/12/2026 ~17:00",
     "formato_livre": {
       "eventos": [
         {
           "evento": "clique_secao",
-          "total": 130
+          "total": 131
         },
         {
           "evento": "clique_rede_social",
@@ -13,7 +13,7 @@
         },
         {
           "evento": "clique_consultoria",
-          "total": 22
+          "total": 23
         },
         {
           "evento": "clique_compartilhar",
@@ -27,110 +27,110 @@
       "origens": [
         {
           "origem": "Direto (direct)",
-          "sessoes": 231,
-          "visualizacoes": 830
-        },
-        {
-          "origem": "m.facebook.com",
-          "sessoes": 22,
-          "visualizacoes": 117
-        },
-        {
-          "origem": "threads.net",
-          "sessoes": 18,
-          "visualizacoes": 67
-        },
-        {
-          "origem": "facebook.com",
-          "sessoes": 13,
-          "visualizacoes": 59
-        },
-        {
-          "origem": "instagram.com",
-          "sessoes": 11,
-          "visualizacoes": 35
+          "sessoes": 253,
+          "visualizacoes": 1012
         },
         {
           "origem": "l.instagram.com",
-          "sessoes": 5,
-          "visualizacoes": 24
+          "sessoes": 26,
+          "visualizacoes": 68
+        },
+        {
+          "origem": "serufo.github.io",
+          "sessoes": 18,
+          "visualizacoes": 58
+        },
+        {
+          "origem": "instagram.com",
+          "sessoes": 15,
+          "visualizacoes": 39
         },
         {
           "origem": "(not set)",
-          "sessoes": 2,
+          "sessoes": 12,
+          "visualizacoes": 22
+        },
+        {
+          "origem": "com.google.android.gm",
+          "sessoes": 8,
+          "visualizacoes": 18
+        },
+        {
+          "origem": "android-app://com.google.android.gm/",
+          "sessoes": 3,
           "visualizacoes": 2
         }
       ],
       "paginas": [
         {
           "caminho": "/",
-          "visualizacoes": 422
+          "visualizacoes": 403
         },
         {
-          "caminho": "/series/",
-          "visualizacoes": 87
+          "caminho": "/praticas/patrulha-antidengue-3.html",
+          "visualizacoes": 112
         },
         {
           "caminho": "/praticas/",
-          "visualizacoes": 78
+          "visualizacoes": 66
         },
         {
-          "caminho": "/videos/",
-          "visualizacoes": 76
+          "caminho": "/series/",
+          "visualizacoes": 62
         },
         {
-          "caminho": "/portfolio/",
-          "visualizacoes": 71
-        },
-        {
-          "caminho": "/novidades/",
-          "visualizacoes": 68
+          "caminho": "/praticas/patrulha-antidengue.html",
+          "visualizacoes": 61
         },
         {
           "caminho": "/novidades/prompts-que-acertam-e-gastam-menos.html",
-          "visualizacoes": 40
+          "visualizacoes": 56
         },
         {
-          "caminho": "/series/revisao-completa-em-ia.html",
-          "visualizacoes": 37
+          "caminho": "/novidades/",
+          "visualizacoes": 55
+        },
+        {
+          "caminho": "/portfolio/",
+          "visualizacoes": 51
         }
       ],
-      "paginas_nota": "Demais páginas: até 33 visualizações cada.",
+      "paginas_nota": "Demais páginas: até 38 visualizações cada.",
       "totais": {
-        "sessoes": 300,
-        "usuarios": 168,
-        "visualizacoes": 1134
+        "sessoes": 331,
+        "usuarios": 180,
+        "visualizacoes": 1219
       }
     },
     "funil": {
       "etapas": [
         {
-          "detalhe": "",
+          "detalhe": "celular 94 · computador 44",
           "pct": 100,
-          "rotulo": "Acessou o site (page_view)",
-          "usuarios": 137
+          "rotulo": "Visitou o site",
+          "usuarios": 138
         },
         {
-          "detalhe": "celular 28 · tablet 0 · computador 0",
-          "pct": 20.44,
+          "detalhe": "celular 9 · computador 6",
+          "pct": 10.87,
           "rotulo": "Clicou em seção ou compartilhar",
-          "usuarios": 28
+          "usuarios": 15
         },
         {
-          "detalhe": "celular 10 · tablet 0 · computador 0",
-          "pct": 7.3,
+          "detalhe": "celular 2 · computador 3",
+          "pct": 3.62,
           "rotulo": "Clicou em consultoria ou e-mail",
-          "usuarios": 10
+          "usuarios": 5
         }
       ],
       "titulo": "Acessou o site → clique em seção/compartilhar → consultoria/e-mail"
     },
-    "periodo": "12–26/12/2026",
+    "periodo": "12–27/12/2026",
     "sobreposicao": {
       "conjuntos": [
         {
           "rotulo": "Seção/compartilhar",
-          "usuarios": 15
+          "usuarios": 16
         },
         {
           "rotulo": "Consultoria/e-mail",
@@ -162,22 +162,22 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 33.33,
+    "cliques_mortos_pct": 27.27,
     "desempenho": 91,
-    "paginas_por_sessao": 3.14,
-    "rolagem_media_pct": 47.25,
-    "sessoes": 36,
-    "tempo_ativo_medio_seg": 222,
-    "usuarios_unicos": 7
+    "paginas_por_sessao": 2.93,
+    "rolagem_media_pct": 47.55,
+    "sessoes": 44,
+    "tempo_ativo_medio_seg": 192,
+    "usuarios_unicos": 10
   },
-  "coletado_em": "2026-12-27T11:36:50-03:00",
-  "fonte": "Microsoft Clarity atualizado (últimos 3 dias); GA4 bloqueado (permissões ausentes com serufo.ufmg@gmail.com ativa, authuser=0, na propriedade 569383086; profserufo@gmail.com não está na sessão), dados de 26/12/2026 ~17:01 mantidos — coleta automática do Muse",
+  "coletado_em": "2026-12-27T17:01:00-03:00",
+  "fonte": "Google Analytics 4 + Microsoft Clarity, coleta automática do Muse",
   "ga4": {
     "cliques": [
       {
         "evento": "clique_secao",
         "rotulo": "Seções do menu",
-        "total": 130
+        "total": 131
       },
       {
         "evento": "clique_rede_social",
@@ -192,7 +192,7 @@
       {
         "evento": "clique_consultoria",
         "rotulo": "Consultoria",
-        "total": 22
+        "total": 23
       },
       {
         "evento": "clique_email",
@@ -203,88 +203,88 @@
     "origens": [
       {
         "origem": "Direto",
-        "sessoes": 231
-      },
-      {
-        "origem": "Facebook (m.facebook.com)",
-        "sessoes": 22
-      },
-      {
-        "origem": "Threads (threads.net)",
-        "sessoes": 18
-      },
-      {
-        "origem": "Facebook (facebook.com)",
-        "sessoes": 13
-      },
-      {
-        "origem": "Instagram (instagram.com)",
-        "sessoes": 11
+        "sessoes": 253
       },
       {
         "origem": "Instagram (l.instagram.com)",
-        "sessoes": 5
+        "sessoes": 26
+      },
+      {
+        "origem": "serufo.github.io",
+        "sessoes": 18
+      },
+      {
+        "origem": "Instagram (instagram.com)",
+        "sessoes": 15
       },
       {
         "origem": "(not set)",
-        "sessoes": 2
+        "sessoes": 12
+      },
+      {
+        "origem": "Gmail (com.google.android.gm)",
+        "sessoes": 8
+      },
+      {
+        "origem": "Gmail (android-app)",
+        "sessoes": 3
       }
     ],
     "paginas": [
       {
         "caminho": "/",
         "rotulo": "Página inicial",
-        "visualizacoes": 422
+        "visualizacoes": 403
       },
       {
-        "caminho": "/series/",
-        "rotulo": "Séries",
-        "visualizacoes": 87
+        "caminho": "/praticas/patrulha-antidengue-3.html",
+        "rotulo": "Patrulha Antidengue — o jogo",
+        "visualizacoes": 112
       },
       {
         "caminho": "/praticas/",
         "rotulo": "Práticas",
-        "visualizacoes": 78
+        "visualizacoes": 66
       },
       {
-        "caminho": "/videos/",
-        "rotulo": "Vídeos",
-        "visualizacoes": 76
+        "caminho": "/series/",
+        "rotulo": "Séries",
+        "visualizacoes": 62
       },
       {
-        "caminho": "/portfolio/",
-        "rotulo": "Portfólio",
-        "visualizacoes": 71
-      },
-      {
-        "caminho": "/novidades/",
-        "rotulo": "Novidades",
-        "visualizacoes": 68
+        "caminho": "/praticas/patrulha-antidengue.html",
+        "rotulo": "Patrulha Antidengue",
+        "visualizacoes": 61
       },
       {
         "caminho": "/novidades/prompts-que-acertam-e-gastam-menos.html",
         "rotulo": "Prompts que acertam e gastam menos",
-        "visualizacoes": 40
+        "visualizacoes": 56
       },
       {
-        "caminho": "/series/revisao-completa-em-ia.html",
-        "rotulo": "Revisão Completa em IA",
-        "visualizacoes": 37
+        "caminho": "/novidades/",
+        "rotulo": "Novidades",
+        "visualizacoes": 55
       },
       {
-        "caminho": "/series/ia-que-da-resultado.html",
-        "rotulo": "IA que dá resultado",
-        "visualizacoes": 33
+        "caminho": "/portfolio/",
+        "rotulo": "Portfólio",
+        "visualizacoes": 51
       },
       {
-        "caminho": "/praticas/curso-ciencia-de-dados.html",
-        "rotulo": "Práticas: curso de ciência de dados",
-        "visualizacoes": 31
+        "caminho": "/consultoria/",
+        "rotulo": "Consultoria",
+        "visualizacoes": 38
+      },
+      {
+        "caminho": "/dashboard/",
+        "rotulo": "Dashboard",
+        "visualizacoes": 36
       }
     ],
-    "sessoes": 300,
-    "usuarios": 168,
-    "visualizacoes": 1134
+    "sessoes": 331,
+    "usuarios": 180,
+    "visualizacoes": 1219
   },
-  "periodo": "GA4: acumulado 12–26/12/2026 (coleta de 26/12 ~17:01); Clarity: últimos 3 dias"
+  "periodo": "GA4: acumulado 12–27/12/2026; Clarity: últimos 3 dias"
 }

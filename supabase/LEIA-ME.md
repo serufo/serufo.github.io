@@ -41,6 +41,7 @@ curl -X POST https://SEU-PROJETO.supabase.co/functions/v1/enviar-aviso \
 O site só guarda quem marcou "Receber por e-mail". Para mandar, exporte a lista (consulta no fim do `esquema.sql`) para o serviço de e-mail que você escolher (Kit, Brevo...). Atualize a página de privacidade se o serviço mudar.
 
 ## 8. Moderação
+- Tela de moderação no site: https://serufo.github.io/moderacao/ (fora do menu e da busca). Entre com a conta marcada como moderadora para aprovar, esconder, apagar e bloquear. Se o banco já existia antes de 27/12/2026, rode uma vez `atualizacao-2026-12-27-moderacao.sql` no SQL Editor.
 - Torne-se moderador: rode a primeira consulta do fim do `esquema.sql` com o seu e-mail.
 - O primeiro comentário de cada pessoa e qualquer comentário com link ficam **pendentes** até você aprovar (Table Editor > comentarios > status = publicado).
 - 3 denúncias escondem um comentário até você olhar.

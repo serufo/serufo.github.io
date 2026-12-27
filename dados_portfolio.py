@@ -173,6 +173,8 @@ LINHA_DO_TEMPO = [
          texto="{series} séries e {guias} guias abertos sobre IA responsável, com aulas e materiais livres."),
     dict(ano="2026", cat="formacao", titulo="IA aplicada à saúde (Fiocruz) e IA em vigilância (Ministério da Saúde)",
          texto="85 horas de atualização, com 100% de desempenho no curso da Fiocruz."),
+    dict(ano="2025", cat="pesquisa", titulo="Avatares inteligentes na 2ª Jornada de Saúde Digital da SBIS",
+         texto="Avatar de atendimento com LLM, RAG e checagem da validade dos documentos clínicos, em outubro."),
     dict(ano="2025", cat="pesquisa", titulo="Artigo no SBBD sobre kNN na imputação de dados clínicos",
          texto="40º Simpósio Brasileiro de Banco de Dados, com trabalho também no III Simpósio do CI-IA Saúde."),
     dict(ano="2024", cat="pesquisa", titulo="Bolsa FAPEMIG de desenvolvimento em ciência, tecnologia e inovação",
@@ -242,10 +244,11 @@ LINHAS_PESQUISA = [
          texto="Epidemiologia de doenças infecciosas em Minas Gerais."),
 ]
 
-# tipo: revista | evento | ferramenta | protocolo | tese | dissertacao | preprint
+# tipo: revista | evento | ferramenta | protocolo | tese | dissertacao | preprint | apresentacao
 TIPOS_PUB = {
     "revista": "Artigo em revista", "evento": "Artigo em evento", "ferramenta": "Ferramenta",
     "protocolo": "Protocolo", "tese": "Tese", "dissertacao": "Dissertação", "preprint": "Preprint",
+    "apresentacao": "Apresentação em evento",
 }
 
 PUBLICACOES = [
@@ -309,6 +312,15 @@ PUBLICACOES = [
          resumo="",
          links=[("Ler o artigo", "https://sol.sbc.org.br/index.php/sbbd/article/view/37288")]),
     # ---- Aplicativos e sistemas para a saúde
+    dict(linha="apps", ano="2025", tipo="apresentacao",
+         titulo="Avatares inteligentes para comunicação e engajamento de pacientes ao tratamento em saúde",
+         autores=["José Carlos Serufo Filho", "Luciano Romero Soares de Lima"],
+         onde="2ª Jornada de Saúde Digital da Sociedade Brasileira de Informática em Saúde (SBIS), outubro de 2025",
+         resumo="Proposta de um avatar de atendimento que conversa por texto, voz e imagem e ancora cada resposta nos "
+                "documentos do paciente, com um modelo de linguagem e busca por RAG. Antes de responder, o sistema confere "
+                "a data de validade de cada documento: se a receita venceu, o avatar avisa e orienta o paciente a procurar o médico.",
+         links=[],
+         caso="avatares"),
     dict(linha="apps", ano="2021", tipo="evento",
          titulo="A System for Structuring, Storage and Georeferenciation of Dengue Vector Surveillance Data",
          autores=[],
@@ -367,4 +379,5 @@ PUBLICACOES = [
 ESTUDOS_DE_CASO = {
     "plantao": ("Aula: passagem de plantão", "../aulas/informatica-em-saude/passagem-de-plantao.html"),
     "globin": ("Estudo de caso: o app GLOBIN", "../globin/"),
+    "avatares": ("Resumo e vídeo do trabalho", "../avatares-inteligentes/"),
 }

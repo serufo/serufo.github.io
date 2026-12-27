@@ -40,6 +40,7 @@
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -105,6 +106,7 @@
     nav ul li a{display:block;padding:12px 16px}
     .mobile-toggle{display:block}
   }
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
 
   .hero{padding:56px 0 8px}
   .hero .kicker{color:#be3c28;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
@@ -196,6 +198,9 @@
   .lancamentos{margin-top:36px}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
   main a,main code{overflow-wrap:anywhere}
+
+/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
+@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
   .edicao-card{display:block;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--cor);
     border-radius:16px;padding:20px 22px;margin-top:16px;box-shadow:var(--shadow);color:var(--ink)}
   .edicao-card:hover{text-decoration:none;box-shadow:var(--shadow-lg)}
@@ -217,9 +222,6 @@
   .lista-simples strong{color:var(--ink)}
   .ilustra{display:block;width:100%;height:auto;max-height:180px;margin-bottom:14px;border-radius:12px}
   .avatar-edicao{display:block;width:min(320px,80%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;margin-top:22px;box-shadow:var(--shadow-lg)}
-
-/* menu com 10 itens (mesmo da página inicial): mais justo entre 1321 e 1560 px */
-@media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
@@ -242,7 +244,8 @@
                     <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
                     <li><a href="../videos/">Vídeos</a></li>
                     <li><a href="../novidades/" class="active">Novidades</a></li>
-                    <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/">Práticas</a></li>
+                    <li><a href="../aulas/">Aulas</a></li>
+                    <li><a href="../praticas/">Práticas</a></li>
                     <li><a href="../consultoria/">Consultoria</a></li>
                     <li><a href="../portfolio/">Portfólio</a></li>
                     <li><a href="../certificados/">Certificados</a></li>
@@ -269,6 +272,19 @@
     Aqui fica o arquivo, do mais recente para o mais antigo.</p>
   </div>
   <section>
+    <article class="episodio nov">
+      <div class="num">27/12/2026</div>
+      <h3>Nunca cole dados de pacientes na IA sem fazer isso antes</h3>
+      <div style="max-width:360px;margin:14px auto;aspect-ratio:9/16">
+        <iframe src="https://www.youtube.com/embed/y5vC5Zuj4_4" title="Nunca cole dados de pacientes na IA sem fazer isso antes"
+          style="width:100%;height:100%;border:0;border-radius:16px" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <p>Dado de saúde é dado pessoal sensível na LGPD. Antes do prompt, anonimize: trocar o nome por iniciais não anonimiza. Sem base legal e ferramenta aprovada pela clínica, o dado identificável não entra.</p>
+      <p class="importa"><strong>Fonte conferida:</strong> LGPD (Lei nº 13.709/2018): dado de saúde é dado pessoal sensível (art. 5º, II); dado anonimizado deixa de ser dado pessoal (arts. 5º e 12), pseudonimizado continua sendo.</p>
+      <div class="fontes"><a href="https://youtube.com/shorts/y5vC5Zuj4_4" target="_blank" rel="noopener">Ver no YouTube</a></div>
+    </article>
     <article class="episodio nov">
       <div class="num">26/12/2026</div>
       <h3>IA sem freio é risco: onde o humano precisa decidir?</h3>
@@ -536,7 +552,7 @@ Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
 </main>
 <footer>
   Serufo · Novidades de IA · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
-  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>
+  <div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso.</div>
 </footer>
 <script>
         // ========== THEME TOGGLE ==========

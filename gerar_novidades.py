@@ -447,6 +447,17 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "27/12/2026",
+        "titulo": "Nunca cole dados de pacientes na IA sem fazer isso antes",
+        "resumo": "Dado de saúde é dado pessoal sensível na LGPD. Antes do prompt, "
+                  "anonimize: trocar o nome por iniciais não anonimiza. Sem base legal "
+                  "e ferramenta aprovada pela clínica, o dado identificável não entra.",
+        "youtube": "y5vC5Zuj4_4",
+        "fonte": "LGPD (Lei nº 13.709/2018): dado de saúde é dado pessoal sensível "
+                 "(art. 5º, II); dado anonimizado deixa de ser dado pessoal (arts. 5º e 12), "
+                 "pseudonimizado continua sendo.",
+    },
+    {
         "data": "26/12/2026",
         "titulo": "IA sem freio é risco: onde o humano precisa decidir?",
         "resumo": "Guardrails e humano no controle: em decisão crítica, a IA precisa de "

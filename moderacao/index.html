@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Moderação | Serufo</title>
+<link rel="icon" href="../assets/avisos-icone.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="stylesheet" href="../assets/dados/dados.css?v=3">
+<style>
+  :root{--secondary:#15803d;--secondary-hover:#166534;--text:#0f172a;--text-muted:#64748b;--bg:#f1f5f9;--bg-card:#fff;--border:#e2e8f0;--perigo:#b91c1c}
+  [data-theme="dark"]{--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;--bg-card:#1e293b;--border:#334155;--perigo:#f87171}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;
+    padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+  .topo{position:sticky;top:0;z-index:10;background:var(--bg-card);border-bottom:1px solid var(--border);padding:10px 14px}
+  .topo-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto}
+  .topo h1{font:700 19px 'Space Grotesk',Inter,sans-serif;margin:0;display:flex;align-items:center;gap:8px}
+  .topo a{color:var(--text-muted);font-size:13px}
+  .abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:10px auto 0;padding-bottom:2px}
+  .abas::-webkit-scrollbar{display:none}
+  .aba{flex:0 0 auto;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;
+    font:600 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
+  .aba[aria-selected="true"]{background:var(--secondary);border-color:var(--secondary);color:#fff}
+  .aba .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#fde68a;color:#78350f;font-size:12px}
+  .aba[aria-selected="true"] .n{background:#fff;color:var(--secondary)}
+  main{max-width:760px;margin:0 auto;padding:14px}
+  .conta{margin:0 0 12px}
+  .estado{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;font-size:15px}
+  .estado h2{font:700 17px 'Space Grotesk',Inter,sans-serif;margin:0 0 6px}
+  .estado p{margin:0 0 10px;color:var(--text-muted)}
+  .lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--text-muted);margin-bottom:6px}
+  .card .meta strong{color:var(--text);font-size:14px}
+  .card .texto{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+  .card .onde{font-size:13px;word-break:break-all}
+  .card .onde a{color:var(--secondary)}
+  .selo{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:#e2e8f0;color:#334155}
+  .selo.den{background:#fee2e2;color:#991b1b}.selo.ban{background:#1f2937;color:#fff;border:1px solid #64748b}.selo.pen{background:#fef3c7;color:#92400e}
+  .botoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+  .botoes .sd-btn{justify-content:center;border-radius:12px;min-height:44px;padding:10px 12px}
+  .sd-btn.perigo{color:var(--perigo);border-color:currentColor}
+  .sd-btn.perigo.confirmar{background:#dc2626;color:#fff;border-color:#dc2626}
+  .msg{font-size:13px;margin:8px 0 0}
+  .msg.erro{color:var(--perigo)}.msg.ok{color:var(--secondary)}
+  .rodape{max-width:760px;margin:18px auto 0;padding:0 14px;color:var(--text-muted);font-size:12px}
+  .mais{display:block;margin:14px auto 0}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="topo-linha">
+    <h1><i class="fas fa-shield-halved" aria-hidden="true"></i>Moderação</h1>
+    <a href="../">Voltar ao site</a>
+  </div>
+  <div class="abas" role="tablist" aria-label="O que mostrar" hidden>
+    <button class="aba" role="tab" data-aba="pendentes" aria-selected="true">Pendentes<span class="n" data-n="pendentes" hidden></span></button>
+    <button class="aba" role="tab" data-aba="denunciados" aria-selected="false">Denunciados<span class="n" data-n="denunciados" hidden></span></button>
+    <button class="aba" role="tab" data-aba="ocultos" aria-selected="false">Escondidos</button>
+    <button class="aba" role="tab" data-aba="publicados" aria-selected="false">Publicados</button>
+    <button class="aba" role="tab" data-aba="bloqueados" aria-selected="false">Bloqueados</button>
+  </div>
+</div>
+<main>
+  <div class="conta" data-sd-conta></div>
+  <div id="aviso"></div>
+  <div id="area" aria-live="polite"></div>
+</main>
+<p class="rodape">Só contas marcadas como moderadoras veem esta tela. O banco confere isso a cada ação, então uma conta comum não consegue aprovar nem bloquear, mesmo abrindo este endereço.</p>
+
+<script src="../assets/dados/config.js?v=3"></script>
+<script src="../assets/dados/dados.js?v=4"></script>
+<script src="../assets/dados/conta.js?v=3"></script>
+<script>
+(() => {
+  'use strict';
+  const D = window.SerufoDados, M = D.moderacao;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const contaEl = document.querySelector('.conta'), area = document.getElementById('area'), aviso = document.getElementById('aviso'), abas = document.querySelector('.abas');
+  let aba = 'pendentes', moderador = false, verificando = 0;
+  const dataBR = iso => { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  const faltaSQL = e => /could not find the function|PGRST202|does not exist/i.test((e && e.message) || '');
+  const estado = (t, p, extra) => { area.innerHTML = `<div class="estado"><h2>${esc(t)}</h2><p>${esc(p)}</p>${extra || ''}</div>`; };
+
+  if (D.modo === 'demo') aviso.innerHTML = '<p class="sd-demo">Demonstração com comentários de exemplo. Nada aqui vai para o banco, e quem entra é tratado como moderador.</p>';
+
+  async function verificar() {
+    const minha = ++verificando;
+    await D.pronto;
+    if (D.erroInicio()) { abas.hidden = true; return estado('O banco não respondeu', D.erroInicio().message || 'Tente recarregar a página.'); }
+    const u = D.usuario();
+    contaEl.hidden = !u;
+    if (!u) { moderador = false; abas.hidden = true;
+      return estado('Entre com a sua conta de moderador', 'Use a mesma conta (Google, GitHub ou e-mail) que foi marcada como moderadora no banco.',
+        '<button type="button" class="sd-btn pri" id="btEntrar"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>Entrar</button>'),
+        document.getElementById('btEntrar').addEventListener('click', () => window.SerufoConta.entrar('Entre com a conta de moderador.')); }
+    area.innerHTML = '<p class="sd-vazio">Conferindo a sua conta…</p>';
+    try { moderador = await M.ehModerador(); } catch (e) { moderador = false; return estado('Não consegui conferir a conta', e.message); }
+    if (minha !== verificando) return;
+    if (!moderador) { abas.hidden = true; return estado('Esta conta não é moderadora', 'Se esta é a sua conta, marque-a como moderadora no Supabase (o passo está no guia supabase/LEIA-ME.md) e recarregue a página.'); }
+    abas.hidden = false; contar(); mostrar();
+  }
+
+  async function contar() {
+    for (const f of ['pendentes', 'denunciados']) {
+      try { const n = (await M.comentarios(f)).length; const el = document.querySelector(`[data-n="${f}"]`); el.textContent = n; el.hidden = !n; } catch (e) {}
+    }
+  }
+
+  function cardComentario(c) {
+    const selos = [];
+    if (c.status === 'pendente') selos.push('<span class="selo pen">Esperando aprovação</span>');
+    if (c.status === 'oculto') selos.push(`<span class="selo">Escondido${c.motivo ? ': ' + esc(c.motivo) : ''}</span>`);
+    if (c.denuncias > 0) selos.push(`<span class="selo den">${c.denuncias} ${c.denuncias === 1 ? 'denúncia' : 'denúncias'}</span>`);
+    if (c.autor_banido) selos.push('<span class="selo ban">Autor bloqueado</span>');
+    const b = [];
+    if (c.status !== 'publicado' || c.denuncias > 0) b.push(`<button type="button" class="sd-btn pri" data-a="publicado"><i class="fas fa-check" aria-hidden="true"></i>${c.status === 'publicado' ? 'Manter' : 'Aprovar'}</button>`);
+    if (c.status !== 'oculto') b.push('<button type="button" class="sd-btn" data-a="oculto"><i class="fas fa-eye-slash" aria-hidden="true"></i>Esconder</button>');
+    b.push('<button type="button" class="sd-btn perigo" data-a="apagar" data-conf="Confirmar: apagar"><i class="fas fa-trash" aria-hidden="true"></i>Apagar</button>');
+    if (!c.autor_banido) b.push('<button type="button" class="sd-btn perigo" data-a="bloquear" data-conf="Confirmar: bloquear"><i class="fas fa-user-slash" aria-hidden="true"></i>Bloquear autor</button>');
+    return `<li class="card" data-id="${esc(c.id)}" data-autor="${esc(c.autor)}">
+      <div class="meta"><strong>${esc(c.apelido || 'sem apelido')}</strong><time>${esc(dataBR(c.criado_em))}</time>${selos.join('')}</div>
+      <p class="texto">${esc(c.texto)}</p>
+      <div class="onde">Em <a href="${esc(D.base + c.pagina)}" target="_blank" rel="noopener">${esc(c.pagina)}</a></div>
+      <div class="botoes">${b.join('')}</div><p class="msg" hidden></p></li>`;
+  }
+  function cardBloqueado(p) {
+    return `<li class="card" data-autor="${esc(p.id)}">
+      <div class="meta"><strong>${esc(p.apelido || 'sem apelido')}</strong><span class="selo ban">Bloqueado</span><span>${p.comentarios || 0} comentário(s)</span></div>
+      <div class="botoes"><button type="button" class="sd-btn" data-a="desbloquear"><i class="fas fa-user-check" aria-hidden="true"></i>Desbloquear</button></div>
+      <p class="msg" hidden></p></li>`;
+  }
+
+  const vazios = { pendentes: 'Nenhum comentário esperando aprovação.', denunciados: 'Nenhum comentário denunciado.', ocultos: 'Nenhum comentário escondido.',
+    publicados: 'Nenhum comentário publicado ainda.', bloqueados: 'Ninguém bloqueado.' };
+
+  async function mostrar() {
+    if (!moderador) return;
+    area.innerHTML = '<p class="sd-vazio">Carregando…</p>';
+    try {
+      const lista = aba === 'bloqueados' ? await M.bloqueados() : await M.comentarios(aba);
+      if (!lista.length) { area.innerHTML = `<div class="estado"><p>${esc(vazios[aba])}</p></div>`; return; }
+      area.innerHTML = `<ul class="lista">${lista.map(aba === 'bloqueados' ? cardBloqueado : cardComentario).join('')}</ul>`;
+    } catch (e) {
+      if (faltaSQL(e)) estado('Falta um passo no banco', 'Rode no Supabase (SQL Editor) o arquivo supabase/atualizacao-2026-12-27-moderacao.sql e recarregue a página.');
+      else estado('Não consegui carregar', e.message);
+    }
+  }
+
+  abas.addEventListener('click', e => {
+    const b = e.target.closest('[data-aba]'); if (!b) return;
+    aba = b.dataset.aba;
+    abas.querySelectorAll('[data-aba]').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    mostrar();
+  });
+
+  area.addEventListener('click', async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const card = b.closest('.card'), msg = card.querySelector('.msg');
+    // ações que não voltam atrás pedem um segundo toque
+    if (b.dataset.conf && !b.classList.contains('confirmar')) {
+      card.querySelectorAll('.confirmar').forEach(x => { x.classList.remove('confirmar'); x.innerHTML = x.dataset.orig; });
+      b.dataset.orig = b.innerHTML; b.classList.add('confirmar'); b.textContent = b.dataset.conf;
+      msg.className = 'msg'; msg.textContent = b.dataset.a === 'bloquear'
+        ? 'Bloquear esconde todos os comentários desta pessoa e impede novos comentários e recordes. Toque de novo para confirmar.'
+        : 'Apagar remove o comentário de vez. Toque de novo para confirmar.'; msg.hidden = false;
+      return;
+    }
+    card.querySelectorAll('button').forEach(x => x.disabled = true);
+    try {
+      const a = b.dataset.a;
+      if (a === 'bloquear') await M.bloquear(card.dataset.autor, true);
+      else if (a === 'desbloquear') await M.bloquear(card.dataset.autor, false);
+      else await M.moderar(Number(card.dataset.id), a);
+      msg.className = 'msg ok';
+      msg.textContent = { publicado: 'Publicado.', oculto: 'Escondido.', apagar: 'Apagado.', bloquear: 'Autor bloqueado e comentários escondidos.', desbloquear: 'Desbloqueado.' }[a];
+      msg.hidden = false;
+      setTimeout(() => { mostrar(); contar(); }, 900);
+    } catch (er) {
+      msg.className = 'msg erro'; msg.textContent = er.message; msg.hidden = false;
+      card.querySelectorAll('button').forEach(x => x.disabled = false);
+    }
+  });
+
+  D.aoMudar(() => verificar());
+  verificar();
+})();
+</script>
+</body>
+</html>

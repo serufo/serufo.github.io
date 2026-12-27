@@ -127,7 +127,8 @@ SERIES = [
       (5, "Dataset shift", "serie-ia-dados/carrossel-5", "dez/2026"),
       (6, "Testar só \u201cem casa\u201d", "serie-ia-dados/carrossel-6", "dez/2026"),
       (7, "O silêncio dos dados faltantes", "serie-ia-dados/carrossel-7", "dez/2026"),
-      (8, "Imputar sem pensar cria pacientes fictícios", "serie-ia-dados/carrossel-8", "dez/2026")]),
+      (8, "Imputar sem pensar cria pacientes fictícios", "serie-ia-dados/carrossel-8", "dez/2026"),
+      (9, "Relógios vs. nuvens", "serie-ia-dados/carrossel-9", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -158,11 +159,28 @@ SERIES = [
       (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026"),
       (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
       (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026")]),
+    ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
+     "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
+     "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
+     "e ética. Cada episódio segue o mesmo roteiro — Conceito, Como Usar e Validação — para você "
+     "revisar a área inteira em 10 dias. Um episódio por dia às 8h.",
+     [(1, "Algoritmos de Busca — BFS, DFS e A*", "serie-revisao-ia/carrossel-1", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
+    "revisao-completa-em-ia": [
+        (2, "Representação do Conhecimento e Raciocínio Lógico", "28/12/2026"),
+        (3, "Aprendizado Supervisionado — regressão e classificação", "29/12/2026"),
+        (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "30/12/2026"),
+        (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "31/12/2026"),
+        (6, "CNNs — visão computacional e transfer learning", "01/01/2027"),
+        (7, "RNNs e Transformers — sequências, atenção, BERT e GPT", "02/01/2027"),
+        (8, "IA Generativa — GANs, VAEs, difusão e FID", "03/01/2027"),
+        (9, "IA Explicável (XAI) — LIME, SHAP e Grad-CAM", "04/01/2027"),
+        (10, "Ética e Segurança em IA — viés, privacidade e ataques adversariais", "05/01/2027"),
+    ],
     "ia-agentica-na-empresa": [
         (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
         (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
@@ -197,7 +215,6 @@ PROXIMOS = {
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "o-que-a-ia-aprende-com-os-dados": [
-        (9, "Relógios vs. nuvens", "27/12/2026"),
         (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
@@ -305,15 +322,6 @@ FUTURAS = [
       "Relato transparente: o que declarar no manuscrito",
       "Checklist do pesquisador responsável"],
      "17h"),
-    ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
-     "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
-     "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
-     "e ética. Cada episódio segue o mesmo roteiro — Conceito, Como Usar e Validação — para você "
-     "revisar a área inteira em 10 dias.",
-     date(2026, 12, 27),
-     ["Algoritmos de Busca", "Representação do Conhecimento", "Aprendizado Supervisionado",
-      "Não Supervisionado", "Aprendizado por Reforço", "CNNs", "RNNs e Transformers",
-      "IA Generativa", "IA Explicável (XAI)", "Ética e Segurança em IA"]),
     ("engenharia-de-agentes", "Engenharia de Agentes", "#10b981",
      "Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop "
      "central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar "

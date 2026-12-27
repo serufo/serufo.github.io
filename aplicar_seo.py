@@ -143,6 +143,15 @@ def tipo_de(rel):
     return None
 
 
+# Imagens de compartilhamento próprias (apps de Práticas)
+OG_PAGINA = {
+    "praticas/apps/recursos-streamlit.html": "recursos-streamlit.jpg",
+    "praticas/apps/painel-vendas.html": "painel-vendas.jpg",
+    "praticas/apps/limiar-triagem.html": "limiar-triagem.jpg",
+    "UNIMED/predrift.html": "predrift.jpg",
+}
+
+
 def blocos_para(rel, cabeca):
     blocos = []
     t, desc, url = titulo(cabeca), meta(cabeca, "description"), url_publica(rel)
@@ -155,7 +164,7 @@ def blocos_para(rel, cabeca):
     if not meta(cabeca, "og:image") and t:
         og_t = meta(cabeca, "og:title") or t
         og_d = meta(cabeca, "og:description") or desc
-        img = SITE + "/assets/og/aulas.jpg"
+        img = SITE + "/assets/og/" + OG_PAGINA.get(rel, "aulas.jpg")
         if not meta(cabeca, "og:title"):
             blocos.append(f'<meta property="og:title" content="{html.escape(og_t)}">')
         if not meta(cabeca, "og:description") and og_d:

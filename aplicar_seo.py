@@ -149,6 +149,10 @@ OG_PAGINA = {
     "praticas/apps/painel-vendas.html": "painel-vendas.jpg",
     "praticas/apps/limiar-triagem.html": "limiar-triagem.jpg",
     "UNIMED/predrift.html": "predrift.jpg",
+    "praticas/patrulha-antidengue.html": "patrulha-antidengue.jpg",
+    "praticas/patrulha-antidengue-2.html": "patrulha-antidengue-2.jpg",
+    "praticas/patrulha-antidengue-3.html": "patrulha-antidengue-3.jpg",
+    "praticas/avatar-3d.html": "avatar-3d.jpg",
 }
 
 

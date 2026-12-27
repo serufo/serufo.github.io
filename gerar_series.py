@@ -89,8 +89,7 @@ SERIES = [
       (8, "Engenharia de Contexto", "serie-novos-cargos-ia/episodio-08", "dez/2026"),
       (9, "Tokens: a conta da IA", "serie-novos-cargos-ia/episodio-09", "dez/2026"),
       (10, "Engenheiro de AI Evals", "serie-novos-cargos-ia/episodio-10", "dez/2026"),
-      (11, "Forward Deployed Engineer", "serie-novos-cargos-ia/episodio-11", "dez/2026"),
-      (12, "Agentes de IA no organograma", "serie-novos-cargos-ia/episodio-12", "dez/2026")]),
+      (11, "Forward Deployed Engineer", "serie-novos-cargos-ia/episodio-11", "dez/2026")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -162,7 +161,8 @@ SERIES = [
      [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026"),
       (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026"),
       (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
-      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026")]),
+      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026"),
+      (5, "Integração: nuvem, APIs e plataformas empresariais", "serie-ia-agentica-empresa/episodio-05", "dez/2026")]),
     ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
      "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
      "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
@@ -186,7 +186,6 @@ PROXIMOS = {
         (10, "Ética e Segurança em IA — viés, privacidade e ataques adversariais", "05/01/2027"),
     ],
     "ia-agentica-na-empresa": [
-        (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
         (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
         (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),
         (8, "Capacidades e risco: como comparar fornecedores", "30/12/2026"),
@@ -206,6 +205,7 @@ PROXIMOS = {
         (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [
+        (12, "Agentes de IA no organograma", "27/12/2026"),
         (13, "AI Workforce Manager", "28/12/2026"),
         (14, "Agent Operations e AI Agent Specialist", "29/12/2026"),
         (15, "Permissões, indicadores e custo dos agentes", "30/12/2026"),

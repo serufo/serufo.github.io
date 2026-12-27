@@ -330,7 +330,8 @@
     estado = 'fim'; chiar(false); jog.borrifa = false; soltarTudo(); if (!venceu) SOM.perde();
     const novo = pontos > recorde;
     if (novo) { recorde = pontos; try { localStorage.setItem('patrulha-antidengue-2-recorde', String(recorde)); } catch (e) {} }
-    mostrar(`<div class="jc-cartao">
+    placarFinal = { venceu, motivo, novo };
+    mostrar(`<div class="jc-cartao">${window.CartaoDengue ? window.CartaoDengue.botao() : ''}
         <p class="jc-selo">${venceu ? 'Missão cumprida' : 'Fim de jogo'}</p>
         <h3>${venceu ? 'O Jardim Esperança venceu a dengue!' : motivo}</h3>
         <p class="jc-pontos">${pontos.toLocaleString('pt-BR')} pontos${novo ? ' · novo recorde!' : ' · recorde ' + recorde.toLocaleString('pt-BR')}</p>
@@ -342,7 +343,17 @@
   }
 
   // ---------- Telas ----------
-  let passoHistoria = 0;
+  let passoHistoria = 0, placarFinal = null;
+  function dadosPlacar() {
+    const p = placarFinal || {}, n = pontos.toLocaleString('pt-BR'), link = 'https://serufo.github.io/praticas/patrulha-antidengue-2.html';
+    return { tipo: 'placar', venceu: !!p.venceu, recorde: !!p.novo, jogo: 'PATRULHA ANTIDENGUE 2', url: 'serufo.github.io/praticas/patrulha-antidengue-2.html', link,
+      selo: p.venceu ? 'MISSÃO CUMPRIDA' : 'MEU PLACAR', titulo: p.venceu ? 'Bairro livre da dengue!' : 'Cheguei à semana ' + onda + '!',
+      subtitulo: p.venceu ? 'Venci as ' + ONDAS + ' semanas contra o mosquito da dengue' + (p.novo ? ' e bati meu recorde.' : '.') : 'Fiz ' + n + ' pontos' + (p.novo ? ', meu novo recorde.' : '.') + ' Você chega mais longe?',
+      numeros: [[n, 'pontos'], [focosTotal, 'focos'], [mortosTotal, 'mosquitos']], semana: onda, nivel: 'Semana ' + onda + ' de ' + ONDAS,
+      fato: 'O fumacê só pega o mosquito que voa na hora. O que resolve é a ronda de 10 minutos por semana em casa.',
+      texto: (p.venceu ? 'Livrei o bairro da dengue' : 'Fiz ' + n + ' pontos') + ' no Patrulha Antidengue 2, o jogo contra o mosquito da dengue. Consegue me superar? Jogue grátis: ' + link,
+      arquivo: 'patrulha-antidengue-2-placar.png' };
+  }
   function mostrar(html) {
     if (!html) { camada.innerHTML = ''; camada.classList.remove('ativa'); return; }
     camada.innerHTML = html; camada.classList.add('ativa');
@@ -383,6 +394,7 @@
     else if (a === 'pular' || a === 'jogar' || a === 'reiniciar') novoJogo();
     else if (a === 'proxima') { onda++; iniciarOnda(); }
     else if (a === 'continuar') pausar(false);
+    else if (a === 'card' && window.CartaoDengue) { window.CartaoDengue.abrir(area, dadosPlacar()); return; }
     atualizarBotaoPausa();
   });
   function iconeDica(tipo) {

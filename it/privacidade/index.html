@@ -5,19 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="https://serufo.github.io/it/privacidade/" rel="canonical"/>
-<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, contatto e assistenza, secondo la legge brasiliana sulla protezione dei dati (LGPD)." name="description"/>
+<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, account, classifica dei giochi, commenti, avvisi, contatti e assistenza, secondo la LGPD brasiliana." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="it_IT" property="og:locale"/>
 <meta content="https://serufo.github.io/it/privacidade/" property="og:url"/>
 <meta content="Informativa sulla privacy | Serufo" property="og:title"/>
-<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, contatto e assistenza, secondo la legge brasiliana sulla protezione dei dati (LGPD)." property="og:description"/>
+<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, account, classifica dei giochi, commenti, avvisi, contatti e assistenza, secondo la LGPD brasiliana." property="og:description"/>
 <meta content="https://serufo.github.io/assets/og/principal.jpg" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="Serufo: IA responsabile per la salute e il lavoro" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Informativa sulla privacy | Serufo" name="twitter:title"/>
-<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, contatto e assistenza, secondo la legge brasiliana sulla protezione dei dati (LGPD)." name="twitter:description"/>
+<meta content="Come il sito serufo.github.io tratta i tuoi dati: statistiche di visita, riepilogo settimanale, account, classifica dei giochi, commenti, avvisi, contatti e assistenza, secondo la LGPD brasiliana." name="twitter:description"/>
 <meta content="https://serufo.github.io/assets/og/principal.jpg" name="twitter:image"/>
 <meta content="Serufo: IA responsabile per la salute e il lavoro" name="twitter:image:alt"/>
 <title>Informativa sulla privacy | Serufo</title>
@@ -117,6 +117,32 @@
   .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
   .captura .btn{background:#fff;color:#14161f;margin-top:18px}
   .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:22px;max-width:760px}
+  .numeros div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .numeros b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--secondary);line-height:1.2}
+  .numeros span{color:var(--muted);font-size:.9rem}
+  .tempo-quadro{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px 8px;box-shadow:var(--shadow);overflow-x:auto;margin-bottom:20px}
+  .linha-tempo{display:block;width:100%;min-width:720px;height:auto}
+  .linha-tempo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .linha-tempo .lt-ano{font-size:12px;fill:var(--muted);font-weight:600}
+  .linha-tempo .lt-faixa{font-size:13px;font-weight:700}
+  .linha-tempo .lt-rotulo{font-size:11.5px;fill:var(--muted)}
+  .linha-tempo .lt-nota{font-size:11px;fill:var(--muted)}
+  .linha-tempo .lt-grade{stroke:var(--border);stroke-width:1}
+  .linha-tempo .f1{fill:#15803d}.linha-tempo .f2{fill:#0891b2}.linha-tempo .f3{fill:#7c3aed}
+  .linha-tempo .f4{fill:#d97706}.linha-tempo .f5{fill:#db2777}.linha-tempo .f6{fill:#2563eb}
+  .linha-tempo .lt-confirmar{fill-opacity:.25;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3}
+  .linha-tempo .f3.lt-confirmar{color:#7c3aed}.linha-tempo .f4.lt-confirmar{color:#d97706}.linha-tempo .f5.lt-confirmar{color:#db2777}
+  .linha-tempo .lt-legenda{fill:var(--muted);color:var(--muted)}
+  [data-theme="terminal"] .linha-tempo .lt-barra{fill:#00ff41;color:#00ff41}
+  .dica-rolar{display:none;color:var(--muted);font-size:.85rem;margin:-12px 0 16px}
+  @media(max-width:760px){.dica-rolar{display:block}}
+  .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+  .areas .cartao ul{list-style:none;margin:10px 0 0;padding:0}
+  .areas .cartao li{padding:8px 0;border-top:1px solid var(--border)}
+  .areas .cartao li:first-child{border-top:0}
+  .areas .ano{display:block;color:var(--secondary);font-weight:700;font-size:.82rem;letter-spacing:.03em}
+  .confirmar{display:inline-block;border:1px dashed var(--muted);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--muted);font-weight:600}
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
 
   .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
@@ -237,13 +263,14 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="kicker">Privacy</div>
 <h1>Come questo sito tratta i tuoi dati</h1>
 <p>Spiego in parole semplici cosa raccoglie il sito serufo.github.io, a che scopo, con chi lo condivide e come puoi chiedere accesso, rettifica o cancellazione, secondo la Legge generale sulla protezione dei dati del Brasile (LGPD, Legge 13.709/2018).</p>
-<p class="atualizada">Aggiornata il 26 dicembre 2026.</p>
+<p class="atualizada">Aggiornata il 27 dicembre 2026.</p>
 </div>
 <section aria-labelledby="t-resumo">
 <h2 id="t-resumo">In breve</h2>
 <div class="resumo">
 <div><i aria-hidden="true" class="fas fa-chart-line"></i><p><strong>Statistiche di visita.</strong> Uso Google Analytics e Microsoft Clarity per capire quali contenuti aiutano e dove il sito ostacola.</p></div>
 <div><i aria-hidden="true" class="fas fa-envelope-open-text"></i><p><strong>Nome ed e-mail solo se li invii.</strong> Mi arrivano quando ti iscrivi al riepilogo settimanale o mi scrivi.</p></div>
+<div><i aria-hidden="true" class="fas fa-user-check"></i><p><strong>Un account solo se vuoi.</strong> Per salvare un record in classifica, mettere mi piace, commentare o chiedere avvisi, accedi con Google, GitHub o e-mail. Sul sito compare solo il soprannome che scegli.</p></div>
 <div><i aria-hidden="true" class="fas fa-comments"></i><p><strong>L'assistenza non conserva nulla.</strong> Il messaggio esce dal tuo dispositivo solo quando lo invii tu.</p></div>
 <div><i aria-hidden="true" class="fas fa-ban"></i><p><strong>Non vendo dati.</strong> Non chiedo nemmeno dati sanitari o di pazienti.</p></div>
 </div>
@@ -256,8 +283,11 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Navighi tra le pagine</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Pagine viste, clic, tipo di dispositivo e area geografica approssimativa</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Google Analytics e Microsoft Clarity</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Registrazioni di Clarity: 30 giorni. Statistiche: fino a 14 mesi</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Chiedi il riepilogo settimanale</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Nome (facoltativo) ed e-mail, in un messaggio che invii tu</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>La mia casella di posta</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché resti iscritto</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Usi “Parla con me” o mi scrivi</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Solo quello che scrivi, quando tocchi invia</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Il mio WhatsApp o la mia e-mail</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Fino a 2 anni dopo l'ultimo contatto</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Accedi con Google, GitHub o e-mail</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>E-mail e un codice che identifica il tuo account</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase (il database del sito) e il servizio che hai scelto per accedere</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non elimini l'account</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Salvi un record, metti mi piace o commenti</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Soprannome, settimana, punti e tempo di gioco; pagine che ti sono piaciute; testo dei commenti</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase. Soprannome, punteggio e commenti approvati sono pubblici sul sito</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non elimini il commento o l'account</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Chiedi avvisi per e-mail o notifica</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>La tua scelta di avviso e, per le notifiche, l'indirizzo tecnico di consegna del tuo browser</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase, il servizio di invio e-mail e il servizio di notifiche del browser (Google, Apple o Mozilla)</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non disattivi l'avviso</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Guardi un video o apri un notebook</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Dati del tuo accesso a quel servizio</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>YouTube, Google Colab e altri servizi</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Secondo le regole di ciascun servizio</div></div></div>
-<div class="local" role="listitem"><i aria-hidden="true" class="fas fa-laptop"></i> Il tema che scegli (chiaro, scuro o terminale) resta salvato solo nel tuo browser e non mi arriva mai.</div>
+<div class="local" role="listitem"><i aria-hidden="true" class="fas fa-laptop"></i> Il tema che scegli (chiaro, scuro o terminale) e il tuo record nei giochi senza account restano solo nel tuo browser e non arrivano a me.</div>
 </div>
 </section>
 <section aria-labelledby="t-quem" class="texto">
@@ -273,6 +303,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <tr><td><strong>Navigazione:</strong> pagine viste, clic su link e pulsanti di condivisione, pagina di provenienza, tipo di dispositivo e browser, area geografica approssimativa stimata dall'indirizzo IP.</td><td>Capire quali contenuti sono più utili e migliorare il sito, con Google Analytics.</td><td>Legittimo interesse (art. 7, IX).</td></tr>
 <tr><td><strong>Uso della pagina:</strong> clic, scorrimento e movimento del cursore, che diventano mappe di calore e registrazioni della sessione.</td><td>Trovare le parti del sito difficili da usare, con Microsoft Clarity. La finestra dell'assistenza resta nascosta in queste registrazioni.</td><td>Legittimo interesse (art. 7, IX).</td></tr>
 <tr><td><strong>Riepilogo settimanale:</strong> nome (facoltativo), e-mail e la pagina in cui ti sei iscritto.</td><td>Inviare il riepilogo settimanale delle serie, il materiale di supporto degli episodi e gli avvisi su lezioni e corsi.</td><td>Consenso (art. 7, I). Puoi annullare l'iscrizione quando vuoi.</td></tr>
+<tr><td><strong>Account e partecipazione:</strong> e-mail e identificativo dell'account di accesso, soprannome, partite della modalità arcade (settimana, punti, tempo, focolai e zanzare), mi piace, commenti e segnalazioni di commenti.</td><td>Mostrare la classifica dei giochi, i mi piace e i commenti, verificare se un punteggio è possibile, moderare i commenti ed evitare abusi.</td><td>Consenso (art. 7, I), quando crei l'account. Puoi eliminare l'account quando vuoi.</td></tr>
+<tr><td><strong>Avvisi:</strong> la tua scelta di ricevere novità per e-mail o notifica e, per le notifiche, l'indirizzo tecnico di consegna del browser.</td><td>Avvisarti quando escono nuovi contenuti nelle serie e nelle lezioni.</td><td>Consenso (art. 7, I). Puoi disattivarlo in “Minha conta” (Il mio account).</td></tr>
 <tr><td><strong>Contatto e consulenza:</strong> quello che scrivi per e-mail o su WhatsApp, con il tuo nome, e-mail o numero.</td><td>Rispondere alla tua richiesta e, per la consulenza, preparare una proposta.</td><td>Misure precontrattuali su tua richiesta (art. 7, V) e legittimo interesse per gli altri contatti (art. 7, IX).</td></tr>
 </tbody>
 </table>
@@ -298,6 +330,9 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><strong>GitHub (Microsoft):</strong> ospita il sito. Come per ogni sito web, il server riceve l'indirizzo IP e i dati tecnici di ogni accesso.</li>
 <li><strong>Google:</strong> Google Analytics, caratteri di Google Fonts, video di YouTube, il catalogo dei materiali della pagina Lezioni e Google Colab, quando apri un notebook.</li>
 <li><strong>Microsoft:</strong> Microsoft Clarity.</li>
+<li><strong>Supabase:</strong> conserva gli account, la classifica dei giochi, i mi piace, i commenti e le richieste di avviso, e gestisce l'accesso tramite link via e-mail.</li>
+<li><strong>Google e GitHub:</strong> quando scegli di accedere con il loro account, confermano chi sei e inviano la tua e-mail per l'accesso.</li>
+<li><strong>Servizi di notifica dei browser (Google, Apple e Mozilla):</strong> consegnano le notifiche, se le chiedi.</li>
 <li><strong>Cloudflare, jsDelivr e unpkg:</strong> forniscono icone, formule matematiche e le librerie delle app di Pratica. Ricevono l'indirizzo IP di chi carica la pagina.</li>
 <li><strong>Meta (WhatsApp) e il servizio di posta che riceve serufo@ufmg.br:</strong> solo quando mi invii un messaggio.</li>
 </ul>
@@ -310,6 +345,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li><strong>Registrazioni di Microsoft Clarity:</strong> 30 giorni. Mappe di calore e dati dei clic: 9 mesi.</li>
 <li><strong>Statistiche di Google Analytics:</strong> fino a 14 mesi. Dopo, restano solo numeri aggregati, senza legame con un visitatore.</li>
 <li><strong>Iscrizione al riepilogo settimanale:</strong> finché resti iscritto. Quando annulli l'iscrizione, cancello la tua e-mail dalla lista entro 30 giorni.</li>
+<li><strong>Account, record, mi piace e commenti:</strong> finché non elimini l'account in “Minha conta” (Il mio account) o un commento. Gli account senza alcun accesso per 2 anni vengono eliminati.</li>
+<li><strong>Avvisi per e-mail:</strong> finché non li deselezioni. Dopo, tolgo la tua e-mail dalla lista entro 30 giorni. Notifiche: finché non le disattivi o il browser le annulla.</li>
 <li><strong>Messaggi di contatto e consulenza:</strong> fino a 2 anni dopo l'ultimo contatto, o per il periodo richiesto dalla legge quando c'è un contratto.</li>
 </ul>
 </section>
@@ -325,13 +362,14 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li>informazioni su con chi condivido i tuoi dati;</li>
 <li>la revoca del consenso e l'opposizione al trattamento basato sul legittimo interesse.</li>
 </ul>
-<p>Per chiederlo, scrivi a <a href="mailto:serufo@ufmg.br?subject=Privacy">serufo@ufmg.br</a> con oggetto “Privacy”. Rispondo entro 15 giorni.</p>
+<p>Puoi cambiare il soprannome, disattivare gli avvisi o eliminare l'account, con tutto ciò che ha salvato, in “Minha conta” (Il mio account).</p>
+<p>Per le altre richieste, scrivi a <a href="mailto:serufo@ufmg.br?subject=Privacy">serufo@ufmg.br</a> con oggetto “Privacy”. Rispondo entro 15 giorni.</p>
 <p>Se ritieni che la tua richiesta non sia stata soddisfatta, puoi anche presentare reclamo all'Agenzia nazionale per la protezione dei dati del Brasile (ANPD), su gov.br/anpd.</p>
 </section>
 <section aria-labelledby="t-outros" class="texto">
 <h2 id="t-outros">Sicurezza, minori e modifiche</h2>
-<p><strong>Sicurezza.</strong> Il sito è statico, usa una connessione sicura (HTTPS) e non ha un proprio database. I messaggi che mi invii restano nella mia casella di posta o sul mio WhatsApp.</p>
-<p><strong>Bambini e adolescenti.</strong> Il contenuto è pensato per adulti e professionisti. Non raccolgo consapevolmente dati di minori di 18 anni.</p>
+<p><strong>Sicurezza.</strong> Il sito è statico e usa una connessione sicura (HTTPS). Gli account, la classifica e i commenti sono conservati su Supabase, protetti da regole di accesso: nessuno vede la tua e-mail, e sul sito compaiono solo il soprannome, il punteggio e i commenti approvati. I messaggi che mi invii restano nella mia casella di posta o sul mio WhatsApp.</p>
+<p><strong>Bambini e adolescenti.</strong> I contenuti sono pensati per adulti e professionisti. Non raccolgo consapevolmente dati di minori di 18 anni. I giochi funzionano senza account. Per accedere, salvare in classifica o commentare, devi avere almeno 18 anni o l'autorizzazione di un genitore o tutore.</p>
 <p><strong>Modifiche.</strong> Quando cambierò il modo di trattare i dati, per esempio passando il riepilogo settimanale a un servizio di invio e-mail, aggiornerò prima questa pagina e cambierò la data in alto.</p>
 </section>
 </main>

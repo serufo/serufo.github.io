@@ -14,11 +14,11 @@ texto e a data em ATUALIZADA antes de publicar a mudança.
 import os, re
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
-ATUALIZADA = '26 de dezembro de 2026'
+ATUALIZADA = '27 de dezembro de 2026'
 URL = 'https://serufo.github.io/privacidade/'
 TITULO = 'Política de privacidade | Serufo'
 DESCRICAO = ('Como o site serufo.github.io trata os seus dados: estatísticas de visita, '
-             'resumo semanal, contato e atendimento, com base na LGPD.')
+             'resumo semanal, contas, mural dos jogos, comentários, avisos, contato e atendimento, com base na LGPD.')
 
 CSS = """
   .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
@@ -79,6 +79,7 @@ CONTEUDO = f"""<main>
     <div class="resumo">
       <div><i class="fas fa-chart-line" aria-hidden="true"></i><p><strong>Estatísticas de visita.</strong> Uso Google Analytics e Microsoft Clarity para saber quais conteúdos ajudam e onde o site atrapalha.</p></div>
       <div><i class="fas fa-envelope-open-text" aria-hidden="true"></i><p><strong>Nome e e-mail só se você pedir.</strong> Eles chegam a mim quando você se inscreve no resumo semanal ou me escreve.</p></div>
+      <div><i class="fas fa-user-check" aria-hidden="true"></i><p><strong>Conta só se você quiser.</strong> Para gravar recorde no mural, curtir, comentar ou pedir avisos, você entra com Google, GitHub ou e-mail. No site aparece só o apelido que você escolher.</p></div>
       <div><i class="fas fa-comments" aria-hidden="true"></i><p><strong>O atendimento não guarda nada.</strong> A mensagem só sai do seu aparelho quando você mesmo envia.</p></div>
       <div><i class="fas fa-ban" aria-hidden="true"></i><p><strong>Não vendo dados.</strong> Também não peço dados de saúde nem de pacientes.</p></div>
     </div>
@@ -92,8 +93,11 @@ CONTEUDO = f"""<main>
       <div role="listitem">{trilha('Navega pelas páginas', 'Páginas vistas, cliques, tipo de aparelho e região aproximada', 'Google Analytics e Microsoft Clarity', 'Gravações do Clarity: 30 dias. Estatísticas: até 14 meses')}</div>
       <div role="listitem">{trilha('Pede o resumo semanal', 'Nome (opcional) e e-mail, numa mensagem que você mesmo envia', 'Minha caixa de e-mail', f'Enquanto você estiver inscrito')}</div>
       <div role="listitem">{trilha('Usa o “Fale comigo” ou me escreve', 'Só o que você escrever, quando tocar em enviar', 'Meu WhatsApp ou meu e-mail', f'Até 2 anos depois do último contato')}</div>
+      <div role="listitem">{trilha('Entra com Google, GitHub ou e-mail', 'E-mail e um código que identifica a sua conta', 'Supabase (banco do site) e o serviço que você escolheu para entrar', 'Até você apagar a conta')}</div>
+      <div role="listitem">{trilha('Grava um recorde, curte ou comenta', 'Apelido, semana, pontos e tempo de jogo; páginas que curtiu; texto dos comentários', 'Supabase. Apelido, placar e comentários aprovados ficam públicos no site', 'Até você apagar o comentário ou a conta')}</div>
+      <div role="listitem">{trilha('Pede avisos por e-mail ou notificação', 'Sua escolha de aviso e, para notificação, o endereço técnico de entrega do seu navegador', 'Supabase, o serviço de envio de e-mails e o serviço de notificação do navegador (Google, Apple ou Mozilla)', 'Até você desligar o aviso')}</div>
       <div role="listitem">{trilha('Assiste a um vídeo ou abre um notebook', 'Dados do seu acesso a esse serviço', 'YouTube, Google Colab e outros serviços', 'Pelas regras de cada serviço')}</div>
-      <div class="local" role="listitem"><i class="fas fa-laptop" aria-hidden="true"></i> O tema que você escolhe (claro, escuro ou terminal) fica guardado só no seu navegador e não chega a mim.</div>
+      <div class="local" role="listitem"><i class="fas fa-laptop" aria-hidden="true"></i> O tema que você escolhe (claro, escuro ou terminal) e o seu recorde nos jogos sem conta ficam guardados só no seu navegador e não chegam a mim.</div>
     </div>
   </section>
 
@@ -111,6 +115,8 @@ CONTEUDO = f"""<main>
           <tr><td><strong>Navegação:</strong> páginas vistas, cliques em links e botões de compartilhar, página de origem, tipo de aparelho e navegador, região aproximada estimada pelo endereço IP.</td><td>Saber quais conteúdos são mais úteis e melhorar o site, com o Google Analytics.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
           <tr><td><strong>Uso da página:</strong> cliques, rolagem e movimento do cursor, que viram mapas de calor e gravações da sessão.</td><td>Achar partes do site difíceis de usar, com o Microsoft Clarity. A janela de atendimento fica oculta nessas gravações.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
           <tr><td><strong>Resumo semanal:</strong> nome (opcional), e-mail e a página em que você se inscreveu.</td><td>Enviar o resumo semanal das séries, o material de apoio dos episódios e avisos de turmas e cursos.</td><td>Consentimento (art. 7º, I). Você pode cancelar quando quiser.</td></tr>
+          <tr><td><strong>Conta e participação:</strong> e-mail e identificador da conta de login, apelido, partidas do modo arcade (semana, pontos, tempo, focos e mosquitos), curtidas, comentários e denúncias de comentários.</td><td>Mostrar o mural dos jogos, as curtidas e os comentários, conferir se um placar é possível, moderar comentários e evitar abusos.</td><td>Consentimento (art. 7º, I), quando você cria a conta. Você pode apagar a conta quando quiser.</td></tr>
+          <tr><td><strong>Avisos:</strong> a sua escolha de receber novidades por e-mail ou por notificação e, para notificação, o endereço técnico de entrega do navegador.</td><td>Avisar quando sair conteúdo novo nas séries e aulas.</td><td>Consentimento (art. 7º, I). Você pode desligar em Minha conta.</td></tr>
           <tr><td><strong>Contato e consultoria:</strong> o que você escrever no e-mail ou no WhatsApp, com o seu nome, e-mail ou número.</td><td>Responder ao seu pedido e, na consultoria, preparar uma proposta.</td><td>Procedimentos antes de um contrato, a seu pedido (art. 7º, V), e legítimo interesse nos demais contatos (art. 7º, IX).</td></tr>
         </tbody>
       </table>
@@ -138,6 +144,9 @@ CONTEUDO = f"""<main>
       <li><strong>GitHub (Microsoft):</strong> hospeda o site. Como em todo site, o servidor recebe o endereço IP e dados técnicos de cada acesso.</li>
       <li><strong>Google:</strong> Google Analytics, fontes do Google Fonts, vídeos do YouTube, o catálogo de materiais da página Aulas e o Google Colab, quando você abre um notebook.</li>
       <li><strong>Microsoft:</strong> Microsoft Clarity.</li>
+      <li><strong>Supabase:</strong> guarda as contas, o mural dos jogos, as curtidas, os comentários e os pedidos de aviso, e faz o login por link no e-mail.</li>
+      <li><strong>Google e GitHub:</strong> quando você escolhe entrar com a conta deles, confirmam quem você é e enviam o seu e-mail para o login.</li>
+      <li><strong>Serviços de notificação dos navegadores (Google, Apple e Mozilla):</strong> entregam as notificações, se você pedir.</li>
       <li><strong>Cloudflare, jsDelivr e unpkg:</strong> entregam ícones, fórmulas matemáticas e as bibliotecas dos apps de Práticas. Recebem o endereço IP de quem carrega a página.</li>
       <li><strong>Meta (WhatsApp) e o serviço de e-mail que recebe serufo@ufmg.br:</strong> só quando você me envia uma mensagem.</li>
     </ul>
@@ -151,6 +160,8 @@ CONTEUDO = f"""<main>
       <li><strong>Gravações do Microsoft Clarity:</strong> 30 dias. Mapas de calor e dados de cliques: 9 meses.</li>
       <li><strong>Estatísticas do Google Analytics:</strong> até 14 meses. Depois disso, ficam só números agregados, sem ligação com um visitante.</li>
       <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar, apago o seu e-mail da lista em até 30 dias.</li>
+      <li><strong>Conta, recordes, curtidas e comentários:</strong> até você apagar a conta em Minha conta, ou apagar um comentário. Contas sem nenhum acesso por 2 anos são apagadas.</li>
+      <li><strong>Avisos por e-mail:</strong> até você desmarcar. Depois disso, tiro o seu e-mail da lista em até 30 dias. Notificações: até você desligar ou o navegador cancelar.</li>
       <li><strong>Mensagens de contato e consultoria:</strong> até 2 anos depois do último contato, ou pelo prazo que a lei exigir quando houver contrato.</li>
     </ul>
   </section>
@@ -167,14 +178,15 @@ CONTEUDO = f"""<main>
       <li>informação sobre com quem compartilho os seus dados;</li>
       <li>revogação do consentimento, e oposição ao tratamento feito por legítimo interesse.</li>
     </ul>
-    <p>Para pedir, escreva para <a href="mailto:serufo@ufmg.br?subject=Privacidade">serufo@ufmg.br</a> com o assunto “Privacidade”. Respondo em até 15 dias.</p>
+    <p>Você mesmo pode trocar o apelido, desligar os avisos ou apagar a conta, com tudo o que ela gravou, em Minha conta.</p>
+    <p>Para os demais pedidos, escreva para <a href="mailto:serufo@ufmg.br?subject=Privacidade">serufo@ufmg.br</a> com o assunto “Privacidade”. Respondo em até 15 dias.</p>
     <p>Se achar que a sua solicitação não foi atendida, você também pode reclamar à Agência Nacional de Proteção de Dados (ANPD), pelo site gov.br/anpd.</p>
   </section>
 
   <section class="texto" aria-labelledby="t-outros">
     <h2 id="t-outros">Segurança, crianças e mudanças</h2>
-    <p><strong>Segurança.</strong> O site é estático, usa conexão segura (HTTPS) e não tem banco de dados próprio. As mensagens que você me envia ficam na minha caixa de e-mail ou no meu WhatsApp.</p>
-    <p><strong>Crianças e adolescentes.</strong> O conteúdo é feito para adultos e profissionais. Não coleto de propósito dados de menores de 18 anos.</p>
+    <p><strong>Segurança.</strong> O site é estático e usa conexão segura (HTTPS). As contas, o mural e os comentários ficam no Supabase, protegidos por regras de acesso: ninguém vê o seu e-mail, e no site aparecem só o apelido, o placar e os comentários aprovados. As mensagens que você me envia ficam na minha caixa de e-mail ou no meu WhatsApp.</p>
+    <p><strong>Crianças e adolescentes.</strong> O conteúdo é feito para adultos e profissionais. Não coleto de propósito dados de menores de 18 anos. Os jogos funcionam sem conta. Para entrar, gravar no mural ou comentar, é preciso ter 18 anos ou mais, ou a autorização de pai, mãe ou responsável.</p>
     <p><strong>Mudanças.</strong> Quando eu mudar a forma de tratar dados, por exemplo ao passar o resumo semanal para um serviço de envio de e-mails, atualizo esta página antes e troco a data lá no alto.</p>
   </section>
 </main>"""

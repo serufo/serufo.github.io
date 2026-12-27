@@ -1,0 +1,51 @@
+# Banco de dados do site: passo a passo para ligar
+
+Enquanto `assets/dados/config.js` estiver vazio, o mural, as curtidas e os comentários funcionam em **modo de demonstração** (tudo fica só no aparelho de quem testa). Estes passos ligam o banco de verdade. Leva uns 30 minutos.
+
+## 1. Criar o projeto no Supabase (grátis)
+1. Entre em https://supabase.com com a sua conta do GitHub e crie um projeto (região São Paulo, `sa-east-1`).
+2. Guarde a senha do banco num lugar seguro (ela não vai para o site).
+3. Em **SQL Editor**, cole todo o arquivo `supabase/esquema.sql` e clique em **Run**.
+
+## 2. Login com Google
+1. No Google Cloud Console, crie um projeto, configure a **tela de consentimento OAuth** (nome "Serufo", seu e-mail de suporte, domínio `serufo.github.io`).
+2. Crie uma credencial **ID do cliente OAuth** do tipo "Aplicativo da Web".
+   - Origem autorizada: `https://serufo.github.io`
+   - URI de redirecionamento: a que o Supabase mostra em **Authentication > Sign In / Providers > Google** (termina em `/auth/v1/callback`).
+3. Cole o ID e a chave secreta do cliente no Supabase, em **Authentication > Sign In / Providers > Google**, e ative.
+
+## 3. Login com GitHub e por e-mail
+1. GitHub: **Settings > Developer settings > OAuth Apps > New**. Homepage `https://serufo.github.io`, callback = a mesma URL `/auth/v1/callback` do Supabase. Cole o Client ID e o segredo em **Providers > GitHub**.
+2. E-mail: já vem ligado (link mágico). O envio grátis do Supabase é limitado a poucos e-mails por hora; para mais, configure um SMTP próprio (por exemplo Brevo ou Resend) em **Authentication > Emails > SMTP**.
+3. Em **Authentication > URL Configuration**: Site URL `https://serufo.github.io` e, em Redirect URLs, `https://serufo.github.io/**`.
+
+## 4. Ligar o site
+1. Em **Project Settings > API Keys**, copie a **URL do projeto** e a **chave publicável** (ou "anon").
+2. Cole as duas em `assets/dados/config.js`. Essas duas podem ficar públicas: quem protege os dados são as regras do `esquema.sql`.
+3. **Nunca** cole no site a chave `service_role` nem a chave privada VAPID.
+
+## 5. Notificações push (opcional, pode ficar para depois)
+1. Gere as chaves VAPID: `npx web-push generate-vapid-keys`.
+2. A pública vai em `vapidPublica` no `config.js`.
+3. No Supabase, **Edge Functions > Secrets**: `VAPID_PUBLICA`, `VAPID_PRIVADA`, `VAPID_CONTATO` (`mailto:seu-email`) e `AVISO_SEGREDO` (uma senha sua).
+4. Publique a função `supabase/functions/enviar-aviso` (pelo painel ou `supabase functions deploy enviar-aviso --no-verify-jwt`).
+
+## 6. Mandar um aviso push
+```
+curl -X POST https://SEU-PROJETO.supabase.co/functions/v1/enviar-aviso \
+  -H "x-aviso-segredo: SUA_SENHA" -H "Content-Type: application/json" \
+  -d '{"titulo":"Episódio novo","texto":"Saiu o episódio 6 de Antes de assinar","url":"https://serufo.github.io/series/antes-de-assinar.html"}'
+```
+
+## 7. Avisos por e-mail
+O site só guarda quem marcou "Receber por e-mail". Para mandar, exporte a lista (consulta no fim do `esquema.sql`) para o serviço de e-mail que você escolher (Kit, Brevo...). Atualize a página de privacidade se o serviço mudar.
+
+## 8. Moderação
+- Torne-se moderador: rode a primeira consulta do fim do `esquema.sql` com o seu e-mail.
+- O primeiro comentário de cada pessoa e qualquer comentário com link ficam **pendentes** até você aprovar (Table Editor > comentarios > status = publicado).
+- 3 denúncias escondem um comentário até você olhar.
+- Partidas com placar impossível são gravadas como **suspeitas** e não aparecem no mural.
+- Para bloquear alguém: Table Editor > perfis > banido = true.
+
+## Limites do plano grátis (conferidos em 27/12/2026)
+50 mil usuários por mês, banco de 500 MB, 5 GB de tráfego, 500 mil chamadas de função. **O projeto pausa depois de 1 semana sem nenhum acesso**; qualquer visita ao mural ou a uma página com comentários conta como acesso.

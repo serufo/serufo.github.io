@@ -10,8 +10,9 @@
   function abrir(html) {
     fechar();
     fundo = document.createElement('div'); fundo.className = 'sd-fundo';
-    fundo.innerHTML = `<div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="sdTit">${html}</div>`;
+    fundo.innerHTML = `<div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="sdTit"><button type="button" class="sd-x" data-x aria-label="Fechar">&times;</button>${html}</div>`;
     fundo.addEventListener('click', e => { if (e.target === fundo) fechar(); });
+    fundo.querySelector('[data-x]').addEventListener('click', fechar);
     document.body.appendChild(fundo); document.addEventListener('keydown', tecla);
     const f = fundo.querySelector('input,button.pri,button'); if (f) f.focus();
     return fundo.querySelector('.sd-modal');

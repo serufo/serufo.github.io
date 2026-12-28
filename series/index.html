@@ -40,6 +40,7 @@
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -279,7 +280,7 @@
         <div class="info">
           <h3><a href="antes-de-assinar.html">Antes de assinar: IA na clínica com checklist</a></h3>
           <p>Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo de uso — o que nunca colar no chat, como conferir transcrição de exames, documento clínico, material educativo e apoio à decisão antes de assinar. Base no material do curso “Introdução à Inteligência Artificial aplicada à saúde” da Fiocruz, com crédito à fonte. Um episódio por dia às 17h, carrossel e vídeo.</p>
-          <div class="meta">7 episódios · <a href="antes-de-assinar.html">ver os carrosséis →</a></div>
+          <div class="meta">8 episódios · <a href="antes-de-assinar.html">ver os carrosséis →</a></div>
         </div>
       </article>
       <article class="serie-card" style="--cor:#f97316">
@@ -418,7 +419,7 @@
         <div class="info">
           <h3><a href="ia-agentica-na-empresa.html">IA Agêntica na Empresa</a></h3>
           <p>Inteligência artificial agêntica aplicada à transformação empresarial, para executivos e gestores: fundamentos da IA generativa e agêntica, arquiteturas e casos de uso, resultados em fluxos de trabalho e engajamento de clientes, integração com nuvem, APIs e plataformas, avaliação de fornecedores, agentes em etapas, governança e um roteiro estratégico com plano de adoção acionável. Um episódio por dia às 17h, carrossel e vídeo.</p>
-          <div class="meta">4 episódios · <a href="ia-agentica-na-empresa.html">ver os carrosséis →</a></div>
+          <div class="meta">5 episódios · <a href="ia-agentica-na-empresa.html">ver os carrosséis →</a></div>
         </div>
       </article>
       <article class="serie-card" style="--cor:#38bdf8">

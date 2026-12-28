@@ -447,6 +447,20 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "28/12/2026",
+        "titulo": "Parte 2: o alerta do Gartner em números",
+        "resumo": "O relatório Predicts 2026 do Gartner projeta um aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers, pessoas fora da área técnica criando aplicativos a partir de comandos em linguagem natural. Velocidade sem revisão, testes e governança vira dívida técnica e risco.",
+        "youtube": "61EK71EASmk",
+        "fonte": "Gartner, relatório Predicts 2026: projeção de aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers.",
+    },
+    {
+        "data": "28/12/2026",
+        "titulo": "Prompt-to-app: rapidez agora, 2.500% mais defeitos até 2028?",
+        "resumo": "Qualquer área hoje descreve uma ideia e coloca um app no ar em horas. Mas, segundo o relatório Predicts 2026 do Gartner, o uso de prompt-to-app por quem não é da área técnica pode aumentar os defeitos de software em 2.500% até 2028. Criar rápido é ótimo; sustentar com segurança e qualidade exige engenharia.",
+        "youtube": "SogLJ3dce9g",
+        "fonte": "Gartner, relatório Predicts 2026: projeção de aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers.",
+    },
+    {
         "data": "27/12/2026",
         "titulo": "Nunca cole dados de pacientes na IA sem fazer isso antes",
         "resumo": "Dado de saúde é dado pessoal sensível na LGPD. Antes do prompt, "

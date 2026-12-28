@@ -167,10 +167,14 @@
       sb = window.supabase.createClient(CFG.url, CFG.chave, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' } });
       const { data } = await sb.auth.getSession();
       usuario = data.session ? await lerPerfil(data.session.user) : null;
-      sb.auth.onAuthStateChange(async (_ev, sessao) => {
-        const antes = usuario && usuario.id;
-        usuario = sessao ? (antes === sessao.user.id ? usuario : await lerPerfil(sessao.user)) : null;
-        avisar();
+      sb.auth.onAuthStateChange((_ev, sessao) => {
+        // a biblioteca pede para não chamar o banco dentro deste aviso: isso trava todas as leituras
+        setTimeout(async () => {
+          const antes = usuario && usuario.id;
+          try { usuario = sessao ? (antes === sessao.user.id ? usuario : await lerPerfil(sessao.user)) : null; }
+          catch (e) { console.error(e); }
+          avisar();
+        }, 0);
       });
     },
     async entrar(provedor, email) {
@@ -327,6 +331,18 @@
   }
 
   try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration(BASE + 'avisos/').then(r => r && r.update()).catch(() => {}); } catch (e) {}
+  // O mural é público: lê direto da API, sem esperar a sessão, para aparecer mesmo se o login travar
+  async function muralPublico(jogo, limite = 20) {
+    const q = 'select=apelido,semana,pontos,criado_em&jogo=eq.' + encodeURIComponent(jogo) + '&order=semana.desc,pontos.desc&limit=' + (+limite || 20);
+    const ctl = 'AbortController' in window ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 15000);
+    let r;
+    try { r = await fetch(CFG.url + '/rest/v1/mural_arcade?' + q, { headers: { apikey: CFG.chave }, signal: ctl && ctl.signal }); }
+    catch (e) { throw new Error(e && e.name === 'AbortError' ? 'O banco demorou demais para responder.' : 'Sem conexão com o banco.'); }
+    finally { if (t) clearTimeout(t); }
+    if (!r.ok) throw new Error('O banco respondeu com erro ' + r.status + '.');
+    const data = await r.json();
+    return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: String(p.criado_em || '').slice(0, 10), eu: !!usuario && p.apelido === usuario.apelido }));
+  }
   const motor = real ? supa : demo;
   const pronto = motor.iniciar().then(avisar).catch(e => { erroInicio = e; console.error(e); });
   const exigeBanco = () => { if (real && !sb) throw new Error('O banco não respondeu (' + ((erroInicio && erroInicio.message) || 'sem detalhes') + ').'); };
@@ -340,7 +356,7 @@
     salvarPerfil: p => pronto.then(exigeBanco).then(() => motor.salvarPerfil(p)),
     apagarConta: () => pronto.then(() => desativarPush().catch(() => {})).then(() => motor.apagarConta()),
     registrarPartida: r => pronto.then(exigeBanco).then(() => motor.registrarPartida(r)),
-    mural: (j, n) => pronto.then(exigeBanco).then(() => motor.mural(j, n)),
+    mural: (j, n) => real ? muralPublico(j, n) : pronto.then(() => motor.mural(j, n)),
     curtidas: p => pronto.then(exigeBanco).then(() => motor.curtidas(p)),
     curtir: (p, s) => pronto.then(exigeBanco).then(() => motor.curtir(p, s)),
     comentarios: p => pronto.then(exigeBanco).then(() => motor.comentarios(p)),

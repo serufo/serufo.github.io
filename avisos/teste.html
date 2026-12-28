@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Teste de notificações | Serufo</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:560px;margin:0 auto;padding:18px;line-height:1.5;color:#0f172a;background:#f8fafc}
+  h1{font-size:22px;margin:0 0 8px}
+  button{display:block;width:100%;margin:10px 0;padding:14px;border-radius:12px;border:0;background:#15803d;color:#fff;font:600 16px system-ui}
+  button.sec{background:#e2e8f0;color:#0f172a}
+  pre{background:#0f172a;color:#d1fae5;padding:12px;border-radius:10px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  p{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>Teste de notificações</h1>
+<p>Esta página só testa se o navegador deixa o site mostrar notificações. Ela não grava nada no banco.</p>
+<button id="pedir">1. Pedir permissão</button>
+<button id="mostrar" class="sec">2. Mostrar uma notificação de teste</button>
+<button id="copiar" class="sec">Copiar o resultado</button>
+<pre id="saida">Carregando…</pre>
+<p><a href="../">Voltar ao site</a></p>
+<script>
+(() => {
+  const saida = document.getElementById('saida'), linhas = [];
+  const log = t => { linhas.push(new Date().toLocaleTimeString('pt-BR') + '  ' + t); saida.textContent = linhas.join('\n'); };
+  const cr = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
+  log('Navegador: ' + (cr ? 'Chrome ' + cr : navigator.userAgent.slice(0, 80)) + (/Android/.test(navigator.userAgent) ? ' · Android' : ''));
+  log('Conexão segura: ' + (window.isSecureContext ? 'sim' : 'NÃO'));
+  log('Aceita notificação: ' + ('Notification' in window ? 'sim' : 'não') + ' · service worker: ' + ('serviceWorker' in navigator ? 'sim' : 'não') + ' · push: ' + ('PushManager' in window ? 'sim' : 'não'));
+  log('Permissão agora: ' + (window.Notification ? Notification.permission : '-'));
+  if (navigator.permissions) navigator.permissions.query({ name: 'notifications' }).then(s => log('Permissions API: ' + s.state)).catch(() => {});
+  document.getElementById('pedir').addEventListener('click', () => {
+    if (!window.Notification) return log('Este navegador não tem notificações.');
+    const t0 = performance.now(), antes = Notification.permission;
+    log('Pedindo (antes = ' + antes + ', toque ativo = ' + (navigator.userActivation ? navigator.userActivation.isActive : '?') + ')…');
+    Promise.resolve(Notification.requestPermission()).then(r => {
+      const ms = Math.round(performance.now() - t0);
+      log('Resposta: ' + r + ' em ' + ms + ' ms');
+      if (r === 'denied' && antes === 'default' && ms < 400) log('→ Recusado na hora, sem janela: o Chrome está segurando os pedidos deste site.');
+    }).catch(e => log('Erro: ' + e.name + ' ' + e.message));
+  });
+  document.getElementById('mostrar').addEventListener('click', async () => {
+    try {
+      if (Notification.permission !== 'granted') return log('Primeiro a permissão precisa estar "granted".');
+      const reg = await navigator.serviceWorker.register('sw.js', { scope: './' });
+      await navigator.serviceWorker.ready.catch(() => {});
+      const r = (await navigator.serviceWorker.getRegistration('./')) || reg;
+      await r.showNotification('Teste do serufo.github.io', { body: 'Se você está vendo isto, as notificações funcionam.', icon: '../assets/avisos-icone.png' });
+      log('Notificação de teste enviada.');
+    } catch (e) { log('Erro ao mostrar: ' + e.name + ' ' + e.message); }
+  });
+  document.getElementById('copiar').addEventListener('click', () => {
+    (navigator.clipboard ? navigator.clipboard.writeText(saida.textContent) : Promise.reject()).then(() => log('Copiado.'), () => log('Não deu para copiar; tire um print.'));
+  });
+})();
+</script>
+</body>
+</html>

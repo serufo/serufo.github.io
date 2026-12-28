@@ -33,7 +33,7 @@
         <input id="sdEmail" type="email" required autocomplete="email" placeholder="nome@exemplo.com">
         <button type="submit" class="sd-btn">Enviar link</button></form>
       <p class="sd-erro" hidden></p><p class="sd-ok" hidden></p>
-      <p class="sd-letra">Ao entrar, você concorda com a <a href="${D.base}privacidade/" target="_blank" rel="noopener">política de privacidade</a>. Seu e-mail não aparece para ninguém: no site só aparece o apelido que você escolher.</p>
+      <p class="sd-letra">Ao entrar, você concorda com a <a href="${D.base}privacidade/" target="_blank" rel="noopener">política de privacidade</a>. Seu e-mail não aparece para ninguém: no site aparece o apelido que você escolher e, só se você marcar, a foto do seu login.</p>
       <div class="sd-acoes"><button type="button" class="sd-btn" data-fechar>Agora não</button></div>`);
     const erro = m.querySelector('.sd-erro'), ok = m.querySelector('.sd-ok');
     const tratar = async (p, email) => {
@@ -114,7 +114,7 @@
   // Chip de conta: <span data-sd-conta></span>
   function chip(el) {
     const pintar = u => {
-      el.innerHTML = u ? `<span>Você: <strong>${esc(u.apelido || 'sem apelido')}</strong></span> <button type="button" class="sd-link" data-c="perfil">Minha conta</button>`
+      el.innerHTML = u ? `<span>Você: ${D.fotoHtml(u.fotoLogin)}<strong>${esc(u.apelido || 'sem apelido')}</strong></span> <button type="button" class="sd-link" data-c="perfil">Minha conta</button>`
         : `<button type="button" class="sd-btn" data-c="entrar"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>Entrar</button>`;
     };
     el.classList.add('sd-conta-linha');

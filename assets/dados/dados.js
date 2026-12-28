@@ -14,7 +14,11 @@
   let sb = null, erroInicio = null;
 
   // guarda o apelido para o botão de conta do menu aparecer na hora, sem carregar o banco em toda página
-  const lembrarMenu = () => { try { usuario ? localStorage.setItem('serufo-conta-menu', JSON.stringify({ apelido: usuario.apelido || '', modo: real ? 'real' : 'demo' })) : localStorage.removeItem('serufo-conta-menu'); } catch (e) {} };
+  // Foto do login: só endereços do Google e do GitHub (ou o desenho da demonstração)
+  const FOTO_OK = /^https:\/\/(lh3\.googleusercontent\.com|avatars\.githubusercontent\.com)\/[A-Za-z0-9\/_=.?&%:+~-]{1,560}$/;
+  const fotoSegura = f => (typeof f === 'string' && (FOTO_OK.test(f) || (!real && /^data:image\/svg\+xml,/.test(f)))) ? f : '';
+  const fotoDemo = (letra, cor) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="${cor}"/><text x="20" y="26" font-family="Arial" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">${letra}</text></svg>`);
+  const lembrarMenu = () => { try { usuario ? localStorage.setItem('serufo-conta-menu', JSON.stringify({ apelido: usuario.apelido || '', foto: fotoSegura(usuario.fotoLogin), modo: real ? 'real' : 'demo' })) : localStorage.removeItem('serufo-conta-menu'); } catch (e) {} };
   const avisar = () => { lembrarMenu(); ouvintes.forEach(f => { try { f(usuario); } catch (e) { console.error(e); } }); };
   const limpaApelido = a => String(a || '').replace(/\s+/g, ' ').trim();
   const apelidoValido = a => /^[A-Za-zÀ-ÿ0-9 _.-]{3,20}$/.test(a);
@@ -37,9 +41,9 @@
   function demoBase() {
     const d = ler();
     d.partidas = d.partidas || [
-      { apelido: 'Exemplo Ana', semana: 14, pontos: 41230, data: '2026-12-26' },
+      { apelido: 'Exemplo Ana', semana: 14, pontos: 41230, data: '2026-12-26', foto: fotoDemo('A', '#7c3aed') },
       { apelido: 'Exemplo Beto', semana: 11, pontos: 30110, data: '2026-12-26' },
-      { apelido: 'Exemplo Caio', semana: 9, pontos: 22870, data: '2026-12-27' },
+      { apelido: 'Exemplo Caio', semana: 9, pontos: 22870, data: '2026-12-27', foto: fotoDemo('C', '#0891b2') },
       { apelido: 'Exemplo Duda', semana: 6, pontos: 12040, data: '2026-12-27' }
     ];
     d.curtidas = d.curtidas || {};       // pagina -> { total, eu }
@@ -50,18 +54,20 @@
     async iniciar() { const d = demoBase(); usuario = d.usuario || null; gravar(d); },
     async entrar(provedor, email) {
       const d = demoBase();
-      d.usuario = d.usuario || { id: 'demo', email: email || 'voce@exemplo.com', apelido: null, avisoEmail: false, avisoPush: false, provedor };
+      d.usuario = d.usuario || { id: 'demo', email: email || 'voce@exemplo.com', apelido: null, avisoEmail: false, avisoPush: false, provedor, fotoLogin: provedor === 'email' ? '' : fotoDemo('V', '#15803d'), foto: '' };
       gravar(d); usuario = d.usuario; avisar(); return { ok: true, mensagem: provedor === 'email' ? 'Na versão real chega um link no seu e-mail. Aqui na demonstração você já entrou.' : null };
     },
     async sair() { const d = demoBase(); delete d.usuario; gravar(d); usuario = null; avisar(); },
     async salvarPerfil(p) {
       const d = demoBase(); if (!d.usuario) throw new Error('Entre primeiro.');
+      if ('mostrarFoto' in p) { if (p.mostrarFoto && !d.usuario.fotoLogin) throw new Error('Seu login não tem foto. Entre com Google ou GitHub para usar a foto.'); d.usuario.foto = p.mostrarFoto ? d.usuario.fotoLogin : ''; p = { ...p }; delete p.mostrarFoto; }
       Object.assign(d.usuario, p); gravar(d); usuario = d.usuario; avisar();
     },
     async apagarConta() { localStorage.removeItem(CH); usuario = null; avisar(); },
     async registrarPartida(r) {
       const d = demoBase(); if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
       d.partidas.push({ apelido: usuario.apelido, semana: r.semana, pontos: r.pontos, data: new Date().toISOString().slice(0, 10), meu: true });
+      d.partidas.forEach(x => { if (x.apelido === usuario.apelido) x.foto = usuario.foto || ''; });
       gravar(d);
       const m = await demo.mural(r.jogo, 1000);
       const pos = m.findIndex(x => x.apelido === usuario.apelido) + 1;
@@ -74,7 +80,7 @@
         if (!a || p.semana > a.semana || (p.semana === a.semana && p.pontos > a.pontos)) melhores[p.apelido] = p;
       }
       return Object.values(melhores).sort((a, b) => b.semana - a.semana || b.pontos - a.pontos).slice(0, limite)
-        .map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.data, eu: !!usuario && p.apelido === usuario.apelido }));
+        .map((p, i) => { const eu = !!usuario && p.apelido === usuario.apelido; return { posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.data, foto: fotoSegura(eu ? usuario.foto : p.foto), eu }; });
     },
     async curtidas(pagina) { const c = demoBase().curtidas[pagina] || { total: 0, eu: false }; return { total: c.total, curtiu: !!usuario && c.eu }; },
     async curtir(pagina, sim) {
@@ -84,7 +90,7 @@
     },
     async comentarios(pagina) {
       return (demoBase().comentarios[pagina] || []).filter(c => c.status === 'publicado' || c.meu)
-        .map(c => ({ ...c, meu: !!usuario && c.meu }));
+        .map(c => ({ ...c, meu: !!usuario && c.meu, foto: fotoSegura(c.meu && usuario ? usuario.foto : c.foto) }));
     },
     async comentar(pagina, texto) {
       const d = demoBase(); if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
@@ -151,9 +157,13 @@
     });
   }
   async function lerPerfil(u) {
-    const { data } = await sb.from('perfis').select('apelido, aviso_email, aviso_push').eq('id', u.id).maybeSingle();
+    const { data } = await sb.from('perfis').select('*').eq('id', u.id).maybeSingle();
+    const meta = u.user_metadata || {}, fotoLogin = fotoSegura(meta.avatar_url || meta.picture || '');
+    let foto = data && data.foto ? data.foto : '';
+    // a foto do Google/GitHub muda de endereço às vezes: quem ligou a foto fica com a atual
+    if (foto && fotoLogin && foto !== fotoLogin) { const r = await sb.from('perfis').update({ foto: fotoLogin }).eq('id', u.id); if (!r.error) foto = fotoLogin; }
     return { id: u.id, email: u.email, provedor: (u.app_metadata || {}).provider, apelido: data ? data.apelido : null,
-      avisoEmail: data ? data.aviso_email : false, avisoPush: data ? data.aviso_push : false };
+      avisoEmail: data ? data.aviso_email : false, avisoPush: data ? data.aviso_push : false, fotoLogin, foto };
   }
   const erroAmigavel = e => {
     const m = (e && e.message) || String(e);
@@ -195,9 +205,14 @@
       if ('apelido' in p) linha.apelido = p.apelido;
       if ('avisoEmail' in p) linha.aviso_email = !!p.avisoEmail;
       if ('avisoPush' in p) linha.aviso_push = !!p.avisoPush;
+      if ('mostrarFoto' in p) {
+        if (p.mostrarFoto && !usuario.fotoLogin) throw new Error('Seu login não tem foto. Entre com Google ou GitHub para usar a foto.');
+        linha.foto = p.mostrarFoto ? usuario.fotoLogin : null;
+      }
       const { error } = await sb.from('perfis').upsert(linha);
       if (error) throw erroAmigavel(error);
-      Object.assign(usuario, p); avisar();
+      const novo = { ...p }; if ('mostrarFoto' in novo) { novo.foto = novo.mostrarFoto ? usuario.fotoLogin : ''; delete novo.mostrarFoto; }
+      Object.assign(usuario, novo); avisar();
     },
     async apagarConta() { // apaga perfil, partidas, curtidas, comentários e inscrições (cascata)
       if (!usuario) return;
@@ -212,10 +227,10 @@
       return data;
     },
     async mural(jogo, limite = 20) {
-      const { data, error } = await sb.from('mural_arcade').select('apelido, semana, pontos, criado_em').eq('jogo', jogo)
+      const { data, error } = await sb.from('mural_arcade').select('*').eq('jogo', jogo)
         .order('semana', { ascending: false }).order('pontos', { ascending: false }).limit(limite);
       if (error) throw erroAmigavel(error);
-      return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.criado_em.slice(0, 10), eu: !!usuario && p.apelido === usuario.apelido }));
+      return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: p.criado_em.slice(0, 10), foto: fotoSegura(p.foto), eu: !!usuario && p.apelido === usuario.apelido }));
     },
     async curtidas(pagina) {
       const { data } = await sb.from('curtidas_total').select('total').eq('pagina', pagina).maybeSingle();
@@ -230,14 +245,14 @@
       return supa.curtidas(pagina);
     },
     async comentarios(pagina) {
-      const pub = await sb.from('comentarios_publicos').select('id, apelido, texto, criado_em').eq('pagina', pagina).order('criado_em').limit(200);
+      const pub = await sb.from('comentarios_publicos').select('*').eq('pagina', pagina).order('criado_em').limit(200);
       if (pub.error) throw erroAmigavel(pub.error);
-      let lista = pub.data.map(c => ({ id: c.id, apelido: c.apelido, texto: c.texto, data: c.criado_em, status: 'publicado', meu: false }));
+      let lista = pub.data.map(c => ({ id: c.id, apelido: c.apelido, texto: c.texto, data: c.criado_em, status: 'publicado', meu: false, foto: fotoSegura(c.foto) }));
       if (usuario) {
         const meus = await sb.from('comentarios').select('id, texto, status, criado_em').eq('pagina', pagina).eq('user_id', usuario.id);
         const ids = new Set((meus.data || []).map(c => c.id));
         lista = lista.map(c => ({ ...c, meu: ids.has(c.id) }));
-        (meus.data || []).filter(c => c.status === 'pendente').forEach(c => lista.push({ id: c.id, apelido: usuario.apelido, texto: c.texto, data: c.criado_em, status: 'pendente', meu: true }));
+        (meus.data || []).filter(c => c.status === 'pendente').forEach(c => lista.push({ id: c.id, apelido: usuario.apelido, texto: c.texto, data: c.criado_em, status: 'pendente', meu: true, foto: fotoSegura(usuario.foto) }));
         lista.sort((a, b) => a.data < b.data ? -1 : 1);
       }
       return lista;
@@ -333,7 +348,7 @@
   try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration(BASE + 'avisos/').then(r => r && r.update()).catch(() => {}); } catch (e) {}
   // O mural é público: lê direto da API, sem esperar a sessão, para aparecer mesmo se o login travar
   async function muralPublico(jogo, limite = 20) {
-    const q = 'select=apelido,semana,pontos,criado_em&jogo=eq.' + encodeURIComponent(jogo) + '&order=semana.desc,pontos.desc&limit=' + (+limite || 20);
+    const q = 'select=*&jogo=eq.' + encodeURIComponent(jogo) + '&order=semana.desc,pontos.desc&limit=' + (+limite || 20);
     const ctl = 'AbortController' in window ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 15000);
     let r;
     try { r = await fetch(CFG.url + '/rest/v1/mural_arcade?' + q, { headers: { apikey: CFG.chave }, signal: ctl && ctl.signal }); }
@@ -341,13 +356,14 @@
     finally { if (t) clearTimeout(t); }
     if (!r.ok) throw new Error('O banco respondeu com erro ' + r.status + '.');
     const data = await r.json();
-    return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: String(p.criado_em || '').slice(0, 10), eu: !!usuario && p.apelido === usuario.apelido }));
+    return data.map((p, i) => ({ posicao: i + 1, apelido: p.apelido, semana: p.semana, pontos: p.pontos, data: String(p.criado_em || '').slice(0, 10), foto: fotoSegura(p.foto), eu: !!usuario && p.apelido === usuario.apelido }));
   }
   const motor = real ? supa : demo;
   const pronto = motor.iniciar().then(avisar).catch(e => { erroInicio = e; console.error(e); });
   const exigeBanco = () => { if (real && !sb) throw new Error('O banco não respondeu (' + ((erroInicio && erroInicio.message) || 'sem detalhes') + ').'); };
   window.SerufoDados = {
-    modo: real ? 'real' : 'demo', pronto, base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado,
+    modo: real ? 'real' : 'demo', pronto, base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado, fotoSegura,
+    fotoHtml: (f, cls) => { f = fotoSegura(f); return f ? `<img class="sd-foto${cls ? ' ' + cls : ''}" src="${f.replace(/"/g, '%22')}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; },
     usuario: () => usuario,
     aoMudar(f) { ouvintes.add(f); return () => ouvintes.delete(f); },
     erroInicio: () => erroInicio,

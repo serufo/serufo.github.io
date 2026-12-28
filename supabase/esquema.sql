@@ -15,6 +15,8 @@ create table if not exists public.perfis (
   aviso_push boolean not null default false,
   moderador boolean not null default false,
   banido boolean not null default false,
+  -- foto do login (Google/GitHub), só de quem marcou "Mostrar a foto"; vazia para os demais
+  foto text check (foto is null or (char_length(foto) <= 600 and foto ~ '^https://(lh3\.googleusercontent\.com|avatars\.githubusercontent\.com)/[A-Za-z0-9/_=.?&%:+~-]+$')),
   criado_em timestamptz not null default now()
 );
 alter table public.perfis enable row level security;
@@ -29,9 +31,9 @@ create policy "perfil: apagar o seu" on public.perfis for delete to authenticate
 -- A pessoa só mexe no apelido e nos avisos; moderador e banido ficam com você.
 revoke insert, update on public.perfis from anon, authenticated;
 grant select, delete on public.perfis to authenticated;
-grant insert (id, apelido, aviso_email, aviso_push) on public.perfis to authenticated;
+grant insert (id, apelido, aviso_email, aviso_push, foto) on public.perfis to authenticated;
 -- id entra no update porque o upsert do site (PostgREST) repete o id; a regra acima impede trocar por outro
-grant update (id, apelido, aviso_email, aviso_push) on public.perfis to authenticated;
+grant update (id, apelido, aviso_email, aviso_push, foto) on public.perfis to authenticated;
 
 create or replace function public.eh_moderador() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -171,9 +173,9 @@ grant execute on function public.registrar_partida to authenticated;
 
 -- Mural público: a melhor partida de cada pessoa (quem foi mais longe, depois pontos).
 create or replace view public.mural_arcade as
-  select jogo, apelido, semana, pontos, criado_em from (
+  select jogo, apelido, semana, pontos, criado_em, foto from (
     select distinct on (p.jogo, p.user_id)
-           p.jogo, f.apelido, p.semana, p.pontos, p.criado_em
+           p.jogo, f.apelido, p.semana, p.pontos, p.criado_em, f.foto
       from public.partidas p join public.perfis f on f.id = p.user_id
      where not p.suspeita and not f.banido and f.apelido is not null
      order by p.jogo, p.user_id, p.semana desc, p.pontos desc, p.criado_em) melhores;
@@ -259,7 +261,7 @@ revoke all on function public.comentar from public, anon;
 grant execute on function public.comentar to authenticated;
 
 create or replace view public.comentarios_publicos as
-  select c.id, c.pagina, f.apelido, c.texto, c.criado_em
+  select c.id, c.pagina, f.apelido, c.texto, c.criado_em, f.foto
     from public.comentarios c join public.perfis f on f.id = c.user_id
    where c.status = 'publicado' and not f.banido;
 grant select on public.comentarios_publicos to anon, authenticated;

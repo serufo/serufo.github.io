@@ -291,7 +291,7 @@
   }
   async function ativarPush() {
     if (!pushSuportado()) throw new Error(/iPhone|iPad/.test(navigator.userAgent)
-      ? 'No iPhone, as notificações só funcionam com o site adicionado à Tela de Início (Compartilhar > Adicionar à Tela de Início).'
+      ? 'No iPhone, as notificações só funcionam com o site instalado na Tela de Início (iOS 16.4 ou mais novo). No Safari, toque em Compartilhar > Adicionar à Tela de Início, abra o site pelo ícone novo, entre com Google ou GitHub e ative as notificações em Minha conta. O link por e-mail abre no Safari, fora do app, então nesse caso use Google ou GitHub.'
       : 'Este navegador não aceita notificações.' + detalhePush());
     const perm = Notification.permission === 'granted' ? 'granted' : await pedirPermissao();
     const p = ultimoPedido || {};
@@ -326,6 +326,7 @@
     if (ins) { if (real && sb) await sb.from('push_inscricoes').delete().eq('endpoint', ins.endpoint); await ins.unsubscribe(); }
   }
 
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration(BASE + 'avisos/').then(r => r && r.update()).catch(() => {}); } catch (e) {}
   const motor = real ? supa : demo;
   const pronto = motor.iniciar().then(avisar).catch(e => { erroInicio = e; console.error(e); });
   const exigeBanco = () => { if (real && !sb) throw new Error('O banco não respondeu (' + ((erroInicio && erroInicio.message) || 'sem detalhes') + ').'); };

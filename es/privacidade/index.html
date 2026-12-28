@@ -225,7 +225,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 .lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
 .lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<!--i18n:fim--></head>
+<!--i18n:fim--><link rel="manifest" href="../../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
+</head>
 <body>
 <!-- ========== HEADER ========== -->
 <header id="header">
@@ -427,6 +428,6 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
 </script>
-<!--i18n:fim--><script src="../../assets/dados/menu-conta.js?v=3" defer data-sd-menu></script>
+<!--i18n:fim--><script src="../../assets/dados/menu-conta.js?v=4" defer data-sd-menu></script>
 </body>
 </html>

@@ -236,3 +236,5 @@ if __name__ == "__main__":
     import aplicar_conta_menu, aplicar_interacoes
     _feitos = [a for a in aplicar_interacoes.paginas() if aplicar_interacoes.aplicar(a)]
     aplicar_conta_menu.rodar()
+    import subprocess, sys as _sys  # e o link da política de privacidade no rodapé
+    subprocess.run([_sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aplicar_privacidade.py')], check=False)

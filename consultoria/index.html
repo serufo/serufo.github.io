@@ -175,6 +175,7 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
+<link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/consultoria/">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/consultoria/">
@@ -192,8 +193,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 .lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
 .lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<!--i18n:fim--><link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
-</head>
+<!--i18n:fim--></head>
 <body>
     <!-- ========== HEADER ========== -->
     <header id="header">
@@ -273,6 +273,70 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
         <p class="acao"><a href="../praticas/">Ver práticas →</a> · <a href="../globin/">GLOBIN</a></p>
       </article>
     </div>
+  </section>
+
+  <section id="apps">
+    <h2>Apps que você pode abrir agora</h2>
+    <p class="intro">Uma amostra do que eu construo, de saúde a negócios. Todos abrem no navegador, inclusive no celular.</p>
+    <div class="grade">
+      <article class="cartao">
+        <i class="fas fa-gamepad icone" aria-hidden="true"></i>
+        <div class="selo">Saúde · app em forma de jogo</div>
+        <h3>GLOBIN</h3>
+        <p>App com avatar para jovens com doença falciforme: escolher o personagem, registrar ânimo, água e dor e ganhar recompensas. A demonstração refaz a jornada de um dia no app.</p>
+        <p class="acao"><a href="../globin/#demo">Abrir a demonstração →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-wave-square icone" aria-hidden="true"></i>
+        <div class="selo">Saúde · prova de conceito</div>
+        <h3>PREDRIFT</h3>
+        <p>Predição de desfechos clínicos resistente a mudanças nos dados ao longo do tempo, com monitor de drift, lista de pacientes e validação. Dados sintéticos.</p>
+        <p class="acao"><a href="../UNIMED/predrift.html">Abrir o app →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-sliders icone" aria-hidden="true"></i>
+        <div class="selo">Saúde · ensino</div>
+        <h3>Explorador de limiar de triagem</h3>
+        <p>Mova o limiar de decisão e a prevalência e veja sensibilidade, especificidade, VPP e VPN mudarem. Material didático, não é ferramenta clínica.</p>
+        <p class="acao"><a href="../praticas/apps/limiar-triagem.html">Abrir o app →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-mosquito icone" aria-hidden="true"></i>
+        <div class="selo">Saúde · jogo educativo</div>
+        <h3>Patrulha Antidengue</h3>
+        <p>Três versões do jogo contra o mosquito da dengue: de frente, com o bairro visto de cima e uma cidade em 3D com missões e vistoria da casa de verdade.</p>
+        <p class="acao"><a href="../praticas/patrulha-antidengue-3.html">Jogar a versão 3D →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-hospital icone" aria-hidden="true"></i>
+        <div class="selo">Saúde · Streamlit</div>
+        <h3>ConecteCSUS</h3>
+        <p>App em Streamlit publicado no Streamlit Community Cloud. Se estiver parado, leva alguns segundos para acordar.</p>
+        <p class="acao"><a href="https://conectecsus.streamlit.app/" target="_blank" rel="noopener">Abrir o app →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-chart-line icone" aria-hidden="true"></i>
+        <div class="selo">Negócios · BI</div>
+        <h3>Painel de vendas</h3>
+        <p>Business intelligence com filtros de período, loja, canal e categoria, cartões de indicadores e gráficos interativos. Dados fictícios.</p>
+        <p class="acao"><a href="../praticas/apps/painel-vendas.html">Abrir o app →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-cube icone" aria-hidden="true"></i>
+        <div class="selo">Tecnologia · 3D</div>
+        <h3>Avatar 3D com Three.js</h3>
+        <p>O meu avatar em 3D, girando com o dedo no navegador, numa página estática, com o fluxo da imagem ao 3D.</p>
+        <p class="acao"><a href="../praticas/avatar-3d.html">Abrir o app →</a></p>
+      </article>
+      <article class="cartao">
+        <i class="fas fa-shapes icone" aria-hidden="true"></i>
+        <div class="selo">Tecnologia · Streamlit</div>
+        <h3>Recursos do Streamlit</h3>
+        <p>Um tour em 10 páginas pelos recursos do Streamlit, cada um com o código ao lado, rodando no navegador sem servidor.</p>
+        <p class="acao"><a href="../praticas/apps/recursos-streamlit.html">Abrir o app →</a></p>
+      </article>
+    </div>
+    <p style="margin-top:16px;color:var(--muted)">Os apps também ficam em <a href="../praticas/#apps">Práticas</a>, junto com os notebooks que os explicam.</p>
   </section>
 
   <section>
@@ -639,10 +703,10 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
         });
 </script>
 <!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+<script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
 <!--i18n:inicio--><script id="i18n-js">
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
 </script>
-<!--i18n:fim--><script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
-</body>
+<!--i18n:fim--></body>
 </html>

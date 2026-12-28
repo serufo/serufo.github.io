@@ -54,8 +54,11 @@ create table if not exists public.partidas (
   versao text,
   suspeita boolean not null default false,
   motivo text,
-  criado_em timestamptz not null default now()
+  criado_em timestamptz not null default now(),
+  rodada uuid,                                        -- a mesma partida do arcade, gravada ao fim de cada semana
+  atualizada_em timestamptz not null default now()
 );
+create unique index if not exists partidas_rodada_unica on public.partidas (user_id, rodada) where rodada is not null;
 create index if not exists partidas_mural on public.partidas (jogo, semana desc, pontos desc) where not suspeita;
 create index if not exists partidas_usuario on public.partidas (user_id, criado_em desc);
 alter table public.partidas enable row level security;
@@ -109,9 +112,11 @@ create or replace function public.arcade3_teto(n int) returns numeric language s
   select ((1 + 0.1 * (n - 1)) * (1250 * (public.arcade3_meta(n) + 4) + 100 * public.arcade3_mosquitos(n) + 5 * (96 + 6 * public.arcade3_meta(n)) + 250)
           + 0.5 * (public.arcade3_meta(n) + public.arcade3_mosquitos(n) + 5)) * 1.3 $$;
 
+drop function if exists public.registrar_partida(text, int, int, int, int, int, text);
 create or replace function public.registrar_partida(
   p_jogo text, p_semana int, p_pontos int, p_duracao int,
-  p_focos int default 0, p_mosquitos int default 0, p_versao text default null
+  p_focos int default 0, p_mosquitos int default 0, p_versao text default null,
+  p_rodada uuid default null
 ) returns json
 language plpgsql security definer set search_path = public as $$
 declare
@@ -126,6 +131,8 @@ declare
   i int;
   motivo text := null;
   posicao int;
+  antiga public.partidas%rowtype;
+  v_motivo text;
 begin
   if uid is null then raise exception 'Entre para gravar no mural.'; end if;
   select * into perfil from public.perfis where id = uid;
@@ -134,10 +141,22 @@ begin
   if p_jogo not in ('patrulha-antidengue', 'patrulha-antidengue-2', 'patrulha-antidengue-3') then raise exception 'Jogo desconhecido.'; end if;
   if p_semana < 1 or p_semana > 2000 or p_pontos < 0 or p_duracao < 1 then raise exception 'Partida inválida.'; end if;
 
-  select max(criado_em) into ultima from public.partidas where user_id = uid;
-  if ultima is not null and ultima > now() - interval '20 seconds' then raise exception 'Espere alguns segundos para gravar outra partida.'; end if;
-  select count(*) into hoje from public.partidas where user_id = uid and criado_em > now() - interval '1 day';
-  if hoje >= 150 then raise exception 'Limite de partidas por dia atingido.'; end if;
+  -- a mesma partida do arcade é gravada ao fim de cada semana: atualiza a linha dela em vez de criar outra
+  if p_rodada is not null then
+    select * into antiga from public.partidas where user_id = uid and rodada = p_rodada and jogo = p_jogo;
+  end if;
+  if antiga.id is not null then
+    -- só avança: semana maior, ou a mesma semana com mais pontos
+    if p_semana < antiga.semana or (p_semana = antiga.semana and p_pontos <= antiga.pontos) then
+      p_semana := antiga.semana; p_pontos := antiga.pontos; p_duracao := greatest(antiga.duracao_s, p_duracao);
+      p_focos := antiga.focos; p_mosquitos := antiga.mosquitos;
+    end if;
+  else
+    select max(criado_em) into ultima from public.partidas where user_id = uid;
+    if ultima is not null and ultima > now() - interval '20 seconds' then raise exception 'Espere alguns segundos para gravar outra partida.'; end if;
+    select count(*) into hoje from public.partidas where user_id = uid and criado_em > now() - interval '1 day';
+    if hoje >= 150 then raise exception 'Limite de partidas por dia atingido.'; end if;
+  end if;
 
   -- cada jogo tem as suas fórmulas (as mesmas do código do jogo)
   for i in 1..p_semana loop
@@ -157,8 +176,17 @@ begin
   if p_duracao > dmax * 1.1 + 30 then motivo := coalesce(motivo, 'tempo maior que o das semanas'); end if;
   if p_mosquitos > mmax then motivo := coalesce(motivo, 'mosquitos demais'); end if;
 
-  insert into public.partidas (user_id, jogo, semana, pontos, duracao_s, focos, mosquitos, versao, suspeita, motivo)
-  values (uid, p_jogo, p_semana, p_pontos, p_duracao, p_focos, p_mosquitos, left(p_versao, 20), motivo is not null, motivo);
+  v_motivo := motivo;
+  if antiga.id is not null and v_motivo is not null and not antiga.suspeita then
+    null;  -- semana nova fora das regras: mantém a última semana válida no mural
+  elsif antiga.id is not null then
+    update public.partidas set semana = p_semana, pontos = p_pontos, duracao_s = p_duracao, focos = p_focos, mosquitos = p_mosquitos,
+           versao = left(p_versao, 20), suspeita = v_motivo is not null, motivo = v_motivo, atualizada_em = now()
+     where id = antiga.id;
+  else
+    insert into public.partidas (user_id, jogo, semana, pontos, duracao_s, focos, mosquitos, versao, suspeita, motivo, rodada)
+    values (uid, p_jogo, p_semana, p_pontos, p_duracao, p_focos, p_mosquitos, left(p_versao, 20), motivo is not null, motivo, p_rodada);
+  end if;
 
   select count(*) + 1 into posicao from (
     select distinct on (p.user_id) p.user_id, p.semana, p.pontos

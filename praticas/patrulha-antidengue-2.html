@@ -280,6 +280,9 @@
   .jogo-barra button:hover{background:rgba(21,128,61,.9)}
   .jogo-barra button:disabled{opacity:.35;cursor:default}
   .jogo-barra button:focus-visible{outline:3px solid #facc15}
+  .jogo-barra .jb-fechar{position:absolute;top:1.8%;right:1.2%;margin:0;background:rgba(185,28,28,.88)}
+  .jogo-barra .jb-fechar:hover{background:rgba(220,38,38,.95)}
+  .jogo-barra .jb-fechar[hidden]{display:none}
   .jt-grupo{display:none;position:absolute;bottom:3.5%;gap:.6em;pointer-events:auto}
   .jt-esq{left:2%}.jt-dir{right:2%}
   .jt-botao{touch-action:none;width:4.6em;height:4.3em;border-radius:1em;border:2px solid rgba(255,255,255,.45);background:rgba(15,23,42,.42);color:#fff;
@@ -382,6 +385,7 @@
           <div class="jb-linha"><button type="button" id="jbPausa" aria-label="Pausar"><i class="fas fa-pause" aria-hidden="true"></i></button>
           <button type="button" id="jbSom" aria-label="Desligar o som"><i class="fas fa-volume-high" aria-hidden="true"></i></button>
           <button type="button" id="jbTela" aria-label="Tela cheia"><i class="fas fa-expand" aria-hidden="true"></i></button></div>
+          <button type="button" id="jbFechar" class="jb-fechar" aria-label="Encerrar o arcade" title="Encerrar o arcade" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -556,11 +560,11 @@
 <script src="/assets/cartao-dengue.js"></script>
 <link rel="stylesheet" href="../assets/dados/dados.css?v=6">
 <script src="../assets/dados/config.js?v=4"></script>
-<script src="../assets/dados/dados.js?v=11"></script>
+<script src="../assets/dados/dados.js?v=12"></script>
 <script src="../assets/dados/conta.js?v=8"></script>
 <script src="../assets/dados/mural.js?v=7"></script>
-<script src="patrulha-antidengue-2.js?v=3"></script>
+<script src="patrulha-antidengue-2.js?v=4"></script>
 <script src="/assets/compartilhar.js" defer></script>
-<script src="../assets/dados/menu-conta.js?v=6" defer data-sd-menu></script>
+<script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
 </body>
 </html>

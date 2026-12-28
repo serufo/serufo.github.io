@@ -105,7 +105,8 @@ SERIES = [
       (4, "Por onde começar a conferência: o maior dano primeiro", "serie-antes-de-assinar/episodio-04", "dez/2026"),
       (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026"),
       (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
-      (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026")]),
+      (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026"),
+      (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -166,7 +167,8 @@ SERIES = [
      [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026"),
       (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026"),
       (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
-      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026")]),
+      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026"),
+      (5, "Integração: nuvem, APIs e plataformas empresariais", "serie-ia-agentica-empresa/episodio-05", "dez/2026")]),
     ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
      "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
      "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
@@ -190,7 +192,6 @@ PROXIMOS = {
         (10, "Ética e Segurança em IA — viés, privacidade e ataques adversariais", "05/01/2027"),
     ],
     "ia-agentica-na-empresa": [
-        (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
         (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
         (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),
         (8, "Capacidades e risco: como comparar fornecedores", "30/12/2026"),
@@ -204,9 +205,6 @@ PROXIMOS = {
     "ia-que-da-resultado": [
         (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "29/12/2026"),
         (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
-    ],
-    "antes-de-assinar": [
-        (8, "Apoio à decisão: hipótese grave afastada, assinatura é sua", "24/12/2026"),
     ],
     "novos-cargos-da-ia": [
         (14, "Agent Operations e AI Agent Specialist", "29/12/2026"),

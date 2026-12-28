@@ -24,7 +24,7 @@
     // o chip de conta deste bloco
     const chipEl = el.querySelector('[data-sd-conta]');
     if (chipEl && !chipEl.classList.contains('sd-conta-linha')) {
-      const pintar = u => { chipEl.innerHTML = u ? `<span>Você: <strong>${esc(u.apelido || 'sem apelido')}</strong></span> <button type="button" class="sd-link" data-c="perfil">Minha conta</button>` : `<button type="button" class="sd-link" data-c="entrar">Entrar</button>`; };
+      const pintar = u => { chipEl.innerHTML = u ? `<span>Você: ${D.fotoHtml(u.fotoLogin)}<strong>${esc(u.apelido || 'sem apelido')}</strong></span> <button type="button" class="sd-link" data-c="perfil">Minha conta</button>` : `<button type="button" class="sd-link" data-c="entrar">Entrar</button>`; };
       chipEl.classList.add('sd-conta-linha'); chipEl.style.margin = '0';
       chipEl.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) b.dataset.c === 'perfil' ? C.perfil(false) : C.entrar(); });
       D.aoMudar(pintar); D.pronto.then(() => pintar(D.usuario()));
@@ -37,7 +37,7 @@
       try {
         const cs = await D.comentarios(pagina);
         lista.innerHTML = cs.length ? cs.map(c => `<li class="sd-coment ${c.status === 'pendente' ? 'pendente' : ''}" data-id="${c.id}">
-          <header><strong>${esc(c.apelido)}</strong><time datetime="${esc(c.data)}">${quando(c.data)}</time>${c.status === 'pendente' ? '<span class="sd-selo">Aguardando aprovação</span>' : ''}</header>
+          <header>${D.fotoHtml(c.foto)}<strong>${esc(c.apelido)}</strong><time datetime="${esc(c.data)}">${quando(c.data)}</time>${c.status === 'pendente' ? '<span class="sd-selo">Aguardando aprovação</span>' : ''}</header>
           <p>${esc(c.texto)}</p>
           <div class="sd-mini">${c.meu ? '<button type="button" class="sd-link" data-a="apagar">Apagar</button>' : (c.status === 'publicado' ? '<button type="button" class="sd-link" data-a="denunciar">Denunciar</button>' : '')}
           ${c.meu && c.status === 'pendente' && D.modo === 'demo' ? '<button type="button" class="sd-link" data-a="aprovar">Simular aprovação</button>' : ''}</div></li>`).join('')

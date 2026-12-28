@@ -48,7 +48,7 @@
       const lista = await D.mural(jogo, limite);
       linhas.set(el, lista);
       el.innerHTML = (D.modo === 'demo' ? '<p class="sd-demo">Demonstração: os nomes com "Exemplo" são fictícios. Quando o banco for ligado, aparecem só partidas reais.</p>' : '')
-        + (lista.length ? `<ol>${lista.map((p, i) => `<li class="${p.eu ? 'eu' : ''}"><span class="pos">${p.posicao}º</span><span class="nome">${esc(p.apelido)}${p.eu ? ' (você)' : ''}</span><span class="sem">Semana ${p.semana}</span><span class="pts">${num(p.pontos)} pts</span>${p.eu ? `<button type="button" class="sd-comp" data-i="${i}" aria-label="Compartilhar minha posição" title="Compartilhar minha posição"><i class="fas fa-share-nodes" aria-hidden="true"></i></button>` : '<span></span>'}</li>`).join('')}</ol>`
+        + (lista.length ? `<ol>${lista.map((p, i) => `<li class="${p.eu ? 'eu' : ''}"><span class="pos">${p.posicao}º</span><span class="nome">${D.fotoHtml(p.foto)}${esc(p.apelido)}${p.eu ? ' (você)' : ''}</span><span class="sem">Semana ${p.semana}</span><span class="pts">${num(p.pontos)} pts</span>${p.eu ? `<button type="button" class="sd-comp" data-i="${i}" aria-label="Compartilhar minha posição" title="Compartilhar minha posição"><i class="fas fa-share-nodes" aria-hidden="true"></i></button>` : '<span></span>'}</li>`).join('')}</ol>`
           : '<p class="sd-vazio">Ninguém gravou ainda. Seja a primeira pessoa no mural!</p>');
     } catch (e) { el.innerHTML = `<p class="sd-vazio">Não deu para carregar o mural agora. ${esc(e.message)} <button type="button" class="sd-btn" data-sd-mural-de-novo>Tentar de novo</button></p>`; }
   }

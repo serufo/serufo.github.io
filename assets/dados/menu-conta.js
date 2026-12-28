@@ -4,7 +4,7 @@
   'use strict';
   const eu = document.currentScript;
   const BASE = new URL('../../', (eu && eu.src) || location.origin + '/assets/dados/menu-conta.js').href;
-  const V = { css: 4, config: 4, dados: 10, conta: 7 };
+  const V = { css: 5, config: 4, dados: 11, conta: 8 };
   const L = { pt: ['Entrar', 'Minha conta'], en: ['Sign in', 'My account'], es: ['Entrar', 'Mi cuenta'], it: ['Accedi', 'Il mio account'] }[(document.documentElement.lang || 'pt').slice(0, 2)] || ['Entrar', 'Minha conta'];
 
   function montar() {
@@ -19,22 +19,29 @@
     b.type = 'button'; b.className = 'sd-menu-conta';
     acoes.insertBefore(b, tema && tema.parentElement === acoes ? tema : acoes.firstChild);
 
-    const pintar = apelido => {
-      if (apelido) { b.classList.add('logado'); b.textContent = apelido.trim().charAt(0).toUpperCase() || '?'; b.title = L[1] + ': ' + apelido; b.setAttribute('aria-label', L[1] + ' (' + apelido + ')'); }
-      else { b.classList.remove('logado'); b.innerHTML = '<i class="fas fa-user" aria-hidden="true"></i>'; b.title = L[0]; b.setAttribute('aria-label', L[0]); }
+    const FOTO_OK = /^(https:\/\/(lh3\.googleusercontent\.com|avatars\.githubusercontent\.com)\/[A-Za-z0-9\/_=.?&%:+~-]{1,560}|data:image\/svg\+xml,[^"]{1,2000})$/;
+    const pintar = (apelido, foto) => {
+      if (apelido && foto && FOTO_OK.test(foto)) {
+        b.classList.add('logado', 'com-foto'); b.textContent = '';
+        const img = document.createElement('img'); img.src = foto; img.alt = ''; img.referrerPolicy = 'no-referrer';
+        img.onerror = () => { b.classList.remove('com-foto'); b.textContent = apelido.trim().charAt(0).toUpperCase() || '?'; };
+        b.appendChild(img); b.title = L[1] + ': ' + apelido; b.setAttribute('aria-label', L[1] + ' (' + apelido + ')');
+      } else if (apelido) { b.classList.add('logado'); b.classList.remove('com-foto'); b.textContent = apelido.trim().charAt(0).toUpperCase() || '?'; b.title = L[1] + ': ' + apelido; b.setAttribute('aria-label', L[1] + ' (' + apelido + ')'); }
+      else { b.classList.remove('logado', 'com-foto'); b.innerHTML = '<i class="fas fa-user" aria-hidden="true"></i>'; b.title = L[0]; b.setAttribute('aria-label', L[0]); }
     };
     // estado guardado pela camada de dados (sem abrir o banco)
     let cache = null; try { cache = JSON.parse(localStorage.getItem('serufo-conta-menu')); } catch (e) {}
     const demo = /[?&]demo=1(&|$)/.test(location.search);
     let token = false; try { token = Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch (e) {}
-    pintar(cache && (cache.modo === 'demo' ? demo : token) ? (cache.apelido || '?') : null);
+    const ok = cache && (cache.modo === 'demo' ? demo : token);
+    pintar(ok ? (cache.apelido || '?') : null, ok ? cache.foto : '');
 
     let ligado = false;
     const ligar = () => {
       if (ligado || !window.SerufoDados) return; ligado = true;
       const D = window.SerufoDados;
-      D.aoMudar(u => pintar(u ? (u.apelido || '?') : null));
-      D.pronto.then(() => { const u = D.usuario(); pintar(u ? (u.apelido || '?') : null); });
+      D.aoMudar(u => pintar(u ? (u.apelido || '?') : null, u && u.fotoLogin));
+      D.pronto.then(() => { const u = D.usuario(); pintar(u ? (u.apelido || '?') : null, u && u.fotoLogin); });
     };
     const carregar = () => {
       const s = (src, ok) => new Promise((res, rej) => { if (ok()) return res(); const e = document.createElement('script'); e.src = BASE + src; e.onload = res; e.onerror = () => rej(new Error('Não deu para abrir a conta agora.')); document.head.appendChild(e); });

@@ -11,7 +11,8 @@ O script assets/dados/menu-conta.js entra antes de </body>, com caminho relativo
 (funciona no site e nas prévias). Ele só carrega o banco quando a pessoa toca no botão
 ou volta do login, então não pesa nas páginas.
 """
-import os, sys
+import os
+import re, sys
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 MARCA = 'data-sd-menu'
@@ -19,7 +20,7 @@ MARCA_APP = 'data-sd-app'
 EXCLUIR_DIRS = {'samia', 'SBIS', 'UNIMED', 'dashboard', 'i18n', 'assets', 'slides-series',
                 'serie-ia-de-confianca', 'textos', 'moderacao', 'node_modules', '.git'}
 EXCLUIR_ARQ = {'carol.html', 'luciano.html', 'atendimento.html', 'index2.html'}
-VERSAO = 4
+VERSAO = 5
 
 
 def cabeca(texto, rel):
@@ -38,8 +39,8 @@ def aplicar(texto, rel):
     if 'id="themeToggle"' not in texto or 'http-equiv="refresh"' in texto[:4000]:
         return texto
     texto = cabeca(texto, rel)
-    if MARCA in texto:
-        return texto
+    if MARCA in texto:  # já tem: só acerta a versão
+        return re.sub(r'menu-conta\.js\?v=\d+', f'menu-conta.js?v={VERSAO}', texto)
     src = ('../' * rel.count('/')) + f'assets/dados/menu-conta.js?v={VERSAO}'
     tag = f'<script src="{src}" defer {MARCA}></script>\n'
     i = texto.rfind('</body>')

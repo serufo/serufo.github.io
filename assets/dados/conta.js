@@ -54,6 +54,7 @@
         <div class="sd-campo"><label for="sdApelido">Apelido</label>
           <input id="sdApelido" maxlength="20" required value="${esc(u.apelido || '')}" placeholder="Ex.: Caçadora de Focos" autocomplete="nickname">
           <small class="sd-sub" style="margin:0">De 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.</small></div>
+        <label class="sd-check sd-check-foto">${u.fotoLogin ? `<input type="checkbox" name="foto" ${u.foto ? 'checked' : ''}>${D.fotoHtml(u.fotoLogin, 'grande')}` : '<input type="checkbox" name="foto" disabled>'}<span>${u.fotoLogin ? 'Mostrar a foto do meu login ao lado do apelido no mural e nos comentários. Qualquer visitante vê a foto.' : 'Mostrar foto ao lado do apelido (só para quem entra com Google ou GitHub).'}</span></label>
         <p style="margin:14px 0 4px;font-weight:600;color:inherit">Quer saber quando sair conteúdo novo?</p>
         <label class="sd-check"><input type="checkbox" name="email" ${u.avisoEmail ? 'checked' : ''}><span>Receber as novidades das séries e aulas por e-mail. Dá para sair quando quiser.</span></label>
         <label class="sd-check"><input type="checkbox" name="push" ${u.avisoPush ? 'checked' : ''} ${D.pushSuportado() ? '' : 'disabled'}><span>Receber notificação neste aparelho${D.pushSuportado() ? '' : ' (este navegador não aceita; no iPhone, adicione o site à Tela de Início e abra pelo ícone)'}.</span></label>
@@ -66,13 +67,13 @@
       e.preventDefault(); erro.hidden = true;
       const apelido = D.limpaApelido(m.querySelector('#sdApelido').value);
       if (!D.apelidoValido(apelido)) { erro.textContent = 'Use de 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.'; erro.hidden = false; return; }
-      const querPush = m.querySelector('[name=push]').checked, querEmail = m.querySelector('[name=email]').checked;
+      const querPush = m.querySelector('[name=push]').checked, querEmail = m.querySelector('[name=email]').checked, querFoto = m.querySelector('[name=foto]').checked;
       const salvar = m.querySelector('button[type=submit]');
       // pede a permissão já no toque em Salvar: o Chrome do celular só mostra a janela se o pedido vem do toque
       const pedido = querPush && !u.avisoPush && D.pushSuportado() ? D.pedirPermissao() : null;
       try {
         // 1) guarda apelido e e-mail na hora; a notificação vem depois, porque depende da permissão do navegador
-        await D.salvarPerfil({ apelido, avisoEmail: querEmail, avisoPush: querPush && u.avisoPush });
+        await D.salvarPerfil(Object.assign({ apelido, avisoEmail: querEmail, avisoPush: querPush && u.avisoPush }, querFoto !== !!u.foto ? { mostrarFoto: querFoto } : {}));
         const f = depois; depois = null; if (f) f();
         if (!querPush && u.avisoPush) await D.desativarPush().catch(() => {});
         if (!(querPush && !u.avisoPush)) { fechar(); return; }
@@ -127,7 +128,7 @@
   const miolo = () => {
     const u = D.usuario();
     return u && u.apelido
-      ? `<span>Você: <strong>${esc(u.apelido)}</strong></span> <button type="button" class="sd-jogo-link" data-sd-perfil>Minha conta</button>`
+      ? `<span>Você: ${D.fotoHtml(u.fotoLogin)}<strong>${esc(u.apelido)}</strong></span> <button type="button" class="sd-jogo-link" data-sd-perfil>Minha conta</button>`
       : `<button type="button" class="sd-jogo-entrar" data-sd-entrar><i class="fas fa-right-to-bracket" aria-hidden="true"></i> Entrar para aparecer no mural</button>`;
   };
   const htmlJogo = () => `<span class="sd-jogo-conta" data-sd-jogo-conta>${miolo()}</span>`;

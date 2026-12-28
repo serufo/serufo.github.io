@@ -80,3 +80,14 @@ a.sd-btn{text-decoration:none}
 .sd-menu-conta.com-foto{padding:0;overflow:hidden}
 .sd-menu-conta.com-foto img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .sd-coment header:has(.sd-foto){align-items:center}
+/* Celular: cabeçalho com idioma, conta, tema e menu cabe numa linha (o menu de 3 barras não some) */
+@media (max-width:560px){
+  .header-actions{gap:6px!important}
+  details.lang-switch{margin-right:0!important}
+  .lang-switch summary{height:36px!important;padding:6px 8px!important;gap:4px!important}
+  .lang-switch summary svg{display:none}
+  .header-actions .theme-toggle{width:36px!important;height:36px!important}
+  .sd-menu-conta{width:36px;height:36px;margin-right:0;font-size:15px}
+  .header-actions .mobile-toggle{padding:4px!important;flex:0 0 auto}
+}
+@media (max-width:360px){.logo{font-size:1.2rem!important;gap:6px!important}}

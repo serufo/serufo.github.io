@@ -118,6 +118,22 @@
       return d.mod.bloqueados.map(id => ({ id, apelido: (d.mod.comentarios.find(c => c.autor === id) || { apelido: id }).apelido,
         comentarios: d.mod.comentarios.filter(c => c.autor === id).length }));
     },
+    async enviarAviso(a) {
+      const d = modDemo(); d.mod.avisos = d.mod.avisos || [];
+      if (a.modo === 'contar') return { inscritos: 42, meus: 1 };
+      if (a.modo === 'teste' && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) {
+        // na demonstração, o teste aparece como notificação local neste aparelho
+        const reg = await navigator.serviceWorker.getRegistration(BASE + 'avisos/');
+        const ic = BASE + 'assets/avisos/icone-' + a.tema + '.png';
+        if (reg) await reg.showNotification(a.titulo, { body: a.texto, icon: ic, badge: BASE + 'assets/avisos/selo-' + a.tema + '.png',
+          image: a.imagem === 'capa' ? BASE + 'assets/avisos/capa-' + a.tema + '.jpg' : undefined,
+          actions: (a.botoes || []).map((b, i) => ({ action: 'b' + i, title: b.titulo })) });
+      }
+      const r = { modo: a.modo, enviados: a.modo === 'todos' ? 42 : 1, removidos: 0, falhas: 0, inscritos: 42 };
+      d.mod.avisos.unshift({ criado_em: new Date().toISOString(), modo: a.modo, titulo: a.titulo, texto: a.texto, tema: a.tema, enviados: r.enviados, removidos: 0, falhas: 0 });
+      gravar(d); return r;
+    },
+    async avisos() { return (modDemo().mod.avisos || []).slice(0, 20); },
     async bloquear(id, sim) {
       const d = modDemo();
       d.mod.bloqueados = d.mod.bloqueados.filter(x => x !== id); if (sim) d.mod.bloqueados.push(id);
@@ -234,7 +250,18 @@
     async modComentarios(filtro) { const { data, error } = await sb.rpc('moderacao_comentarios', { p_filtro: filtro }); if (error) throw erroAmigavel(error); return data || []; },
     async moderar(id, status) { const { data, error } = await sb.rpc('moderar_comentario', { p_id: id, p_status: status }); if (error) throw erroAmigavel(error); return data; },
     async bloqueados() { const { data, error } = await sb.rpc('moderacao_perfis_bloqueados'); if (error) throw erroAmigavel(error); return data || []; },
-    async bloquear(id, sim) { const { data, error } = await sb.rpc('bloquear_perfil', { p_id: id, p_bloquear: !!sim }); if (error) throw erroAmigavel(error); return data; }
+    async bloquear(id, sim) { const { data, error } = await sb.rpc('bloquear_perfil', { p_id: id, p_bloquear: !!sim }); if (error) throw erroAmigavel(error); return data; },
+    // envio de notificações: a função enviar-aviso confere no servidor se a conta é moderadora
+    async enviarAviso(a) {
+      const { data, error } = await sb.functions.invoke('enviar-aviso', { body: a });
+      if (error) {
+        let msg = error.message;
+        try { const j = await error.context.json(); if (j && j.erro) msg = j.erro; } catch (e) {}
+        throw new Error(/Failed to send|fetch/i.test(msg) ? 'Não consegui falar com a função enviar-aviso. Ela precisa ser publicada de novo no Supabase com o código novo.' : msg);
+      }
+      return data;
+    },
+    async avisos() { const { data, error } = await sb.from('avisos_enviados').select('criado_em, modo, titulo, texto, tema, enviados, removidos, falhas').order('criado_em', { ascending: false }).limit(20); if (error) throw erroAmigavel(error); return data || []; }
   };
 
   // ---------- Notificações push ----------
@@ -325,7 +352,9 @@
       comentarios: f => pronto.then(exigeBanco).then(() => motor.modComentarios(f)),
       moderar: (id, st) => pronto.then(exigeBanco).then(() => motor.moderar(id, st)),
       bloqueados: () => pronto.then(exigeBanco).then(() => motor.bloqueados()),
-      bloquear: (id, sim) => pronto.then(exigeBanco).then(() => motor.bloquear(id, sim))
+      bloquear: (id, sim) => pronto.then(exigeBanco).then(() => motor.bloquear(id, sim)),
+      enviarAviso: a => pronto.then(exigeBanco).then(() => motor.enviarAviso(a)),
+      avisos: () => pronto.then(exigeBanco).then(() => motor.avisos())
     },
     ativarPush, desativarPush, pedirPermissao
   };

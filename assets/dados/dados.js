@@ -240,32 +240,57 @@
   // ---------- Notificações push ----------
   const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
   const pushSuportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-  // Chamar direto no toque do usuário (o Chrome do Android ignora pedidos que chegam depois de uma espera)
-  let pedindo = null;
+  // Chamar direto no toque do usuário (o Chrome do Android ignora pedidos que chegam depois de uma espera).
+  // Guarda o que aconteceu para mostrar um detalhe técnico quando der errado.
+  let pedindo = null, ultimoPedido = null;
   function pedirPermissao() {
     if (!('Notification' in window)) return Promise.resolve('denied');
-    if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
-    if (!pedindo) pedindo = Promise.resolve(Notification.requestPermission()).finally(() => { pedindo = null; });
+    const antes = Notification.permission;
+    if (antes !== 'default') { ultimoPedido = { antes, depois: antes, ms: 0 }; return Promise.resolve(antes); }
+    if (!pedindo) {
+      const t0 = performance.now(), gesto = !!(navigator.userActivation && navigator.userActivation.isActive);
+      pedindo = Promise.resolve(Notification.requestPermission())
+        .then(r => { ultimoPedido = { antes, depois: r, ms: Math.round(performance.now() - t0), gesto }; return r; })
+        .finally(() => { pedindo = null; });
+    }
     return pedindo;
+  }
+  function detalhePush(extra) {
+    const p = ultimoPedido || {};
+    const cr = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
+    return ' [detalhe: ' + [p.antes ? 'antes=' + p.antes : '', p.depois ? 'depois=' + p.depois : '', p.ms != null ? p.ms + ' ms' : '',
+      p.gesto === false ? 'sem toque' : '', 'agora=' + (window.Notification ? Notification.permission : '-'),
+      cr ? 'Chrome ' + cr : '', window.isSecureContext ? '' : 'inseguro', extra || ''].filter(Boolean).join(', ') + ']';
   }
   async function ativarPush() {
     if (!pushSuportado()) throw new Error(/iPhone|iPad/.test(navigator.userAgent)
       ? 'No iPhone, as notificações só funcionam com o site adicionado à Tela de Início (Compartilhar > Adicionar à Tela de Início).'
-      : 'Este navegador não aceita notificações.');
+      : 'Este navegador não aceita notificações.' + detalhePush());
     const perm = Notification.permission === 'granted' ? 'granted' : await pedirPermissao();
-    if (perm !== 'granted') throw new Error(perm === 'default'
+    const p = ultimoPedido || {};
+    if (perm !== 'granted') throw new Error((perm === 'default'
       ? 'A janela de permissão não apareceu ou foi fechada. Toque em Salvar de novo com a opção de notificação marcada e escolha Permitir.'
       : /Android/.test(navigator.userAgent)
-        ? 'O Chrome bloqueou as notificações. Para liberar no celular: 1) no Chrome, toque em ⋮ > Configurações > Configurações do site > Notificações e deixe ligado; 2) nas Configurações do Android, abra Apps > Chrome > Notificações e permita; 3) volte aqui, toque no ícone ao lado do endereço > Permissões > Notificações > Permitir (se aparecer). Depois recarregue a página e ative de novo.'
-        : 'As notificações estão bloqueadas neste navegador. Para liberar: clique no ícone ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.');
+        // Chrome do Android: quando a janela é fechada ou ignorada algumas vezes, ele recusa sozinho por cerca de uma semana,
+        // e o site não aparece em Bloqueados. "Limpar e redefinir" desfaz isso.
+        ? 'O Chrome está recusando as notificações deste site sem mostrar a janela. Isso acontece quando a janela foi fechada ou ignorada algumas vezes: o Chrome segura novos pedidos por cerca de uma semana, e o site não aparece na lista de bloqueados. Para liberar agora: no Chrome, toque em ⋮ > Configurações > Configurações do site > Todos os sites > serufo.github.io > Limpar e redefinir. Você vai precisar entrar de novo. Depois volte, entre, marque a notificação, toque em Salvar e escolha Permitir.'
+          : 'As notificações estão bloqueadas neste navegador. Para liberar: clique no ícone ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.') + detalhePush());
+    let etapa = 'registro';
+    try {
     const reg = await navigator.serviceWorker.register(BASE + 'avisos/sw.js', { scope: BASE + 'avisos/' });
     if (!real || !CFG.vapidPublica) return { demo: true }; // demonstração: só pede a permissão
     if (!reg.active) await new Promise(ok => { const w = reg.installing || reg.waiting; if (!w) return ok(); w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); setTimeout(ok, 5000); });
+    etapa = 'inscricao';
     const ins = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(CFG.vapidPublica) });
     const j = ins.toJSON();
+    etapa = 'gravar';
     const { error } = await sb.from('push_inscricoes').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth_chave: j.keys.auth });
     if (error) throw erroAmigavel(error);
     return { ok: true };
+    } catch (e) {
+      // permissão dada, mas falhou depois: diz em que etapa, para não parecer bloqueio
+      throw new Error('A permissão foi dada, mas não consegui ligar as notificações (' + ({ registro: 'registro do serviço', inscricao: 'inscrição no Chrome', gravar: 'gravação no banco' }[etapa]) + '). Tente de novo em instantes.' + detalhePush((e && (e.name || '') + ' ' + (e.message || '')).trim().slice(0, 80)));
+    }
   }
   async function desativarPush() {
     if (!pushSuportado()) return;

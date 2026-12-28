@@ -363,6 +363,27 @@ revoke all on function public.moderacao_comentarios(text), public.moderar_coment
 grant execute on function public.moderacao_comentarios(text), public.moderar_comentario(bigint, text),
   public.moderacao_perfis_bloqueados(), public.bloquear_perfil(uuid, boolean), public.eh_moderador() to authenticated;
 
+-- ---------- Avisos enviados pela tela de moderação ----------
+-- A função enviar-aviso grava aqui (com a chave de serviço); só moderadores leem.
+create table if not exists public.avisos_enviados (
+  id bigint generated always as identity primary key,
+  criado_em timestamptz not null default now(),
+  por uuid references public.perfis (id) on delete set null,
+  modo text not null,
+  titulo text not null,
+  texto text not null,
+  url text,
+  tema text,
+  enviados int not null default 0,
+  removidos int not null default 0,
+  falhas int not null default 0
+);
+alter table public.avisos_enviados enable row level security;
+drop policy if exists "avisos: moderadores leem" on public.avisos_enviados;
+create policy "avisos: moderadores leem" on public.avisos_enviados for select to authenticated using (public.eh_moderador());
+revoke insert, update, delete on public.avisos_enviados from anon, authenticated;
+grant select on public.avisos_enviados to authenticated;
+
 -- ---------- Para você, no painel do Supabase ----------
 -- Virar moderador (troque pelo seu e-mail de login):
 --   update public.perfis set moderador = true where id = (select id from auth.users where email = 'SEU_EMAIL');

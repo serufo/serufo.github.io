@@ -51,6 +51,39 @@
   .msg.erro{color:var(--perigo)}.msg.ok{color:var(--secondary)}
   .rodape{max-width:760px;margin:18px auto 0;padding:0 14px;color:var(--text-muted);font-size:12px}
   .mais{display:block;margin:14px auto 0}
+  /* Avisos */
+  .av-form{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px;display:grid;gap:12px}
+  .av-form h2{font:700 17px 'Space Grotesk',Inter,sans-serif;margin:0}
+  .av-form label{font-weight:600;font-size:14px;display:grid;gap:6px}
+  .av-form input[type=text],.av-form input[type=url],.av-form textarea,.av-form select{font:400 15px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);width:100%}
+  .av-form textarea{min-height:76px;resize:vertical}
+  .av-conta{font-size:12px;color:var(--text-muted);font-weight:400;text-align:right}
+  .av-temas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .av-tema{display:flex;align-items:center;gap:8px;border:2px solid var(--border);border-radius:12px;padding:6px 8px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;background:var(--bg)}
+  .av-tema img{width:30px;height:30px}
+  .av-tema input{position:absolute;opacity:0;pointer-events:none}
+  .av-tema:has(input:checked){border-color:var(--tema,var(--secondary));box-shadow:0 0 0 2px color-mix(in srgb,var(--tema,#15803d) 30%,transparent)}
+  .av-linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+  .av-linha label{display:flex;gap:6px;align-items:center;font-weight:500}
+  .av-rapidos{display:flex;flex-wrap:wrap;gap:6px}
+  .av-rapidos button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:4px 10px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+  .av-botao{display:grid;grid-template-columns:1fr 1.4fr;gap:6px}
+  .av-previa{background:#1f2937;color:#f9fafb;border-radius:18px;padding:12px 14px;font-family:Roboto,Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .av-previa .cab{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1}
+  .av-previa .cab img{width:16px;height:16px;border-radius:50%;padding:2px}
+  .av-previa .corpo{display:grid;grid-template-columns:1fr 44px;gap:10px;margin-top:6px;align-items:start}
+  .av-previa .corpo img{width:44px;height:44px;border-radius:50%}
+  .av-previa strong{display:block;font-size:15px}
+  .av-previa p{margin:2px 0 0;font-size:14px;color:#e5e7eb;word-break:break-word}
+  .av-previa .grande{width:100%;border-radius:10px;margin-top:10px;display:block}
+  .av-previa .acoes{display:flex;gap:18px;margin-top:10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+  .av-info{font-size:13px;color:var(--text-muted);margin:0}
+  .av-enviar{display:grid;gap:8px}
+  .av-enviar .sd-btn{justify-content:center;border-radius:12px;min-height:46px}
+  .av-hist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .av-hist li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:13px}
+  .av-hist img{width:32px;height:32px}
+  .av-hist small{color:var(--text-muted)}
 </style>
 </head>
 <body>
@@ -65,6 +98,7 @@
     <button class="aba" role="tab" data-aba="ocultos" aria-selected="false">Escondidos</button>
     <button class="aba" role="tab" data-aba="publicados" aria-selected="false">Publicados</button>
     <button class="aba" role="tab" data-aba="bloqueados" aria-selected="false">Bloqueados</button>
+    <button class="aba" role="tab" data-aba="avisos" aria-selected="false"><i class="fas fa-bell" aria-hidden="true"></i> Avisos</button>
   </div>
 </div>
 <main>
@@ -75,7 +109,7 @@
 <p class="rodape">Só contas marcadas como moderadoras veem esta tela. O banco confere isso a cada ação, então uma conta comum não consegue aprovar nem bloquear, mesmo abrindo este endereço.</p>
 
 <script src="../assets/dados/config.js?v=4"></script>
-<script src="../assets/dados/dados.js?v=7"></script>
+<script src="../assets/dados/dados.js?v=8"></script>
 <script src="../assets/dados/conta.js?v=6"></script>
 <script>
 (() => {
@@ -85,7 +119,7 @@
   const contaEl = document.querySelector('.conta'), area = document.getElementById('area'), aviso = document.getElementById('aviso'), abas = document.querySelector('.abas');
   let aba = 'pendentes', moderador = false, verificando = 0;
   const dataBR = iso => { try { return new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
-  const faltaSQL = e => /could not find the function|PGRST202|does not exist/i.test((e && e.message) || '');
+  const faltaSQL = e => /could not find the (function|table)|PGRST20[25]|does not exist/i.test((e && e.message) || '');
   const estado = (t, p, extra) => { area.innerHTML = `<div class="estado"><h2>${esc(t)}</h2><p>${esc(p)}</p>${extra || ''}</div>`; };
 
   if (D.modo === 'demo') aviso.innerHTML = '<p class="sd-demo">Demonstração com comentários de exemplo. Nada aqui vai para o banco, e quem entra é tratado como moderador.</p>';
@@ -137,11 +171,125 @@
       <p class="msg" hidden></p></li>`;
   }
 
+
+  // ---------- Avisos (notificações push) ----------
+  const TEMAS = [
+    ['novidade', 'Novidade', '#f97316'], ['serie', 'Episódio', '#2563eb'], ['aula', 'Aula', '#15803d'],
+    ['jogo', 'Jogos', '#7c3aed'], ['video', 'Vídeo', '#db2777'], ['alerta', 'Alerta', '#dc2626']
+  ];
+  const SITE = 'https://serufo.github.io/';
+  const RAPIDOS = [['Início', ''], ['Séries', 'series/'], ['Novidades', 'novidades/'], ['Vídeos', 'videos/'], ['Práticas', 'praticas/'], ['Jogo 1', 'praticas/patrulha-antidengue.html#mural']];
+  const img = (t, tipo) => D.base + 'assets/avisos/' + tipo + '-' + t + (tipo === 'capa' ? '.jpg' : '.png');
+  let avisoEstado = { inscritos: null, meus: null };
+
+  function telaAvisos() {
+    area.innerHTML = `<form class="av-form" id="avForm" novalidate>
+      <h2>Enviar notificação</h2>
+      <p class="av-info" id="avInfo">Contando quem recebe…</p>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Tema (cor e ícone)</div>
+        <div class="av-temas">${TEMAS.map(([t, nome, cor], i) => `<label class="av-tema" style="--tema:${cor}"><input type="radio" name="tema" value="${t}" ${i ? '' : 'checked'}><img src="${img(t, 'icone')}" alt="">${nome}</label>`).join('')}</div></div>
+      <label>Título <input type="text" name="titulo" maxlength="70" required placeholder="Ex.: Episódio novo de Antes de assinar"><span class="av-conta" data-c="titulo">0/70</span></label>
+      <label>Texto <textarea name="texto" maxlength="180" required placeholder="Ex.: Hoje às 17h: como revisar um contrato de IA antes de assinar."></textarea><span class="av-conta" data-c="texto">0/180</span></label>
+      <label>Ao tocar, abre <input type="url" name="url" value="${SITE}" inputmode="url"></label>
+      <div class="av-rapidos">${RAPIDOS.map(([n, u]) => `<button type="button" data-rapido="${SITE + u}">${n}</button>`).join('')}</div>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Imagem grande</div>
+        <div class="av-linha"><label><input type="radio" name="imagem" value="capa" checked> Capa colorida do tema</label>
+          <label><input type="radio" name="imagem" value=""> Sem imagem</label>
+          <label><input type="radio" name="imagem" value="url"> Imagem do site</label></div>
+        <input type="url" name="imagemUrl" placeholder="${SITE}assets/og/principal.jpg" style="margin-top:6px" hidden></div>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Botões na notificação (opcional)</div>
+        <div class="av-botao"><input type="text" name="b0t" maxlength="24" placeholder="Ex.: Assistir"><input type="url" name="b0u" placeholder="${SITE}videos/"></div>
+        <div class="av-botao" style="margin-top:6px"><input type="text" name="b1t" maxlength="24" placeholder="Ex.: Ver a série"><input type="url" name="b1u" placeholder="${SITE}series/"></div></div>
+      <div class="av-linha"><label><input type="checkbox" name="exigirToque"> Manter na tela até a pessoa tocar</label></div>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Como vai aparecer no Android</div><div class="av-previa" id="avPrevia"></div></div>
+      <div class="av-enviar">
+        <button type="button" class="sd-btn pri" data-enviar="teste"><i class="fas fa-mobile-screen" aria-hidden="true"></i>Enviar teste só para mim</button>
+        <button type="button" class="sd-btn perigo" data-enviar="todos"><i class="fas fa-paper-plane" aria-hidden="true"></i>Enviar para todos os inscritos</button>
+        <p class="msg" id="avMsg" hidden></p>
+      </div>
+    </form>
+    <h2 style="font:700 16px 'Space Grotesk',Inter,sans-serif;margin:18px 0 8px">Enviados</h2>
+    <ul class="av-hist" id="avHist"><li><span></span><span>Carregando…</span></li></ul>`;
+    const f = document.getElementById('avForm');
+    const atualizar = () => { previa(f); contadores(f); };
+    f.addEventListener('input', atualizar); f.addEventListener('change', e => {
+      if (e.target.name === 'imagem') f.imagemUrl.hidden = e.target.value !== 'url';
+      atualizar();
+    });
+    f.addEventListener('click', e => {
+      const r = e.target.closest('[data-rapido]'); if (r) { f.url.value = r.dataset.rapido; atualizar(); }
+      const b = e.target.closest('[data-enviar]'); if (b) enviar(f, b);
+    });
+    atualizar(); contarInscritos(); historico();
+  }
+  function contadores(f) { ['titulo', 'texto'].forEach(n => { f.querySelector(`[data-c="${n}"]`).textContent = f[n].value.length + '/' + f[n].maxLength; }); }
+  function dadosAviso(f) {
+    const tema = f.tema.value, im = f.imagem.value;
+    const botoes = [0, 1].map(i => ({ titulo: f['b' + i + 't'].value.trim(), url: f['b' + i + 'u'].value.trim() || f.url.value.trim() })).filter(b => b.titulo);
+    return { tema, titulo: f.titulo.value.trim(), texto: f.texto.value.trim(), url: f.url.value.trim(),
+      imagem: im === 'url' ? f.imagemUrl.value.trim() : im, botoes, exigirToque: f.exigirToque.checked };
+  }
+  function previa(f) {
+    const a = dadosAviso(f), cor = (TEMAS.find(t => t[0] === a.tema) || TEMAS[0])[2];
+    const grande = a.imagem === 'capa' ? img(a.tema, 'capa') : (a.imagem && a.imagem.startsWith(SITE) ? a.imagem : '');
+    document.getElementById('avPrevia').innerHTML = `
+      <div class="cab"><img src="${img(a.tema, 'selo')}" alt="" style="background:${cor}">Chrome · serufo.github.io · agora</div>
+      <div class="corpo"><div><strong>${esc(a.titulo || 'Título da notificação')}</strong><p>${esc(a.texto || 'O texto aparece aqui.')}</p></div><img src="${img(a.tema, 'icone')}" alt=""></div>
+      ${grande ? `<img class="grande" src="${esc(grande)}" alt="">` : ''}
+      ${a.botoes.length ? `<div class="acoes" style="color:${cor}">${a.botoes.map(b => `<span>${esc(b.titulo)}</span>`).join('')}</div>` : ''}`;
+  }
+  async function contarInscritos() {
+    const el = document.getElementById('avInfo');
+    try {
+      const r = await M.enviarAviso({ modo: 'contar' });
+      avisoEstado = r;
+      el.textContent = `${r.inscritos} ${r.inscritos === 1 ? 'pessoa recebe' : 'pessoas recebem'} os avisos. Você tem ${r.meus} ${r.meus === 1 ? 'aparelho inscrito' : 'aparelhos inscritos'} para o teste.`;
+      const t = area.querySelector('[data-enviar="todos"]'); if (t && !t.classList.contains('confirmar')) t.innerHTML = `<i class="fas fa-paper-plane" aria-hidden="true"></i>Enviar para todos (${r.inscritos})`;
+    } catch (e) { el.textContent = e.message; }
+  }
+  async function historico() {
+    const ul = document.getElementById('avHist');
+    try {
+      const l = await M.avisos();
+      ul.innerHTML = l.length ? l.map(a => `<li><img src="${img(a.tema || 'novidade', 'icone')}" alt=""><span><strong>${esc(a.titulo)}</strong><br>
+        <small>${esc(dataBR(a.criado_em))} · ${a.modo === 'todos' ? 'para todos' : 'teste'} · ${a.enviados} enviada(s)${a.removidos ? ' · ' + a.removidos + ' aparelho(s) saíram' : ''}${a.falhas ? ' · ' + a.falhas + ' falha(s)' : ''}</small></span></li>`).join('')
+        : '<li><span></span><span>Nenhum aviso enviado ainda.</span></li>';
+    } catch (e) { ul.innerHTML = `<li><span></span><span>${esc(faltaSQL(e) ? 'Falta rodar no Supabase o arquivo supabase/atualizacao-2026-12-28-avisos.sql.' : e.message)}</span></li>`; }
+  }
+  async function enviar(f, b) {
+    const msg = document.getElementById('avMsg'), a = dadosAviso(f);
+    const erro = t => { msg.className = 'msg erro'; msg.textContent = t; msg.hidden = false; };
+    if (!a.titulo || !a.texto) return erro('Escreva o título e o texto.');
+    if (!a.url.startsWith(SITE)) return erro('O link precisa ser uma página do site (começar com ' + SITE + ').');
+    if (a.imagem && a.imagem !== 'capa' && !a.imagem.startsWith(SITE)) return erro('A imagem precisa estar no site (começar com ' + SITE + ').');
+    const modo = b.dataset.enviar;
+    if (modo === 'todos' && !b.classList.contains('confirmar')) {
+      b.dataset.orig = b.innerHTML; b.classList.add('confirmar');
+      b.textContent = `Confirmar: enviar para ${avisoEstado.inscritos ?? 'todos'} pessoa(s)`;
+      msg.className = 'msg'; msg.textContent = 'Isso manda a notificação agora para todos os inscritos e não dá para desfazer. Toque de novo para confirmar.'; msg.hidden = false;
+      return;
+    }
+    f.querySelectorAll('[data-enviar]').forEach(x => x.disabled = true);
+    msg.className = 'msg'; msg.textContent = 'Enviando…'; msg.hidden = false;
+    try {
+      const r = await M.enviarAviso(Object.assign({ modo, confirmar: modo === 'todos' }, a));
+      msg.className = 'msg ok';
+      msg.textContent = modo === 'teste'
+        ? (r.enviados ? `Teste enviado para ${r.enviados} aparelho(s) seu(s).` : 'Nenhum aparelho seu está inscrito. Ative as notificações em Minha conta neste aparelho e tente de novo.')
+        : `Enviado para ${r.enviados} aparelho(s).` + (r.removidos ? ` ${r.removidos} já não recebiam e saíram da lista.` : '') + (r.falhas ? ` ${r.falhas} falharam.` : '');
+      historico(); contarInscritos();
+    } catch (e) { erro(e.message); }
+    finally {
+      f.querySelectorAll('[data-enviar]').forEach(x => { x.disabled = false; if (x.classList.contains('confirmar')) { x.classList.remove('confirmar'); x.innerHTML = x.dataset.orig; } });
+    }
+  }
+
   const vazios = { pendentes: 'Nenhum comentário esperando aprovação.', denunciados: 'Nenhum comentário denunciado.', ocultos: 'Nenhum comentário escondido.',
     publicados: 'Nenhum comentário publicado ainda.', bloqueados: 'Ninguém bloqueado.' };
 
   async function mostrar() {
     if (!moderador) return;
+    if (aba === 'avisos') return telaAvisos();
     area.innerHTML = '<p class="sd-vazio">Carregando…</p>';
     try {
       const lista = aba === 'bloqueados' ? await M.bloqueados() : await M.comentarios(aba);

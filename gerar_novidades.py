@@ -448,6 +448,13 @@ ARTIGOS = [
 VIDEOS_DIARIOS = [
     {
         "data": "28/12/2026",
+        "titulo": "Não assine IA para sua clínica antes desse teste",
+        "resumo": "Demonstração bonita não prova nada no seu fluxo. Antes de fechar contrato, teste a ferramenta com um caso real do prontuário — com dados anonimizados — e veja se ela aguenta a rotina, os erros e as exceções da sua clínica. Quem valida antes assina com critério.",
+        "youtube": "lTLRs7y4mFE",
+        "fonte": "Série Antes de assinar: IA na clínica com checklist, do próprio site — validação com caso real antes de assinar, com base no checklist do curso Fiocruz creditado na série.",
+    },
+    {
+        "data": "28/12/2026",
         "titulo": "Versão estendida: em produção, o improviso cobra mais caro",
         "resumo": "Isso pede método e gente experiente. Em sistemas que vão para produção, o improviso cobra ainda mais caro: requisito perdido no chat, decisão sem registro, código que ninguém consegue explicar, falha de segurança e integração que não aguenta uso real. Criar rápido é ótimo; sustentar exige engenharia.",
         "youtube": "Tsc11Ld98Lc",

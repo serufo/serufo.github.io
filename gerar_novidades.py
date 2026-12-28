@@ -448,6 +448,13 @@ ARTIGOS = [
 VIDEOS_DIARIOS = [
     {
         "data": "28/12/2026",
+        "titulo": "Versão estendida: em produção, o improviso cobra mais caro",
+        "resumo": "Isso pede método e gente experiente. Em sistemas que vão para produção, o improviso cobra ainda mais caro: requisito perdido no chat, decisão sem registro, código que ninguém consegue explicar, falha de segurança e integração que não aguenta uso real. Criar rápido é ótimo; sustentar exige engenharia.",
+        "youtube": "Tsc11Ld98Lc",
+        "fonte": "Gartner, relatório Predicts 2026: projeção de aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers.",
+    },
+    {
+        "data": "28/12/2026",
         "titulo": "Parte 2: o alerta do Gartner em números",
         "resumo": "O relatório Predicts 2026 do Gartner projeta um aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers, pessoas fora da área técnica criando aplicativos a partir de comandos em linguagem natural. Velocidade sem revisão, testes e governança vira dívida técnica e risco.",
         "youtube": "61EK71EASmk",

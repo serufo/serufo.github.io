@@ -115,9 +115,7 @@ SERIES = [
       (6, "O que é IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-01-o-que-e", "dez/2026"),
       (7, "Por que a IA empresarial importa agora", "serie-ia-que-da-resultado/episodio-ibm-02-por-que-importa", "dez/2026"),
       (8, "Ferramentas da IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-03-ferramentas", "dez/2026"),
-      (9, "Como implementar: 10 componentes", "serie-ia-que-da-resultado/episodio-ibm-04-implementacao", "dez/2026"),
-      (10, "Desafios da IA empresarial", "serie-ia-que-da-resultado/episodio-ibm-05-desafios", "dez/2026"),
-      (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "serie-ia-que-da-resultado/episodio-11", "dez/2026")]),
+      (9, "Como implementar: 10 componentes", "serie-ia-que-da-resultado/episodio-ibm-04-implementacao", "dez/2026")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -131,7 +129,8 @@ SERIES = [
       (6, "Testar só \u201cem casa\u201d", "serie-ia-dados/carrossel-6", "dez/2026"),
       (7, "O silêncio dos dados faltantes", "serie-ia-dados/carrossel-7", "dez/2026"),
       (8, "Imputar sem pensar cria pacientes fictícios", "serie-ia-dados/carrossel-8", "dez/2026"),
-      (9, "Relógios vs. nuvens", "serie-ia-dados/carrossel-9", "dez/2026")]),
+      (9, "Relógios vs. nuvens", "serie-ia-dados/carrossel-9", "dez/2026"),
+      (10, "Governar a incerteza", "serie-ia-dados/carrossel-10", "dez/2026")]),
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
@@ -161,8 +160,7 @@ SERIES = [
      [(1, "IA generativa × agêntica: o que muda", "serie-ia-agentica-empresa/episodio-01", "dez/2026"),
       (2, "Arquiteturas de agentes e casos de uso", "serie-ia-agentica-empresa/episodio-02", "dez/2026"),
       (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
-      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026"),
-      (5, "Integração: nuvem, APIs e plataformas empresariais", "serie-ia-agentica-empresa/episodio-05", "dez/2026")]),
+      (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026")]),
     ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
      "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
      "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
@@ -186,6 +184,7 @@ PROXIMOS = {
         (10, "Ética e Segurança em IA — viés, privacidade e ataques adversariais", "05/01/2027"),
     ],
     "ia-agentica-na-empresa": [
+        (5, "Integração: nuvem, APIs e plataformas empresariais", "27/12/2026"),
         (6, "Dados e sistemas legados no ecossistema digital", "28/12/2026"),
         (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),
         (8, "Capacidades e risco: como comparar fornecedores", "30/12/2026"),
@@ -197,6 +196,8 @@ PROXIMOS = {
         (14, "Plano acionável: apresentação executiva", "05/01/2027"),
     ],
     "ia-que-da-resultado": [
+        (10, "Desafios da IA empresarial (IBM Think)", "26/12/2026"),
+        (11, "Compliance: sua empresa se preocupa com o segredo industrial?", "27/12/2026"),
         (12, "Treinamento de equipe: IA sem gente treinada é assinatura jogada fora", "28/12/2026"),
         (13, "81% das PMEs já usam IA. O gargalo agora é gente (pesquisa G4)", "29/12/2026"),
         (14, "O mito da IA: um canhão para matar passarinho em muitos casos", "30/12/2026"),
@@ -214,9 +215,6 @@ PROXIMOS = {
         (18, "Governança: quem vigia a IA", "02/01/2027"),
         (19, "Comitês de ética: quem decide?", "03/01/2027"),
         (20, "Cargo ou competência transversal?", "04/01/2027"),
-    ],
-    "o-que-a-ia-aprende-com-os-dados": [
-        (10, "Governar a incerteza", "28/12/2026"),
     ],
     "engenharia-em-profundidade": [
         (13, "Circuit breaker e retry", "28/12/2026"),
@@ -889,7 +887,7 @@ CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até
 .captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post" enctype="text/plain">
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">
@@ -1179,11 +1177,6 @@ def main():
                     continue  # redirecionamento para a página da série (SEO): manter
             os.remove(os.path.join(OUT, nome))
             print("removido (formato antigo):", nome)
-    # curtidas e comentários no fim de cada página de série (assets/dados)
-    from aplicar_interacoes import aplicar as _interacoes
-    for c in gerados:
-        if not c.endswith("index.html"):
-            _interacoes(c)
     for c in sorted(gerados):
         print(f"{os.path.getsize(c)/1024:8.0f} KB  {os.path.relpath(c, OUT)}")
 

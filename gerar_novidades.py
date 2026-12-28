@@ -448,6 +448,13 @@ ARTIGOS = [
 VIDEOS_DIARIOS = [
     {
         "data": "28/12/2026",
+        "titulo": "Os robozinhos explodiram: prompt-to-app sem revisão vira isso",
+        "resumo": "Cena final, sem fala, da sequência de hoje sobre prompt-to-app: criar app em horas é fácil; sustentar sem revisão técnica é que faz tudo explodir. Na sua empresa, quem revisa o app que a IA gerou antes de ir para produção?",
+        "youtube": "4nn3_xQsfQI",
+        "fonte": "Gartner, relatório Predicts 2026: projeção de aumento de 2.500% nos defeitos de software até 2028 com o uso de prompt-to-app por citizen developers.",
+    },
+    {
+        "data": "28/12/2026",
         "titulo": "Não assine IA para sua clínica antes desse teste",
         "resumo": "Demonstração bonita não prova nada no seu fluxo. Antes de fechar contrato, teste a ferramenta com um caso real do prontuário — com dados anonimizados — e veja se ela aguenta a rotina, os erros e as exceções da sua clínica. Quem valida antes assina com critério.",
         "youtube": "lTLRs7y4mFE",

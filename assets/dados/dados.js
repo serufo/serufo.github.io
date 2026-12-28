@@ -13,7 +13,9 @@
   let usuario = null;   // { id, email, apelido, avisoEmail, avisoPush, provedor }
   let sb = null, erroInicio = null;
 
-  const avisar = () => ouvintes.forEach(f => { try { f(usuario); } catch (e) { console.error(e); } });
+  // guarda o apelido para o botão de conta do menu aparecer na hora, sem carregar o banco em toda página
+  const lembrarMenu = () => { try { usuario ? localStorage.setItem('serufo-conta-menu', JSON.stringify({ apelido: usuario.apelido || '', modo: real ? 'real' : 'demo' })) : localStorage.removeItem('serufo-conta-menu'); } catch (e) {} };
+  const avisar = () => { lembrarMenu(); ouvintes.forEach(f => { try { f(usuario); } catch (e) { console.error(e); } }); };
   const limpaApelido = a => String(a || '').replace(/\s+/g, ' ').trim();
   const apelidoValido = a => /^[A-Za-zÀ-ÿ0-9 _.-]{3,20}$/.test(a);
   const paginaAtual = () => location.pathname.replace(/^\/+/, '').replace(/(index)?\.html$/, '').replace(/\/$/, '').toLowerCase().replace(/[^a-z0-9/_.-]/g, '-') || 'inicio';

@@ -9,9 +9,9 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 
 MARCA = '<!--interacoes-->'
 BLOCO = MARCA + '\n<section data-sd-inter></section>\n'
-SCRIPTS = ('<!--interacoes-scripts--><link rel="stylesheet" href="{r}assets/dados/dados.css?v=1">'
-           '<script src="{r}assets/dados/config.js?v=1" defer></script><script src="{r}assets/dados/dados.js?v=1" defer></script>'
-           '<script src="{r}assets/dados/conta.js?v=1" defer></script><script src="{r}assets/dados/interacoes.js?v=1" defer></script>\n')
+SCRIPTS = ('<!--interacoes-scripts--><link rel="stylesheet" href="{r}assets/dados/dados.css?v=4">'
+           '<script src="{r}assets/dados/config.js?v=4" defer></script><script src="{r}assets/dados/dados.js?v=5" defer></script>'
+           '<script src="{r}assets/dados/conta.js?v=5" defer></script><script src="{r}assets/dados/interacoes.js?v=2" defer></script>\n')
 
 def paginas():
     os.chdir(RAIZ)

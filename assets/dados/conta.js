@@ -9,6 +9,8 @@
   function tecla(e) { if (e.key === 'Escape') fechar(); }
   function abrir(html) {
     fechar();
+    // em tela cheia (jogos) a janela ficaria escondida: sai da tela cheia antes
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     fundo = document.createElement('div'); fundo.className = 'sd-fundo';
     fundo.innerHTML = `<div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="sdTit"><button type="button" class="sd-x" data-x aria-label="Fechar">&times;</button>${html}</div>`;
     fundo.addEventListener('click', e => { if (e.target === fundo) fechar(); });
@@ -118,5 +120,21 @@
   const montar = () => document.querySelectorAll('[data-sd-conta]').forEach(chip);
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', montar) : montar();
 
-  window.SerufoConta = { entrar: telaEntrar, perfil: telaPerfil, exigir, esc };
+  // Linha de conta dentro dos jogos: ${SerufoConta.htmlJogo()} na tela do jogo
+  const miolo = () => {
+    const u = D.usuario();
+    return u && u.apelido
+      ? `<span>Você: <strong>${esc(u.apelido)}</strong></span> <button type="button" class="sd-jogo-link" data-sd-perfil>Minha conta</button>`
+      : `<button type="button" class="sd-jogo-entrar" data-sd-entrar><i class="fas fa-right-to-bracket" aria-hidden="true"></i> Entrar para aparecer no mural</button>`;
+  };
+  const htmlJogo = () => `<span class="sd-jogo-conta" data-sd-jogo-conta>${miolo()}</span>`;
+  const repintar = () => document.querySelectorAll('[data-sd-jogo-conta]').forEach(el => { el.innerHTML = miolo(); });
+  D.aoMudar(repintar); D.pronto.then(repintar);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-sd-entrar],[data-sd-perfil]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    D.pronto.then(() => b.hasAttribute('data-sd-perfil') ? telaPerfil(false) : (D.usuario() ? telaPerfil(!D.usuario().apelido) : telaEntrar('Entre para gravar seus recordes no mural dos jogos, curtir e comentar.')));
+  }, true);
+
+  window.SerufoConta = { entrar: telaEntrar, perfil: telaPerfil, exigir, esc, htmlJogo, abrir, fechar };
 })();

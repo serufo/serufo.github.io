@@ -267,6 +267,12 @@
   .jc-botao{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.55em 1.15em;cursor:pointer;background:#15803d;color:#fff}
   .jc-botao:hover{background:#166534}.jc-botao.sec{background:#e2e8f0;color:#0f172a}.jc-botao.sec:hover{background:#cbd5e1}
   .jc-botao:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  .jc-botao[disabled]{opacity:.6;cursor:default}
+  .jc-arcade{margin-top:.9em;padding:.7em .9em;border-radius:.8em;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#713f12;font-size:.92em;text-align:center}
+  .jc-arcade p{margin:0 0 .4em;color:#713f12}
+  .jc-botao-arcade{background:#b45309}.jc-botao-arcade:hover{background:#92400e}
+  .j3-conta{margin:.4em 0;font-size:.9em;color:#334155;display:flex;flex-wrap:wrap;gap:.4em;align-items:center;justify-content:center}
+  .mural-aviso{background:#dcfce7;color:#14532d;border-radius:10px;padding:8px 12px;font-size:14px}
   .jc-teclas{font-size:.78em;color:#64748b!important;margin-top:.7em!important}
   .j3-lista{display:flex;flex-direction:column;gap:.45em;margin:.5em 0}
   .j3-item{display:grid;grid-template-columns:1fr auto auto;gap:.7em;align-items:center;border:1px solid #e2e8f0;border-radius:.8em;padding:.5em .7em}
@@ -410,7 +416,7 @@
     <div class="kicker">Práticas · Jogo educativo · Versão 3</div>
     <h1>Patrulha Antidengue 3: a cidade em 3D</h1>
     <p class="compartilhar-linha"><button type="button" class="btn-compartilhar" data-compartilhar><i class="fas fa-share-nodes" aria-hidden="true"></i>Compartilhar</button></p>
-    <p>A Vila Esperança agora é uma cidade em 3D, com casas, escola, praça, borracharia e terreno baldio. São 5 missões curtas: ache os focos, resolva cada um do jeito certo, derrube os mosquitos com o fumacê e suba de nível. E o jogo continua na vida real: a vistoria de 10 minutos na sua casa dá bônus nas missões da semana.</p>
+    <p>A Vila Esperança agora é uma cidade em 3D, com casas, escola, praça, borracharia e terreno baldio. São 5 missões curtas: ache os focos, resolva cada um do jeito certo, derrube os mosquitos com o fumacê e suba de nível. Depois, o modo arcade não tem fim: cada semana fica um pouco mais difícil e quem for mais longe entra no mural. E o jogo continua na vida real: a vistoria de 10 minutos na sua casa dá bônus nas missões da semana.</p>
     <p class="outra-versao">Outras versões: <a href="patrulha-antidengue.html">versão 1, rua vista de frente</a> · <a href="patrulha-antidengue-2.html">versão 2, bairro visto de cima</a></p>
   </section>
 
@@ -448,6 +454,14 @@
     </div>
     <p class="jogo-teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas andar · <kbd>E</kbd> agir (segure) · <kbd>Espaço</kbd> fumacê · <kbd>F</kbd> bomba · <kbd>Q</kbd> <kbd>R</kbd> ou arrastar giram a câmera · <kbd>P</kbd> pausa · <kbd>M</kbd> som</p>
     <p class="aviso-girar"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> No celular, gire a tela e toque em <i class="fas fa-expand" aria-hidden="true"></i> para jogar em tela cheia. Arraste a tela para girar a câmera.</p>
+  </section>
+
+  <section class="sd-caixa" id="mural" aria-labelledby="t-mural">
+    <h2 id="t-mural"><i class="fas fa-trophy" aria-hidden="true" style="color:#ca8a04"></i> Mural do modo arcade</h2>
+    <p class="sd-sub">No arcade as semanas não acabam: cada semana leva você a outro canto da cidade, a chuva aperta um pouco e os pontos valem mais. Aqui fica a melhor partida de cada pessoa, primeiro quem foi mais longe e depois quem fez mais pontos. Para entrar no mural, entre com Google, GitHub ou e-mail e escolha um apelido. Dá para entrar também de dentro do jogo.</p>
+    <p class="mural-aviso" id="muralAviso" hidden></p>
+    <span data-sd-conta></span>
+    <div data-sd-mural="patrulha-antidengue-3" data-limite="20"></div>
   </section>
 
   <section aria-labelledby="t-como">
@@ -537,7 +551,8 @@
 
   <section class="texto" aria-labelledby="t-priv">
     <h2 id="t-priv">Seus dados</h2>
-    <p>O jogo não pede cadastro e não envia nada. Nível, estrelas, conquistas e as marcações da vistoria ficam só no seu navegador, e o botão Apagar meu progresso, em Conquistas, limpa tudo. A vistoria é no sistema da confiança: ninguém confere, quem ganha é a sua casa.</p>
+    <p>O jogo não pede cadastro. Nível, estrelas, conquistas, o recorde do arcade e as marcações da vistoria ficam só no seu navegador, e o botão Apagar meu progresso, em Conquistas, limpa tudo. A vistoria é no sistema da confiança: ninguém confere, quem ganha é a sua casa.</p>
+    <p>O mural do arcade é opcional. Só quando você entra com uma conta o site guarda o seu apelido e o placar das suas partidas do arcade (semana, pontos, duração, focos e mosquitos) para montar o mural. Seu e-mail não aparece para ninguém. Veja a <a href="../privacidade/">política de privacidade</a>.</p>
   </section>
 
   <section class="texto" aria-labelledby="t-fontes">
@@ -607,10 +622,16 @@
 function aviso(d){if(window.__jogo3Pronto||!c)return;window.__jogo3Pronto=true;c.className='jogo-camada ativa';
 c.innerHTML='<div class="jc-cartao jc-inicio"><h3>O 3D n\u00e3o abriu aqui</h3><p>Algo impediu o jogo de come\u00e7ar neste navegador. Tente recarregar a p\u00e1gina ou abrir no Chrome atualizado.</p><p class="jc-resumo"></p><p>Enquanto isso, a <a href="https://serufo.github.io/praticas/patrulha-antidengue-2.html" target="_blank" rel="noopener">vers\u00e3o 2</a> roda em qualquer navegador.</p></div>';
 var r=c.querySelector('.jc-resumo');if(r)r.textContent=d?('Detalhe t\u00e9cnico: '+d):'';}
-window.addEventListener('error',function(e){var t=e&&e.target;if(t&&t!==window&&t.tagName!=='SCRIPT')return;aviso(e&&e.message?e.message:'erro ao carregar o script');},true);
+window.addEventListener('error',function(e){var t=e&&e.target,j=/patrulha-antidengue-3\.js/;if(t&&t!==window){if(t.tagName!=='SCRIPT'||!j.test(t.src||''))return;}else if(e&&e.filename&&!j.test(e.filename))return;aviso(e&&e.message?e.message:'erro ao carregar o script');},true);
 setTimeout(function(){aviso('o jogo demorou mais de 30 segundos para iniciar');},30000);})();
 </script>
-<script src="patrulha-antidengue-3.js?v=3"></script>
+<link rel="stylesheet" href="../assets/dados/dados.css?v=4">
+<script src="../assets/dados/config.js?v=4"></script>
+<script src="../assets/dados/dados.js?v=5"></script>
+<script src="../assets/dados/conta.js?v=5"></script>
+<script src="../assets/dados/mural.js?v=5"></script>
+<script src="patrulha-antidengue-3.js?v=4"></script>
 <script src="/assets/compartilhar.js" defer></script>
+<script src="../assets/dados/menu-conta.js?v=1" defer data-sd-menu></script>
 </body>
 </html>

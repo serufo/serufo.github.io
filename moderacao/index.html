@@ -109,8 +109,8 @@
 <p class="rodape">Só contas marcadas como moderadoras veem esta tela. O banco confere isso a cada ação, então uma conta comum não consegue aprovar nem bloquear, mesmo abrindo este endereço.</p>
 
 <script src="../assets/dados/config.js?v=4"></script>
-<script src="../assets/dados/dados.js?v=8"></script>
-<script src="../assets/dados/conta.js?v=6"></script>
+<script src="../assets/dados/dados.js?v=9"></script>
+<script src="../assets/dados/conta.js?v=7"></script>
 <script>
 (() => {
   'use strict';
@@ -201,7 +201,8 @@
         <div class="av-botao"><input type="text" name="b0t" maxlength="24" placeholder="Ex.: Assistir"><input type="url" name="b0u" placeholder="${SITE}videos/"></div>
         <div class="av-botao" style="margin-top:6px"><input type="text" name="b1t" maxlength="24" placeholder="Ex.: Ver a série"><input type="url" name="b1u" placeholder="${SITE}series/"></div></div>
       <div class="av-linha"><label><input type="checkbox" name="exigirToque"> Manter na tela até a pessoa tocar</label></div>
-      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Como vai aparecer no Android</div><div class="av-previa" id="avPrevia"></div></div>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Como vai aparecer no Android (aberta)</div><div class="av-previa" id="avPrevia"></div>
+        <p class="av-info" style="margin-top:8px">No Android, a notificação chega fechada, com título, texto, ícone colorido e o selo na barra. A imagem grande e os botões aparecem quando a pessoa puxa a notificação para baixo. A cor do Chrome não muda: a cor vem do ícone e da capa. "Manter na tela" só vale no computador. No iPhone (com o site na Tela de Início) aparecem título, texto e o ícone do app; imagem, botões e cores não aparecem.</p></div>
       <div class="av-enviar">
         <button type="button" class="sd-btn pri" data-enviar="teste"><i class="fas fa-mobile-screen" aria-hidden="true"></i>Enviar teste só para mim</button>
         <button type="button" class="sd-btn perigo" data-enviar="todos"><i class="fas fa-paper-plane" aria-hidden="true"></i>Enviar para todos os inscritos</button>

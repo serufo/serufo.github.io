@@ -56,7 +56,7 @@
           <small class="sd-sub" style="margin:0">De 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.</small></div>
         <p style="margin:14px 0 4px;font-weight:600;color:inherit">Quer saber quando sair conteúdo novo?</p>
         <label class="sd-check"><input type="checkbox" name="email" ${u.avisoEmail ? 'checked' : ''}><span>Receber as novidades das séries e aulas por e-mail. Dá para sair quando quiser.</span></label>
-        <label class="sd-check"><input type="checkbox" name="push" ${u.avisoPush ? 'checked' : ''} ${D.pushSuportado() ? '' : 'disabled'}><span>Receber notificação neste aparelho${D.pushSuportado() ? '' : ' (este navegador não aceita; no iPhone, adicione o site à Tela de Início)'}.</span></label>
+        <label class="sd-check"><input type="checkbox" name="push" ${u.avisoPush ? 'checked' : ''} ${D.pushSuportado() ? '' : 'disabled'}><span>Receber notificação neste aparelho${D.pushSuportado() ? '' : ' (este navegador não aceita; no iPhone, adicione o site à Tela de Início e abra pelo ícone)'}.</span></label>
         <p class="sd-erro" hidden></p>
         <div class="sd-acoes">${primeira ? '' : '<button type="button" class="sd-link" data-sair>Sair</button><button type="button" class="sd-link" data-apagar style="color:#b91c1c">Apagar minha conta</button>'}
           <button type="submit" class="sd-btn pri">Salvar</button></div>

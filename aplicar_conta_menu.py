@@ -4,6 +4,9 @@ Uso: python3 aplicar_conta_menu.py            (todas as páginas com o menu do s
      python3 aplicar_conta_menu.py a.html ...   (só os arquivos indicados)
 Idempotente. Também roda dentro de gerar_sitemap.py, depois de regerar páginas.
 
+Também põe no <head> o manifesto do site (site.webmanifest) e o ícone do iPhone, para o site
+poder ser adicionado à Tela de Início: no iPhone, as notificações só funcionam assim.
+
 O script assets/dados/menu-conta.js entra antes de </body>, com caminho relativo
 (funciona no site e nas prévias). Ele só carrega o banco quando a pessoa toca no botão
 ou volta do login, então não pesa nas páginas.
@@ -12,16 +15,30 @@ import os, sys
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 MARCA = 'data-sd-menu'
+MARCA_APP = 'data-sd-app'
 EXCLUIR_DIRS = {'samia', 'SBIS', 'UNIMED', 'dashboard', 'i18n', 'assets', 'slides-series',
                 'serie-ia-de-confianca', 'textos', 'moderacao', 'node_modules', '.git'}
 EXCLUIR_ARQ = {'carol.html', 'luciano.html', 'atendimento.html', 'index2.html'}
-VERSAO = 3
+VERSAO = 4
+
+
+def cabeca(texto, rel):
+    """Manifesto e ícone do app no <head> (uma vez só)."""
+    if MARCA_APP in texto or 'rel="manifest"' in texto or '</head>' not in texto:
+        return texto
+    r = '../' * rel.count('/')
+    tags = (f'<link rel="manifest" href="{r}site.webmanifest" {MARCA_APP}>'
+            f'<link rel="apple-touch-icon" href="{r}assets/icone-app-180.png">'
+            '<meta name="apple-mobile-web-app-title" content="Serufo">\n')
+    i = texto.find('</head>')
+    return texto[:i] + tags + texto[i:]
 
 
 def aplicar(texto, rel):
-    if MARCA in texto or 'id="themeToggle"' not in texto:
+    if 'id="themeToggle"' not in texto or 'http-equiv="refresh"' in texto[:4000]:
         return texto
-    if 'http-equiv="refresh"' in texto[:4000]:
+    texto = cabeca(texto, rel)
+    if MARCA in texto:
         return texto
     src = ('../' * rel.count('/')) + f'assets/dados/menu-conta.js?v={VERSAO}'
     tag = f'<script src="{src}" defer {MARCA}></script>\n'

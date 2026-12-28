@@ -4,7 +4,7 @@
   'use strict';
   const eu = document.currentScript;
   const BASE = new URL('../../', (eu && eu.src) || location.origin + '/assets/dados/menu-conta.js').href;
-  const V = { css: 4, config: 4, dados: 7, conta: 6 };
+  const V = { css: 4, config: 4, dados: 9, conta: 7 };
   const L = { pt: ['Entrar', 'Minha conta'], en: ['Sign in', 'My account'], es: ['Entrar', 'Mi cuenta'], it: ['Accedi', 'Il mio account'] }[(document.documentElement.lang || 'pt').slice(0, 2)] || ['Entrar', 'Minha conta'];
 
   function montar() {
@@ -56,4 +56,6 @@
     if (/[?&](code|error_description)=/.test(location.search) && !window.SerufoDados) carregar().catch(() => {});
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', montar) : montar();
+  // quem já ativou os avisos recebe a versão nova do serviço de notificações (ícones, imagem e botões)
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration(BASE + 'avisos/').then(r => r && r.update()).catch(() => {}); } catch (e) {}
 })();

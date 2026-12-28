@@ -1372,6 +1372,7 @@ main a.link{color:var(--secondary);font-weight:600}
 <!--seo:inicio-->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"E3 · Evasão de clientes (churn): modelo e custo da campanha","description":"Modelo de evasão para uma operadora fictícia: pipeline, validação cruzada, curva de ganho e quantos clientes contatar para maximizar o lucro.","url":"https://serufo.github.io/praticas/e3-churn-de-clientes.html","mainEntityOfPage":"https://serufo.github.io/praticas/e3-churn-de-clientes.html","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"publisher":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"image":"https://serufo.github.io/assets/og/principal.jpg","datePublished":"2026-12-24T07:46:08+00:00","dateModified":"2026-12-24T07:46:08+00:00"}</script>
 <!--seo:fim-->
+<link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
 </head>
 <body>
 <header id="header">
@@ -2620,7 +2621,7 @@ Teste:  2000 clientes, evasão 19,8%
                 </table>
             </details>
         </div>
-    </div></details></div></div></div></div></div></div><script src="../assets/dados/menu-conta.js?v=3" defer data-sd-menu></script>
+    </div></details></div></div></div></div></div></div><script src="../assets/dados/menu-conta.js?v=4" defer data-sd-menu></script>
 </body></div></div></div><div class="nb-md"><h2 id="4-comparando-modelos-com-validacao-cruzada">4. Comparando modelos com valida&#231;&#227;o cruzada</h2><p>A saída acima mostra o pipeline montado: primeiro o <code>ColumnTransformer</code>, com uma transformação para cada grupo de colunas, depois o modelo. Para comparar os dois candidatos, usamos validação cruzada estratificada com 5 partes, apenas no treino, e duas métricas que não dependem de limiar:</p>
 <ul>
 <li><strong>AUC ROC:</strong> a probabilidade de o modelo dar nota maior a um cliente que sai do que a um que fica. 0,5 é sorteio; 1,0 é perfeito.</li>

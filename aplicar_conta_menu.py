@@ -20,7 +20,7 @@ MARCA_APP = 'data-sd-app'
 EXCLUIR_DIRS = {'samia', 'SBIS', 'UNIMED', 'dashboard', 'i18n', 'assets', 'slides-series',
                 'serie-ia-de-confianca', 'textos', 'moderacao', 'node_modules', '.git'}
 EXCLUIR_ARQ = {'carol.html', 'luciano.html', 'atendimento.html', 'index2.html'}
-VERSAO = 6
+VERSAO = 7
 
 
 def cabeca(texto, rel):

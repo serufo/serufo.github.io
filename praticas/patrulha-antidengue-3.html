@@ -339,6 +339,9 @@
   .jogo-barra{position:absolute;top:.6em;left:50%;transform:translateX(-50%);display:flex;gap:.3em;z-index:5}
   .jogo-barra button{width:2.2em;height:2.2em;border-radius:.6em;border:0;background:rgba(15,23,42,.62);color:#fff;cursor:pointer;font-size:1em}
   .jogo-barra button:hover{background:rgba(21,128,61,.9)}.jogo-barra button:focus-visible{outline:3px solid #facc15}
+  .jb-fechar{position:absolute;top:.6em;right:.6em;z-index:6;width:2.2em;height:2.2em;border-radius:.6em;border:0;background:rgba(185,28,28,.88);color:#fff;cursor:pointer;font-size:1em}
+  .jb-fechar:hover{background:rgba(220,38,38,.95)}.jb-fechar:focus-visible{outline:3px solid #facc15}.jb-fechar[hidden]{display:none}
+  .jogo-area.com-fechar .j3-topo-dir{right:3.4em}
   .jogo-toque{position:absolute;inset:0;pointer-events:none;z-index:3;display:none}
   .jogo.jogando .jogo-toque{display:block}
   .jt-grupo{display:none;position:absolute;pointer-events:auto}
@@ -451,6 +454,7 @@
           <button type="button" id="jbSom" aria-label="Desligar o som"><i class="fas fa-volume-high" aria-hidden="true"></i></button>
           <button type="button" id="jbTela" aria-label="Tela cheia"><i class="fas fa-expand" aria-hidden="true"></i></button>
         </div>
+        <button type="button" id="jbFechar" class="jb-fechar" aria-label="Encerrar o arcade" title="Encerrar o arcade" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
       </div>
     </div>
     <p class="jogo-teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas andar · <kbd>E</kbd> agir (segure) · <kbd>Espaço</kbd> fumacê · <kbd>F</kbd> bomba · <kbd>Q</kbd> <kbd>R</kbd> ou arrastar giram a câmera · <kbd>P</kbd> pausa · <kbd>M</kbd> som</p>
@@ -628,11 +632,11 @@ setTimeout(function(){aviso('o jogo demorou mais de 30 segundos para iniciar');}
 </script>
 <link rel="stylesheet" href="../assets/dados/dados.css?v=6">
 <script src="../assets/dados/config.js?v=4"></script>
-<script src="../assets/dados/dados.js?v=11"></script>
+<script src="../assets/dados/dados.js?v=12"></script>
 <script src="../assets/dados/conta.js?v=8"></script>
 <script src="../assets/dados/mural.js?v=7"></script>
-<script src="patrulha-antidengue-3.js?v=4"></script>
+<script src="patrulha-antidengue-3.js?v=5"></script>
 <script src="/assets/compartilhar.js" defer></script>
-<script src="../assets/dados/menu-conta.js?v=6" defer data-sd-menu></script>
+<script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
 </body>
 </html>

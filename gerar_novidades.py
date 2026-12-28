@@ -838,3 +838,8 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+    # páginas regeradas perdem o botão de conta e os comentários: põe de volta
+    import aplicar_conta_menu, aplicar_interacoes
+    _feitos = [a for a in aplicar_interacoes.paginas() if aplicar_interacoes.aplicar(a)]
+    aplicar_conta_menu.rodar()

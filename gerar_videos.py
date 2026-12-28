@@ -231,3 +231,8 @@ def pagina():
 if __name__ == "__main__":
     t, n = pagina()
     print(f"videos/index.html: {t} vídeos em {n} grupos")
+
+    # páginas regeradas perdem o botão de conta e os comentários: põe de volta
+    import aplicar_conta_menu, aplicar_interacoes
+    _feitos = [a for a in aplicar_interacoes.paginas() if aplicar_interacoes.aplicar(a)]
+    aplicar_conta_menu.rodar()

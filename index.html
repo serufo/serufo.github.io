@@ -781,7 +781,9 @@
         }
 
         .aula-card {
-            position: relative;
+            display: block;
+            color: inherit;
+            text-decoration: none;
             cursor: pointer;
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -802,11 +804,6 @@
             outline-offset: 2px;
         }
 
-        .aula-card .btn::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
 
         .aula-icon {
             width: 64px;
@@ -1411,18 +1408,18 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
       <p>Slides, guias e laboratórios das minhas aulas e palestras, livres para estudar e usar com a sua turma.</p>
     </div>
     <div class="aulas-grid">
-      <div class="aula-card"><div class="aula-icon"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
+      <a class="aula-card" href="./aulas/#ia-saude"><div class="aula-icon"><i class="fas fa-heart-pulse" aria-hidden="true"></i></div>
         <h3>IA na saúde</h3>
         <p>Aulas e palestras na Faculdade de Medicina da UFMG: engenharia de contexto, IA na pesquisa e escrita científica.</p>
-        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver materiais</span></a></div>
-      <div class="aula-card"><div class="aula-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+        <span class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver materiais</span></span></a>
+      <a class="aula-card" href="./aulas/#ia-saude"><div class="aula-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
         <h3>Informática em biomedicina</h3>
         <p>Aulas de bioinformática sobre dados biomédicos, prontuário eletrônico, LIMS e segurança da informação.</p>
-        <a href="./aulas/#ia-saude" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver aulas</span></a></div>
-      <div class="aula-card"><div class="aula-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+        <span class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver aulas</span></span></a>
+      <a class="aula-card" href="./aulas/"><div class="aula-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
         <h3>Disciplinas de computação</h3>
         <p>Arquivo das disciplinas de 2017 a 2020: algoritmos, sistemas operacionais, jogos e aplicativos móveis.</p>
-        <a href="./aulas/" class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver disciplinas</span></a></div>
+        <span class="btn btn-primary"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>Ver disciplinas</span></span></a>
     </div>
     <p style="text-align:center;margin-top:24px"><a href="./aulas/#outros" style="color:var(--secondary);font-weight:600">Buscar em todos os materiais →</a> · <a href="./certificados/" style="color:var(--secondary);font-weight:600">Certificados →</a></p>
   </div>

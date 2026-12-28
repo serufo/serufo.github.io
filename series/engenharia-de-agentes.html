@@ -116,7 +116,10 @@
   h2{font-size:1.6rem;margin-bottom:6px}
   .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
-  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card{position:relative;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .serie-card:hover{transform:translateY(-3px);border-color:var(--cor,#3b82f6);box-shadow:var(--shadow-lg)}
+  .serie-card:focus-within{outline:3px solid var(--cor,#3b82f6);outline-offset:2px}
+  .serie-card h3 a::after{content:"";position:absolute;inset:0}
   .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
   .serie-card .info{padding:16px 18px 18px}
   .serie-card h3{font-size:1.15rem;margin-bottom:4px}
@@ -199,6 +202,7 @@
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
   main a,main code{overflow-wrap:anywhere}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Engenharia de Agentes — em breve | Serufo","description":"Em breve: Engenharia de Agentes. Como construir agentes de IA que funcionam de verdade: 10 temas em 4 camadas — o loop central, a escala, a segurança e a confiança — com dois episódios por tema para aprofundar sem pressa. É a série mais longa do arquivo: 20 episódios, um por dia, do loop de execução aos evals que provam que o agente merece confiança. Estreia em 06/01/2027 às 8h, um episódio por dia.","url":"https://serufo.github.io/series/engenharia-de-agentes.html","inLanguage":"pt-BR","author":{"@type":"Person","name":"José Carlos Serufo Filho","email":"serufo@ufmg.br","url":"https://serufo.github.io/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
 <link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
@@ -301,7 +305,7 @@
 .captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post" enctype="text/plain">
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">

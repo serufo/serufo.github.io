@@ -10,7 +10,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 MARCA = '<!--interacoes-->'
 BLOCO = MARCA + '\n<section data-sd-inter></section>\n'
 SCRIPTS = ('<!--interacoes-scripts--><link rel="stylesheet" href="{r}assets/dados/dados.css?v=6">'
-           '<script src="{r}assets/dados/config.js?v=4" defer></script><script src="{r}assets/dados/dados.js?v=11" defer></script>'
+           '<script src="{r}assets/dados/config.js?v=4" defer></script><script src="{r}assets/dados/dados.js?v=12" defer></script>'
            '<script src="{r}assets/dados/conta.js?v=8" defer></script><script src="{r}assets/dados/interacoes.js?v=3" defer></script>\n')
 
 def paginas():

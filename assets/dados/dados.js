@@ -66,7 +66,9 @@
     async apagarConta() { localStorage.removeItem(CH); usuario = null; avisar(); },
     async registrarPartida(r) {
       const d = demoBase(); if (!usuario || !usuario.apelido) throw new Error('Entre e escolha um apelido.');
-      d.partidas.push({ apelido: usuario.apelido, semana: r.semana, pontos: r.pontos, data: new Date().toISOString().slice(0, 10), meu: true });
+      const ant = r.rodada && d.partidas.find(x => x.rodada === r.rodada);
+      if (ant) { if (r.semana > ant.semana || (r.semana === ant.semana && r.pontos > ant.pontos)) Object.assign(ant, { semana: r.semana, pontos: r.pontos }); }
+      else d.partidas.push({ apelido: usuario.apelido, semana: r.semana, pontos: r.pontos, data: new Date().toISOString().slice(0, 10), meu: true, rodada: r.rodada || null });
       d.partidas.forEach(x => { if (x.apelido === usuario.apelido) x.foto = usuario.foto || ''; });
       gravar(d);
       const m = await demo.mural(r.jogo, 1000);
@@ -221,8 +223,10 @@
       await supa.sair();
     },
     async registrarPartida(r) {
-      const { data, error } = await sb.rpc('registrar_partida', { p_jogo: r.jogo, p_semana: r.semana, p_pontos: r.pontos,
-        p_duracao: Math.round(r.duracao), p_focos: r.focos || 0, p_mosquitos: r.mosquitos || 0, p_versao: r.versao || null });
+      const args = { p_jogo: r.jogo, p_semana: r.semana, p_pontos: r.pontos,
+        p_duracao: Math.round(r.duracao), p_focos: r.focos || 0, p_mosquitos: r.mosquitos || 0, p_versao: r.versao || null };
+      if (r.rodada) args.p_rodada = r.rodada; // a mesma partida do arcade, gravada a cada semana: o banco atualiza a linha
+      const { data, error } = await sb.rpc('registrar_partida', args);
       if (error) throw erroAmigavel(error);
       return data;
     },
@@ -362,7 +366,7 @@
   const pronto = motor.iniciar().then(avisar).catch(e => { erroInicio = e; console.error(e); });
   const exigeBanco = () => { if (real && !sb) throw new Error('O banco não respondeu (' + ((erroInicio && erroInicio.message) || 'sem detalhes') + ').'); };
   window.SerufoDados = {
-    modo: real ? 'real' : 'demo', pronto, base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado, fotoSegura,
+    modo: real ? 'real' : 'demo', pronto, novaRodada: () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16))), base: BASE, paginaAtual, apelidoValido, limpaApelido, pushSuportado, fotoSegura,
     fotoHtml: (f, cls) => { f = fotoSegura(f); return f ? `<img class="sd-foto${cls ? ' ' + cls : ''}" src="${f.replace(/"/g, '%22')}" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; },
     usuario: () => usuario,
     aoMudar(f) { ouvintes.add(f); return () => ouvintes.delete(f); },

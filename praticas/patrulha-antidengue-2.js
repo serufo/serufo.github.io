@@ -311,6 +311,7 @@
 
   // ---------- Fluxo ----------
   function novoJogo() {
+    rodada = arcade ? novaRodada() : null;
     onda = 1; pontos = 0; mortosTotal = 0; focosTotal = 0; tutorial = {}; tempoJogo = 0; visita = 1.5;
     slots = novosSlots(); mosquitos = []; fumaca = []; bombas = []; parts = []; textos = [];
     Object.assign(jog, { x: 645, y: 525, ang: 0, vida: 5, invul: 0, tanque: 100, bloqueado: false, bombas: 3, recarga: 0, dirigindo: false });
@@ -346,7 +347,9 @@
         <p class="jc-pontos">${pontos.toLocaleString('pt-BR')} pontos${bonus ? ' · bônus +' + bonus : ''}</p>
         ${!limpa && restam ? `<p class="jc-alerta">${restam} ${restam === 1 ? 'foco continua' : 'focos continuam'} na semana que vem.</p>` : ''}
         <div class="jc-dica">${iconeDica(d.icone)}<div><strong>Na vida real: ${d.titulo}</strong><p>${d.texto}</p><small>Fonte: ${d.fonte}</small></div></div>
-        <button type="button" class="jc-botao" data-acao="proxima">Começar a semana ${onda + 1}</button></div>`);
+        ${arcade ? '<p class="jc-resumo" id="jcSalvo" aria-live="polite"></p>' + (window.SerufoConta && window.SerufoConta.htmlJogo && !(window.SerufoDados && window.SerufoDados.usuario() && window.SerufoDados.usuario().apelido) ? window.SerufoConta.htmlJogo() : '') : ''}
+        <div class="jc-botoes"><button type="button" class="jc-botao" data-acao="proxima">Começar a semana ${onda + 1}</button>${arcade ? '<button type="button" class="jc-botao sec" data-acao="encerrar">Encerrar o arcade</button>' : ''}</div></div>`);
+    if (arcade) salvarSemana();
   }
   function fimJogo(venceu, motivo) {
     estado = 'fim'; chiar(false); jog.borrifa = false; soltarTudo(); if (!venceu) SOM.perde();
@@ -377,7 +380,7 @@
     const novo = pontos > recordeArcade;
     if (novo) { recordeArcade = pontos; try { localStorage.setItem('patrulha-antidengue-2-recorde-arcade', String(recordeArcade)); } catch (e) {} }
     placarFinal = { venceu: false, motivo, novo }; posicaoMural = null;
-    resultadoArcade = { jogo: MURAL_JOGO, semana: onda, pontos, duracao: Math.round(tempoJogo), focos: focosTotal, mosquitos: mortosTotal, versao: 'v2-arcade-1' };
+    resultadoArcade = { jogo: MURAL_JOGO, semana: onda, pontos, duracao: Math.round(tempoJogo), focos: focosTotal, mosquitos: mortosTotal, versao: 'v2-arcade-1', rodada };
     const temMural = !!window.SerufoDados;
     mostrar(`<div class="jc-cartao">${window.CartaoDengue ? window.CartaoDengue.botao() : ''}
         <p class="jc-selo">Fim do arcade</p>
@@ -418,7 +421,7 @@
   // Volta do login com uma partida guardada: grava e avisa embaixo do jogo
   if (window.SerufoDados) window.SerufoDados.pronto.then(() => {
     let r = null; try { r = JSON.parse(localStorage.getItem(PENDENTE)); } catch (e) {}
-    if (!r || Date.now() - r.em > 3600e3) { try { localStorage.removeItem(PENDENTE); } catch (e) {} return; }
+    if (!r || Date.now() - r.em > 7 * 864e5) { try { localStorage.removeItem(PENDENTE); } catch (e) {} return; }
     const u = window.SerufoDados.usuario(); if (!u || !u.apelido || resultadoArcade) return; // partida desta visita: quem grava é o próprio fim de jogo
     delete r.em;
     window.SerufoDados.registrarPartida(r).then(res => {
@@ -498,6 +501,7 @@
     else if (a === 'jogar' || a === 'reiniciar') novoJogo();
     else if (a === 'proxima') { onda++; iniciarOnda(); }
     else if (a === 'continuar') pausar(false);
+    else if (a === 'encerrar') { if (arcade && estado !== 'fim') fimJogo(false, 'Você encerrou o arcade na semana ' + onda + '.'); }
     else if (a === 'card' && window.CartaoDengue) { window.CartaoDengue.abrir(area, dadosPlacar()); return; }
     atualizarBotaoPausa();
   });
@@ -1000,6 +1004,41 @@
   });
 
   // ---------- Barra ----------
+  // ---------- Arcade: fechar no canto e gravar no mural ao fim de cada semana ----------
+  let rodada = null;
+  const VERSAO_ARCADE = 'v2-arcade-1';
+  function novaRodada() {
+    if (window.SerufoDados && window.SerufoDados.novaRodada) return window.SerufoDados.novaRodada();
+    return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16));
+  }
+  function salvarSemana() {
+    const D = window.SerufoDados; if (!D || !rodada) return;
+    const r = { jogo: MURAL_JOGO, semana: onda, pontos, duracao: Math.max(1, Math.round(tempoJogo)), focos: focosTotal, mosquitos: mortosTotal, versao: VERSAO_ARCADE, rodada };
+    const guardar = () => { try { localStorage.setItem(PENDENTE, JSON.stringify({ ...r, em: Date.now() })); } catch (e) {} };
+    const aviso = t => { const el = document.getElementById('jcSalvo'); if (el) el.textContent = t; };
+    const u = D.usuario();
+    if (!u || !u.apelido) { guardar(); aviso('Entre para a sua semana ' + r.semana + ' ficar no mural.'); return; }
+    aviso('Gravando a semana ' + r.semana + ' no mural...');
+    D.registrarPartida(r).then(res => {
+      try { localStorage.removeItem(PENDENTE); } catch (e) {}
+      aviso(res && res.no_mural ? 'Semana ' + r.semana + ' gravada no mural: ' + res.posicao + 'º lugar.' : 'A semana foi gravada, mas não entrou no mural.');
+      if (window.SerufoMural) window.SerufoMural.atualizar();
+    }).catch(e => { guardar(); aviso('Não deu para gravar agora; tento de novo na próxima semana.'); });
+  }
+  const btFechar = document.getElementById('jbFechar');
+  if (btFechar) {
+    btFechar.addEventListener('click', () => {
+      if (!arcade || !(estado === 'jogando' || estado === 'pausa')) return;
+      if (estado === 'jogando') pausar(true);
+      const u = window.SerufoDados && window.SerufoDados.usuario();
+      mostrar(`<div class="jc-cartao"><p class="jc-selo">Modo arcade</p><h3>Encerrar o arcade?</h3>
+        <p class="jc-resumo">Você está na semana ${onda}, com ${pontos.toLocaleString('pt-BR')} pontos. ${u && u.apelido ? 'A partida vai para o mural.' : 'Entre com a sua conta para a partida ir para o mural.'}</p>
+        <div class="jc-botoes"><button type="button" class="jc-botao" data-acao="encerrar">Encerrar</button>
+        <button type="button" class="jc-botao sec" data-acao="continuar">Continuar jogando</button></div></div>`);
+      atualizarBotaoPausa();
+    });
+    setInterval(() => { const v = arcade && (estado === 'jogando' || estado === 'pausa'); if (btFechar.hidden === v) btFechar.hidden = !v; }, 250);
+  }
   const btPausa = document.getElementById('jbPausa'), btSom = document.getElementById('jbSom'), btTela = document.getElementById('jbTela');
   function atualizarBotaoPausa() {
     const p = estado === 'pausa';

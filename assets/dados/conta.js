@@ -68,6 +68,8 @@
       if (!D.apelidoValido(apelido)) { erro.textContent = 'Use de 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado.'; erro.hidden = false; return; }
       const querPush = m.querySelector('[name=push]').checked, querEmail = m.querySelector('[name=email]').checked;
       const salvar = m.querySelector('button[type=submit]');
+      // pede a permissão já no toque em Salvar: o Chrome do celular só mostra a janela se o pedido vem do toque
+      const pedido = querPush && !u.avisoPush && D.pushSuportado() ? D.pedirPermissao() : null;
       try {
         // 1) guarda apelido e e-mail na hora; a notificação vem depois, porque depende da permissão do navegador
         await D.salvarPerfil({ apelido, avisoEmail: querEmail, avisoPush: querPush && u.avisoPush });
@@ -77,6 +79,7 @@
         salvar.disabled = true; salvar.textContent = 'Aguardando permissão...';
         const ok = m.querySelector('.sd-ok') || erro.insertAdjacentElement('afterend', Object.assign(document.createElement('p'), { className: 'sd-ok' }));
         ok.textContent = 'Apelido salvo. Agora permita as notificações na janela do navegador.'; ok.hidden = false;
+        if (pedido) await pedido;
         await D.ativarPush();
         await D.salvarPerfil({ avisoPush: true });
         fechar();

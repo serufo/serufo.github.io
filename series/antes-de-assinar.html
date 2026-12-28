@@ -40,6 +40,7 @@
     if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
     var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook','x'];
     for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
     if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
     if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
   });
@@ -115,7 +116,10 @@
   h2{font-size:1.6rem;margin-bottom:6px}
   .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
-  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card{position:relative;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .serie-card:hover{transform:translateY(-3px);border-color:var(--cor,#3b82f6);box-shadow:var(--shadow-lg)}
+  .serie-card:focus-within{outline:3px solid var(--cor,#3b82f6);outline-offset:2px}
+  .serie-card h3 a::after{content:"";position:absolute;inset:0}
   .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
   .serie-card .info{padding:16px 18px 18px}
   .serie-card h3{font-size:1.15rem;margin-bottom:4px}
@@ -198,6 +202,7 @@
   @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.seta{display:none}.episodio{padding:14px}.ep-item{gap:10px;padding:12px 14px}.acompanhe{padding:20px}}
   main a,main code{overflow-wrap:anywhere}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Antes de assinar: IA na clínica com checklist — Séries de carrosséis | Serufo","description":"Antes de assinar: IA na clínica com checklist: Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo de uso — o que nunca colar no chat, como conferir transcrição de exames, documento clínico, material educativo e apoio à decisão antes de assinar. Base no material do curso “Introdução à Inteligência Artificial aplicada à saúde” da Fiocruz, com crédito à fonte. Um episódio por dia às 17h, carrossel e vídeo. Todos os episódios com os slides completos, deslize para ler.","url":"https://serufo.github.io/series/antes-de-assinar.html","inLanguage":"pt-BR","author":{"@type":"Person","name":"José Carlos Serufo Filho","email":"serufo@ufmg.br","url":"https://serufo.github.io/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
 <link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
@@ -548,13 +553,6 @@
         </div>
       </details>
     </article>
-  <section>
-    <h2>Próximos episódios</h2>
-    <p class="serie-desc">A série continua: um episódio novo por dia, às 17h. Anote as datas:</p>
-    <ol class="ep-lista" style="--cor:#0d7a5f">
-
-    </ol>
-  </section>
   <section class="acompanhe" id="captura">
     <h2>Não perca o próximo episódio</h2>
     <p>Um episódio novo por dia, às 17h, no Instagram, no Facebook, no Threads, no LinkedIn e no X — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
@@ -580,7 +578,7 @@
 .captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post" enctype="text/plain">
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">

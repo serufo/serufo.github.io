@@ -238,6 +238,7 @@ def demo():
       <span id="contador" aria-live="polite">1 de 7</span>
       <button type="button" class="btn btn-primary" id="prox"><span>Próximo</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
     </div>
+    <p class="demo-comp"><button type="button" class="btn-compartilhar" data-compartilhar data-url="https://serufo.github.io/globin/#demo" data-titulo="GLOBIN: demonstração do app"><i class="fas fa-share-nodes" aria-hidden="true"></i>Compartilhar a demonstração</button></p>
   </div>
 </div>
 """
@@ -492,6 +493,8 @@ CSS = CSS_COMUM + r"""
 @keyframes voa{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 .demo-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px}
 .demo-nav .btn{min-height:44px}
+
+.demo-comp{text-align:center;margin-top:14px}
 #contador{font-weight:600;color:var(--text-muted);min-width:56px;text-align:center}
 .fluxo{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow-x:auto}
 .fluxo-svg{width:100%;min-width:640px;height:auto;display:block}
@@ -614,9 +617,13 @@ JS = r"""
 
 def main():
     pagina = moldura(TITULO, DESCRICAO, "globin/", "portfolio", CORPO, CSS, JS)
-    og = f"{SITE}/globin/img/og-globin.jpg"
+    og = f"{SITE}/assets/og/globin.jpg"
     pagina = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + og, pagina, count=1)
     pagina = re.sub(r'(<meta name="twitter:image" content=")[^"]*', lambda m: m.group(1) + og, pagina, count=1)
+    alt = "GLOBIN, app em forma de jogo para jovens com doença falciforme: duas telas do app e o convite para a demonstração"
+    pagina = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m.group(1) + alt, pagina, count=1)
+    pagina = re.sub(r'(<meta name="twitter:image:alt" content=")[^"]*', lambda m: m.group(1) + alt, pagina, count=1)
+    pagina = pagina.replace("</body>", '<script src="/assets/compartilhar.js" defer></script>\n</body>', 1) if "</body>" in pagina else pagina + '<script src="/assets/compartilhar.js" defer></script>\n'
     os.makedirs(os.path.join(RAIZ, "globin"), exist_ok=True)
     with open(os.path.join(RAIZ, "globin", "index.html"), "w", encoding="utf-8") as f:
         f.write(pagina)

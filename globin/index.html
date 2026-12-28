@@ -9,15 +9,15 @@
     <meta property="og:url" content="https://serufo.github.io/globin/">
     <meta property="og:title" content="GLOBIN: app em forma de jogo para jovens com doença falciforme | Serufo">
     <meta property="og:description" content="Estudo de caso do GLOBIN, app com avatar para o autocuidado de jovens com doença falciforme: o problema, o codesign com 21 jovens, as telas reais e uma demonstração de como o app funcionava.">
-    <meta property="og:image" content="https://serufo.github.io/globin/img/og-globin.jpg">
+    <meta property="og:image" content="https://serufo.github.io/assets/og/globin.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta property="og:image:alt" content="GLOBIN, app em forma de jogo para jovens com doença falciforme: duas telas do app e o convite para a demonstração">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GLOBIN: app em forma de jogo para jovens com doença falciforme | Serufo">
     <meta name="twitter:description" content="Estudo de caso do GLOBIN, app com avatar para o autocuidado de jovens com doença falciforme: o problema, o codesign com 21 jovens, as telas reais e uma demonstração de como o app funcionava.">
-    <meta name="twitter:image" content="https://serufo.github.io/globin/img/og-globin.jpg">
-    <meta name="twitter:image:alt" content="Serufo — IA responsável e útil, sem complicação: séries diárias e consultoria">
+    <meta name="twitter:image" content="https://serufo.github.io/assets/og/globin.jpg">
+    <meta name="twitter:image:alt" content="GLOBIN, app em forma de jogo para jovens com doença falciforme: duas telas do app e o convite para a demonstração">
     <meta name="author" content="José Carlos Serufo Filho">
     <meta name="keywords" content="Inteligência Artificial, Machine Learning, Informática em Saúde, Ciência de Dados, UFMG">
     <link rel="canonical" href="https://serufo.github.io/globin/">
@@ -781,6 +781,10 @@
         }
 
         .aula-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: var(--radius);
@@ -794,6 +798,12 @@
             box-shadow: var(--shadow-lg);
             border-color: var(--secondary);
         }
+
+        .aula-card:focus-within {
+            outline: 3px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
 
         .aula-icon {
             width: 64px;
@@ -1424,6 +1434,8 @@ main a.link{color:var(--secondary);font-weight:600}
 @keyframes voa{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
 .demo-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px}
 .demo-nav .btn{min-height:44px}
+
+.demo-comp{text-align:center;margin-top:14px}
 #contador{font-weight:600;color:var(--text-muted);min-width:56px;text-align:center}
 .fluxo{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow-x:auto}
 .fluxo-svg{width:100%;min-width:640px;height:auto;display:block}
@@ -1619,6 +1631,7 @@ main a.link{color:var(--secondary);font-weight:600}
       <span id="contador" aria-live="polite">1 de 7</span>
       <button type="button" class="btn btn-primary" id="prox"><span>Próximo</span><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
     </div>
+    <p class="demo-comp"><button type="button" class="btn-compartilhar" data-compartilhar data-url="https://serufo.github.io/globin/#demo" data-titulo="GLOBIN: demonstração do app"><i class="fas fa-share-nodes" aria-hidden="true"></i>Compartilhar a demonstração</button></p>
   </div>
 </div>
 
@@ -1854,4 +1867,5 @@ main a.link{color:var(--secondary);font-weight:600}
 
 </script>
 <!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+<script src="/assets/compartilhar.js" defer></script>
 <script src="../assets/dados/menu-conta.js?v=6" defer data-sd-menu></script>

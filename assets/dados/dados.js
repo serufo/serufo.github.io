@@ -240,14 +240,24 @@
   // ---------- Notificações push ----------
   const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
   const pushSuportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  // Chamar direto no toque do usuário (o Chrome do Android ignora pedidos que chegam depois de uma espera)
+  let pedindo = null;
+  function pedirPermissao() {
+    if (!('Notification' in window)) return Promise.resolve('denied');
+    if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
+    if (!pedindo) pedindo = Promise.resolve(Notification.requestPermission()).finally(() => { pedindo = null; });
+    return pedindo;
+  }
   async function ativarPush() {
     if (!pushSuportado()) throw new Error(/iPhone|iPad/.test(navigator.userAgent)
       ? 'No iPhone, as notificações só funcionam com o site adicionado à Tela de Início (Compartilhar > Adicionar à Tela de Início).'
       : 'Este navegador não aceita notificações.');
-    const perm = await Notification.requestPermission();
-    if (perm !== 'granted') throw new Error(/Android/.test(navigator.userAgent)
-      ? 'As notificações estão bloqueadas neste navegador, e o site não consegue reabrir a janelinha de permissão. Para liberar: toque no cadeado ao lado do endereço, depois em Permissões, Notificações e Permitir. Aí recarregue a página e ative de novo.'
-      : 'As notificações estão bloqueadas neste navegador, e o site não consegue reabrir a janelinha de permissão. Para liberar: clique no cadeado ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.');
+    const perm = Notification.permission === 'granted' ? 'granted' : await pedirPermissao();
+    if (perm !== 'granted') throw new Error(perm === 'default'
+      ? 'A janela de permissão não apareceu ou foi fechada. Toque em Salvar de novo com a opção de notificação marcada e escolha Permitir.'
+      : /Android/.test(navigator.userAgent)
+        ? 'O Chrome bloqueou as notificações. Para liberar no celular: 1) no Chrome, toque em ⋮ > Configurações > Configurações do site > Notificações e deixe ligado; 2) nas Configurações do Android, abra Apps > Chrome > Notificações e permita; 3) volte aqui, toque no ícone ao lado do endereço > Permissões > Notificações > Permitir (se aparecer). Depois recarregue a página e ative de novo.'
+        : 'As notificações estão bloqueadas neste navegador. Para liberar: clique no ícone ao lado do endereço, abra as permissões do site, mude Notificações para Permitir, recarregue a página e ative de novo.');
     const reg = await navigator.serviceWorker.register(BASE + 'avisos/sw.js', { scope: BASE + 'avisos/' });
     if (!real || !CFG.vapidPublica) return { demo: true }; // demonstração: só pede a permissão
     if (!reg.active) await new Promise(ok => { const w = reg.installing || reg.waiting; if (!w) return ok(); w.addEventListener('statechange', () => { if (w.state === 'activated') ok(); }); setTimeout(ok, 5000); });
@@ -292,6 +302,6 @@
       bloqueados: () => pronto.then(exigeBanco).then(() => motor.bloqueados()),
       bloquear: (id, sim) => pronto.then(exigeBanco).then(() => motor.bloquear(id, sim))
     },
-    ativarPush, desativarPush
+    ativarPush, desativarPush, pedirPermissao
   };
 })();

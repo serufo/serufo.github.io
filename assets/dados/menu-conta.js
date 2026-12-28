@@ -4,7 +4,7 @@
   'use strict';
   const eu = document.currentScript;
   const BASE = new URL('../../', (eu && eu.src) || location.origin + '/assets/dados/menu-conta.js').href;
-  const V = { css: 4, config: 4, dados: 5, conta: 5 };
+  const V = { css: 4, config: 4, dados: 6, conta: 6 };
   const L = { pt: ['Entrar', 'Minha conta'], en: ['Sign in', 'My account'], es: ['Entrar', 'Mi cuenta'], it: ['Accedi', 'Il mio account'] }[(document.documentElement.lang || 'pt').slice(0, 2)] || ['Entrar', 'Minha conta'];
 
   function montar() {

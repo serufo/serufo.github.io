@@ -1330,7 +1330,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
         
       </div>
       <div>
-        <form class="hero-form" data-captura data-origem="home-topo" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+        <form class="hero-form" data-captura data-origem="home-topo" data-endpoint="" method="post" enctype="text/plain">
           <label class="nowrap" for="heroEmail" style="position:absolute;left:-9999px">Seu e-mail</label>
           <input id="heroEmail" name="email" type="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
           <button type="submit">Quero o resumo semanal</button>
@@ -1379,7 +1379,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
       <h2>Receba o resumo semanal no seu <span class="nowrap">e‑mail</span></h2>
       <p>Toda semana: o que saiu nas séries, o material de apoio e o aviso de turmas e cursos. Sem spam.</p>
     </div>
-    <form class="hero-form" style="margin:0 auto 10px" data-captura data-origem="home" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+    <form class="hero-form" style="margin:0 auto 10px" data-captura data-origem="home" data-endpoint="" method="post" enctype="text/plain">
       <input type="text" name="nome" placeholder="Seu nome (opcional)" aria-label="Seu nome (opcional)" autocomplete="name">
       <input type="email" name="email" placeholder="Seu melhor e-mail" aria-label="Seu e-mail" autocomplete="email" required>
       <button type="submit">Quero receber</button>
@@ -1678,6 +1678,6 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
 </script>
-<!--i18n:fim--><script src="assets/dados/menu-conta.js?v=1" defer data-sd-menu></script>
+<!--i18n:fim--><script src="assets/dados/menu-conta.js?v=2" defer data-sd-menu></script>
 </body>
 </html>

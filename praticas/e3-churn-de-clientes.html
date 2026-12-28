@@ -2620,7 +2620,7 @@ Teste:  2000 clientes, evasão 19,8%
                 </table>
             </details>
         </div>
-    </div></details></div></div></div></div></div></div><script src="../assets/dados/menu-conta.js?v=1" defer data-sd-menu></script>
+    </div></details></div></div></div></div></div></div><script src="../assets/dados/menu-conta.js?v=2" defer data-sd-menu></script>
 </body></div></div></div><div class="nb-md"><h2 id="4-comparando-modelos-com-validacao-cruzada">4. Comparando modelos com valida&#231;&#227;o cruzada</h2><p>A saída acima mostra o pipeline montado: primeiro o <code>ColumnTransformer</code>, com uma transformação para cada grupo de colunas, depois o modelo. Para comparar os dois candidatos, usamos validação cruzada estratificada com 5 partes, apenas no treino, e duas métricas que não dependem de limiar:</p>
 <ul>
 <li><strong>AUC ROC:</strong> a probabilidade de o modelo dar nota maior a um cliente que sai do que a um que fica. 0,5 é sorteio; 1,0 é perfeito.</li>

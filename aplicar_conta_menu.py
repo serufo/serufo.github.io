@@ -15,7 +15,7 @@ MARCA = 'data-sd-menu'
 EXCLUIR_DIRS = {'samia', 'SBIS', 'UNIMED', 'dashboard', 'i18n', 'assets', 'slides-series',
                 'serie-ia-de-confianca', 'textos', 'moderacao', 'node_modules', '.git'}
 EXCLUIR_ARQ = {'carol.html', 'luciano.html', 'atendimento.html', 'index2.html'}
-VERSAO = 1
+VERSAO = 2
 
 
 def aplicar(texto, rel):

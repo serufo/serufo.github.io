@@ -889,7 +889,7 @@ CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até
 .captura-consent input{margin-top:3px;flex:0 0 auto}.captura-consent span{min-width:0;overflow-wrap:break-word}
 .captura-nota{font-size:.85rem;opacity:.8;margin-top:8px}
 </style>
-<form class="captura-form" data-captura data-origem="series" data-endpoint="" action="mailto:serufo@ufmg.br?subject=Quero%20receber%20o%20resumo%20semanal" method="post" enctype="text/plain">
+<form class="captura-form" data-captura data-origem="series" data-endpoint="" method="post" enctype="text/plain">
   <div class="captura-campos">
     <input type="text" name="nome" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome (opcional)">
     <input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-label="Seu e-mail">

@@ -442,7 +442,10 @@ CSS = """
   h2{font-size:1.6rem;margin-bottom:6px}
   .serie-desc{color:var(--muted);margin-bottom:18px;max-width:680px}
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
-  .serie-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+  .serie-card{position:relative;background:var(--card);border:1px solid var(--border);border-top:4px solid var(--cor,#3b82f6);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);min-width:0;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .serie-card:hover{transform:translateY(-3px);border-color:var(--cor,#3b82f6);box-shadow:var(--shadow-lg)}
+  .serie-card:focus-within{outline:3px solid var(--cor,#3b82f6);outline-offset:2px}
+  .serie-card h3 a::after{content:"";position:absolute;inset:0}
   .serie-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
   .serie-card .info{padding:16px 18px 18px}
   .serie-card h3{font-size:1.15rem;margin-bottom:4px}

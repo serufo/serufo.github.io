@@ -19,7 +19,7 @@
   } catch (e) {}
 
   var estado = {
-    ativo: false, tier: 1, tierMax: toque ? 1 : 2,
+    ativo: false, tier: 0, tierMax: toque ? 1 : 2,
     modo: 'auto', fps: 0, convertidos: 0, erro: null
   };
   try {
@@ -243,8 +243,11 @@
       if (original.map) m.map = original.map;
       else if (p[0] && texturas[p[0]]) {
         m.map = texturas[p[0]].cor;
-        m.bumpMap = texturas[p[0]].relevo;
-        m.bumpScale = p[3];
+        m.userData.texNome = p[0];
+        if (estado.tier > 0) {
+          m.bumpMap = texturas[p[0]].relevo;
+          m.bumpScale = p[3];
+        }
       }
       m.userData.original = original;
       m.userData.bumpOriginal = m.bumpScale || 0;
@@ -534,9 +537,15 @@
         mato.count = Math.floor(mato.userData.total * (estado.tier === 2 ? 1 : .4));
       }
       convertidosLista.forEach(function (m) {
+        if (estado.tier > 0 && !m.bumpMap && m.userData.texNome &&
+            texturas[m.userData.texNome]) {
+          m.bumpMap = texturas[m.userData.texNome].relevo;
+          m.needsUpdate = true;
+        }
         m.bumpScale = estado.tier === 0 ? 0 : (m.userData.bumpOriginal || 0);
         m.envMapIntensity = estado.tier === 0 ? 0 : (m.userData.ambienteOriginal || 0);
       });
+      if (estado.tier > 0 && !cena.environment) ambientePBR();
       if (estado.tier === 0 && canvas.style.filter) canvas.style.filter = '';
     }
     function aplicarModo(modo) {
@@ -607,8 +616,8 @@
       preenchimento.userData.realismo = true;
       cena.add(preenchimento); adicionados.push(preenchimento);
       cena.fog = new THREE.FogExp2(0xc4dcee, .0042);
-      if (cena.background && cena.background.isColor) cena.background.set(0xc4dcee);
-      ambientePBR();
+      cena.background = null;
+      if (estado.tier > 0) ambientePBR();
       fazerCeu(dirSol);
       fazerNuvens();
       fazerParticulas();
@@ -650,20 +659,22 @@
     function atualizar(cam) {
       quadro++;
       var agora = performance.now();
-      var dt = Math.min(100, agora - ultimo); ultimo = agora;
-      emaDt = emaDt * .94 + dt * .06;
+      var dtBruto = agora - ultimo;
+      var dt = Math.min(100, dtBruto); ultimo = agora;
+      emaDt = emaDt * .94 + Math.min(2000, dtBruto) * .06;
       estado.fps = 1000 / Math.max(1, emaDt);
       var t = (agora - inicio) / 1000;
       // watchdog: quadro muito lento derruba a qualidade na hora;
       // se nem o leve anda no menu, desliga a camada e o jogo original volta
-      if (dt > 300) contadorLento++; else contadorLento = Math.max(0, contadorLento - 1);
-      if (estado.modo === 'auto' && contadorLento >= 3 && estado.tier > 0) {
-        estado.tier = 0; contadorLento = 0; aplicarTier();
-      } else if (estado.modo === 'auto' && estado.tier === 0 && contadorLento >= 6 &&
-                 !(window.__teste3 && window.__teste3.E &&
-                   window.__teste3.E.modo === 'jogando')) {
+      if (dtBruto > 300) contadorLento++; else contadorLento = Math.max(0, contadorLento - 1);
+      var emJogo = window.__teste3 && window.__teste3.E &&
+                   window.__teste3.E.modo === 'jogando';
+      if (estado.modo === 'auto' && dtBruto > 2500 && estado.tier === 0 && !emJogo) {
         desligarCamada();
         return;
+      }
+      if (estado.modo === 'auto' && contadorLento >= 3 && estado.tier > 0) {
+        estado.tier = 0; contadorLento = 0; aplicarTier();
       }
 
       if (ceu && cam) ceu.position.copy(cam.position);
@@ -710,7 +721,7 @@
         avaliacaoEm = agora;
         if (fpsEfetivo < 27 && estado.tier > 0) {
           estado.tier--; boasSeguidas = 0; aplicarTier();
-        } else if (jogando && estado.fps > 56 && estado.tier < estado.tierMax) {
+        } else if (fpsEfetivo > 50 && estado.tier < estado.tierMax) {
           if (++boasSeguidas >= 2) { estado.tier++; boasSeguidas = 0; aplicarTier(); }
         } else boasSeguidas = 0;
       }

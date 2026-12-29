@@ -154,6 +154,7 @@ OG_PAGINA = {
     "praticas/patrulha-antidengue-3.html": "patrulha-antidengue-3.jpg",
     "praticas/patrulha-antidengue-3-realismo.html": "patrulha-antidengue-3.jpg",
     "praticas/patrulha-antidengue-3-realista.html": "patrulha-antidengue-3.jpg",
+    "praticas/patrulha-antidengue-texturas.html": "patrulha-antidengue-3.jpg",
     "praticas/avatar-3d.html": "avatar-3d.jpg",
 }
 

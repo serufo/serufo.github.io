@@ -42,5 +42,20 @@
     "tecnologias": ["Next.js", "TypeScript", "Firebase"],
     "imagem": "img/alphatekton.webp",
     "alt": "Grade de lotes do Alpha Tekton no computador e no celular"
+  },
+  {
+    "id": "s2eventos",
+    "nome": "S2 Eventos",
+    "area": "Eventos",
+    "descricao": "Cadastro de eventos e convidados para casamentos, formaturas e festas. Nesta demonstração, tudo fica só no seu navegador.",
+    "itens": [
+      "Eventos com data, horários e situação",
+      "Fotos de capa e de fundo de cada evento",
+      "Lista de convidados por grupo"
+    ],
+    "tecnologias": ["React", "TypeScript", "Material UI"],
+    "imagem": "img/s2eventos.webp",
+    "alt": "Cadastro de evento do S2 Eventos no computador e a lista de eventos no celular",
+    "url": "https://serufo.github.io/s2eventos/"
   }
 ]

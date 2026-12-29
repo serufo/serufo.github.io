@@ -328,12 +328,17 @@
   .j3-prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:none;align-items:center;gap:.5em;background:rgba(15,23,42,.75);border:2px solid #facc15;border-radius:999px;padding:.35em .9em .35em .4em;font-weight:700;white-space:nowrap}
   .j3-prompt.on{display:flex}.j3-prompt svg{width:1.8em;height:1.8em;transform:rotate(-90deg)}
   .j3-prompt circle{fill:none;stroke-width:4}.j3-prompt .fundo{stroke:rgba(255,255,255,.25)}.j3-prompt .frente{stroke:#facc15;stroke-dasharray:100;stroke-dashoffset:100}
-  .j3-toasts{position:absolute;left:50%;top:calc(5.4em + 2%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35em;width:min(34em,86%);pointer-events:none;z-index:3}
-  .j3-toast{background:rgba(15,23,42,.82);color:#fff;border-radius:.7em;padding:.4em .8em;font-size:.88em;text-align:center;animation:j3entra .25s ease-out;transition:opacity .4s}
-  .j3-toast.fato{background:rgba(255,255,255,.95);color:#14532d;border-left:4px solid #16a34a;text-align:left}
-  .j3-toast.alerta{background:rgba(180,83,9,.9)}.j3-toast.pontos{background:none;color:#facc15;font-weight:900;font-size:1.1em;text-shadow:0 2px 4px rgba(0,0,0,.6)}
-  .j3-toast.conquista{background:linear-gradient(90deg,#a16207,#ca8a04);font-weight:700}
+  .j3-toasts{position:absolute;left:.8em;top:6.4em;display:flex;flex-direction:column;align-items:stretch;gap:.45em;width:min(22em,46%);pointer-events:none;z-index:3}
+  .j3-toast{position:relative;background:rgba(15,23,42,.84);color:#fff;border-radius:.7em;padding:.55em .8em .8em;font-size:1.12em;line-height:1.32;font-weight:600;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.28);animation:j3entra .25s ease-out;transition:opacity .4s}
+  .j3-toast:first-child::before{content:"";position:absolute;left:1.2em;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:rgba(15,23,42,.84)}
+  .j3-toast-tempo{position:absolute;left:.8em;right:.8em;bottom:.32em;height:3px;border-radius:2px;background:rgba(255,255,255,.45);transform-origin:left center;animation:j3tempo linear forwards}
+  @keyframes j3tempo{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  .j3-toast.fato{background:rgba(255,255,255,.96);color:#14532d;border-left:4px solid #16a34a}.j3-toast.fato:first-child::before{border-bottom-color:rgba(255,255,255,.96)}.j3-toast.fato .j3-toast-tempo{background:rgba(22,101,52,.35)}
+  .j3-toast.alerta{background:rgba(180,83,9,.92)}.j3-toast.alerta:first-child::before{border-bottom-color:rgba(180,83,9,.92)}
+  .j3-toast.pontos{background:none;box-shadow:none;color:#facc15;font-weight:900;font-size:1.2em;padding:.1em .2em;text-shadow:0 2px 4px rgba(0,0,0,.6)}.j3-toast.pontos::before{display:none}
+  .j3-toast.conquista{background:linear-gradient(90deg,#a16207,#ca8a04);font-weight:700}.j3-toast.conquista:first-child::before{border-bottom-color:#a16207}
   .j3-toast.sai{opacity:0}
+  @media (prefers-reduced-motion:reduce){.j3-toast-tempo{animation:none;opacity:.5}}
   @keyframes j3entra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .j3-flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(220,38,38,.0)}
   .j3-flash.on{animation:j3dor .5s}
@@ -648,7 +653,7 @@ setTimeout(function(){aviso('o jogo demorou mais de 30 segundos para iniciar');}
 <script src="../assets/dados/dados.js?v=12"></script>
 <script src="../assets/dados/conta.js?v=8"></script>
 <script src="../assets/dados/mural.js?v=7"></script>
-<script src="patrulha-antidengue-bairro-real.js?v=1"></script>
+<script src="patrulha-antidengue-bairro-real.js?v=2"></script>
 <script src="/assets/compartilhar.js" defer></script>
 <script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
 </body>

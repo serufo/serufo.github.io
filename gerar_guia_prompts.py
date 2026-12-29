@@ -247,7 +247,7 @@ def pagina_final():
     h = gn._tema(pagina())
     if h.count(MENU_AULAS) != 1:
         raise SystemExit("menu inesperado")
-    return h.replace(MENU_AULAS, MENU_AULAS + '<li><a href="../praticas/">Práticas</a></li>')
+    return h.replace(MENU_AULAS, MENU_AULAS + '<li><a href="../praticas/">Práticas</a></li><li><a href="../projetos/">Projetos</a></li>')
 
 
 def main():

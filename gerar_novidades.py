@@ -371,7 +371,7 @@ CSS_EXTRA = """
 
 # Menu das páginas de Novidades: o mesmo da página inicial e da consultoria
 # (troca de 23/12/2026; antes vinha do HEADER antigo de gerar_series.py).
-MENU_NOVIDADES = [('../series/', 'Séries'), ('../ia-sem-complicacao/', 'IA sem complicação'), ('../videos/', 'Vídeos'), ('../novidades/', 'Novidades'), ('../aulas/', 'Aulas'), ('../praticas/', 'Práticas'), ('../consultoria/', 'Consultoria'), ('../portfolio/', 'Portfólio'), ('../certificados/', 'Certificados'), ('../#contact', 'Contato'), ('../#captura', 'Resumo semanal')]
+MENU_NOVIDADES = [('../series/', 'Séries'), ('../ia-sem-complicacao/', 'IA sem complicação'), ('../videos/', 'Vídeos'), ('../novidades/', 'Novidades'), ('../aulas/', 'Aulas'), ('../praticas/', 'Práticas'), ('../projetos/', 'Projetos'), ('../consultoria/', 'Consultoria'), ('../portfolio/', 'Portfólio'), ('../certificados/', 'Certificados'), ('../#contact', 'Contato'), ('../#captura', 'Resumo semanal')]
 
 
 def header_novidades():

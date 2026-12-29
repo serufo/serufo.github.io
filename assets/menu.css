@@ -1,0 +1,14 @@
+/* Menu do topo: folga para os 12 itens em telas de computador. Abaixo de 1201px o menu vira botão. */
+@media (min-width:1201px){
+  #header .header-inner.container{width:calc(100% - 48px);max-width:1400px}
+  #header #nav ul{gap:2px}
+}
+@media (min-width:1201px) and (max-width:1440px){
+  #header #nav ul li a{padding:8px 6px;font-size:.8rem}
+  [data-theme="terminal"] #header #nav ul li a{padding:8px 5px;font-size:.72rem}
+}
+@media (min-width:1201px) and (max-width:1300px){
+  #header #nav ul{gap:0}
+  #header #nav ul li a{padding:8px 4px;font-size:.74rem}
+  [data-theme="terminal"] #header #nav ul li a{padding:8px 3px;font-size:.66rem}
+}

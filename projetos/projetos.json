@@ -1,0 +1,46 @@
+[
+  {
+    "id": "leitelink",
+    "nome": "LeiteLink",
+    "area": "Laticínios",
+    "descricao": "Painel para a indústria de laticínios acompanhar o leite do produtor até a fábrica, com os setores da empresa reunidos em um só lugar.",
+    "itens": [
+      "Monitoramento de coletas por produtor, rota e período",
+      "Rastreabilidade: o histórico completo de cada coleta",
+      "Módulos de qualidade, produção, compras e vendas em protótipo"
+    ],
+    "tecnologias": ["Next.js", "TypeScript", "Firebase"],
+    "imagem": "img/leitelink.webp",
+    "alt": "Painel de controle do LeiteLink no computador e no celular",
+    "url": "https://leitelink.web.app",
+    "acesso": { "usuario": "admin@leitelink.com", "senha": "123456" }
+  },
+  {
+    "id": "krab",
+    "nome": "Krab",
+    "area": "Salões de beleza",
+    "descricao": "Gestão de salão de beleza, da agenda do dia ao caixa, com acesso próprio para cliente, profissional e administração.",
+    "itens": [
+      "Agenda em cards ou calendário",
+      "Clientes, serviços, produtos e equipe",
+      "Painel financeiro e plano de fidelidade"
+    ],
+    "tecnologias": ["Next.js", "TypeScript", "Firebase"],
+    "imagem": "img/krab.webp",
+    "alt": "Painel do Krab com a agenda do dia, no computador e no celular"
+  },
+  {
+    "id": "alphatekton",
+    "nome": "Alpha Tekton",
+    "area": "Loteamentos",
+    "descricao": "Gestão de loteamentos para incorporadoras: cada lote tem valor, situação e contrato em um mapa fácil de ler.",
+    "itens": [
+      "Grade de lotes colorida por situação",
+      "Clientes, corretores e vendas",
+      "Contrato preenchido com os dados da venda"
+    ],
+    "tecnologias": ["Next.js", "TypeScript", "Firebase"],
+    "imagem": "img/alphatekton.webp",
+    "alt": "Grade de lotes do Alpha Tekton no computador e no celular"
+  }
+]

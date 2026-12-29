@@ -51,7 +51,7 @@
 
   function preparar(THREE, renderer, canvas) {
     var cena = null, camera = null, sol = null, hemisferio = null;
-    var originais = null, adicionados = [], contadorLento = 0;
+    var originais = null, adicionados = [], contadorLento = 0, contadorCritico = 0;
     var ceu = null, nuvens = [], particulas = null, mato = null, arvores = null;
     var cacheMaterial = new Map(), cacheGrande = new Map(), texturas = {};
     var convertidosLista = [];
@@ -231,7 +231,8 @@
       var hex = original.color ? original.color.getHex() : 0xffffff;
       var p = PALETA[hex] || ['generica', .85, 0, .02, .35];
       var m = new THREE.MeshStandardMaterial({
-        color: hex, roughness: p[1], metalness: p[2],
+        color: new THREE.Color(hex).multiplyScalar(1.07),
+        roughness: p[1], metalness: p[2],
         transparent: !!original.transparent, opacity: original.opacity,
         side: original.side, depthWrite: original.depthWrite,
         vertexColors: !!original.vertexColors, envMapIntensity: p[4]
@@ -332,9 +333,7 @@
           ' float s = max(dot(d, dirSol), 0.0);',
           ' cor += vec3(1.0,0.86,0.58) * (pow(s, 420.0) * 1.6 + pow(s, 24.0) * 0.22 + pow(s, 4.0) * 0.07);',
           ' cor += (hash(gl_FragCoord.xy) - 0.5) / 255.0;', // anti-bandas
-          ' gl_FragColor = vec4(cor, 1.0);',
-          ' #include <tonemapping_fragment>',
-          ' #include <colorspace_fragment>',
+          ' gl_FragColor = vec4(pow(cor, vec3(0.82)), 1.0);',
           '}'
         ].join('\n')
       });
@@ -413,8 +412,6 @@
           ' float a = smoothstep(0.5, 0.08, d) * 0.34 * vBrilho;',
           ' if (a < 0.004) discard;',
           ' gl_FragColor = vec4(vec3(1.0, 0.96, 0.82), a);',
-          ' #include <tonemapping_fragment>',
-          ' #include <colorspace_fragment>',
           '}'
         ].join('\n')
       });
@@ -616,7 +613,7 @@
       preenchimento.userData.realismo = true;
       cena.add(preenchimento); adicionados.push(preenchimento);
       cena.fog = new THREE.FogExp2(0xc4dcee, .0042);
-      cena.background = null;
+      cena.background = new THREE.Color(0xa8d4f0); // seguranca se o domo falhar
       if (estado.tier > 0) ambientePBR();
       fazerCeu(dirSol);
       fazerNuvens();
@@ -669,7 +666,9 @@
       if (dtBruto > 300) contadorLento++; else contadorLento = Math.max(0, contadorLento - 1);
       var emJogo = window.__teste3 && window.__teste3.E &&
                    window.__teste3.E.modo === 'jogando';
-      if (estado.modo === 'auto' && dtBruto > 2500 && estado.tier === 0 && !emJogo) {
+      if (dtBruto > 2500) contadorCritico++; else contadorCritico = 0;
+      if (estado.modo === 'auto' && estado.tier === 0 &&
+          (contadorCritico >= 2 || (contadorCritico >= 1 && !emJogo))) {
         desligarCamada();
         return;
       }

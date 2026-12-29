@@ -162,15 +162,15 @@
     }
   },
   "clarity": {
-    "cliques_mortos_pct": 33.82,
+    "cliques_mortos_pct": 25.51,
     "desempenho": 88,
-    "paginas_por_sessao": 4.15,
-    "rolagem_media_pct": 39.86,
-    "sessoes": 68,
-    "tempo_ativo_medio_seg": 174,
-    "usuarios_unicos": 20
+    "paginas_por_sessao": 3.48,
+    "rolagem_media_pct": 40.02,
+    "sessoes": 98,
+    "tempo_ativo_medio_seg": 144,
+    "usuarios_unicos": 44
   },
-  "coletado_em": "2026-12-28T17:04:06-03:00",
+  "coletado_em": "2026-12-28T23:35:23-03:00",
   "fonte": "Microsoft Clarity (atualizado nesta coleta) + Google Analytics 4 (números da coleta anterior — acesso bloqueado nesta coleta), coleta automática do Muse",
   "ga4": {
     "cliques": [

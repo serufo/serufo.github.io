@@ -7,6 +7,8 @@ Idempotente. Também roda dentro de gerar_sitemap.py, depois de regerar páginas
 Também põe no <head> o manifesto do site (site.webmanifest) e o ícone do iPhone, para o site
 poder ser adicionado à Tela de Início: no iPhone, as notificações só funcionam assim.
 
+E liga assets/menu.css, que ajusta a largura do menu.
+
 O script assets/dados/menu-conta.js entra antes de </body>, com caminho relativo
 (funciona no site e nas prévias). Ele só carrega o banco quando a pessoa toca no botão
 ou volta do login, então não pesa nas páginas.
@@ -35,10 +37,20 @@ def cabeca(texto, rel):
     return texto[:i] + tags + texto[i:]
 
 
+def css_menu(texto, rel):
+    """Folga do menu (assets/menu.css), depois dos estilos da própria página (uma vez só)."""
+    if 'assets/menu.css' in texto or '</head>' not in texto:
+        return texto
+    i = texto.find('</head>')
+    r = '../' * rel.count('/')
+    return texto[:i] + f'<link rel="stylesheet" href="{r}assets/menu.css?v=1">\n' + texto[i:]
+
+
 def aplicar(texto, rel):
     if 'id="themeToggle"' not in texto or 'http-equiv="refresh"' in texto[:4000]:
         return texto
     texto = cabeca(texto, rel)
+    texto = css_menu(texto, rel)
     if MARCA in texto:  # já tem: só acerta a versão
         return re.sub(r'menu-conta\.js\?v=\d+', f'menu-conta.js?v={VERSAO}', texto)
     src = ('../' * rel.count('/')) + f'assets/dados/menu-conta.js?v={VERSAO}'

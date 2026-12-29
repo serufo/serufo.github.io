@@ -172,7 +172,8 @@ SERIES = [
       (3, "IA nos fluxos de trabalho: onde o resultado aparece", "serie-ia-agentica-empresa/episodio-03", "dez/2026"),
       (4, "Engajamento de clientes com agentes", "serie-ia-agentica-empresa/episodio-04", "dez/2026"),
       (5, "Integração: nuvem, APIs e plataformas empresariais", "serie-ia-agentica-empresa/episodio-05", "dez/2026"),
-      (6, "Dados e sistemas legados no ecossistema digital", "serie-ia-agentica-empresa/episodio-06", "dez/2026")]),
+      (6, "Dados e sistemas legados no ecossistema digital", "serie-ia-agentica-empresa/episodio-06", "dez/2026"),
+      (7, "Avaliar plataformas: ajuste estratégico", "serie-ia-agentica-empresa/episodio-07", "dez/2026")]),
     ("revisao-completa-em-ia", "Revisão Completa em IA", "#8b5cf6",
      "Um mapa completo da inteligência artificial, dos fundamentos clássicos à fronteira: "
      "busca, conhecimento, aprendizado de máquina, redes neurais, IA generativa, explicabilidade "
@@ -196,7 +197,6 @@ PROXIMOS = {
         (10, "Ética e Segurança em IA — viés, privacidade e ataques adversariais", "05/01/2027"),
     ],
     "ia-agentica-na-empresa": [
-        (7, "Avaliar plataformas: ajuste estratégico", "29/12/2026"),
         (8, "Capacidades e risco: como comparar fornecedores", "30/12/2026"),
         (9, "Agentes em etapas: desenhar o fluxo", "31/12/2026"),
         (10, "Automação com supervisão humana", "01/01/2027"),

@@ -19,7 +19,7 @@
   } catch (e) {}
 
   var estado = {
-    ativo: false, tier: toque ? 1 : 2, tierMax: toque ? 1 : 2,
+    ativo: false, tier: 1, tierMax: toque ? 1 : 2,
     modo: 'auto', fps: 0, convertidos: 0, erro: null
   };
   try {
@@ -51,6 +51,7 @@
 
   function preparar(THREE, renderer, canvas) {
     var cena = null, camera = null, sol = null, hemisferio = null;
+    var originais = null, adicionados = [], contadorLento = 0;
     var ceu = null, nuvens = [], particulas = null, mato = null, arvores = null;
     var cacheMaterial = new Map(), cacheGrande = new Map(), texturas = {};
     var convertidosLista = [];
@@ -245,6 +246,7 @@
         m.bumpMap = texturas[p[0]].relevo;
         m.bumpScale = p[3];
       }
+      m.userData.original = original;
       m.userData.bumpOriginal = m.bumpScale || 0;
       m.userData.ambienteOriginal = p[4];
       cacheMaterial.set(original.uuid, m);
@@ -270,6 +272,7 @@
         if (cacheGrande.has(chave)) return cacheGrande.get(chave);
         var clone = material.clone();
         clone.userData.baseUuid = material.userData.baseUuid || material.uuid;
+        clone.userData.original = material.userData.original;
         clone.map = material.map.clone();
         clone.map.repeat.set(rx, rz); clone.map.needsUpdate = true;
         if (material.bumpMap) {
@@ -334,7 +337,7 @@
       });
       ceu = new THREE.Mesh(new THREE.SphereGeometry(235, 24, 14), mat);
       ceu.userData.realismo = true; ceu.renderOrder = -10; ceu.frustumCulled = false;
-      cena.add(ceu);
+      cena.add(ceu); adicionados.push(ceu);
     }
 
     function texturaNuvem() {
@@ -363,10 +366,10 @@
         var sp = new THREE.Sprite(mat);
         var ang = alea() * Math.PI * 2, raio = 60 + alea() * 130;
         sp.position.set(Math.cos(ang) * raio, 56 + alea() * 34, Math.sin(ang) * raio);
-        sp.scale.set(46 + alea() * 44, 15 + alea() * 12, 1);
+        sp.scale.set(34 + alea() * 32, 11 + alea() * 8, 1);
         sp.userData.realismo = true;
         sp.userData.velocidade = .5 + alea() * .8;
-        cena.add(sp); nuvens.push(sp);
+        cena.add(sp); nuvens.push(sp); adicionados.push(sp);
       }
     }
 
@@ -415,7 +418,7 @@
       particulas = new THREE.Points(geo, mat);
       particulas.userData.realismo = true;
       particulas.frustumCulled = false;
-      cena.add(particulas);
+      cena.add(particulas); adicionados.push(particulas);
     }
 
     function fazerMatoEArvores() {
@@ -447,7 +450,7 @@
       mato.count = postos;
       mato.userData.total = postos;
       mato.userData.realismo = true;
-      cena.add(mato);
+      cena.add(mato); adicionados.push(mato);
 
       // anel de árvores ao redor da cidade: profundidade sem custo de jogo
       var totalArv = toque ? 70 : 110;
@@ -468,7 +471,7 @@
         arvores.setColorAt(i, cor);
       }
       arvores.userData.realismo = true;
-      cena.add(arvores);
+      cena.add(arvores); adicionados.push(arvores);
     }
 
     function ambientePBR() {
@@ -498,8 +501,8 @@
     /* ---------- qualidade adaptativa ---------- */
     function aplicarTier() {
       var dpr = window.devicePixelRatio || 1;
-      var pr = estado.tier === 2 ? Math.min(dpr, toque ? 1.4 : 1.5)
-             : estado.tier === 1 ? Math.min(dpr, toque ? 1.2 : 1.4) : 1;
+      var pr = estado.tier === 2 ? Math.min(dpr, toque ? 1.35 : 1.5)
+             : estado.tier === 1 ? Math.min(dpr, toque ? 1.1 : 1.25) : 1;
       renderer.setPixelRatio(pr);
       if (particulas) particulas.material.uniforms.uPixelRatio.value = pr;
       var sombras = estado.tier > 0;
@@ -518,17 +521,17 @@
         }
       }
       nuvens.forEach(function (n, i) {
-        n.visible = estado.tier === 2 || (estado.tier === 1 && i % 5 < 3);
+        n.visible = estado.tier === 2 || (estado.tier === 1 && i % 5 < 2);
       });
       if (particulas) {
         particulas.visible = estado.tier > 0;
         var total = particulas.geometry.attributes.position.count;
         particulas.geometry.setDrawRange(0,
-          estado.tier === 2 ? total : Math.floor(total * .55));
+          estado.tier === 2 ? total : Math.floor(total * .4));
       }
       if (mato) {
         mato.visible = estado.tier > 0;
-        mato.count = Math.floor(mato.userData.total * (estado.tier === 2 ? 1 : .55));
+        mato.count = Math.floor(mato.userData.total * (estado.tier === 2 ? 1 : .4));
       }
       convertidosLista.forEach(function (m) {
         m.bumpScale = estado.tier === 0 ? 0 : (m.userData.bumpOriginal || 0);
@@ -593,10 +596,16 @@
         sc.left = sc.bottom = -36; sc.right = sc.top = 36;
         sc.near = 8; sc.far = 190; sc.updateProjectionMatrix();
       }
+      originais = {
+        fog: cena.fog, background: cena.background,
+        solIntensidade: sol ? sol.intensity : 0,
+        hemisferioIntensidade: hemisferio ? hemisferio.intensity : 0,
+        sombras: renderer.shadowMap.enabled
+      };
       var preenchimento = new THREE.DirectionalLight(0xbcd8f2, .38);
       preenchimento.position.set(-40, 34, -26);
       preenchimento.userData.realismo = true;
-      cena.add(preenchimento);
+      cena.add(preenchimento); adicionados.push(preenchimento);
       cena.fog = new THREE.FogExp2(0xc4dcee, .0042);
       cena.background = null;
       ambientePBR();
@@ -610,6 +619,34 @@
       fazerBotao();
     }
 
+    function desligarCamada() {
+      // aparelho nao aguentou nem o leve: devolve o jogo original inteiro
+      try {
+        cena.traverse(function (obj) {
+          if (!obj.isMesh) return;
+          var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          var volta = mats.map(function (m) {
+            return (m && m.userData && m.userData.original) || m;
+          });
+          obj.material = Array.isArray(obj.material) ? volta : volta[0];
+        });
+        adicionados.forEach(function (o) { cena.remove(o); });
+        if (originais) {
+          cena.fog = originais.fog; cena.background = originais.background;
+          if (sol) sol.intensity = originais.solIntensidade;
+          if (hemisferio) hemisferio.intensity = originais.hemisferioIntensidade;
+          renderer.shadowMap.enabled = originais.sombras;
+        }
+        cena.environment = null;
+        renderer.toneMapping = THREE.NoToneMapping;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, toque ? 1.25 : 1.6));
+        canvas.style.filter = '';
+        if (botao && botao.parentNode) botao.parentNode.removeChild(botao);
+      } catch (e) {}
+      estado.ativo = false; estado.desligado = true;
+      renderer.render = renderOriginal;
+    }
+
     function atualizar(cam) {
       quadro++;
       var agora = performance.now();
@@ -617,6 +654,17 @@
       emaDt = emaDt * .94 + dt * .06;
       estado.fps = 1000 / Math.max(1, emaDt);
       var t = (agora - inicio) / 1000;
+      // watchdog: quadro muito lento derruba a qualidade na hora;
+      // se nem o leve anda no menu, desliga a camada e o jogo original volta
+      if (dt > 300) contadorLento++; else contadorLento = Math.max(0, contadorLento - 1);
+      if (estado.modo === 'auto' && contadorLento >= 3 && estado.tier > 0) {
+        estado.tier = 0; contadorLento = 0; aplicarTier();
+      } else if (estado.modo === 'auto' && estado.tier === 0 && contadorLento >= 6 &&
+                 !(window.__teste3 && window.__teste3.E &&
+                   window.__teste3.E.modo === 'jogando')) {
+        desligarCamada();
+        return;
+      }
 
       if (ceu && cam) ceu.position.copy(cam.position);
       if (particulas && particulas.visible)

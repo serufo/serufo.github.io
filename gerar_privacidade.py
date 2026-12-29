@@ -91,7 +91,7 @@ CONTEUDO = f"""<main>
     <div class="fluxo" role="list">
       <div class="fluxo-cab" aria-hidden="true"><span>Você</span><span></span><span>O que sai</span><span></span><span>Quem recebe</span><span></span><span>Por quanto tempo</span></div>
       <div role="listitem">{trilha('Navega pelas páginas', 'Páginas vistas, cliques, tipo de aparelho e região aproximada', 'Google Analytics e Microsoft Clarity', 'Gravações do Clarity: 30 dias. Estatísticas: até 14 meses')}</div>
-      <div role="listitem">{trilha('Pede o resumo semanal', 'Nome (opcional) e e-mail, numa mensagem que você mesmo envia', 'Minha caixa de e-mail', f'Enquanto você estiver inscrito')}</div>
+      <div role="listitem">{trilha('Pede o resumo semanal', 'Nome (opcional), e-mail, a página e o idioma em que você se inscreveu', 'Supabase (banco do site). Só eu vejo a lista', f'Enquanto você estiver inscrito')}</div>
       <div role="listitem">{trilha('Usa o “Fale comigo” ou me escreve', 'Só o que você escrever, quando tocar em enviar', 'Meu WhatsApp ou meu e-mail', f'Até 2 anos depois do último contato')}</div>
       <div role="listitem">{trilha('Entra com Google, GitHub ou e-mail', 'E-mail e um código que identifica a sua conta', 'Supabase (banco do site) e o serviço que você escolheu para entrar', 'Até você apagar a conta')}</div>
       <div role="listitem">{trilha('Grava um recorde, curte ou comenta', 'Apelido, semana, pontos e tempo de jogo; páginas que curtiu; texto dos comentários', 'Supabase. Apelido, placar e comentários aprovados ficam públicos no site', 'Até você apagar o comentário ou a conta')}</div>
@@ -114,14 +114,14 @@ CONTEUDO = f"""<main>
         <tbody>
           <tr><td><strong>Navegação:</strong> páginas vistas, cliques em links e botões de compartilhar, página de origem, tipo de aparelho e navegador, região aproximada estimada pelo endereço IP.</td><td>Saber quais conteúdos são mais úteis e melhorar o site, com o Google Analytics.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
           <tr><td><strong>Uso da página:</strong> cliques, rolagem e movimento do cursor, que viram mapas de calor e gravações da sessão.</td><td>Achar partes do site difíceis de usar, com o Microsoft Clarity. A janela de atendimento fica oculta nessas gravações.</td><td>Legítimo interesse (art. 7º, IX).</td></tr>
-          <tr><td><strong>Resumo semanal:</strong> nome (opcional), e-mail e a página em que você se inscreveu.</td><td>Enviar o resumo semanal das séries, o material de apoio dos episódios e avisos de turmas e cursos.</td><td>Consentimento (art. 7º, I). Você pode cancelar quando quiser.</td></tr>
+          <tr><td><strong>Resumo semanal:</strong> nome (opcional), e-mail, a página e o idioma em que você se inscreveu.</td><td>Enviar o resumo semanal das séries, o material de apoio dos episódios e avisos de turmas e cursos.</td><td>Consentimento (art. 7º, I). Você pode cancelar quando quiser.</td></tr>
           <tr><td><strong>Conta e participação:</strong> e-mail e identificador da conta de login, apelido, partidas do modo arcade (semana, pontos, tempo, focos e mosquitos), curtidas, comentários e denúncias de comentários.</td><td>Mostrar o mural dos jogos, as curtidas e os comentários, conferir se um placar é possível, moderar comentários e evitar abusos.</td><td>Consentimento (art. 7º, I), quando você cria a conta. Você pode apagar a conta quando quiser.</td></tr>
           <tr><td><strong>Avisos:</strong> a sua escolha de receber novidades por e-mail ou por notificação e, para notificação, o endereço técnico de entrega do navegador.</td><td>Avisar quando sair conteúdo novo nas séries e aulas.</td><td>Consentimento (art. 7º, I). Você pode desligar em Minha conta.</td></tr>
           <tr><td><strong>Contato e consultoria:</strong> o que você escrever no e-mail ou no WhatsApp, com o seu nome, e-mail ou número.</td><td>Responder ao seu pedido e, na consultoria, preparar uma proposta.</td><td>Procedimentos antes de um contrato, a seu pedido (art. 7º, V), e legítimo interesse nos demais contatos (art. 7º, IX).</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px">Hoje, o formulário do resumo semanal abre o seu aplicativo de e-mail com uma mensagem pronta para mim. Nada é enviado até você tocar em enviar.</p>
+    <p style="margin-top:14px">O formulário do resumo semanal guarda a sua inscrição no banco do site (Supabase). Ninguém mais vê a lista: nem quem visita o site, nem quem tem conta. Para evitar abuso, o banco guarda por 24 horas um código que muda todo dia, feito a partir do seu endereço de internet, e depois o apaga. Se o banco estiver fora do ar, o formulário abre o seu aplicativo de e-mail com uma mensagem pronta para mim.</p>
     <p>O atendimento “Fale comigo” roda no seu navegador e não guarda o que você digita. A conversa só sai do seu aparelho quando você toca em Abrir no WhatsApp ou Enviar por e-mail. Por favor, não envie dados de pacientes ou de saúde por esses canais.</p>
   </section>
 
@@ -144,7 +144,7 @@ CONTEUDO = f"""<main>
       <li><strong>GitHub (Microsoft):</strong> hospeda o site. Como em todo site, o servidor recebe o endereço IP e dados técnicos de cada acesso.</li>
       <li><strong>Google:</strong> Google Analytics, fontes do Google Fonts, vídeos do YouTube, o catálogo de materiais da página Aulas e o Google Colab, quando você abre um notebook.</li>
       <li><strong>Microsoft:</strong> Microsoft Clarity.</li>
-      <li><strong>Supabase:</strong> guarda as contas, o mural dos jogos, as curtidas, os comentários e os pedidos de aviso, e faz o login por link no e-mail.</li>
+      <li><strong>Supabase:</strong> guarda as contas, o mural dos jogos, as curtidas, os comentários, os pedidos de aviso e as inscrições do resumo semanal, e faz o login por link no e-mail.</li>
       <li><strong>Google e GitHub:</strong> quando você escolhe entrar com a conta deles, confirmam quem você é e enviam o seu e-mail para o login.</li>
       <li><strong>Serviços de notificação dos navegadores (Google, Apple e Mozilla):</strong> entregam as notificações, se você pedir.</li>
       <li><strong>Cloudflare, jsDelivr e unpkg:</strong> entregam ícones, fórmulas matemáticas e as bibliotecas dos apps de Práticas. Recebem o endereço IP de quem carrega a página.</li>
@@ -159,7 +159,7 @@ CONTEUDO = f"""<main>
     <ul>
       <li><strong>Gravações do Microsoft Clarity:</strong> 30 dias. Mapas de calor e dados de cliques: 9 meses.</li>
       <li><strong>Estatísticas do Google Analytics:</strong> até 14 meses. Depois disso, ficam só números agregados, sem ligação com um visitante.</li>
-      <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar, apago o seu e-mail da lista em até 30 dias.</li>
+      <li><strong>Inscrição no resumo semanal:</strong> enquanto você estiver inscrito. Quando você cancelar pelo link que vem em cada e-mail, o seu e-mail sai da lista na hora; se pedir por mensagem, apago em até 30 dias.</li>
       <li><strong>Conta, recordes, curtidas e comentários:</strong> até você apagar a conta em Minha conta, ou apagar um comentário. Contas sem nenhum acesso por 2 anos são apagadas.</li>
       <li><strong>Avisos por e-mail:</strong> até você desmarcar. Depois disso, tiro o seu e-mail da lista em até 30 dias. Notificações: até você desligar ou o navegador cancelar.</li>
       <li><strong>Mensagens de contato e consultoria:</strong> até 2 anos depois do último contato, ou pelo prazo que a lei exigir quando houver contrato.</li>

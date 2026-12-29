@@ -572,7 +572,6 @@
   "Guia aberto: as 8 etapas para levar o código de um agente de IA à produção, de Docker e CI/CD à aprovação humana e aos incidentes.": "Guida aperta: le 8 fasi per portare in produzione il codice di un agente di IA, da Docker e CI/CD all'approvazione umana e agli incidenti (in portoghese).",
   "<1>Práticas</1>": "<1>Pratiche</1>",
   "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Práticas</6><7>Consultoria</7><8>Portfólio</8><9>Certificados</9><10>Contato</10>": "<1>Serie</1><2>IA sem complicação</2><3>Video</3><4>Novità</4><5>Lezioni</5><6>Pratiche</6><7>Consulenza</7><8>Portfolio</8><9>Certificati</9><10>Contatti</10>",
-  "<1>Projetos</1>": "<1>Progetti</1>",
   "<1>Séries</1><2>IA sem complicação</2><3>Vídeos</3><4>Novidades</4><5>Aulas</5><6>Práticas</6><7>Projetos</7><8>Consultoria</8><9>Portfólio</9><10>Certificados</10><11>Contato</11>": "<1>Serie</1><2>IA sem complicação</2><3>Video</3><4>Novità</4><5>Lezioni</5><6>Pratiche</6><7>Progetti</7><8>Consulenza</8><9>Portfolio</9><10>Certificati</10><11>Contatti</11>",
   "Curso de ciência de dados": "Corso di data science",
   "114 notebooks no Google Colab, de Python e estatística a machine learning, séries temporais e visualização, ligados às Práticas.": "114 notebook di Google Colab, da Python e statistica al machine learning, serie temporali e visualizzazione, collegati alle Pratiche (in portoghese).",
@@ -952,7 +951,14 @@
   "Tecnologia · Streamlit": "Tecnologia · Streamlit",
   "Recursos do Streamlit": "Funzionalità di Streamlit",
   "Um tour em 10 páginas pelos recursos do Streamlit, cada um com o código ao lado, rodando no navegador sem servidor.": "Un tour in 10 pagine delle funzionalità di Streamlit, ognuna con il codice accanto, che gira nel browser senza server.",
-  "Os apps também ficam em <1>Práticas</1>, junto com os notebooks que os explicam.": "Le app sono anche in <1>Esercitazioni</1>, accanto ai notebook che le spiegano."
+  "Os apps também ficam em <1>Práticas</1>, junto com os notebooks que os explicam.": "Le app sono anche in <1>Esercitazioni</1>, accanto ai notebook che le spiegano.",
+  "Autorizo receber por e-mail o resumo semanal e avisos de cursos. Posso cancelar quando quiser. <1>Privacidade</1>": "Acconsento a ricevere via email il riepilogo settimanale e gli avvisi dei corsi. Posso annullare quando voglio. <1>Privacy</1>",
+  "<1>Resumo semanal:</1> nome (opcional), e-mail, a página e o idioma em que você se inscreveu.": "<1>Riepilogo settimanale:</1> nome (facoltativo), e-mail, e la pagina e la lingua in cui ti sei iscritto.",
+  "O formulário do resumo semanal guarda a sua inscrição no banco do site (Supabase). Ninguém mais vê a lista: nem quem visita o site, nem quem tem conta. Para evitar abuso, o banco guarda por 24 horas um código que muda todo dia, feito a partir do seu endereço de internet, e depois o apaga. Se o banco estiver fora do ar, o formulário abre o seu aplicativo de e-mail com uma mensagem pronta para mim.": "Il modulo del riepilogo settimanale salva la tua iscrizione nel database del sito (Supabase). Nessun altro vede la lista: né chi visita il sito né chi ha un account. Per evitare abusi, il database conserva per 24 ore un codice che cambia ogni giorno, ricavato dal tuo indirizzo internet, e poi lo cancella. Se il database non è disponibile, il modulo apre la tua app di posta con un messaggio già pronto per me.",
+  "<1>Supabase:</1> guarda as contas, o mural dos jogos, as curtidas, os comentários, os pedidos de aviso e as inscrições do resumo semanal, e faz o login por link no e-mail.": "<1>Supabase:</1> conserva gli account, la classifica dei giochi, i mi piace, i commenti, le richieste di avviso e le iscrizioni al riepilogo settimanale, e gestisce l'accesso tramite link via e-mail.",
+  "<1>Inscrição no resumo semanal:</1> enquanto você estiver inscrito. Quando você cancelar pelo link que vem em cada e-mail, o seu e-mail sai da lista na hora; se pedir por mensagem, apago em até 30 dias.": "<1>Iscrizione al riepilogo settimanale:</1> finché resti iscritto. Quando annulli l'iscrizione con il link presente in ogni e-mail, la tua e-mail esce subito dalla lista; se lo chiedi con un messaggio, la cancello entro 30 giorni.",
+  "<1>O que sai</1>Nome (opcional), e-mail, a página e o idioma em que você se inscreveu": "<1>Cosa esce</1>Nome (facoltativo), e-mail, e la pagina e la lingua in cui ti sei iscritto",
+  "<1>Quem recebe</1>Supabase (banco do site). Só eu vejo a lista": "<1>Chi lo riceve</1>Supabase (database del sito). Solo io vedo la lista"
  },
  "js": {
   "'Link copiado!'": "'Link copiato!'",

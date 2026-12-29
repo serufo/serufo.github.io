@@ -433,6 +433,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <!--seo:fim-->
 <link rel="manifest" href="../../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
 <link rel="stylesheet" href="../../assets/menu.css?v=1">
+<script src="/assets/captura.js"></script>
 </head>
 <body>
 <!-- ========== HEADER ========== -->
@@ -900,18 +901,9 @@ El panel no lleva texto; la dirección se añade en la edición.</code></pre>
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      if(window.capturaEnviar&&window.capturaEnviar(f,e,email,nome)) return;
       e.preventDefault();
-      var corpo='Olá, Serufo!
-
-Quero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.
-
-Nome: '+(nome||'(no informado)')+'
-E-mail: '+email+'
-Interesses: resumo semanal, material de apoio, turmas e cursos
-Origem: '+(f.dataset.origem||location.pathname)+'
-
-Autorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(no informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
       location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quiero recibir el resumen semanal')+'&body='+encodeURIComponent(corpo);
     });
   });

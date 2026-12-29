@@ -1189,6 +1189,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
 .hero-links a{color:var(--secondary)}
 .hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.hero-consent{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.4;color:var(--text-muted);text-align:left;cursor:pointer}
+.hero-form .hero-consent input{flex:0 0 auto;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border-radius:4px;accent-color:var(--grad-a)}
+.hero-consent a{color:inherit;text-decoration:underline}
 .grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
 .compact-list li{padding-left:18px;position:relative}
@@ -1293,6 +1296,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <!--seo:fim-->
 <link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
 <link rel="stylesheet" href="../assets/menu.css?v=1">
+<script src="/assets/captura.js"></script>
 </head>
 <body>
 <header id="header">
@@ -1331,6 +1335,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <label class="nowrap" for="heroEmail" style="position:absolute;left:-9999px">Your email</label>
 <input autocomplete="email" id="heroEmail" name="email" placeholder="Your best email" required="" type="email"/>
 <button type="submit">Get the weekly digest</button>
+<label class="hero-consent"><input type="checkbox" name="consentimento" required><span>I agree to receive the weekly digest and course announcements by email. I can unsubscribe anytime. <a href="/en/privacidade/">Privacy</a></span></label>
 </form>
 <p class="hero-note" id="heroMsg">One email a week with what came out in the series (in Portuguese). Free, unsubscribe anytime.</p>
 <div class="hero-links">
@@ -1374,8 +1379,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <input aria-label="Your name (optional)" autocomplete="name" name="nome" placeholder="Your name (optional)" type="text"/>
 <input aria-label="Your email" autocomplete="email" name="email" placeholder="Your best email" required="" type="email"/>
 <button type="submit">Sign me up</button>
+<label class="hero-consent"><input type="checkbox" name="consentimento" required><span>I agree to receive the weekly digest and course announcements by email. I can unsubscribe anytime. <a href="/en/privacidade/">Privacy</a></span></label>
 </form>
-<p class="hero-note" style="text-align:center">By signing up, you agree to receive the weekly digest and course announcements. You can unsubscribe at any time.</p>
 </div>
 </section>
 <section id="aulas" style="background:var(--bg)">
@@ -1581,7 +1586,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=((f.nome&&f.nome.value)||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      if(window.capturaEnviar&&window.capturaEnviar(f,e,email,nome)) return;
       e.preventDefault();
       var corpo='Hello, Serufo!\n\nI would like to receive the weekly series digest, the supporting material for the episodes and announcements of classes and courses.\n\nName: '+(nome||'(not provided)')+'\nE-mail: '+email+'\nInterests: weekly digest, supporting material, classes and courses\nSource: '+(f.dataset.origem||location.pathname)+'\n\nI agree to receive these emails and know I can unsubscribe anytime.';
       location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('I want the weekly digest')+'&body='+encodeURIComponent(corpo);

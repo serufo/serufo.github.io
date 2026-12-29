@@ -18,6 +18,7 @@ from PIL import Image
 
 from aplicar_tema import aplicar as _aplicar_tema
 from aplicar_captura import aplicar as _aplicar_captura
+from guias_series import GUIAS
 
 def _tema(html):
     # Tema verde do site (claro verde, escuro azul, terminal).
@@ -227,6 +228,9 @@ PROXIMOS = {
 
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
+    "antes-de-assinar":
+        "Série completa: os <strong>8 episódios</strong> estão publicados aqui, com carrossel e texto. "
+        "As 8 regras também cabem num <a href=\"#guia\">guia de duas páginas</a>, para baixar e levar para a equipe.",
     "ia-de-confianca":
         "Esta série estreia nas <strong>redes sociais</strong> de <strong>16 a 25/01/2027</strong>, "
         "um episódio por dia às 17h, carrossel e vídeo. Enquanto isso, os 10 episódios já estão "
@@ -917,10 +921,20 @@ CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até
 })();
 </script>"""
 
-def bloco_acompanhe(horario="8h"):
+ENCERRADAS = {"antes-de-assinar"}  # séries que já terminaram: o bloco convida para as próximas
+
+def bloco_acompanhe(horario="8h", encerrada=False):
+    if encerrada:
+        titulo = "Acompanhe as próximas séries"
+        texto = ("Esta série terminou. Novas séries saem todos os dias no Instagram, no Facebook, no Threads, "
+                 "no LinkedIn e no X, e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder:")
+    else:
+        titulo = "Não perca o próximo episódio"
+        texto = (f"Um episódio novo por dia, às {horario}, no Instagram, no Facebook, no Threads, no LinkedIn e no X "
+                 "— e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:")
     return f"""  <section class="acompanhe" id="captura">
-    <h2>Não perca o próximo episódio</h2>
-    <p>Um episódio novo por dia, às {horario}, no Instagram, no Facebook, no Threads, no LinkedIn e no X — e cada episódio entra aqui no arquivo logo após publicar. Siga para não perder nenhum:</p>
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
     <div class="botoes">
       <a class="btn" href="https://www.instagram.com/serufo/" target="_blank" rel="noopener">Instagram @serufo</a>
       <a class="btn" href="https://facebook.com/1601963861" target="_blank" rel="noopener">Facebook</a>
@@ -1008,9 +1022,9 @@ def pagina_serie(slug, serie, cor, desc, eps):
     <div class="kicker" style="color:{cor}">Série de carrosséis</div>
     <h1>{html.escape(serie)}</h1>
     <p>{html.escape(desc)} Deslize cada carrossel para ver os slides.</p>
-  </div>{nota}
+  </div>{nota}{GUIAS.get(slug, "")}
 {chr(10).join(blocos)}{bloco_videos_avatar(cor) if slug == 'avulsos' else ''}{proximos}
-{bloco_acompanhe(HORARIOS.get(slug, "8h"))}
+{bloco_acompanhe(HORARIOS.get(slug, "8h"), slug in ENCERRADAS)}
   <a class="voltar" href="./">← Voltar para Séries</a>
 {barra_compartilhar(OG_SERIES.get(slug + ".html", (serie + " | Serufo",))[0], "https://serufo.github.io/series/" + slug + ".html")}
 </main>

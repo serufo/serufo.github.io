@@ -607,7 +607,7 @@
       preenchimento.userData.realismo = true;
       cena.add(preenchimento); adicionados.push(preenchimento);
       cena.fog = new THREE.FogExp2(0xc4dcee, .0042);
-      cena.background = null;
+      if (cena.background && cena.background.isColor) cena.background.set(0xc4dcee);
       ambientePBR();
       fazerCeu(dirSol);
       fazerNuvens();

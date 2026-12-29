@@ -176,14 +176,14 @@ SERIES = [
      "e ética. Cada episódio segue o mesmo roteiro — Conceito, Como Usar e Validação — para você "
      "revisar a área inteira em 10 dias. Um episódio por dia às 8h.",
      [(1, "Algoritmos de Busca — BFS, DFS e A*", "serie-revisao-ia/carrossel-1", "dez/2026"),
-      (2, "Representação do Conhecimento e Raciocínio Lógico", "serie-revisao-ia/carrossel-2", "dez/2026")]),
+      (2, "Representação do Conhecimento e Raciocínio Lógico", "serie-revisao-ia/carrossel-2", "dez/2026"),
+      (3, "Aprendizado Supervisionado — regressão e classificação", "serie-revisao-ia/carrossel-3", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "revisao-completa-em-ia": [
-        (3, "Aprendizado Supervisionado — regressão e classificação", "29/12/2026"),
         (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "30/12/2026"),
         (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "31/12/2026"),
         (6, "CNNs — visão computacional e transfer learning", "01/01/2027"),

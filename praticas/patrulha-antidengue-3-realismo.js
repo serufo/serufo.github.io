@@ -23,11 +23,18 @@
     modo: 'auto', fps: 0, convertidos: 0, erro: null
   };
   try {
+    var pedido = new URLSearchParams(location.search).get('realismo');
+    if (pedido === 'off') return; // volta ao jogo original, p/ diagnostico
+    if (pedido === 'alta' || pedido === 'media' || pedido === 'leve') estado.modo = pedido;
+  } catch (e) {}
+  try {
     var salvo = localStorage.getItem('patrulha3-qualidade');
-    if (salvo === 'alta' || salvo === 'media' || salvo === 'leve') {
+    if (estado.modo === 'auto' &&
+        (salvo === 'alta' || salvo === 'media' || salvo === 'leve')) {
       estado.modo = salvo;
-      estado.tier = salvo === 'alta' ? 2 : salvo === 'media' ? 1 : 0;
     }
+    if (estado.modo !== 'auto')
+      estado.tier = estado.modo === 'alta' ? 2 : estado.modo === 'media' ? 1 : 0;
   } catch (e) {}
 
   window.__criarRenderer = function (THREE, canvas) {
@@ -46,11 +53,21 @@
     var cena = null, camera = null, sol = null, hemisferio = null;
     var ceu = null, nuvens = [], particulas = null, mato = null, arvores = null;
     var cacheMaterial = new Map(), cacheGrande = new Map(), texturas = {};
+    var convertidosLista = [];
     var quadro = 0, ultimo = performance.now(), emaDt = 16.7;
     var avaliacaoEm = 0, boasSeguidas = 0, borrao = 0;
     var quatAnterior = new THREE.Quaternion(), temQuat = false;
     var inicio = performance.now();
     var renderOriginal = renderer.render.bind(renderer);
+    var software = false;
+    try {
+      var gl = renderer.getContext();
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var nomeGpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      software = /swiftshader|llvmpipe|software|angle \(google/i.test(nomeGpu);
+    } catch (e) {}
+    if (software && estado.modo === 'auto') { estado.tierMax = 0; estado.tier = 0; }
+    estado.software = software;
 
     renderer.render = function (c, cam) {
       try {
@@ -228,7 +245,10 @@
         m.bumpMap = texturas[p[0]].relevo;
         m.bumpScale = p[3];
       }
+      m.userData.bumpOriginal = m.bumpScale || 0;
+      m.userData.ambienteOriginal = p[4];
       cacheMaterial.set(original.uuid, m);
+      convertidosLista.push(m);
       estado.convertidos++;
       return m;
     }
@@ -246,9 +266,10 @@
         if (Math.max(sx, sz) < 18 || !material.map) return material;
         var rx = Math.max(1, Math.min(48, Math.round(sx / 6)));
         var rz = Math.max(1, Math.min(48, Math.round(sz / 6)));
-        var chave = material.uuid + ':' + rx + 'x' + rz;
+        var chave = (material.userData.baseUuid || material.uuid) + ':' + rx + 'x' + rz;
         if (cacheGrande.has(chave)) return cacheGrande.get(chave);
         var clone = material.clone();
+        clone.userData.baseUuid = material.userData.baseUuid || material.uuid;
         clone.map = material.map.clone();
         clone.map.repeat.set(rx, rz); clone.map.needsUpdate = true;
         if (material.bumpMap) {
@@ -262,7 +283,8 @@
 
     function converterCena() {
       cena.traverse(function (obj) {
-        if (!obj.isMesh || obj.userData.realismo) return;
+        if (!obj.isMesh || obj.userData.realismo || obj.userData.realismoFeito) return;
+        obj.userData.realismoFeito = true;
         var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         var mudou = false;
         var novos = mats.map(function (m) {
@@ -333,7 +355,7 @@
     }
     function fazerNuvens() {
       var tex = texturaNuvem();
-      for (var i = 0; i < 14; i++) {
+      for (var i = 0; i < 10; i++) {
         var mat = new THREE.SpriteMaterial({
           map: tex, transparent: true, depthWrite: false, fog: false,
           opacity: .5 + alea() * .35
@@ -349,7 +371,7 @@
     }
 
     function fazerParticulas() {
-      var total = toque ? 320 : 720;
+      var total = toque ? 260 : 520;
       var pos = new Float32Array(total * 3), sementeAttr = new Float32Array(total);
       for (var i = 0; i < total; i++) {
         pos[i * 3] = (alea() - .5) * 170;
@@ -401,7 +423,7 @@
       function naRua(x, z) {
         return ruas.some(function (r) { return Math.abs(x - r) < 6 || Math.abs(z - r) < 6; });
       }
-      var totalMato = toque ? 380 : 850;
+      var totalMato = toque ? 300 : 600;
       var geoMato = new THREE.ConeGeometry(.17, .46, 5);
       geoMato.translate(0, .2, 0);
       var matMato = new THREE.MeshStandardMaterial({
@@ -428,7 +450,7 @@
       cena.add(mato);
 
       // anel de árvores ao redor da cidade: profundidade sem custo de jogo
-      var totalArv = toque ? 90 : 150;
+      var totalArv = toque ? 70 : 110;
       var geoCopa = new THREE.IcosahedronGeometry(2.4, 1);
       var matCopa = new THREE.MeshStandardMaterial({
         color: 0xffffff, roughness: .95, flatShading: true, envMapIntensity: .25 });
@@ -450,6 +472,7 @@
     }
 
     function ambientePBR() {
+      if (software) return;
       // reflexo de ambiente a partir de um gradiente céu/chão com o sol
       try {
         var cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
@@ -475,7 +498,7 @@
     /* ---------- qualidade adaptativa ---------- */
     function aplicarTier() {
       var dpr = window.devicePixelRatio || 1;
-      var pr = estado.tier === 2 ? Math.min(dpr, toque ? 1.5 : 1.75)
+      var pr = estado.tier === 2 ? Math.min(dpr, toque ? 1.4 : 1.5)
              : estado.tier === 1 ? Math.min(dpr, toque ? 1.2 : 1.4) : 1;
       renderer.setPixelRatio(pr);
       if (particulas) particulas.material.uniforms.uPixelRatio.value = pr;
@@ -488,7 +511,7 @@
         });
       }
       if (sol && sombras) {
-        var mapa = estado.tier === 2 ? 2048 : 1024;
+        var mapa = estado.tier === 2 ? 1536 : 1024;
         if (sol.shadow.mapSize.x !== mapa) {
           sol.shadow.mapSize.set(mapa, mapa);
           if (sol.shadow.map) { sol.shadow.map.dispose(); sol.shadow.map = null; }
@@ -507,6 +530,10 @@
         mato.visible = estado.tier > 0;
         mato.count = Math.floor(mato.userData.total * (estado.tier === 2 ? 1 : .55));
       }
+      convertidosLista.forEach(function (m) {
+        m.bumpScale = estado.tier === 0 ? 0 : (m.userData.bumpOriginal || 0);
+        m.envMapIntensity = estado.tier === 0 ? 0 : (m.userData.ambienteOriginal || 0);
+      });
       if (estado.tier === 0 && canvas.style.filter) canvas.style.filter = '';
     }
     function aplicarModo(modo) {
@@ -591,6 +618,7 @@
       estado.fps = 1000 / Math.max(1, emaDt);
       var t = (agora - inicio) / 1000;
 
+      if (ceu && cam) ceu.position.copy(cam.position);
       if (particulas && particulas.visible)
         particulas.material.uniforms.uTempo.value = t;
       for (var i = 0; i < nuvens.length; i++) {
@@ -629,11 +657,12 @@
       // adaptação: só durante a partida (menu roda a meio quadro de propósito)
       var jogando = window.__teste3 && window.__teste3.E &&
                     window.__teste3.E.modo === 'jogando';
-      if (estado.modo === 'auto' && jogando && agora - avaliacaoEm > 3000) {
+      var fpsEfetivo = jogando ? estado.fps : estado.fps * 2;
+      if (estado.modo === 'auto' && agora - avaliacaoEm > 3000) {
         avaliacaoEm = agora;
-        if (estado.fps < 27 && estado.tier > 0) {
+        if (fpsEfetivo < 27 && estado.tier > 0) {
           estado.tier--; boasSeguidas = 0; aplicarTier();
-        } else if (estado.fps > 56 && estado.tier < estado.tierMax) {
+        } else if (jogando && estado.fps > 56 && estado.tier < estado.tierMax) {
           if (++boasSeguidas >= 2) { estado.tier++; boasSeguidas = 0; aplicarTier(); }
         } else boasSeguidas = 0;
       }

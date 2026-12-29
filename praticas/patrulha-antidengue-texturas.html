@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://serufo.github.io/praticas/patrulha-antidengue-texturas.html">
+<meta name="description" content="A versão com texturas reais do jogo 3 contra o mosquito da dengue: as mesmas missões e o mesmo mural, com luz de céus fotografados, materiais escaneados de verdade, sombras e objetos reais em 3D. A qualidade se ajusta sozinha ao celular. Grátis, no navegador.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://serufo.github.io/praticas/patrulha-antidengue-texturas.html">
+<meta property="og:title" content="Patrulha Antidengue com texturas">
+<meta property="og:description" content="Missões pela cidade, cada foco resolvido do jeito certo e bônus no jogo por vistoriar a sua casa de verdade em 10 minutos. Jogo grátis em 3D, no navegador e no celular.">
+<meta property="og:image" content="https://serufo.github.io/assets/og/patrulha-antidengue-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agente de endemias em 3D soltando fumacê perto de pilhas de pneus, com o selo 3D">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Patrulha Antidengue com texturas">
+<meta name="twitter:description" content="Missões pela cidade, cada foco resolvido do jeito certo e bônus no jogo por vistoriar a sua casa de verdade em 10 minutos. Jogo grátis em 3D, no navegador e no celular.">
+<meta name="twitter:image" content="https://serufo.github.io/assets/og/patrulha-antidengue-3.jpg">
+<meta name="twitter:image:alt" content="Serufo: IA responsável para saúde e trabalho">
+<title>Patrulha Antidengue com texturas | Práticas | Serufo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Space Grotesk,Inter,sans-serif' font-size='32' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='terminal')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+
+<style>
+  :root{--primary:#0f172a;--secondary:#3b82f6;--secondary-hover:#2563eb;--accent:#8b5cf6;
+    --text:#0f172a;--text-muted:#64748b;--bg:#f8fafc;--bg-card:#ffffff;--border:#e2e8f0;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.07),0 2px 4px -2px rgb(0 0 0/.05);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.08),0 8px 10px -6px rgb(0 0 0/.05);
+    --radius:16px;--transition:all .3s cubic-bezier(.4,0,.2,1);--header-height:72px;
+    --blue:var(--secondary);--violet:var(--accent);--ink:var(--text);--muted:var(--text-muted);
+    --card:var(--bg-card);--code-bg:#f0f1f7;--ponto:#c9cede}
+  [data-theme="dark"]{--primary:#f1f5f9;--text:#f1f5f9;--text-muted:#94a3b8;--bg:#0f172a;
+    --bg-card:#1e293b;--border:#334155;--code-bg:#0f172a;--ponto:#475569;
+    --shadow:0 4px 6px -1px rgb(0 0 0/.3),0 2px 4px -2px rgb(0 0 0/.2);
+    --shadow-lg:0 20px 25px -5px rgb(0 0 0/.4),0 8px 10px -6px rgb(0 0 0/.3)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background-color:var(--bg);
+    line-height:1.7;overflow-x:hidden;transition:background-color .3s ease,color .3s ease;
+    padding-top:var(--header-height)}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.3}
+  a{color:var(--secondary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,iframe{max-width:100%}
+  .container{width:90%;max-width:1140px;margin:0 auto;padding:0 16px}
+  header{position:fixed;top:0;left:0;width:100%;height:var(--header-height);
+    background:rgba(248,250,252,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);z-index:1000;transition:var(--transition)}
+  [data-theme="dark"] header{background:rgba(15,23,42,.85)}
+  header.scrolled{box-shadow:var(--shadow)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;height:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+    font-size:1.4rem;font-weight:700;color:var(--primary);flex:0 0 auto}
+  .logo:hover{text-decoration:none}
+  .logo i{background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1.6rem}
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav ul li a{font-size:.9rem;font-weight:500;color:var(--text-muted);padding:8px 10px;
+    border-radius:8px;transition:var(--transition);white-space:nowrap}
+  nav ul li a:hover,nav ul li a.active{color:var(--secondary);background:rgba(59,130,246,.08);text-decoration:none}
+  .header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .theme-toggle{background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:var(--transition);font-size:.9rem}
+  .theme-toggle:hover{border-color:var(--secondary);color:var(--secondary)}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:6px}
+  main{max-width:960px;margin:0 auto;padding:0 20px 64px;width:100%}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--text-muted);font-size:.95rem}
+  /* 10 itens no menu (aba Vídeos): mais justo entre 1321 e 1560 px */
+  @media(min-width:1321px) and (max-width:1560px){nav ul li a{padding:8px 7px;font-size:.86rem}[data-theme="terminal"] nav ul li a{padding:8px 5px;font-size:.76rem}}
+  @media(max-width:1320px){
+    nav{display:none;position:absolute;top:var(--header-height);left:0;width:100%;
+      background:var(--bg-card);border-bottom:1px solid var(--border);padding:16px;
+      box-shadow:var(--shadow-lg);max-height:calc(100vh - var(--header-height));overflow-y:auto}
+    nav.active{display:block}
+    nav ul{flex-direction:column;gap:4px}
+    nav ul li a{display:block;padding:12px 16px}
+    .mobile-toggle{display:block}
+  }
+
+  .hero{padding:56px 0 36px;text-align:left}
+  .hero .kicker{color:var(--secondary);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+  .hero h1{font-size:2.6rem;line-height:1.15;margin:10px 0 14px;overflow-wrap:break-word}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:680px}
+  .botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:12px 22px;white-space:normal;text-align:center;overflow-wrap:break-word;border-radius:999px;font-weight:700;background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;max-width:100%}
+  .btn:hover{text-decoration:none;opacity:.92}
+  .btn.sec{background:var(--bg-card);color:var(--ink);border:1px solid var(--border)}
+  section{margin-top:48px}
+  h2{font-size:1.6rem;margin-bottom:14px}
+  .intro{color:var(--muted);max-width:720px;margin-bottom:20px}
+  .sobre{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px}
+  .cartao{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .cartao .icone{font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cartao .selo{color:var(--secondary);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .cartao h3{font-size:1.12rem;margin:8px 0;line-height:1.35}
+  .cartao p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .cartao ul{margin:10px 0 0 18px;color:var(--muted);font-size:.95rem}
+  .cartao .acao{margin-top:14px;font-weight:700}
+  .dores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+  .passo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);min-width:0}
+  .passo .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;font-weight:800;margin-bottom:10px}
+  .passo h3{font-size:1.05rem;margin-bottom:6px}
+  .passo p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+  .credenciais{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+  .credenciais li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .credenciais i{color:var(--secondary);margin-right:8px}
+  .captura{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-radius:16px;padding:30px}
+  .captura p{opacity:.95;max-width:640px;overflow-wrap:break-word}
+  .captura .btn{background:#fff;color:#14161f;margin-top:18px}
+  .captura .btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;margin-top:22px;max-width:760px}
+  .numeros div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .numeros b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;color:var(--secondary);line-height:1.2}
+  .numeros span{color:var(--muted);font-size:.9rem}
+  .tempo-quadro{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 10px 8px;box-shadow:var(--shadow);overflow-x:auto;margin-bottom:20px}
+  .linha-tempo{display:block;width:100%;min-width:720px;height:auto}
+  .linha-tempo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .linha-tempo .lt-ano{font-size:12px;fill:var(--muted);font-weight:600}
+  .linha-tempo .lt-faixa{font-size:13px;font-weight:700}
+  .linha-tempo .lt-rotulo{font-size:11.5px;fill:var(--muted)}
+  .linha-tempo .lt-nota{font-size:11px;fill:var(--muted)}
+  .linha-tempo .lt-grade{stroke:var(--border);stroke-width:1}
+  .linha-tempo .f1{fill:#15803d}.linha-tempo .f2{fill:#0891b2}.linha-tempo .f3{fill:#7c3aed}
+  .linha-tempo .f4{fill:#d97706}.linha-tempo .f5{fill:#db2777}.linha-tempo .f6{fill:#2563eb}
+  .linha-tempo .lt-confirmar{fill-opacity:.25;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 3}
+  .linha-tempo .f3.lt-confirmar{color:#7c3aed}.linha-tempo .f4.lt-confirmar{color:#d97706}.linha-tempo .f5.lt-confirmar{color:#db2777}
+  .linha-tempo .lt-legenda{fill:var(--muted);color:var(--muted)}
+  [data-theme="terminal"] .linha-tempo .lt-barra{fill:#00ff41;color:#00ff41}
+  .dica-rolar{display:none;color:var(--muted);font-size:.85rem;margin:-12px 0 16px}
+  @media(max-width:760px){.dica-rolar{display:block}}
+  .areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+  .areas .cartao ul{list-style:none;margin:10px 0 0;padding:0}
+  .areas .cartao li{padding:8px 0;border-top:1px solid var(--border)}
+  .areas .cartao li:first-child{border-top:0}
+  .areas .ano{display:block;color:var(--secondary);font-weight:700;font-size:.82rem;letter-spacing:.03em}
+  .confirmar{display:inline-block;border:1px dashed var(--muted);border-radius:999px;padding:0 8px;font-size:.78rem;color:var(--muted);font-weight:600}
+  @media(max-width:640px){.hero h1{font-size:2rem}.hero{padding-top:36px}.captura{padding:22px}}
+
+  .palco{position:relative;background:radial-gradient(120% 90% at 50% 20%,rgba(59,130,246,.10),transparent 60%),var(--card);
+    border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%;
+    touch-action:none;user-select:none;-webkit-user-select:none}
+  @media(min-width:760px){.palco{aspect-ratio:16/11}}
+  [data-theme="terminal"] .palco{background:radial-gradient(120% 90% at 50% 20%,rgba(0,255,65,.10),transparent 60%),#050a05;border-color:#1f3a23}
+  .palco canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+  .palco canvas:active{cursor:grabbing}
+  .palco-aviso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--muted);font-size:.95rem;text-align:center;padding:20px;pointer-events:none}
+  .palco-aviso .barra{width:180px;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
+  .palco-aviso .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .2s}
+  .palco-aviso img{max-height:70%;border-radius:14px;opacity:.9}
+  .palco-dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(15,23,42,.72);color:#fff;
+    font-size:.82rem;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+  .palco-dica.some{opacity:0}
+  .controles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .controles button{font:inherit;font-weight:600;font-size:.9rem;background:var(--card);color:var(--ink);border:1px solid var(--border);
+    border-radius:999px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:var(--transition)}
+  .controles button:hover{border-color:var(--secondary);color:var(--secondary)}
+  .controles button[aria-pressed="true"]{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
+  .ficha{margin-top:12px;color:var(--muted);font-size:.9rem}
+  .fluxo3d{display:grid;grid-template-columns:repeat(11,auto);align-items:stretch;gap:6px}
+  .f3-etapa{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  .f3-etapa i{font-size:1.25rem;background:linear-gradient(135deg,var(--secondary),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .f3-etapa h3{font-size:.98rem;margin:6px 0 4px}
+  .f3-etapa p{font-size:.84rem;color:var(--muted);line-height:1.45}
+  .f3-etapa .onde{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--secondary)}
+  .fluxo3d-seta{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  @media(max-width:1000px){.fluxo3d{grid-template-columns:1fr}.fluxo3d-seta{transform:rotate(90deg);height:22px}}
+  .pecas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+  pre.codigo{background:var(--code-bg);border:1px solid var(--border);border-radius:14px;padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.55}
+  pre.codigo code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .texto p,.texto li{max-width:760px}
+  .texto p+p{margin-top:10px}
+  .texto ul{margin:8px 0 12px 20px}
+  .texto li{margin:4px 0}
+  .comparar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+  @media(max-width:760px){.comparar{grid-template-columns:1fr}}
+  .giro{position:relative;height:min(420px,70vh);aspect-ratio:129/288;margin:0 auto;border-radius:16px;overflow:hidden;
+    background:url(../assets/avatar-3d/giro.webp) 0 0/3000% 100% no-repeat #d6d6d6;cursor:ew-resize;touch-action:pan-y;border:1px solid var(--border);box-shadow:var(--shadow)}
+  .giro-faixa{width:100%;margin-top:10px}
+  .giro-legenda{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
+  .difs{display:grid;gap:10px}
+  .difs div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem}
+  .difs strong{display:block;font-family:'Space Grotesk',sans-serif;margin-bottom:2px}
+  .hero-duas{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+  @media(max-width:860px){.hero-duas{grid-template-columns:1fr}}
+  .saudacao{margin:0}
+  .saudacao video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;border:1px solid var(--border);box-shadow:var(--shadow-lg);background:#d9d9d9;object-fit:cover}
+  .saudacao figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
+  .trellis-video{margin:16px 0 0}
+  .trellis-video video{display:block;width:100%;aspect-ratio:2/1;border-radius:16px;border:1px solid var(--border);background:#000;object-fit:cover}
+  .trellis-video figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .nota-prov{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;font-size:.93rem;color:var(--muted);margin-top:14px}
+  .sub-medida{margin-top:1.4em}
+  .tabela-medida{overflow-x:auto}.tabela-medida table{border-collapse:collapse;width:100%;font-size:.95em}.tabela-medida th,.tabela-medida td{border-bottom:1px solid rgba(100,116,139,.3);padding:.45em .6em;text-align:left}.tabela-medida td{white-space:nowrap}
+  .creditos-foto{font-size:.92em;line-height:1.5}
+</style>
+<!-- Telemetria: Google Analytics 4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W0TMC494T2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-W0TMC494T2');
+  document.addEventListener('click', function(e){
+    var sh = e.target.closest('[data-share]');
+    if(sh){ gtag('event','clique_compartilhar',{rede:sh.getAttribute('data-share'),pagina:location.pathname}); return; }
+    var a = e.target.closest('a[href]'); if(!a) return;
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('mailto:') === 0){ gtag('event','clique_email'); return; }
+    if(href.indexOf('/consultoria') !== -1 || href.indexOf('consultoria/') !== -1){ gtag('event','clique_consultoria'); return; }
+    var redes = ['instagram','tiktok','youtube','linkedin','threads','facebook'];
+    for(var i=0;i<redes.length;i++){ if(href.indexOf(redes[i]+'.com') !== -1){ gtag('event','clique_rede_social',{rede:redes[i]}); return; } }
+    if(href.indexOf('/novidades') !== -1 || href.indexOf('novidades/') !== -1){ gtag('event','clique_secao',{secao:'novidades'}); return; }
+    if(href.indexOf('/series') !== -1 || href.indexOf('series/') !== -1){ gtag('event','clique_secao',{secao:'series'}); return; }
+    if(href.indexOf('/ia-sem-complicacao') !== -1 || href.indexOf('ia-sem-complicacao/') !== -1){ gtag('event','clique_secao',{secao:'ia-sem-complicacao'}); return; }
+  });
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrwcjoa1un");
+</script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tema-verde.css">
+
+<style>
+  .jogo{position:relative;display:flex;flex-direction:column;background:#0f172a;border:1px solid var(--border);border-radius:20px;
+    box-shadow:var(--shadow-lg);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .jogo-area{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;touch-action:none;font-family:'Inter',system-ui,sans-serif}
+  .jogo-area canvas#jogoTela{display:block;width:100%;height:100%}
+  .jogo:fullscreen{border-radius:0;border:0;width:100vw;height:100vh}
+  .jogo:fullscreen .jogo-area{flex:1;aspect-ratio:auto;min-height:0}
+  .jogo:-webkit-full-screen{border-radius:0;width:100vw;height:100vh}
+  .jogo:-webkit-full-screen .jogo-area{flex:1;aspect-ratio:auto;min-height:0}
+  .jogo.jogo-cheio{position:fixed;inset:0;z-index:2000;border-radius:0}
+  .jogo.jogo-cheio .jogo-area{flex:1;aspect-ratio:auto;min-height:0}
+  .jogo-camada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:3.2em 1em 1em;line-height:1.45;z-index:4}
+  .jogo-camada.ativa{pointer-events:auto;background:rgba(15,23,42,.35)}
+  .jogo-camada:empty{display:none}
+  .j3-giro{width:2.6em;height:2.6em;margin:.2em auto .4em;border-radius:50%;border:.3em solid #bbf7d0;border-top-color:#15803d;animation:j3gira 1s linear infinite}
+  @keyframes j3gira{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.j3-giro{animation:none}}
+  .jc-cartao{background:#fff;color:#0f172a;border-radius:1em;padding:1.1em 1.3em;max-width:38em;width:100%;max-height:100%;overflow:auto;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);text-align:left}
+  .jc-cartao h3{font-size:1.45em;margin:.1em 0 .35em;color:#0f172a;font-family:'Space Grotesk','Inter',sans-serif}
+  .jc-cartao p{margin:.3em 0;color:#334155}
+  .jc-cartao a{color:#15803d}
+  .jc-inicio{text-align:center}.jc-inicio h3{font-size:2em}
+  .jc-selo{color:#15803d!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.75em}
+  .jc-pontos{font-weight:700;color:#0f172a!important}
+  .jc-alerta{color:#b45309!important;font-weight:600}
+  .jc-resumo{color:#64748b!important;font-size:.86em}
+  .jc-bonus{background:#fef9c3;border:1px solid #fde047;border-radius:.7em;padding:.45em .7em;color:#713f12!important;font-weight:600;font-size:.9em}
+  .jc-bonus.sec{background:#f0fdf4;border-color:#bbf7d0;color:#14532d!important;font-weight:500}
+  .jc-bonus[hidden]{display:none}
+  .jc-dica{display:flex;gap:.7em;align-items:flex-start;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:.8em;padding:.6em .8em;margin:.6em 0;text-align:left}
+  .jc-dica i{color:#15803d;margin-top:.2em}.jc-dica p{font-size:.92em;margin:0}
+  .jc-botoes{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;margin-top:.7em}
+  .jc-botao{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.55em 1.15em;cursor:pointer;background:#15803d;color:#fff}
+  .jc-botao:hover{background:#166534}.jc-botao.sec{background:#e2e8f0;color:#0f172a}.jc-botao.sec:hover{background:#cbd5e1}
+  .jc-botao:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  .jc-botao[disabled]{opacity:.6;cursor:default}
+  .jc-arcade{margin-top:.9em;padding:.7em .9em;border-radius:.8em;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#713f12;font-size:.92em;text-align:center}
+  .jc-arcade p{margin:0 0 .4em;color:#713f12}
+  .jc-botao-arcade{background:#b45309}.jc-botao-arcade:hover{background:#92400e}
+  .j3-conta{margin:.4em 0;font-size:.9em;color:#334155;display:flex;flex-wrap:wrap;gap:.4em;align-items:center;justify-content:center}
+  .mural-aviso{background:#dcfce7;color:#14532d;border-radius:10px;padding:8px 12px;font-size:14px}
+  .jc-teclas{font-size:.78em;color:#64748b!important;margin-top:.7em!important}
+  .j3-lista{display:flex;flex-direction:column;gap:.45em;margin:.5em 0}
+  .j3-item{display:grid;grid-template-columns:1fr auto auto;gap:.7em;align-items:center;border:1px solid #e2e8f0;border-radius:.8em;padding:.5em .7em}
+  .j3-item strong{display:block}.j3-item span{font-size:.82em;color:#64748b}
+  .j3-item.trancada{opacity:.6}.j3-cadeado{font-size:.8em;color:#64748b}
+  .j3-est i{color:#cbd5e1;margin:0 .05em}.j3-est i.cheia{color:#f59e0b}.j3-est.grande{font-size:2em;margin:.2em 0}
+  .j3-numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin:.6em 0}
+  .j3-numeros div{background:#f1f5f9;border-radius:.7em;padding:.4em}.j3-numeros b{display:block;font-size:1.3em;color:#0f172a}.j3-numeros span{font-size:.78em;color:#64748b}
+  .j3-check{list-style:none;padding:0;margin:.5em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16em,100%),1fr));gap:.35em}
+  .j3-check label{display:flex;gap:.55em;align-items:flex-start;border:1px solid #e2e8f0;border-radius:.6em;padding:.45em .6em;cursor:pointer;font-size:.92em;color:#0f172a}
+  .j3-check input{width:1.15em;height:1.15em;accent-color:#15803d;flex:0 0 auto;margin-top:.1em}
+  .j3-conq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15em,100%),1fr));gap:.4em;margin:.5em 0}
+  .j3-c{display:flex;gap:.6em;align-items:center;border:1px solid #e2e8f0;border-radius:.7em;padding:.45em .6em;opacity:.5}
+  .j3-c.tem{opacity:1;background:#fefce8;border-color:#fde047}
+  .j3-c i{font-size:1.3em;width:1.6em;text-align:center;color:#15803d}.j3-c strong{display:block;font-size:.92em}.j3-c span{font-size:.78em;color:#64748b}
+  .jc-cartao{position:relative}
+  .j3-comp{position:absolute;top:.55em;right:.55em;width:2.3em;height:2.3em;border-radius:50%;border:0;background:#15803d;color:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:1em;box-shadow:0 3px 10px rgba(21,128,61,.35);z-index:1}
+  .j3-comp:hover{background:#166534}.j3-comp:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  .j3-c{position:relative;padding-right:2.9em}.j3-c .j3-comp{top:50%;transform:translateY(-50%);right:.45em;width:2em;height:2em;font-size:.85em}
+  .j3-c:not(.tem){padding-right:.6em}
+  .j3-conq.novas{grid-template-columns:repeat(auto-fit,minmax(min(13em,100%),1fr));text-align:left;margin:.3em 0 .5em}
+  .j3-card{position:absolute;inset:0;z-index:7;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:.8em}
+  .j3-card[hidden]{display:none}
+  .j3-card-in{position:relative;background:#fff;border-radius:1em;padding:1em;max-width:min(30em,100%);max-height:100%;overflow:auto;text-align:center;color:#0f172a}
+  .j3-card-in img{display:block;width:auto;max-width:100%;max-height:52vh;margin:0 auto .6em;border-radius:.6em;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .jogo:fullscreen .j3-card-in img,.jogo.jogo-cheio .j3-card-in img{max-height:62vh}
+  .j3-card-bt{display:flex;flex-wrap:wrap;gap:.45em;justify-content:center}
+  .j3-card-bt .jc-botao{display:inline-flex;align-items:center;gap:.4em;text-decoration:none;font-size:.92em}
+  .j3-card-dica{font-size:.8em;color:#64748b;margin:.5em 0 0}
+  .j3-card-x{position:absolute;top:.4em;right:.4em;width:2em;height:2em;border-radius:50%;border:0;background:#e2e8f0;color:#0f172a;cursor:pointer}
+  /* HUD */
+  .j3-hud{position:absolute;inset:0;pointer-events:none;display:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2}
+  .j3-hud.ativo{display:block}
+  .j3-painel{background:rgba(15,23,42,.58);border-radius:.7em;padding:.4em .65em;backdrop-filter:blur(3px)}
+  .j3-topo-esq{position:absolute;left:.8em;top:.7em;max-width:46%}
+  .j3-missao{font-weight:800;font-size:1em}.j3-obj{font-size:.88em;opacity:.95}
+  .j3-nivel{margin-top:.35em;font-size:.74em}.j3-nivel b{display:block;height:.35em;background:rgba(255,255,255,.25);border-radius:9px;margin-top:.2em;overflow:hidden}
+  .j3-nivel i{display:block;height:100%;width:0;background:#facc15}
+  .j3-topo-dir{position:absolute;right:.8em;top:.7em;text-align:right}
+  .j3-tempo{font-size:1.5em;font-weight:800;font-variant-numeric:tabular-nums}.j3-tempo.pouco{color:#fca5a5}
+  .j3-vidas{font-size:.95em;letter-spacing:.1em}.j3-vidas i{color:#f43f5e}.j3-vidas i.vazio{color:rgba(255,255,255,.3)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .j3-risco{margin-top:.3em;font-size:.74em;width:9em;margin-left:auto}.j3-risco b{display:block;height:.45em;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin-top:.15em}
+  .j3-risco b i{display:block;height:100%;width:0;background:#22c55e;transition:width .3s}
+  #j3Mapa{position:absolute;right:.8em;bottom:.8em;width:clamp(90px,24%,170px);aspect-ratio:1;border-radius:.6em;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .j3-bombas{position:absolute;left:.8em;bottom:.8em}
+  .j3-combo{position:absolute;left:50%;top:3.3em;transform:translateX(-50%) scale(.8);font-weight:900;font-size:1.3em;color:#facc15;opacity:0;transition:.2s}
+  .j3-combo.on{opacity:1;transform:translateX(-50%) scale(1)}
+  .j3-prompt{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:none;align-items:center;gap:.5em;background:rgba(15,23,42,.75);border:2px solid #facc15;border-radius:999px;padding:.35em .9em .35em .4em;font-weight:700;white-space:nowrap}
+  .j3-prompt.on{display:flex}.j3-prompt svg{width:1.8em;height:1.8em;transform:rotate(-90deg)}
+  .j3-prompt circle{fill:none;stroke-width:4}.j3-prompt .fundo{stroke:rgba(255,255,255,.25)}.j3-prompt .frente{stroke:#facc15;stroke-dasharray:100;stroke-dashoffset:100}
+  .j3-toasts{position:absolute;left:50%;top:calc(5.4em + 2%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35em;width:min(34em,86%);pointer-events:none;z-index:3}
+  .j3-toast{background:rgba(15,23,42,.82);color:#fff;border-radius:.7em;padding:.4em .8em;font-size:.88em;text-align:center;animation:j3entra .25s ease-out;transition:opacity .4s}
+  .j3-toast.fato{background:rgba(255,255,255,.95);color:#14532d;border-left:4px solid #16a34a;text-align:left}
+  .j3-toast.alerta{background:rgba(180,83,9,.9)}.j3-toast.pontos{background:none;color:#facc15;font-weight:900;font-size:1.1em;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  .j3-toast.conquista{background:linear-gradient(90deg,#a16207,#ca8a04);font-weight:700}
+  .j3-toast.sai{opacity:0}
+  @keyframes j3entra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .j3-flash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(220,38,38,.0)}
+  .j3-flash.on{animation:j3dor .5s}
+  @keyframes j3dor{0%{box-shadow:inset 0 0 80px rgba(220,38,38,.85)}100%{box-shadow:inset 0 0 60px rgba(220,38,38,0)}}
+  /* barra e toque */
+  .jogo-barra{position:absolute;top:.6em;left:50%;transform:translateX(-50%);display:flex;gap:.3em;z-index:5}
+  .jogo-barra button{width:2.2em;height:2.2em;border-radius:.6em;border:0;background:rgba(15,23,42,.62);color:#fff;cursor:pointer;font-size:1em}
+  .jogo-barra .jb-qualidade{width:auto;min-width:2.2em;padding:0 .5em;display:inline-flex;align-items:center;gap:.3em;font-weight:700}
+  .jogo-barra .jb-qualidade span{font-size:.8em}
+  .j3-fps{position:absolute;left:.5em;bottom:.5em;z-index:7;background:rgba(15,23,42,.72);color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:3px 7px;border-radius:6px;pointer-events:none}
+  .jogo-barra button:hover{background:rgba(21,128,61,.9)}.jogo-barra button:focus-visible{outline:3px solid #facc15}
+  .jb-fechar{position:absolute;top:.6em;right:.6em;z-index:6;width:2.2em;height:2.2em;border-radius:.6em;border:0;background:rgba(185,28,28,.88);color:#fff;cursor:pointer;font-size:1em}
+  .jb-fechar:hover{background:rgba(220,38,38,.95)}.jb-fechar:focus-visible{outline:3px solid #facc15}.jb-fechar[hidden]{display:none}
+  .jogo-area.com-fechar .j3-topo-dir{right:3.4em}
+  .jogo-toque{position:absolute;inset:0;pointer-events:none;z-index:3;display:none}
+  .jogo.jogando .jogo-toque{display:block}
+  .jt-grupo{display:none;position:absolute;pointer-events:auto}
+  .jt-joy{left:3%;bottom:6%;width:8.5em;height:8.5em;border-radius:50%;background:rgba(15,23,42,.3);border:2px solid rgba(255,255,255,.45);touch-action:none}
+  .jt-joy-botao{position:absolute;left:50%;top:50%;width:3.4em;height:3.4em;border-radius:50%;background:rgba(255,255,255,.75);transform:translate(-50%,-50%);pointer-events:none}
+  .jt-dir{right:3%;bottom:6%;display:none;grid-template-columns:auto auto;gap:.55em;align-items:end;margin-bottom:9em}
+  .jt-botao{touch-action:none;width:4.6em;height:4.6em;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(15,23,42,.45);color:#fff;
+    font:inherit;font-weight:700;font-size:.9em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em;-webkit-tap-highlight-color:transparent}
+  .jt-botao i{font-size:1.45em}.jt-botao.ativo{background:rgba(21,128,61,.85);border-color:#86efac;transform:scale(.94)}
+  .jt-agir{width:5.4em;height:5.4em;grid-column:1/3;justify-self:center}.jogo.perto-foco .jt-agir{background:rgba(202,138,4,.85);border-color:#fde047}
+  @media (hover:none) and (pointer:coarse){.jt-joy{display:block}.jt-dir{display:grid}.jogo-teclas,.jc-teclas{display:none}
+    #j3Mapa{right:auto;left:50%;transform:translateX(-50%);bottom:.6em;width:clamp(70px,16%,120px)}.j3-bombas{display:none}.j3-prompt{bottom:28%}
+    .jt-dir{margin-bottom:0}}
+  .jogo-teclas{margin-top:10px;color:var(--muted);font-size:.88rem;text-align:center}
+  .jogo-teclas kbd{background:var(--code-bg);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-family:inherit;font-size:.82rem;color:var(--text)}
+  .aviso-girar{display:none;margin-top:10px;color:var(--muted);font-size:.9rem}
+  @media (hover:none) and (pointer:coarse) and (orientation:portrait){.aviso-girar{display:block}}
+  .ciclo{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 10px 6px;box-shadow:var(--shadow);overflow-x:auto}
+  .ciclo svg{display:block;width:100%;min-width:640px;height:auto}
+  .ciclo text{font-family:'Inter',system-ui,sans-serif;fill:var(--text)}
+  .ciclo .c-rot{font-size:15px;font-weight:700}.ciclo .c-sub{font-size:12px;fill:var(--muted)}.ciclo .c-dias{font-size:13px;font-weight:700;fill:var(--secondary)}
+  .focos-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px}
+  .foco{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .foco strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.02rem}
+  .foco span{display:block;font-size:.8rem;color:var(--secondary);font-weight:700;margin-bottom:4px}
+  .foco p{font-size:.9rem;color:var(--muted)}
+  .ponte{display:grid;grid-template-columns:repeat(7,auto);gap:8px;align-items:stretch}
+  .ponte .pe{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);text-align:center;min-width:0}
+  .ponte .pe i{font-size:1.6rem;color:var(--secondary);margin-bottom:6px}.ponte .pe h3{font-size:1rem;margin-bottom:4px}.ponte .pe p{font-size:.88rem;color:var(--muted)}
+  .ponte .ps{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  @media(max-width:900px){.ponte{grid-template-columns:1fr}.ponte .ps{transform:rotate(90deg);height:22px}}
+</style>
+<!--seo:inicio-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Patrulha Antidengue com texturas","description":"A versão com texturas reais do jogo 3 contra o mosquito da dengue: as mesmas missões e o mesmo mural, com luz de céus fotografados, materiais escaneados de verdade, sombras e objetos reais em 3D. A qualidade se ajusta sozinha ao celular. Grátis, no navegador.","url":"https://serufo.github.io/praticas/patrulha-antidengue-texturas.html","mainEntityOfPage":"https://serufo.github.io/praticas/patrulha-antidengue-texturas.html","inLanguage":"pt-BR","author":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"publisher":{"@type":"Person","@id":"https://serufo.github.io/#pessoa","name":"José Carlos Serufo Filho","url":"https://serufo.github.io/"},"image":"https://serufo.github.io/assets/og/patrulha-antidengue-3.jpg","datePublished":"2026-12-27T03:38:16+00:00","dateModified":"2026-12-27T04:04:51+00:00"}</script>
+<!--seo:fim-->
+<link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="../" class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Serufo</span>
+            </a>
+
+            <nav id="nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../series/">Séries</a></li>
+                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
+                    <li><a href="../videos/">Vídeos</a></li>
+                    <li><a href="../novidades/">Novidades</a></li>
+                    <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/" class="active">Práticas</a></li>
+                    <li><a href="../consultoria/">Consultoria</a></li>
+                    <li><a href="../portfolio/">Portfólio</a></li>
+                    <li><a href="../certificados/">Certificados</a></li>
+                    <li><a href="../#contact">Contato</a></li>
+                    <li><a href="../#captura">Resumo semanal</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema" aria-label="Trocar tema: claro, escuro ou terminal">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+<main>
+  <section class="hero">
+    <div class="kicker">Práticas · Jogo educativo · Versão 3 com texturas reais</div>
+    <h1>Patrulha Antidengue com texturas</h1>
+    <p class="compartilhar-linha"><button type="button" class="btn-compartilhar" data-compartilhar><i class="fas fa-share-nodes" aria-hidden="true"></i>Compartilhar</button></p>
+    <p>É o mesmo jogo 3, com o mesmo mural, numa Vila Esperança com texturas reais: a luz vem de céus fotografados de verdade, as paredes, telhas, calçadas e o asfalto usam materiais escaneados, as casas fazem sombra e os vasos, garrafas e postes são objetos reais em 3D. Se o celular apertar, a qualidade cai sozinha antes de travar. São 5 missões curtas: ache os focos, resolva cada um do jeito certo, derrube os mosquitos com o fumacê e suba de nível. Depois, o modo arcade não tem fim: cada semana fica um pouco mais difícil e quem for mais longe entra no mural. E o jogo continua na vida real: a vistoria de 10 minutos na sua casa dá bônus nas missões da semana.</p>
+    <p class="outra-versao">Outras versões: <a href="patrulha-antidengue-3-realista.html">versão 3 realista</a> · <a href="patrulha-antidengue-3.html">versão 3, a original em 3D</a> · <a href="patrulha-antidengue.html">versão 1, rua vista de frente</a> · <a href="patrulha-antidengue-2.html">versão 2, bairro visto de cima</a></p>
+  </section>
+
+  <section aria-label="Jogo Patrulha Antidengue com texturas" style="margin-top:0">
+    <div class="jogo" id="jogo">
+      <div class="jogo-area" id="jogoArea">
+        <canvas id="jogoTela" role="img" aria-label="Jogo Patrulha Antidengue 3: cidade em 3D com casas, focos de água parada, mosquitos e o agente de endemias"></canvas>
+        <div class="j3-hud" id="j3Hud" aria-hidden="true">
+          <div class="j3-topo-esq j3-painel"><div class="j3-missao" id="j3Missao"></div><div class="j3-obj" id="j3Obj"></div>
+            <div class="j3-nivel"><span id="j3Nivel"></span><b><i id="j3Xp"></i></b></div></div>
+          <div class="j3-topo-dir j3-painel"><div class="j3-tempo" id="j3Tempo">0:00</div><div class="j3-vidas" id="j3Vidas"></div>
+            <div class="j3-risco"><span id="j3RiscoTxt">Risco baixo</span><b><i id="j3Risco"></i></b></div></div>
+          <div class="j3-combo" id="j3Combo"></div>
+          <div class="j3-prompt" id="j3Prompt"><svg viewBox="0 0 36 36"><circle class="fundo" cx="18" cy="18" r="15.9"/><circle class="frente" id="j3PromptAnel" cx="18" cy="18" r="15.9" pathLength="100"/></svg><span id="j3PromptTxt"></span></div>
+          <div class="j3-bombas j3-painel" id="j3Bombas"></div>
+          <canvas id="j3Mapa" width="150" height="150"></canvas>
+          <div class="j3-flash" id="j3Flash"></div>
+        </div>
+        <div class="j3-toasts" id="j3Toasts" aria-live="polite"></div>
+        <div class="jogo-toque" id="jogoToque">
+          <div class="jt-grupo jt-joy" id="jtJoy" aria-label="Joystick: arraste para andar"><div class="jt-joy-botao" id="jtJoyBotao"></div></div>
+          <div class="jt-grupo jt-dir">
+            <button type="button" class="jt-botao jt-agir" data-tecla="agir"><i class="fas fa-hand" aria-hidden="true"></i>Agir</button>
+            <button type="button" class="jt-botao" data-tecla="bomba"><i class="fas fa-bomb" aria-hidden="true"></i>Bomba</button>
+            <button type="button" class="jt-botao" data-tecla="fumaca"><i class="fas fa-wind" aria-hidden="true"></i>Fumacê</button>
+          </div>
+        </div>
+        <div class="jogo-camada ativa" id="jogoCamada" aria-live="polite"><div class="jc-cartao jc-inicio"><div class="j3-giro" aria-hidden="true"></div><h3>Carregando a cidade 3D</h3><p>Leva alguns segundos na primeira vez.</p></div></div>
+        <div class="jogo-barra" id="jogoBarra">
+          <button type="button" id="jbPausa" aria-label="Pausar"><i class="fas fa-pause" aria-hidden="true"></i></button>
+          <button type="button" id="jbSom" aria-label="Desligar o som"><i class="fas fa-volume-high" aria-hidden="true"></i></button>
+          <button type="button" id="jbTela" aria-label="Tela cheia"><i class="fas fa-expand" aria-hidden="true"></i></button>
+        </div>
+        <button type="button" id="jbFechar" class="jb-fechar" aria-label="Encerrar o arcade" title="Encerrar o arcade" hidden><i class="fas fa-xmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <p class="jogo-teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas andar · <kbd>E</kbd> agir (segure) · <kbd>Espaço</kbd> fumacê · <kbd>F</kbd> bomba · <kbd>Q</kbd> <kbd>R</kbd> ou arrastar giram a câmera · <kbd>P</kbd> pausa · <kbd>M</kbd> som</p>
+    <p class="aviso-girar"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> No celular, gire a tela e toque em <i class="fas fa-expand" aria-hidden="true"></i> para jogar em tela cheia. Arraste a tela para girar a câmera.</p>
+  </section>
+
+  <section class="sd-caixa" id="mural" aria-labelledby="t-mural">
+    <h2 id="t-mural"><i class="fas fa-trophy" aria-hidden="true" style="color:#ca8a04"></i> Mural do modo arcade</h2>
+    <p class="sd-sub">No arcade as semanas não acabam: cada semana leva você a outro canto da cidade, a chuva aperta um pouco e os pontos valem mais. Aqui fica a melhor partida de cada pessoa, primeiro quem foi mais longe e depois quem fez mais pontos. Para entrar no mural, entre com Google, GitHub ou e-mail e escolha um apelido. Dá para entrar também de dentro do jogo.</p>
+    <p class="mural-aviso" id="muralAviso" hidden></p>
+    <span data-sd-conta></span>
+    <div data-sd-mural="patrulha-antidengue-3" data-limite="20"></div>
+  </section>
+
+  <section aria-labelledby="t-como">
+    <h2 id="t-como">Como jogar</h2>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Escolha a missão</h3><p>São 5, de 2 a 3,5 minutos. Cada missão termina com até 3 estrelas e libera a próxima.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Siga a seta</h3><p>A seta no chão aponta o foco mais urgente, e o mapa do canto mostra todos: azul é água parada, laranja tem larvas, vermelho solta mosquito.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Resolva do jeito certo</h3><p>Perto do foco, segure Agir. O jogo mostra a ação certa para aquele foco, como virar o balde ou tampar a caixa d'água.</p></div>
+      <div class="passo"><div class="num">4</div><h3>Fumacê e bomba</h3><p>O fumacê derruba os mosquitos que voam perto, mas não acaba com o foco. A bomba de larvicida resolve um foco de longe e é limitada.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-ponte">
+    <h2 id="t-ponte">Do jogo para a sua casa</h2>
+    <p class="intro">O modo Vistoria na minha casa traz a lista de 10 minutos por semana. Quem faz a ronda de verdade ganha bônus no jogo.</p>
+    <div class="ponte" role="list">
+      <div class="pe" role="listitem"><i class="fas fa-gamepad" aria-hidden="true"></i><h3>1. Joga</h3><p>Aprende nas missões a ação certa para cada foco.</p></div>
+      <div class="ps" aria-hidden="true">→</div>
+      <div class="pe" role="listitem"><i class="fas fa-house-circle-check" aria-hidden="true"></i><h3>2. Faz a vistoria</h3><p>Confere os 10 itens na casa real e marca no jogo.</p></div>
+      <div class="ps" aria-hidden="true">→</div>
+      <div class="pe" role="listitem"><i class="fas fa-gift" aria-hidden="true"></i><h3>3. Ganha bônus</h3><p>+1 bomba nas missões da semana, XP e o boné dourado.</p></div>
+      <div class="ps" aria-hidden="true">→</div>
+      <div class="pe" role="listitem"><i class="fas fa-rotate" aria-hidden="true"></i><h3>4. Repete</h3><p>Toda semana, antes dos 7 a 10 dias que o ovo leva para virar mosquito.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-acoes">
+    <h2 id="t-acoes">Cada foco, a ação certa</h2>
+    <p class="intro">Os 9 tipos de foco do jogo são os mesmos de um quintal de verdade. Em 2023, caixas d'água e tambores foram 39,6% dos locais com larvas no país.</p>
+    <div class="focos-grade"><div class="foco"><span>no jogo e em casa</span><strong>Pneu velho</strong><p>Cobrir e guardar em lugar seco, ou entregar no descarte.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Balde e bacia</strong><p>Guardar de boca para baixo.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Prato de vaso</strong><p>Areia até a borda, ou lavar com bucha toda semana.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Caixa d'água e tambor</strong><p>Manter bem tampados.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Garrafa</strong><p>De boca para baixo, ou para a reciclagem.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Calha</strong><p>Limpar as folhas para a água escorrer.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Lona</strong><p>Deixar bem esticada, sem dobras.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Pote de animal</strong><p>Esfregar com bucha e trocar a água.</p></div><div class="foco"><span>no jogo e em casa</span><strong>Lixo e entulho</strong><p>Saco bem fechado, quintal sem entulho.</p></div></div>
+  </section>
+
+  <section aria-labelledby="t-ciclo">
+    <h2 id="t-ciclo">Por que o foco importa mais que a fumaça</h2>
+    <p class="intro">O mosquito passa a maior parte da vida dentro da água parada. Quem acaba com o recipiente acaba com quatro fases de uma vez. O fumacê só alcança a última.</p>
+    <div class="ciclo">
+<svg viewBox="0 0 920 300" role="img" aria-labelledby="cicloTit cicloDesc">
+  <title id="cicloTit">Ciclo do Aedes aegypti e onde cada ação funciona</title>
+  <desc id="cicloDesc">Água parada recebe ovos, que viram larvas, depois pupas e por fim mosquitos adultos, em 7 a 10 dias. Eliminar o recipiente acaba com ovos, larvas e pupas. O fumacê atinge só o mosquito adulto que está voando na hora.</desc>
+  <defs><marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>
+  <!-- água parada -->
+  <g transform="translate(70,90)"><ellipse cx="0" cy="30" rx="48" ry="16" fill="#33343a"/><ellipse cx="0" cy="22" rx="48" ry="16" fill="#4a4b52"/><ellipse cx="0" cy="22" rx="26" ry="8" fill="#58b6ea"/>
+    <text class="c-rot" x="0" y="74" text-anchor="middle">Água parada</text><text class="c-sub" x="0" y="92" text-anchor="middle">pneu, vaso, calha</text></g>
+  <!-- ovos -->
+  <g transform="translate(250,90)"><rect x="-40" y="0" width="80" height="44" rx="8" fill="#e2e8f0"/><path d="M-40 26h80" stroke="#58b6ea" stroke-width="3"/>
+    <g fill="#1f2937"><ellipse cx="-22" cy="18" rx="4" ry="1.8"/><ellipse cx="-10" cy="15" rx="4" ry="1.8"/><ellipse cx="2" cy="19" rx="4" ry="1.8"/><ellipse cx="14" cy="16" rx="4" ry="1.8"/><ellipse cx="26" cy="19" rx="4" ry="1.8"/></g>
+    <text class="c-rot" x="0" y="74" text-anchor="middle">Ovos</text><text class="c-sub" x="0" y="92" text-anchor="middle">0,5 mm, até 1 ano no seco</text></g>
+  <!-- larvas -->
+  <g transform="translate(430,90)"><ellipse cx="0" cy="22" rx="44" ry="20" fill="#58b6ea"/>
+    <g stroke="#1f2937" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-22 10q6 8 0 16q-6 8 0 14"/><path d="M0 8q6 8 0 16q-6 8 0 14"/><path d="M22 10q6 8 0 16q-6 8 0 14"/></g>
+    <text class="c-rot" x="0" y="74" text-anchor="middle">Larvas</text><text class="c-sub" x="0" y="92" text-anchor="middle">vivem na água</text></g>
+  <!-- pupa -->
+  <g transform="translate(610,90)"><ellipse cx="0" cy="22" rx="44" ry="20" fill="#58b6ea"/><path d="M-8 10a10 10 0 1 1 6 18q-2 8-8 10" fill="#1f2937"/>
+    <text class="c-rot" x="0" y="74" text-anchor="middle">Pupa</text><text class="c-sub" x="0" y="92" text-anchor="middle">ainda na água</text></g>
+  <!-- adulto -->
+  <g transform="translate(810,100)"><g stroke="#111" stroke-width="2"><path d="M-6 6l-8 14M0 6l0 16M6 6l8 14"/></g>
+    <ellipse cx="-6" cy="-12" rx="8" ry="18" fill="rgba(160,190,230,.6)" transform="rotate(-30 -6 -12)"/><ellipse cx="-18" cy="2" rx="18" ry="6" fill="#1d1d22" transform="rotate(15 -18 2)"/>
+    <g fill="#fff"><rect x="-28" y="-2" width="2" height="7"/><rect x="-21" y="0" width="2" height="7"/><rect x="-14" y="1" width="2" height="6"/></g>
+    <circle cx="4" cy="0" r="8" fill="#26262c"/><circle cx="14" cy="3" r="5" fill="#1d1d22"/><path d="M18 5l14 8" stroke="#1d1d22" stroke-width="2"/>
+    <text class="c-rot" x="0" y="64" text-anchor="middle">Mosquito adulto</text><text class="c-sub" x="0" y="82" text-anchor="middle">voa e pica</text></g>
+  <g stroke="#94a3b8" stroke-width="2.5" marker-end="url(#seta)"><path d="M128 112h70"/><path d="M298 112h78"/><path d="M482 112h74"/><path d="M662 112h96"/></g>
+  <text class="c-dias" x="460" y="30" text-anchor="middle">Do ovo ao mosquito: de 7 a 10 dias</text>
+  <path d="M200 46h560" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <!-- onde cada ação age -->
+  <rect x="22" y="212" width="636" height="40" rx="12" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="340" y="237" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#14532d">Eliminar o recipiente (no jogo, Agir): acaba com ovos, larvas e pupas</text>
+  <rect x="690" y="212" width="210" height="40" rx="12" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="795" y="230" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#334155">Fumacê: só o adulto</text>
+  <text x="795" y="246" text-anchor="middle" style="font-size:11px;fill:#475569">que voa na hora da aplicação</text>
+  <path d="M22 200h636M900 200h-210" stroke="#cbd5e1" stroke-width="2"/>
+</svg></div>
+  </section>
+
+  <section aria-labelledby="t-feito">
+    <h2 id="t-feito">Como as texturas reais foram feitas</h2>
+    <p class="intro">Esta versão parte da versão realista e troca o que era desenhado por código por fotos e objetos reais, todos de licença livre. Cada parte só é baixada no nível que a usa: no Leve, nada disso é carregado. O botão de velocímetro na barra do jogo escolhe a qualidade: Automática, Alta, Média ou Leve.</p>
+    <div class="fluxo3d" role="list">
+      <div class="f3-etapa" role="listitem"><i class="fas fa-cloud-sun" aria-hidden="true"></i><h3>1. Luz de céus fotografados</h3><p>Cada missão usa a foto em 360 graus de um céu real, reduzida para 256 x 128 pixels. Ela ilumina e dá reflexo a tudo, do asfalto à água parada. O sol continua vindo da luz do jogo.</p><span class="onde">luz por imagem (IBL)</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa" role="listitem"><i class="fas fa-layer-group" aria-hidden="true"></i><h3>2. Materiais escaneados</h3><p>Reboco, telha, asfalto, calçada, grama, terra, madeira e metal vêm de fotos de superfícies reais, com cor, relevo e brilho. Ficam compactados em KTX2: 512 pixels na Média e 1024 na Alta.</p><span class="onde">texturas PBR reais</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa" role="listitem"><i class="fas fa-cube" aria-hidden="true"></i><h3>3. Objetos reais em 3D</h3><p>Vasos com planta, garrafas e postes são modelos 3D digitalizados, compactados com meshopt. Só aparecem a partir da Média.</p><span class="onde">glTF com meshopt</span></div>
+      <div class="fluxo3d-seta" aria-hidden="true">→</div>
+      <div class="f3-etapa" role="listitem"><i class="fas fa-sun" aria-hidden="true"></i><h3>4. Sombra que não pesa</h3><p>Na Média, a sombra das casas é desenhada uma vez e só refeita quando você anda 12 metros. Na Alta, ela acompanha tudo a cada quadro.</p><span class="onde">sombra em cache</span></div>
+    </div>
+    <h3 class="sub-medida">Quanto pesa</h3>
+    <p class="intro">Medido num Chromium com 3D por software, sem placa de vídeo, na missão 5 com fumacê e a câmera girando. É o pior caso: serve para comparar as versões entre si, não para dizer o FPS do seu celular. Texturas pesam muito mais por software do que numa placa de vídeo de verdade.</p>
+    <div class="tabela-medida"><table><thead><tr><th scope="col">Versão e qualidade</th><th scope="col">Desenhos por quadro</th><th scope="col">Download extra</th><th scope="col">Tempo de desenho</th></tr></thead><tbody><tr><th scope="row">Jogo 3 original, celular</th><td>90</td><td>nada</td><td>18 a 20 quadros por segundo</td></tr><tr><th scope="row">Versão realista, Média, celular</th><td>41</td><td>nada</td><td>6 a 8 quadros por segundo</td></tr><tr><th scope="row">Com texturas, Leve, celular</th><td>40</td><td>nada</td><td>18 a 20 quadros por segundo</td></tr><tr><th scope="row">Com texturas, Média, celular</th><td>50</td><td>2,6 MB</td><td>2,5 a 4 quadros por segundo</td></tr><tr><th scope="row">Versão realista, Alta, computador</th><td>64</td><td>nada</td><td>4 quadros por segundo</td></tr><tr><th scope="row">Com texturas, Alta, computador</th><td>91 a 112</td><td>6,4 MB</td><td>2 a 3 quadros por segundo</td></tr></tbody></table></div>
+    <h3 class="sub-medida" id="t-creditos">Créditos dos materiais, céus e objetos</h3>
+    <ul class="creditos-foto"><li><strong>Reboco das casas</strong>: Painted Plaster Wall, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/painted_plaster_wall" rel="noopener">fonte</a></li><li><strong>Telha</strong>: Clay Roof Tiles, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/clay_roof_tiles" rel="noopener">fonte</a></li><li><strong>Asfalto</strong>: Asphalt 02, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/asphalt_02" rel="noopener">fonte</a></li><li><strong>Calçada</strong>: Concrete Pavement, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/concrete_pavement" rel="noopener">fonte</a></li><li><strong>Grama e copas das árvores</strong>: Grass Path 2, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/grass_path_2" rel="noopener">fonte</a></li><li><strong>Terra</strong>: Dry Ground 01, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/dry_ground_01" rel="noopener">fonte</a></li><li><strong>Madeira</strong>: Weathered Planks, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/weathered_planks" rel="noopener">fonte</a></li><li><strong>Metal</strong>: Corrugated Iron, de Poly Haven, CC0 (domínio público), cor, normal e rugosidade em 1K, compactados em KTX2. <a href="https://polyhaven.com/a/corrugated_iron" rel="noopener">fonte</a></li><li><strong>Céu da manhã</strong>: Blouberg Sunrise 2, de Poly Haven, CC0 (domínio público), reduzido para 256 x 128. <a href="https://polyhaven.com/a/blouberg_sunrise_2" rel="noopener">fonte</a></li><li><strong>Céu nublado depois da chuva</strong>: Pedestrian Overpass, de Poly Haven, CC0 (domínio público), reduzido para 256 x 128. <a href="https://polyhaven.com/a/pedestrian_overpass" rel="noopener">fonte</a></li><li><strong>Céu do meio-dia</strong>: Quarry 01, de Poly Haven, CC0 (domínio público), reduzido para 256 x 128. <a href="https://polyhaven.com/a/quarry_01" rel="noopener">fonte</a></li><li><strong>Céu da tarde</strong>: Spruit Sunrise, de Poly Haven, CC0 (domínio público), reduzido para 256 x 128. <a href="https://polyhaven.com/a/spruit_sunrise" rel="noopener">fonte</a></li><li><strong>Céu do fim de tarde</strong>: Venice Sunset, de Poly Haven, CC0 (domínio público), reduzido para 256 x 128. <a href="https://polyhaven.com/a/venice_sunset" rel="noopener">fonte</a></li><li><strong>Vaso com planta</strong>: Diffuse Transmission Plant, de Eric Chadwick (Darmstadt Graphics Group), a partir de um modelo de Rico Cilliers em domínio público, CC BY 4.0, simplificado e compactado para o jogo. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant" rel="noopener">fonte</a></li><li><strong>Garrafa</strong>: Water Bottle, de Microsoft, CC0 (domínio público), compactado para o jogo. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/WaterBottle" rel="noopener">fonte</a></li><li><strong>Poste da praça</strong>: Lantern, de Microsoft, CC0 (domínio público), compactado para o jogo. <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern" rel="noopener">fonte</a></li></ul>
+  </section>
+
+  <section class="texto" aria-labelledby="t-priv">
+    <h2 id="t-priv">Seus dados</h2>
+    <p>O jogo não pede cadastro. Nível, estrelas, conquistas, o recorde do arcade e as marcações da vistoria ficam só no seu navegador, e o botão Apagar meu progresso, em Conquistas, limpa tudo. A vistoria é no sistema da confiança: ninguém confere, quem ganha é a sua casa.</p>
+    <p>O mural do arcade é opcional. Só quando você entra com uma conta o site guarda o seu apelido, a foto do login se você marcar essa opção em Minha conta, e o placar das suas partidas do arcade (semana, pontos, duração, focos e mosquitos) para montar o mural. Seu e-mail não aparece para ninguém. Veja a <a href="../privacidade/">política de privacidade</a>.</p>
+  </section>
+
+  <section class="texto" aria-labelledby="t-fontes">
+    <h2 id="t-fontes">Fontes</h2>
+    <ul>
+      <li><a href="https://agenciagov.ebc.com.br/noticias/202412/confira-8-dicas-para-prevenir-os-focos-do-mosquito-com-apenas-10-minutos-por-semana" target="_blank" rel="noopener">Agência Gov: 8 dicas para prevenir os focos do mosquito com 10 minutos por semana</a> (dezembro de 2024).</li>
+      <li><a href="https://agenciagov.ebc.com.br/noticias/202403/saiba-como-e-utilizado-o-fumace-no-combate-ao-mosquito-da-dengue" target="_blank" rel="noopener">Agência Gov: como é usado o fumacê no combate ao mosquito</a> (março de 2024).</li>
+      <li><a href="https://www.ioc.fiocruz.br/dengue/folder.pdf" target="_blank" rel="noopener">Fiocruz (IOC): folheto sobre o ciclo do Aedes e a ação semanal de 10 minutos</a>.</li>
+      <li><a href="https://www.conass.org.br/?p=40568" target="_blank" rel="noopener">Conass: Ministério da Saúde reforça orientações para o período chuvoso</a> (criadouros mais comuns em 2023).</li>
+    </ul>
+    <p>O jogo simplifica a realidade. A bomba de larvicida é coisa de jogo: na vida real, larvicida é aplicado pelos agentes de saúde, e em casa o certo é eliminar o recipiente.</p>
+  </section>
+</main>
+<footer>
+  Serufo · Patrulha Antidengue com texturas · <a href="mailto:serufo@ufmg.br">serufo@ufmg.br</a> · <a href="../">serufo.github.io</a>
+<div style="font-size:.85rem;opacity:.75;margin-top:6px">Este site usa Google Analytics e Microsoft Clarity para estatísticas de acesso. <a href="../privacidade/" data-privacidade>Política de privacidade</a></div>
+</footer>
+
+<script>
+        // ========== THEME TOGGLE ==========
+        const themeToggle = document.getElementById('themeToggle');
+        // Ciclo: claro -> escuro -> terminal -> claro. O ícone mostra o próximo tema.
+        const TEMAS = ['light', 'dark', 'terminal'];
+        const PROX_ICONE = { light: 'fa-moon', dark: 'fa-terminal', terminal: 'fa-sun' };
+        let temaAtual = 'light';
+        try { temaAtual = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        if (!TEMAS.includes(temaAtual)) temaAtual = 'light';
+        const aplicarTema = t => {
+            if (t === 'light') document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', t);
+            themeToggle.innerHTML = '<i class="fas ' + PROX_ICONE[t] + '" aria-hidden="true"></i>';
+        };
+        aplicarTema(temaAtual);
+        themeToggle.addEventListener('click', () => {
+            temaAtual = TEMAS[(TEMAS.indexOf(temaAtual) + 1) % TEMAS.length];
+            aplicarTema(temaAtual);
+            try { localStorage.setItem('theme', temaAtual); } catch (e) {}
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileToggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('nav');
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('active');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        });
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+
+        // ========== HEADER SCROLL ==========
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+</script>
+<!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
+<script>
+(function(){var c=document.getElementById('jogoCamada');
+function aviso(d){if(window.__jogo3Pronto||!c)return;window.__jogo3Pronto=true;c.className='jogo-camada ativa';
+c.innerHTML='<div class="jc-cartao jc-inicio"><h3>O 3D n\u00e3o abriu aqui</h3><p>Algo impediu o jogo de come\u00e7ar neste navegador. Tente recarregar a p\u00e1gina ou abrir no Chrome atualizado.</p><p class="jc-resumo"></p><p>Enquanto isso, a <a href="https://serufo.github.io/praticas/patrulha-antidengue-2.html" target="_blank" rel="noopener">vers\u00e3o 2</a> roda em qualquer navegador.</p></div>';
+var r=c.querySelector('.jc-resumo');if(r)r.textContent=d?('Detalhe t\u00e9cnico: '+d):'';}
+window.addEventListener('error',function(e){var t=e&&e.target,j=/patrulha-antidengue-3\.js/;if(t&&t!==window){if(t.tagName!=='SCRIPT'||!j.test(t.src||''))return;}else if(e&&e.filename&&!j.test(e.filename))return;aviso(e&&e.message?e.message:'erro ao carregar o script');},true);
+setTimeout(function(){aviso('o jogo demorou mais de 30 segundos para iniciar');},30000);})();
+</script>
+<link rel="stylesheet" href="../assets/dados/dados.css?v=6">
+<script src="../assets/dados/config.js?v=4"></script>
+<script src="../assets/dados/dados.js?v=12"></script>
+<script src="../assets/dados/conta.js?v=8"></script>
+<script src="../assets/dados/mural.js?v=7"></script>
+<script src="patrulha-antidengue-texturas.js?v=1"></script>
+<script src="/assets/compartilhar.js" defer></script>
+<script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
+</body>
+</html>

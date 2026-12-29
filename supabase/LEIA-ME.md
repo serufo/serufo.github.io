@@ -38,6 +38,8 @@ curl -X POST https://SEU-PROJETO.supabase.co/functions/v1/enviar-aviso \
 ```
 
 ## 7. Avisos por e-mail
+**Resumo semanal (28/12/2026):** os formulários do resumo semanal, que não pedem conta, gravam no banco pela função `inscrever_resumo`. Para ligar: rode `atualizacao-2026-12-28-resumo-semanal.sql` no SQL Editor **antes** de publicar o site novo. Ninguém lê a lista pelo site; para ver ou exportar, use as consultas do fim desse arquivo no painel. Cada inscrito tem um link de cancelamento (`/resumo/cancelar.html?t=` + `token_cancelar`) para pôr nos e-mails. O destino dos formulários fica em `assets/captura.js` (banco do site ou, se um dia quiser, o endereço de um formulário do Kit).
+
 O site só guarda quem marcou "Receber por e-mail". Para mandar, exporte a lista (consulta no fim do `esquema.sql`) para o serviço de e-mail que você escolher (Kit, Brevo...). Atualize a página de privacidade se o serviço mudar.
 
 ## 8. Moderação

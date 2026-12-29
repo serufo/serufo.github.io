@@ -1189,6 +1189,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 36px;font-weight:600}
 .hero-links a{color:var(--secondary)}
 .hero-note{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.hero-consent{flex:1 1 100%;display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.4;color:var(--text-muted);text-align:left;cursor:pointer}
+.hero-form .hero-consent input{flex:0 0 auto;width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;border-radius:4px;accent-color:var(--grad-a)}
+.hero-consent a{color:inherit;text-decoration:underline}
 .grade-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .compact-list{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
 .compact-list li{padding-left:18px;position:relative}
@@ -1293,6 +1296,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <!--seo:fim-->
 <link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
 <link rel="stylesheet" href="../assets/menu.css?v=1">
+<script src="/assets/captura.js"></script>
 </head>
 <body>
 <header id="header">
@@ -1331,6 +1335,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <label class="nowrap" for="heroEmail" style="position:absolute;left:-9999px">La tua email</label>
 <input autocomplete="email" id="heroEmail" name="email" placeholder="La tua email migliore" required="" type="email"/>
 <button type="submit">Voglio il riepilogo settimanale</button>
+<label class="hero-consent"><input type="checkbox" name="consentimento" required><span>Acconsento a ricevere via email il riepilogo settimanale e gli avvisi dei corsi. Posso annullare quando voglio. <a href="/it/privacidade/">Privacy</a></span></label>
 </form>
 <p class="hero-note" id="heroMsg">Un'email a settimana con ciò che è uscito nelle serie (in portoghese). Gratis, puoi disiscriverti quando vuoi.</p>
 <div class="hero-links">
@@ -1374,8 +1379,8 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <input aria-label="Il tuo nome (facoltativo)" autocomplete="name" name="nome" placeholder="Il tuo nome (facoltativo)" type="text"/>
 <input aria-label="La tua email" autocomplete="email" name="email" placeholder="La tua email migliore" required="" type="email"/>
 <button type="submit">Voglio riceverlo</button>
+<label class="hero-consent"><input type="checkbox" name="consentimento" required><span>Acconsento a ricevere via email il riepilogo settimanale e gli avvisi dei corsi. Posso annullare quando voglio. <a href="/it/privacidade/">Privacy</a></span></label>
 </form>
-<p class="hero-note" style="text-align:center">Iscrivendoti accetti di ricevere il riepilogo settimanale e gli avvisi dei corsi. Puoi disiscriverti in qualsiasi momento.</p>
 </div>
 </section>
 <section id="aulas" style="background:var(--bg)">
@@ -1581,7 +1586,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=((f.nome&&f.nome.value)||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      if(window.capturaEnviar&&window.capturaEnviar(f,e,email,nome)) return;
       e.preventDefault();
       var corpo='Ciao, Serufo!\n\nVorrei ricevere il riepilogo settimanale delle serie, il materiale di supporto degli episodi e gli avvisi di corsi e lezioni.\n\nNome: '+(nome||'(non indicato)')+'\nE-mail: '+email+'\nInteressi: riepilogo settimanale, materiale di supporto, corsi e lezioni\nOrigine: '+(f.dataset.origem||location.pathname)+'\n\nAutorizzo l\'invio di queste email e so che posso disiscrivermi quando voglio.';
       location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Voglio ricevere il riepilogo settimanale')+'&body='+encodeURIComponent(corpo);

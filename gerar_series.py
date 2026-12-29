@@ -17,10 +17,12 @@ from datetime import date, timedelta
 from PIL import Image
 
 from aplicar_tema import aplicar as _aplicar_tema
+from aplicar_captura import aplicar as _aplicar_captura
 
 def _tema(html):
     # Tema verde do site (claro verde, escuro azul, terminal).
-    return _aplicar_tema(html)[0]
+    # e liga o formulário do resumo semanal ao destino único (assets/captura.js).
+    return _aplicar_captura(_aplicar_tema(html)[0])[0]
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
@@ -877,9 +879,9 @@ def bloco_episodio(cor, num, titulo, pasta, data, primeiro=False):
     </article>"""
 
 CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até 10 mil assinantes).
-     Para ativar a lista: criar conta em kit.com, criar formulário inline e colar a URL de
-     envio do formulário em data-endpoint abaixo (ex.: https://app.kit.com/forms/XXXX/subscriptions).
-     Enquanto data-endpoint estiver vazio, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+     O destino das inscrições fica num lugar só: assets/captura.js (banco do site ou Kit).
+     Sem destino ligado, o envio abre e-mail estruturado para serufo@ufmg.br. -->
+<script src="/assets/captura.js"></script>
 <style>
 .captura-form{margin-top:18px;text-align:left;max-width:100%;box-sizing:border-box}
 .captura-campos{display:flex;flex-wrap:wrap;gap:10px;max-width:100%;box-sizing:border-box}
@@ -906,9 +908,9 @@ CAPTURA_FORM = """<!-- Captura de e-mail: provedor recomendado Kit (grátis até
     f.addEventListener('submit',function(e){
       var email=(f.email.value||'').trim(), nome=(f.nome.value||'').trim();
       if(window.gtag) gtag('event','envio_captura',{origem:f.dataset.origem||location.pathname});
-      if(f.dataset.endpoint){ f.action=f.dataset.endpoint; f.enctype='application/x-www-form-urlencoded'; return; }
+      if(window.capturaEnviar&&window.capturaEnviar(f,e,email,nome)) return;
       e.preventDefault();
-      var corpo='Olá, Serufo!\n\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\n\nNome: '+(nome||'(não informado)')+'\nE-mail: '+email+'\nInteresses: resumo semanal, material de apoio, turmas e cursos\nOrigem: '+(f.dataset.origem||location.pathname)+'\n\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
+      var corpo='Olá, Serufo!\\n\\nQuero receber o resumo semanal das séries, o material de apoio dos episódios e os avisos de turmas e cursos.\\n\\nNome: '+(nome||'(não informado)')+'\\nE-mail: '+email+'\\nInteresses: resumo semanal, material de apoio, turmas e cursos\\nOrigem: '+(f.dataset.origem||location.pathname)+'\\n\\nAutorizo o envio desses e-mails e sei que posso cancelar quando quiser.';
       location.href='mailto:serufo@ufmg.br?subject='+encodeURIComponent('Quero receber o resumo semanal')+'&body='+encodeURIComponent(corpo);
     });
   });

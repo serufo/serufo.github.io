@@ -19,10 +19,12 @@ import gerar_series as gs
 from ilustracoes_novidades import ILUSTRACOES
 
 from aplicar_tema import aplicar as _aplicar_tema
+from aplicar_captura import aplicar as _aplicar_captura
 
 def _tema(html):
     # Tema verde do site (claro verde, escuro azul, terminal).
-    return _aplicar_tema(html)[0]
+    # e liga o formulário do resumo semanal ao destino único (assets/captura.js).
+    return _aplicar_captura(_aplicar_tema(html)[0])[0]
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "novidades")

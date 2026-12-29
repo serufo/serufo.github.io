@@ -326,12 +326,14 @@
           'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }',
           'void main(){',
           ' vec3 d = normalize(vDir);',
-          ' float h = clamp(d.y, -0.12, 1.0);',
-          // dispersão atmosférica simplificada: horizonte claro, zênite profundo
-          ' vec3 cor = mix(vec3(0.82,0.90,0.96), vec3(0.16,0.42,0.78), pow(max(h,0.0), 0.52));',
-          ' cor = mix(vec3(0.78,0.86,0.90), cor, smoothstep(-0.12, 0.02, d.y));',
+          ' float h = clamp(d.y, -0.14, 1.0);',
+          // A camera do menu orbita olhando para baixo (topo do quadro fica
+          // no horizonte ou abaixo dele): o horizonte precisa ser azul de
+          // verdade, nao quase branco, senao o ceu do menu vira cinza.
+          ' vec3 cor = mix(vec3(0.42,0.66,0.90), vec3(0.08,0.34,0.76), pow(max(h,0.0), 0.42));',
+          ' cor = mix(vec3(0.36,0.58,0.84), cor, smoothstep(-0.14, 0.03, d.y));',
           ' float s = max(dot(d, dirSol), 0.0);',
-          ' cor += vec3(1.0,0.86,0.58) * (pow(s, 420.0) * 1.6 + pow(s, 24.0) * 0.22 + pow(s, 4.0) * 0.07);',
+          ' cor += vec3(1.0,0.86,0.58) * (pow(s, 420.0) * 1.6 + pow(s, 32.0) * 0.28 + pow(s, 6.0) * 0.10);',
           ' cor += (hash(gl_FragCoord.xy) - 0.5) / 255.0;', // anti-bandas
           ' gl_FragColor = vec4(pow(cor, vec3(0.82)), 1.0);',
           '}'
@@ -366,8 +368,8 @@
           opacity: .5 + alea() * .35
         });
         var sp = new THREE.Sprite(mat);
-        var ang = alea() * Math.PI * 2, raio = 60 + alea() * 130;
-        sp.position.set(Math.cos(ang) * raio, 56 + alea() * 34, Math.sin(ang) * raio);
+        var ang = alea() * Math.PI * 2, raio = 55 + alea() * 120;
+        sp.position.set(Math.cos(ang) * raio, 38 + alea() * 26, Math.sin(ang) * raio);
         sp.scale.set(34 + alea() * 32, 11 + alea() * 8, 1);
         sp.userData.realismo = true;
         sp.userData.velocidade = .5 + alea() * .8;
@@ -612,8 +614,8 @@
       preenchimento.position.set(-40, 34, -26);
       preenchimento.userData.realismo = true;
       cena.add(preenchimento); adicionados.push(preenchimento);
-      cena.fog = new THREE.FogExp2(0xc4dcee, .0042);
-      cena.background = new THREE.Color(0xa8d4f0); // seguranca se o domo falhar
+      cena.fog = new THREE.FogExp2(0xc4dcee, .0026);
+      cena.background = new THREE.Color(0x6ba8dd); // seguranca se o domo falhar
       if (estado.tier > 0) ambientePBR();
       fazerCeu(dirSol);
       fazerNuvens();

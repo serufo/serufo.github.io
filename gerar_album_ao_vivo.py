@@ -6,7 +6,8 @@ Depois rode `python3 i18n/construir.py gerar` (versões en/es/it) e `python3 ger
 
 A página mostra dois eventos reais (casamento Carol & Serufo e aniversário de 1 ano do
 Jotavê) e explica o funcionamento a partir do código do repositório s2photobook.
-Nenhuma foto de convidado é reproduzida: as telas são desenhos feitos aqui.
+Nenhuma foto de convidado é reproduzida: as telas são desenhos feitos aqui. A tela do casamento
+usa a foto dos noivos do próprio site (img/album-ao-vivo-noivos.webp), com o sim do Serufo (30/12/2026).
 Os textos das telas dos sites ficam em português nas quatro línguas (data-i18n="manter").
 """
 import os
@@ -37,7 +38,7 @@ CSS = CSS_COMUM + r"""
 .aa-rosa{background:#e91e63;color:#fff;font-family:'Comic Sans MS','Segoe Print',cursive;padding:30px 16px 0}
 .aa-rosa .t-btn{background:#fff;color:#e91e63;width:80%;align-self:center}
 .aa-rosa .t-conv{text-align:center}
-.aa-rosa .silh{margin-top:auto;align-self:center;width:88%;opacity:.9}
+.aa-rosa .foto{margin-top:auto;align-self:center;width:100%;height:auto;display:block}
 .aa-escuro{background:#0b0b0b;color:#f5f5f5;font-family:Georgia,'Times New Roman',serif;padding:0 16px;justify-content:center;text-align:center}
 .aa-escuro .t-data{font-size:1rem;letter-spacing:0}
 .aa-escuro .t-tit{font-size:.82rem;color:#d4d4d4}
@@ -165,7 +166,7 @@ def tela_casamento():
     return ('<div class="aa-fone aa-rosa" data-i18n="manter" aria-hidden="true">'
             '<div class="t-data">03 DE DEZEMBRO DE 2021</div><div class="t-tit">Casamento<br>Caroline &amp; Serufo</div>'
             '<div class="t-conv">Compartilhe sua foto com a gente...</div><div class="t-btn">ENTRAR</div>'
-            f'{SILHUETA}</div>')
+            '<img class="foto" src="img/album-ao-vivo-noivos.webp" alt="" width="408" height="442" loading="lazy"></div>')
 
 
 def tela_jotave():
@@ -213,7 +214,7 @@ def pagina():
         </div>
       </article>
     </div>
-    <p class="aa-nota"><b>Sobre as imagens desta página:</b> as telas acima são desenhos das páginas de entrada. Nenhuma foto de convidado foi copiada para cá. Nos sites dos eventos, a galeria só abre para quem entra com a conta Google.</p>
+    <p class="aa-nota"><b>Sobre as imagens desta página:</b> as telas acima são desenhos das páginas de entrada, com a foto dos noivos que está no site do casamento. Nenhuma foto de convidado foi copiada para cá. Nos sites dos eventos, a galeria só abre para quem entra com a conta Google.</p>
   </div>
 </section>
 

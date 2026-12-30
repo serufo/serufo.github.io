@@ -193,7 +193,7 @@ def pagina():
 <section class="pg-secao" aria-labelledby="aa-exemplos-tit">
   <div class="container">
     <h2 id="aa-exemplos-tit">Dois eventos que usaram o álbum ao vivo</h2>
-    <p class="sub">O mesmo sistema, com o nome, a data, as cores e as letras de cada festa. As páginas de entrada dos dois sites continuam no ar, como registro dos eventos.</p>
+    <p class="sub">O mesmo sistema, com o nome, a data, as cores e as letras de cada festa. Os dois sites continuam no ar para você conhecer.</p>
     <div class="aa-exemplos">
       <article class="aa-card">
         <div class="aa-vitrine">{tela_casamento()}</div>
@@ -209,7 +209,7 @@ def pagina():
         <div class="aa-corpo">
           <span class="aa-area">Aniversário · 17 de maio de 2025</span>
           <h3>Jotavê, 1 ano</h3>
-          <p>O mesmo código, com outra cara: fundo escuro, letras clássicas e o título do aniversário. Bastou trocar os textos e o tema e publicar um site novo. Hoje o álbum desse site está desligado, e só a entrada fica no ar.</p>
+          <p>O mesmo código, com outra cara: fundo escuro, letras clássicas e o título do aniversário. Bastou trocar os textos e o tema e publicar um site novo.</p>
           <a class="btn btn-primary" href="{JOTAVE}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Abrir jotave-2641d.web.app</span></a>
         </div>
       </article>

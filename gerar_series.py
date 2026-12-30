@@ -78,7 +78,8 @@ SERIES = [
       (11, "Hash consistente", "serie-engenharia-profundidade/episodio-11", "dez/2026"),
       (12, "PubSub: publicar e assinar", "serie-engenharia-profundidade/episodio-12", "dez/2026"),
       (13, "Circuit breaker e retry com backoff", "serie-engenharia-profundidade/episodio-13", "dez/2026"),
-      (14, "Eleição de líder e quórum", "serie-engenharia-profundidade/episodio-14", "dez/2026")]),
+      (14, "Eleição de líder e quórum", "serie-engenharia-profundidade/episodio-14", "dez/2026"),
+      (15, "Saga: transações sem 2PC", "serie-engenharia-profundidade/episodio-15", "dez/2026")]),
     ("novos-cargos-da-ia", "Novos cargos da IA", "#f59e0b",
      "A IA não está só eliminando tarefas: está criando cargos. Chief AI Officer, engenheiro "
      "de prompt, de contexto, de avaliações, gestores de agentes e de governança — quem são, "
@@ -220,7 +221,6 @@ PROXIMOS = {
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],
     "engenharia-em-profundidade": [
-        (15, "Saga: transações sem 2PC", "30/12/2026"),
         (16, "Git revert e o conflito", "31/12/2026"),
         (17, "Avaliar um agente: o eval harness", "01/01/2027"),
     ],

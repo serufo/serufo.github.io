@@ -43,6 +43,7 @@ CSS = CSS_COMUM + r"""
 .pj-copiar:hover{background:rgba(var(--tint),.12)}
 .pj-copiar:focus-visible{outline:2px solid var(--secondary)}
 .pj-corpo .btn{margin-top:auto;justify-content:center;text-align:center}
+.pj-corpo .pj-extra{margin-top:10px}
 .pj-breve{margin-top:auto;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--border);color:var(--text-muted);font-weight:600;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){.pj-card,.pj-img img{transition:none}.pj-card:hover,.pj-card:hover .pj-img img{transform:none}}
 """
@@ -86,9 +87,14 @@ def card(p, n):
                   f'{linha("Senha", ac["senha"])}</div>')
     itens = "".join(f'<li><i class="fas fa-check" aria-hidden="true"></i><span>{e(i)}</span></li>' for i in p["itens"])
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p["tecnologias"])
+    ex = p.get("exemplos")  # opcional: {"rotulo": ..., "url": ...} (página do próprio site)
+    extra = ""
+    if ex:
+        extra = (f'<a class="btn btn-outline pj-extra" href="{e(ex["url"])}">'
+                 f'<i class="fas fa-camera-retro" aria-hidden="true"></i><span>{e(ex["rotulo"])}</span></a>')
     return (f'<li class="pj-card" id="{e(p["id"])}">{topo}<div class="pj-corpo"><span class="pj-area">{e(p["area"])}</span>'
             f'<h2>{e(p["nome"])}</h2><p>{e(p["descricao"])}</p><ul class="pj-itens">{itens}</ul>'
-            f'<div class="pj-tags">{tags}</div>{acesso}{fim}</div></li>')
+            f'<div class="pj-tags">{tags}</div>{acesso}{fim}{extra}</div></li>')
 
 
 def pagina():

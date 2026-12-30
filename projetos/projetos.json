@@ -27,7 +27,8 @@
     ],
     "tecnologias": ["Next.js", "TypeScript", "Firebase"],
     "imagem": "img/krab.webp",
-    "alt": "Painel do Krab com a agenda do dia, no computador e no celular"
+    "alt": "Painel do Krab com a agenda do dia, no computador e no celular",
+    "url": "https://krab-ofl9i.web.app"
   },
   {
     "id": "alphatekton",
@@ -41,7 +42,8 @@
     ],
     "tecnologias": ["Next.js", "TypeScript", "Firebase"],
     "imagem": "img/alphatekton.webp",
-    "alt": "Grade de lotes do Alpha Tekton no computador e no celular"
+    "alt": "Grade de lotes do Alpha Tekton no computador e no celular",
+    "url": "https://alphatekton.web.app"
   },
   {
     "id": "s2eventos",

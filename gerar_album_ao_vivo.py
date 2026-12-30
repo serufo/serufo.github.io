@@ -193,7 +193,7 @@ def pagina():
 <section class="pg-secao" aria-labelledby="aa-exemplos-tit">
   <div class="container">
     <h2 id="aa-exemplos-tit">Dois eventos que usaram o álbum ao vivo</h2>
-    <p class="sub">O mesmo sistema, com o nome, a data, as cores e as letras de cada festa. Os sites continuam no ar para você conhecer.</p>
+    <p class="sub">O mesmo sistema, com o nome, a data, as cores e as letras de cada festa. As páginas de entrada dos dois sites continuam no ar, como registro dos eventos.</p>
     <div class="aa-exemplos">
       <article class="aa-card">
         <div class="aa-vitrine">{tela_casamento()}</div>
@@ -209,12 +209,12 @@ def pagina():
         <div class="aa-corpo">
           <span class="aa-area">Aniversário · 17 de maio de 2025</span>
           <h3>Jotavê, 1 ano</h3>
-          <p>O mesmo código, com outra cara: fundo escuro, letras clássicas e o título do aniversário. Bastou trocar os textos e o tema e publicar um site novo.</p>
+          <p>O mesmo código, com outra cara: fundo escuro, letras clássicas e o título do aniversário. Bastou trocar os textos e o tema e publicar um site novo. Hoje o álbum desse site está desligado, e só a entrada fica no ar.</p>
           <a class="btn btn-primary" href="{JOTAVE}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i><span>Abrir jotave-2641d.web.app</span></a>
         </div>
       </article>
     </div>
-    <p class="aa-nota"><b>Sobre as imagens desta página:</b> as telas acima são desenhos das páginas de entrada, com a foto dos noivos que está no site do casamento. Nenhuma foto de convidado foi copiada para cá. Nos sites dos eventos, a galeria só abre para quem entra com a conta Google.</p>
+    <p class="aa-nota"><b>Sobre as imagens desta página:</b> as telas acima são desenhos das páginas de entrada, com a foto dos noivos que está no site do casamento. Nenhuma foto de convidado foi copiada para cá.</p>
   </div>
 </section>
 
@@ -266,7 +266,7 @@ def pagina():
     <div class="aa-arq">
       <div>
         <div class="aa-bloco"><h3><i class="fas fa-mobile-alt" aria-hidden="true"></i>Celular do convidado</h3><p>Reduz a foto para até 2048 pixels e cria uma miniatura de 512 pixels para a galeria carregar rápido.</p></div>
-        <div class="aa-bloco"><h3><i class="fab fa-google" aria-hidden="true"></i>Login com Google</h3><p>O Firebase Authentication identifica cada convidado. Sem login, ninguém envia fotos nem abre a galeria.</p></div>
+        <div class="aa-bloco"><h3><i class="fab fa-google" aria-hidden="true"></i>Login com Google</h3><p>O Firebase Authentication identifica cada convidado. Só quem entra com a conta Google consegue enviar fotos.</p></div>
       </div>
       <div class="aa-seta" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
       <div>

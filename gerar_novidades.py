@@ -449,6 +449,27 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "30/12/2026",
+        "titulo": "IA no RH: o erro silencioso na triagem de currículos",
+        "resumo": "Triar currículos com IA ganha velocidade, mas critério mal calibrado elimina gente boa por palavra-chave, formato ou lacuna na trajetória — sem ninguém olhar o que foi descartado. A IA ordena; quem calibra o critério e audita os descartes é o RH. Na sua empresa, alguém revisa o que a IA descarta?",
+        "youtube": "8Gkh9t7MZRg",
+        "fonte": "Harvard Business School + Accenture, \"Hidden Workers: Untapped Talent\" (2021): 88% dos empregadores ouvidos concordaram que candidatos qualificados de alta capacitação são eliminados por não bater exatamente com os critérios da vaga.",
+    },
+    {
+        "data": "29/12/2026",
+        "titulo": "IA no consultório: onde o médico não pode sair de cena",
+        "resumo": "Resumo automático de consulta devolve tempo ao atendimento, mas uma alergia ignorada ou uma dose trocada na transcrição muda completamente a conduta. A IA prepara o rascunho; quem lê, corrige e assina é o médico. Na sua clínica, como é a revisão do resumo por IA?",
+        "youtube": "-EDgmYBseQA",
+        "fonte": "Exemplo prático, sem notícia do dia nem número na fala; risco documentado em auditoria de escribas de IA (arXiv:2608.31017, 31/08/2026), com falhas concentradas em alergia e medicação, e omissões como erro frequente em escribas clínicos.",
+    },
+    {
+        "data": "29/12/2026",
+        "titulo": "Nenhuma IA funciona bem sem gente por trás",
+        "resumo": "Chatbot no atendimento acelera a resposta, mas quem define regra, confere exceção e assume o erro continua sendo gente. Sem processo, dono e revisão humana, a automação só escala o problema mais rápido — sem revisão, o robô promete o que a empresa não cumpre.",
+        "youtube": "cf-e5MbReFQ",
+        "fonte": "Exemplo prático da tese do par de hoje (Inteligência Artificial com Inteligência Humana por trás), sem notícia do dia nem número na fala.",
+    },
+    {
         "data": "28/12/2026",
         "titulo": "Os robozinhos explodiram: prompt-to-app sem revisão vira isso",
         "resumo": "Cena final, sem fala, da sequência de hoje sobre prompt-to-app: criar app em horas é fácil; sustentar sem revisão técnica é que faz tudo explodir. Na sua empresa, quem revisa o app que a IA gerou antes de ir para produção?",

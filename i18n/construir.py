@@ -34,6 +34,8 @@ PAGINAS = [
     'novidades/prompts-que-acertam-e-gastam-menos.html',
     # Política de privacidade (26/12/2026): página fixa, nas quatro línguas.
     'privacidade/index.html',
+    # Álbum ao vivo do S2 Eventos (30/12/2026): exemplos reais, nas quatro línguas.
+    'projetos/album-ao-vivo.html',
 ]
 # scripts locais que também ganham cópia traduzida
 SCRIPTS = ['aulas/app.js']

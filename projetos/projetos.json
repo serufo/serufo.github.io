@@ -64,19 +64,19 @@
     "id": "s2eventos",
     "nome": "S2 Eventos",
     "area": "Eventos",
-    "descricao": "Cadastro de eventos e convidados para casamentos, formaturas e festas. Nesta demonstração, tudo fica só no seu navegador.",
+    "descricao": "Plataforma para criar o álbum ao vivo de casamentos, aniversários e formaturas. O convidado lê o QR code no telão, tira a foto pelo celular e ela aparece na hora.",
     "itens": [
-      "Eventos com data, horários e situação",
-      "Fotos de capa e de fundo de cada evento",
-      "Lista de convidados por grupo"
+      "Painel do organizador, com site e endereço próprio para cada evento",
+      "Telão com QR code, faixa com o nome, transições e tempo de cada foto",
+      "Câmera do convidado no navegador, sem instalar aplicativo"
     ],
     "tecnologias": [
       "React",
-      "TypeScript",
-      "Material UI"
+      "Material UI",
+      "Firebase"
     ],
-    "imagem": "img/s2eventos.webp",
-    "alt": "Cadastro de evento do S2 Eventos no computador e a lista de eventos no celular",
+    "imagem": "img/s2eventos-saas.webp",
+    "alt": "Tela de entrada do S2 Eventos no computador, telão com fotos e QR code, e a câmera no celular",
     "url": "https://photobook-9e803.web.app",
     "exemplos": {
       "rotulo": "Ver o álbum ao vivo em festas reais",

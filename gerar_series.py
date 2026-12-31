@@ -27,7 +27,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30"}
+HORARIOS = {"ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30", "tfm-gradient-boosting": "11h"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -193,11 +193,28 @@ SERIES = [
       (3, "Aprendizado Supervisionado — regressão e classificação", "serie-revisao-ia/carrossel-3", "dez/2026"),
       (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "serie-revisao-ia/carrossel-4", "dez/2026"),
       (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "serie-revisao-ia/carrossel-5", "dez/2026")]),
+    ("tfm-gradient-boosting", "TFM × Gradient Boosting", "#a8e63c",
+     "Tabular Foundation Models (TabPFN, TabICL) já substituem o gradient boosting "
+     "(XGBoost, CatBoost)? A série técnica compara os dois regimes: dados pequenos e "
+     "escassos, como estudos clínicos, onde o TFM entrega baseline forte sem tuning; e "
+     "dados grandes, latência de tempo real e CPU, onde o GBM ainda reina. Licença, "
+     "hardware e restrições monotônicas entram na conta, com checklist final de escolha. "
+     "Um episódio por dia às 11h, carrossel e vídeo.",
+     [(1, "TFMs já substituem o gradient boosting?", "serie-tfm-gradient-boosting/episodio-01", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
+    "tfm-gradient-boosting": [
+        (2, "O que é um Tabular Foundation Model", "01/01/2027"),
+        (3, "Como o GBM aprende", "02/01/2027"),
+        (4, "Dados pequenos: onde o TFM brilha", "03/01/2027"),
+        (5, "Dados grandes e latência: onde o GBM reina", "04/01/2027"),
+        (6, "Tuning × baseline imediato", "05/01/2027"),
+        (7, "Licença, CPU/GPU e restrições", "06/01/2027"),
+        (8, "Guia de escolha: checklist final", "07/01/2027"),
+    ],
     "revisao-completa-em-ia": [
         (6, "CNNs — visão computacional e transfer learning", "01/01/2027"),
         (7, "RNNs e Transformers — sequências, atenção, BERT e GPT", "02/01/2027"),
@@ -292,19 +309,6 @@ CAPA_FUTURA = {
 # episódios publicados e deixe os restantes em PROXIMOS.
 # (slug, nome, cor, proposta, estreia, [títulos dos episódios em ordem], horário)
 FUTURAS = [
-    ("tfm-gradient-boosting", "TFM × Gradient Boosting", "#a8e63c",
-     "Tabular Foundation Models (TabPFN, TabICL) já substituem o gradient boosting "
-     "(XGBoost, CatBoost)? A série técnica compara os dois regimes: dados pequenos e "
-     "escassos, como estudos clínicos, onde o TFM entrega baseline forte sem tuning; e "
-     "dados grandes, latência de tempo real e CPU, onde o GBM ainda reina. Licença, "
-     "hardware e restrições monotônicas entram na conta, com checklist final de escolha. "
-     "Um episódio por dia às 11h, carrossel e vídeo.",
-     date(2026, 12, 31),
-     ["TFMs já substituem o gradient boosting?", "O que é um Tabular Foundation Model",
-      "Como o GBM aprende", "Dados pequenos: onde o TFM brilha",
-      "Dados grandes e latência: onde o GBM reina", "Tuning × baseline imediato",
-      "Licença, CPU/GPU e restrições", "Guia de escolha: checklist final"],
-     "11h"),
     ("ia-responsavel-pesquisa-clinica", "IA Responsável na Pesquisa Clínica", "#085a6e",
      "Inteligência artificial responsável e segura na pesquisa clínica, para pesquisadores "
      "e profissionais de saúde: privacidade e LGPD, viés em amostras, validação no seu "

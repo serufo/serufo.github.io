@@ -150,7 +150,8 @@ SERIES = [
     ("avulsos", "Avulsos", "#be3c28",
      "Carrosséis únicos, fora das séries.",
      [(1, "IA no atendimento público: por onde começar", "carrossel-atendimento-publico", "dez/2026"),
-      (2, "IA na pós-graduação agora tem regra (Portaria CAPES 494/2026)", "episodio-capes-portaria-494", "dez/2026")]),
+      (2, "IA na pós-graduação agora tem regra (Portaria CAPES 494/2026)", "episodio-capes-portaria-494", "dez/2026"),
+      (3, "Como a IA pode nos tornar médicos mais humanos?", "avulso-medicos-mais-humanos", "dez/2026")]),
     ("ia-de-confianca", "IA de confiança", "#f59e0b",
      "Por que a IA é uma transformação contínua e o que a torna confiável: propósito claro, "
      "dados de qualidade, o garimpo e a proveniência dos dados, IA agêntica com governança "

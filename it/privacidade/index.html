@@ -208,6 +208,10 @@
 </script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="/assets/tema-verde.css" rel="stylesheet"/>
+<link data-sd-app="" href="/site.webmanifest" rel="manifest"/><link href="/assets/icone-app-180.png" rel="apple-touch-icon"/><meta content="Serufo" name="apple-mobile-web-app-title"/>
+<link href="/assets/menu.css?v=1" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link data-v2="" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link data-v2="" href="/assets/v2.css?v=1" rel="stylesheet"/>
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/privacidade/">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/privacidade/">
@@ -225,9 +229,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 .lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
 .lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<!--i18n:fim--><link rel="manifest" href="../../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
-<link rel="stylesheet" href="../../assets/menu.css?v=1">
-</head>
+<!--i18n:fim--></head>
 <body>
 <!-- ========== HEADER ========== -->
 <header id="header">
@@ -237,18 +239,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <i class="fas fa-brain"></i> <span>Serufo</span>
 </a>
 <nav aria-label="Navigazione principale" id="nav">
-<ul>
-<li><a href="/series/">Serie</a></li>
-<li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
-<li><a href="/videos/">Video</a></li>
-<li><a href="/novidades/">Novità</a></li>
-<li><a href="/it/aulas/">Lezioni</a></li><li><a href="/praticas/">Pratiche</a></li><li><a href="/projetos/">Progetti</a></li>
-<li><a href="/it/consultoria/">Consulenza</a></li>
-<li><a href="/portfolio/">Portfolio</a></li>
-<li><a href="/certificados/">Certificati</a></li>
-<li><a href="/it/#contact">Contatti</a></li>
-<li><a href="/it/#captura">Riepilogo settimanale</a></li>
-</ul>
+<ul class="v2-nav" data-v2-menu=""><li class="v2-grupo"><button aria-controls="v2-aprender" aria-expanded="false" class="v2-gbtn" type="button">Imparare<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-aprender"><li><a href="/series/">Serie</a></li><li><a href="/novidades/">Novità</a></li><li><a href="/it/aulas/">Lezioni</a></li><li><a href="/praticas/">Pratiche</a></li><li><a href="/videos/">Video</a></li><li><a href="/ia-sem-complicacao/">IA sem complicação</a></li></ul></li><li class="v2-grupo"><button aria-controls="v2-construir" aria-expanded="false" class="v2-gbtn" type="button">Costruire<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-construir"><li><a href="/projetos/">Progetti</a></li><li><a href="/portfolio/">Portfolio</a></li></ul></li><li><a href="/it/consultoria/">Consulenza</a></li><li class="v2-grupo"><button aria-controls="v2-sobre" aria-expanded="false" class="v2-gbtn" type="button">Chi sono<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-sobre"><li><a href="/certificados/">Certificati</a></li><li><a href="/it/#contact">Contatti</a></li></ul></li><li><a class="v2-cta" href="/it/#captura">Riepilogo settimanale</a></li></ul>
 </nav>
 <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Lingua: IT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>IT</summary><ul><li><a href="/privacidade/" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/privacidade/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/privacidade/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/privacidade/" hreflang="it" lang="it" aria-current="true">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
 <button aria-label="Cambia tema: chiaro, scuro o terminale" class="theme-toggle" id="themeToggle" title="Cambia tema" type="button">
@@ -265,14 +256,14 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="kicker">Privacy</div>
 <h1>Come questo sito tratta i tuoi dati</h1>
 <p>Spiego in parole semplici cosa raccoglie il sito serufo.github.io, a che scopo, con chi lo condivide e come puoi chiedere accesso, rettifica o cancellazione, secondo la Legge generale sulla protezione dei dati del Brasile (LGPD, Legge 13.709/2018).</p>
-<p class="atualizada">Aggiornata il 28 dicembre 2026.</p>
+<p class="atualizada">Atualizada em 28 de dezembro de 2026.</p>
 </div>
 <section aria-labelledby="t-resumo">
 <h2 id="t-resumo">In breve</h2>
 <div class="resumo">
 <div><i aria-hidden="true" class="fas fa-chart-line"></i><p><strong>Statistiche di visita.</strong> Uso Google Analytics e Microsoft Clarity per capire quali contenuti aiutano e dove il sito ostacola.</p></div>
 <div><i aria-hidden="true" class="fas fa-envelope-open-text"></i><p><strong>Nome ed e-mail solo se li invii.</strong> Mi arrivano quando ti iscrivi al riepilogo settimanale o mi scrivi.</p></div>
-<div><i aria-hidden="true" class="fas fa-user-check"></i><p><strong>Un account solo se vuoi.</strong> Per salvare un record in classifica, mettere mi piace, commentare o chiedere avvisi, accedi con Google, GitHub o e-mail. Sul sito compare solo il soprannome che scegli e, se la attivi in Il mio account, la foto del tuo accesso.</p></div>
+<div><i aria-hidden="true" class="fas fa-user-check"></i><p><strong>Conta só se você quiser.</strong> Para gravar recorde no mural, curtir, comentar ou pedir avisos, você entra com Google, GitHub ou e-mail. No site aparece só o apelido que você escolher e, se você marcar em Minha conta, a foto do seu login.</p></div>
 <div><i aria-hidden="true" class="fas fa-comments"></i><p><strong>L'assistenza non conserva nulla.</strong> Il messaggio esce dal tuo dispositivo solo quando lo invii tu.</p></div>
 <div><i aria-hidden="true" class="fas fa-ban"></i><p><strong>Non vendo dati.</strong> Non chiedo nemmeno dati sanitari o di pazienti.</p></div>
 </div>
@@ -286,7 +277,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Chiedi il riepilogo settimanale</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Nome (facoltativo), e-mail, e la pagina e la lingua in cui ti sei iscritto</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase (database del sito). Solo io vedo la lista</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché resti iscritto</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Usi “Parla con me” o mi scrivi</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Solo quello che scrivi, quando tocchi invia</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Il mio WhatsApp o la mia e-mail</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Fino a 2 anni dopo l'ultimo contatto</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Accedi con Google, GitHub o e-mail</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>E-mail e un codice che identifica il tuo account</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase (il database del sito) e il servizio che hai scelto per accedere</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non elimini l'account</div></div></div>
-<div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Salvi un record, metti mi piace o commenti</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Soprannome, settimana, punti e tempo di gioco; la foto del tuo accesso, solo se la attivi; pagine che ti sono piaciute; testo dei commenti</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase. Soprannome, punteggio, commenti approvati e la foto, se l'hai attivata, sono pubblici sul sito</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non elimini il commento o l'account</div></div></div>
+<div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Salvi un record, metti mi piace o commenti</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>O que sai</small>Apelido, semana, pontos e tempo de jogo; a foto do seu login, só se você marcar; páginas que curtiu; texto dos comentários</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Quem recebe</small>Supabase. Apelido, placar, comentários aprovados e a foto, se você marcou, ficam públicos no site</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non elimini il commento o l'account</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Chiedi avvisi per e-mail o notifica</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>La tua scelta di avviso e, per le notifiche, l'indirizzo tecnico di consegna del tuo browser</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>Supabase, il servizio di invio e-mail e il servizio di notifiche del browser (Google, Apple o Mozilla)</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Finché non disattivi l'avviso</div></div></div>
 <div role="listitem"><div class="trilha"><div class="etapa voce"><small>Tu</small>Guardi un video o apri un notebook</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Cosa esce</small>Dati del tuo accesso a quel servizio</div><span aria-hidden="true" class="seta">→</span><div class="etapa quem"><small>Chi lo riceve</small>YouTube, Google Colab e altri servizi</div><span aria-hidden="true" class="seta">→</span><div class="etapa"><small>Per quanto tempo</small>Secondo le regole di ciascun servizio</div></div></div>
 <div class="local" role="listitem"><i aria-hidden="true" class="fas fa-laptop"></i> Il tema che scegli (chiaro, scuro o terminale) e il tuo record nei giochi senza account restano solo nel tuo browser e non arrivano a me.</div>
@@ -305,7 +296,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <tr><td><strong>Navigazione:</strong> pagine viste, clic su link e pulsanti di condivisione, pagina di provenienza, tipo di dispositivo e browser, area geografica approssimativa stimata dall'indirizzo IP.</td><td>Capire quali contenuti sono più utili e migliorare il sito, con Google Analytics.</td><td>Legittimo interesse (art. 7, IX).</td></tr>
 <tr><td><strong>Uso della pagina:</strong> clic, scorrimento e movimento del cursore, che diventano mappe di calore e registrazioni della sessione.</td><td>Trovare le parti del sito difficili da usare, con Microsoft Clarity. La finestra dell'assistenza resta nascosta in queste registrazioni.</td><td>Legittimo interesse (art. 7, IX).</td></tr>
 <tr><td><strong>Riepilogo settimanale:</strong> nome (facoltativo), e-mail, e la pagina e la lingua in cui ti sei iscritto.</td><td>Inviare il riepilogo settimanale delle serie, il materiale di supporto degli episodi e gli avvisi su lezioni e corsi.</td><td>Consenso (art. 7, I). Puoi annullare l'iscrizione quando vuoi.</td></tr>
-<tr><td><strong>Account e partecipazione:</strong> e-mail e identificativo dell'account di accesso, soprannome, foto dell'accesso (solo se la attivi in Il mio account), partite della modalità arcade (settimana, punti, tempo, focolai e zanzare), mi piace, commenti e segnalazioni di commenti.</td><td>Mostrare la classifica dei giochi, i mi piace e i commenti, verificare se un punteggio è possibile, moderare i commenti ed evitare abusi.</td><td>Consenso (art. 7, I), quando crei l'account. Puoi eliminare l'account quando vuoi.</td></tr>
+<tr><td><strong>Conta e participação:</strong> e-mail e identificador da conta de login, apelido, foto do login (só se você marcar em Minha conta), partidas do modo arcade (semana, pontos, tempo, focos e mosquitos), curtidas, comentários e denúncias de comentários.</td><td>Mostrare la classifica dei giochi, i mi piace e i commenti, verificare se un punteggio è possibile, moderare i commenti ed evitare abusi.</td><td>Consenso (art. 7, I), quando crei l'account. Puoi eliminare l'account quando vuoi.</td></tr>
 <tr><td><strong>Avvisi:</strong> la tua scelta di ricevere novità per e-mail o notifica e, per le notifiche, l'indirizzo tecnico di consegna del browser.</td><td>Avvisarti quando escono nuovi contenuti nelle serie e nelle lezioni.</td><td>Consenso (art. 7, I). Puoi disattivarlo in “Minha conta” (Il mio account).</td></tr>
 <tr><td><strong>Contatto e consulenza:</strong> quello che scrivi per e-mail o su WhatsApp, con il tuo nome, e-mail o numero.</td><td>Rispondere alla tua richiesta e, per la consulenza, preparare una proposta.</td><td>Misure precontrattuali su tua richiesta (art. 7, V) e legittimo interesse per gli altri contatti (art. 7, IX).</td></tr>
 </tbody>
@@ -364,13 +355,13 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <li>informazioni su con chi condivido i tuoi dati;</li>
 <li>la revoca del consenso e l'opposizione al trattamento basato sul legittimo interesse.</li>
 </ul>
-<p>Puoi cambiare il soprannome, togliere la foto, disattivare gli avvisi o eliminare l'account, con tutto ciò che ha salvato, in “Minha conta” (Il mio account).</p>
+<p>Você mesmo pode trocar o apelido, tirar a foto, desligar os avisos ou apagar a conta, com tudo o que ela gravou, em Minha conta.</p>
 <p>Per le altre richieste, scrivi a <a href="mailto:serufo@ufmg.br?subject=Privacy">serufo@ufmg.br</a> con oggetto “Privacy”. Rispondo entro 15 giorni.</p>
 <p>Se ritieni che la tua richiesta non sia stata soddisfatta, puoi anche presentare reclamo all'Agenzia nazionale per la protezione dei dati del Brasile (ANPD), su gov.br/anpd.</p>
 </section>
 <section aria-labelledby="t-outros" class="texto">
 <h2 id="t-outros">Sicurezza, minori e modifiche</h2>
-<p><strong>Sicurezza.</strong> Il sito è statico e usa una connessione sicura (HTTPS). Gli account, la classifica e i commenti sono conservati su Supabase, protetti da regole di accesso: nessuno vede la tua e-mail, e sul sito compaiono solo il soprannome, la foto di chi l'ha attivata, il punteggio e i commenti approvati. I messaggi che mi invii restano nella mia casella di posta o sul mio WhatsApp.</p>
+<p><strong>Segurança.</strong> O site é estático e usa conexão segura (HTTPS). As contas, o mural e os comentários ficam no Supabase, protegidos por regras de acesso: ninguém vê o seu e-mail, e no site aparecem só o apelido, a foto de quem marcou essa opção, o placar e os comentários aprovados. As mensagens que você me envia ficam na minha caixa de e-mail ou no meu WhatsApp.</p>
 <p><strong>Bambini e adolescenti.</strong> I contenuti sono pensati per adulti e professionisti. Non raccolgo consapevolmente dati di minori di 18 anni. I giochi funzionano senza account. Per accedere, salvare in classifica o commentare, devi avere almeno 18 anni o l'autorizzazione di un genitore o tutore.</p>
 <p><strong>Modifiche.</strong> Quando cambierò il modo di trattare i dati, per esempio passando il riepilogo settimanale a un servizio di invio e-mail, aggiornerò prima questa pagina e cambierò la data in alto.</p>
 </section>
@@ -425,10 +416,11 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
         });
 </script>
 <!--atendimento--><link href="/assets/atendimento.css?v=2" rel="stylesheet"/><script defer="" src="/assets/atendimento.js?v=2"></script>
+<script data-sd-menu="" defer="" src="/assets/dados/menu-conta.js?v=7"></script>
+<script data-v2="" defer="" src="/assets/v2.js?v=1"></script>
 <!--i18n:inicio--><script id="i18n-js">
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});
 </script>
-<!--i18n:fim--><script src="../../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
-</body>
+<!--i18n:fim--></body>
 </html>

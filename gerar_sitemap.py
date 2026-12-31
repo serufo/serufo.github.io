@@ -54,6 +54,8 @@ def main():
     aplicar_seo.main()
     import aplicar_conta_menu  # botão de conta no menu das páginas regeradas
     aplicar_conta_menu.rodar()
+    import aplicar_v2  # visual novo e menu em grupos (nova versão do site)
+    aplicar_v2.rodar()
     urls = []
     for raiz, dirs, arquivos in os.walk(BASE):
         dirs[:] = [d for d in dirs if d not in EXCLUIR_DIRS and not d.startswith(".")]

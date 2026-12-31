@@ -176,6 +176,9 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/tema-verde.css">
 <link rel="manifest" href="../site.webmanifest" data-sd-app><link rel="apple-touch-icon" href="../assets/icone-app-180.png"><meta name="apple-mobile-web-app-title" content="Serufo">
+<link rel="stylesheet" href="../assets/menu.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet" data-v2>
+<link rel="stylesheet" href="../assets/v2.css?v=1" data-v2>
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/consultoria/">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/consultoria/">
@@ -193,8 +196,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 .lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
 .lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<!--i18n:fim--><link rel="stylesheet" href="../assets/menu.css?v=1">
-</head>
+<!--i18n:fim--></head>
 <body>
     <!-- ========== HEADER ========== -->
     <header id="header">
@@ -205,18 +207,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
             </a>
 
             <nav id="nav" aria-label="Navegação principal">
-                <ul>
-                    <li><a href="../series/">Séries</a></li>
-                    <li><a href="../ia-sem-complicacao/">IA sem complicação</a></li>
-                    <li><a href="../videos/">Vídeos</a></li>
-                    <li><a href="../novidades/">Novidades</a></li>
-                    <li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/">Práticas</a></li><li><a href="../projetos/">Projetos</a></li>
-                    <li><a href="../consultoria/" class="active">Consultoria</a></li>
-                    <li><a href="../portfolio/">Portfólio</a></li>
-                    <li><a href="../certificados/">Certificados</a></li>
-                    <li><a href="../#contact">Contato</a></li>
-                    <li><a href="../#captura">Resumo semanal</a></li>
-                </ul>
+                <ul class="v2-nav" data-v2-menu><li class="v2-grupo"><button type="button" class="v2-gbtn" aria-expanded="false" aria-controls="v2-aprender">Aprender<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="v2-sub" id="v2-aprender"><li><a href="../series/">Séries</a></li><li><a href="../novidades/">Novidades</a></li><li><a href="../aulas/">Aulas</a></li><li><a href="../praticas/">Práticas</a></li><li><a href="../videos/">Vídeos</a></li><li><a href="../ia-sem-complicacao/">IA sem complicação</a></li></ul></li><li class="v2-grupo"><button type="button" class="v2-gbtn" aria-expanded="false" aria-controls="v2-construir">Construir<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="v2-sub" id="v2-construir"><li><a href="../projetos/">Projetos</a></li><li><a href="../portfolio/">Portfólio</a></li></ul></li><li><a href="../consultoria/" class="active">Consultoria</a></li><li class="v2-grupo"><button type="button" class="v2-gbtn" aria-expanded="false" aria-controls="v2-sobre">Sobre<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="v2-sub" id="v2-sobre"><li><a href="../certificados/">Certificados</a></li><li><a href="../#contact">Contato</a></li></ul></li><li><a class="v2-cta" href="../#captura">Resumo semanal</a></li></ul>
             </nav>
 
             <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: PT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>PT</summary><ul><li><a href="/consultoria/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português<span>PT</span></a></li><li><a href="/en/consultoria/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/consultoria/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/consultoria/" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
@@ -705,6 +696,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </script>
 <!--atendimento--><link rel="stylesheet" href="/assets/atendimento.css?v=2"><script src="/assets/atendimento.js?v=2" defer></script>
 <script src="../assets/dados/menu-conta.js?v=7" defer data-sd-menu></script>
+<script src="../assets/v2.js?v=1" defer data-v2></script>
 <!--i18n:inicio--><script id="i18n-js">
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});

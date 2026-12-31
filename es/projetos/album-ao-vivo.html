@@ -1385,6 +1385,8 @@ main a.link{color:var(--secondary);font-weight:600}
 </style>
 <link data-sd-app="" href="/site.webmanifest" rel="manifest"/><link href="/assets/icone-app-180.png" rel="apple-touch-icon"/><meta content="Serufo" name="apple-mobile-web-app-title"/>
 <link href="/assets/menu.css?v=1" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link data-v2="" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link data-v2="" href="/assets/v2.css?v=1" rel="stylesheet"/>
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/projetos/album-ao-vivo.html">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/projetos/album-ao-vivo.html">
@@ -1408,18 +1410,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <div class="container header-inner">
 <a class="logo" href="/es/"><i aria-hidden="true" class="fas fa-brain"></i><span>Serufo</span></a>
 <nav aria-label="Navegación principal" id="nav">
-<ul>
-<li><a href="/series/">Series</a></li>
-<li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
-<li><a href="/videos/">Vídeos</a></li>
-<li><a href="/novidades/">Novedades</a></li>
-<li><a href="/es/aulas/">Clases</a></li><li><a href="/praticas/">Prácticas</a></li><li><a aria-current="page" class="active" href="/projetos/">Proyectos</a></li>
-<li><a href="/es/consultoria/">Consultoría</a></li>
-<li><a href="/portfolio/">Portafolio</a></li>
-<li><a href="/certificados/">Certificados</a></li>
-<li><a href="/es/#contact">Contacto</a></li>
-<li><a class="nav-cta" href="/es/#captura">Resumen semanal</a></li>
-</ul>
+<ul class="v2-nav" data-v2-menu=""><li class="v2-grupo"><button aria-controls="v2-aprender" aria-expanded="false" class="v2-gbtn" type="button">Aprender<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-aprender"><li><a href="/series/">Series</a></li><li><a href="/novidades/">Novedades</a></li><li><a href="/es/aulas/">Clases</a></li><li><a href="/praticas/">Prácticas</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/ia-sem-complicacao/">IA sem complicação</a></li></ul></li><li class="v2-grupo"><button aria-controls="v2-construir" aria-expanded="false" class="v2-gbtn v2-ativo" type="button">Construir<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-construir"><li><a aria-current="page" class="active" href="/projetos/">Proyectos</a></li><li><a href="/portfolio/">Portafolio</a></li></ul></li><li><a href="/es/consultoria/">Consultoría</a></li><li class="v2-grupo"><button aria-controls="v2-sobre" aria-expanded="false" class="v2-gbtn" type="button">Sobre mí<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-sobre"><li><a href="/certificados/">Certificados</a></li><li><a href="/es/#contact">Contacto</a></li></ul></li><li><a class="nav-cta v2-cta" href="/es/#captura">Resumen semanal</a></li></ul>
 </nav>
 <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Idioma: ES"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>ES</summary><ul><li><a href="/projetos/album-ao-vivo.html" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/projetos/album-ao-vivo.html" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/projetos/album-ao-vivo.html" hreflang="es" lang="es" aria-current="true">Español<span>ES</span></a></li><li><a href="/it/projetos/album-ao-vivo.html" hreflang="it" lang="it">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
 <button aria-label="Cambiar tema: claro, oscuro o terminal" class="theme-toggle" id="themeToggle" type="button"><i aria-hidden="true" class="fas fa-moon"></i></button>
@@ -1600,6 +1591,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </script>
 <!--atendimento--><link href="/assets/atendimento.css?v=2" rel="stylesheet"/><script defer="" src="/assets/atendimento.js?v=2"></script>
 <script data-sd-menu="" defer="" src="/assets/dados/menu-conta.js?v=7"></script>
+<script data-v2="" defer="" src="/assets/v2.js?v=1"></script>
 <!--i18n:inicio--><script id="i18n-js">
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});

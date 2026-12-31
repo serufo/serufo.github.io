@@ -176,6 +176,9 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="/assets/tema-verde.css" rel="stylesheet"/>
 <link data-sd-app="" href="/site.webmanifest" rel="manifest"/><link href="/assets/icone-app-180.png" rel="apple-touch-icon"/><meta content="Serufo" name="apple-mobile-web-app-title"/>
+<link href="/assets/menu.css?v=1" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link data-v2="" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&amp;family=Red+Hat+Text:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link data-v2="" href="/assets/v2.css?v=1" rel="stylesheet"/>
 <!--i18n:inicio-->
 <link rel="alternate" hreflang="pt-BR" href="https://serufo.github.io/consultoria/">
 <link rel="alternate" hreflang="en" href="https://serufo.github.io/en/consultoria/">
@@ -193,8 +196,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 .lang-switch li a[aria-current]{font-weight:700;background:rgba(37,99,235,.16)}
 .lang-switch li a span{opacity:.6;font-size:.75rem}
 </style>
-<!--i18n:fim--><link rel="stylesheet" href="../../assets/menu.css?v=1">
-</head>
+<!--i18n:fim--></head>
 <body>
 <!-- ========== HEADER ========== -->
 <header id="header">
@@ -204,18 +206,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 <i class="fas fa-brain"></i> <span>Serufo</span>
 </a>
 <nav aria-label="Navigazione principale" id="nav">
-<ul>
-<li><a href="/series/">Serie</a></li>
-<li><a href="/ia-sem-complicacao/">IA sem complicação</a></li>
-<li><a href="/videos/">Video</a></li>
-<li><a href="/novidades/">Novità</a></li>
-<li><a href="/it/aulas/">Lezioni</a></li><li><a href="/praticas/">Pratiche</a></li><li><a href="/projetos/">Progetti</a></li>
-<li><a class="active" href="/it/consultoria/">Consulenza</a></li>
-<li><a href="/portfolio/">Portfolio</a></li>
-<li><a href="/certificados/">Certificati</a></li>
-<li><a href="/it/#contact">Contatti</a></li>
-<li><a href="/it/#captura">Riepilogo settimanale</a></li>
-</ul>
+<ul class="v2-nav" data-v2-menu=""><li class="v2-grupo"><button aria-controls="v2-aprender" aria-expanded="false" class="v2-gbtn" type="button">Imparare<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-aprender"><li><a href="/series/">Serie</a></li><li><a href="/novidades/">Novità</a></li><li><a href="/it/aulas/">Lezioni</a></li><li><a href="/praticas/">Pratiche</a></li><li><a href="/videos/">Video</a></li><li><a href="/ia-sem-complicacao/">IA sem complicação</a></li></ul></li><li class="v2-grupo"><button aria-controls="v2-construir" aria-expanded="false" class="v2-gbtn" type="button">Costruire<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-construir"><li><a href="/projetos/">Progetti</a></li><li><a href="/portfolio/">Portfolio</a></li></ul></li><li><a class="active" href="/it/consultoria/">Consulenza</a></li><li class="v2-grupo"><button aria-controls="v2-sobre" aria-expanded="false" class="v2-gbtn" type="button">Chi sono<svg aria-hidden="true" viewbox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button><ul class="v2-sub" id="v2-sobre"><li><a href="/certificados/">Certificati</a></li><li><a href="/it/#contact">Contatti</a></li></ul></li><li><a class="v2-cta" href="/it/#captura">Riepilogo settimanale</a></li></ul>
 </nav>
 <div class="header-actions"><!--i18n:inicio--><details class="lang-switch" data-i18n="manter"><summary aria-label="Lingua: IT"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>IT</summary><ul><li><a href="/consultoria/" hreflang="pt-BR" lang="pt-BR">Português<span>PT</span></a></li><li><a href="/en/consultoria/" hreflang="en" lang="en">English<span>EN</span></a></li><li><a href="/es/consultoria/" hreflang="es" lang="es">Español<span>ES</span></a></li><li><a href="/it/consultoria/" hreflang="it" lang="it" aria-current="true">Italiano<span>IT</span></a></li></ul></details><!--i18n:fim-->
 <button aria-label="Cambia tema: chiaro, scuro o terminale" class="theme-toggle" id="themeToggle" title="Cambia tema" type="button">
@@ -684,6 +675,7 @@ details.lang-switch{position:relative;display:inline-block;width:auto;height:aut
 </script>
 <!--atendimento--><link href="/assets/atendimento.css?v=2" rel="stylesheet"/><script defer="" src="/assets/atendimento.js?v=2"></script>
 <script data-sd-menu="" defer="" src="/assets/dados/menu-conta.js?v=7"></script>
+<script data-v2="" defer="" src="/assets/v2.js?v=1"></script>
 <!--i18n:inicio--><script id="i18n-js">
 document.addEventListener('click',function(e){document.querySelectorAll('details.lang-switch[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.lang-switch[open]').forEach(function(d){d.removeAttribute('open');});});

@@ -1,0 +1,142 @@
+/* Nova versão do site (v2): índigo e azul de lâmina corada, destaque em verde estilo terminal.
+   Carregado no fim do <head> de cada página por aplicar_v2.py, depois do estilo da página.
+   O tema terminal continua como era: as regras de cor aqui não valem para ele. */
+
+/* ----- Cores ----- */
+html:not([data-theme="dark"]):not([data-theme="terminal"]){
+  --primary:#14205a;--primary-light:#1e2c75;
+  --secondary:#2e4fb8;--secondary-hover:#233f99;
+  --accent:#007a21;--accent-hover:#006019;
+  --blue:#2e4fb8;--violet:#14205a;
+  --tint:46,79,184;--tint2:20,32,90;
+  --grad-a:#14205a;--grad-b:#2e4fb8;
+  --badge-text:#007a21;--footer-link:#00ff41;
+  --text:#0e1330;--text-muted:#4a5175;--muted:#4a5175;--ink:#0e1330;
+  --bg:#ffffff;--bg-card:#ffffff;--card:#ffffff;--border:#dfe3f0;
+  --v2-painel:#f3f5fb;--v2-faixa:#14205a;--v2-verde-txt:#007a21;--v2-verde-linha:#00a32b;
+}
+html[data-theme="dark"]{
+  --primary:#e9ecf8;--primary-light:#c9cfee;
+  --secondary:#93a9ff;--secondary-hover:#b4c3ff;
+  --accent:#00ff41;--accent-hover:#5dff86;
+  --blue:#93a9ff;--violet:#c9cfee;
+  --tint:147,169,255;--tint2:0,255,65;
+  --grad-a:#18246a;--grad-b:#2e4fb8;
+  --badge-text:#00ff41;--footer-link:#00ff41;
+  --text:#e9ecf8;--text-muted:#a9b0d3;--muted:#a9b0d3;--ink:#e9ecf8;
+  --bg:#0b1029;--bg-card:#121944;--card:#121944;--border:#262f66;
+  --v2-painel:#121944;--v2-faixa:#131a45;--v2-verde-txt:#00ff41;--v2-verde-linha:#00ff41;
+}
+html:not([data-theme="terminal"]) body{background:var(--bg);color:var(--text)}
+html:not([data-theme="dark"]):not([data-theme="terminal"]) ::selection{background:#b9ffcb;color:#04130a}
+
+/* ----- Tipografia ----- */
+html:not([data-theme="terminal"]) body,
+html:not([data-theme="terminal"]) input,
+html:not([data-theme="terminal"]) button,
+html:not([data-theme="terminal"]) select,
+html:not([data-theme="terminal"]) textarea{font-family:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+html:not([data-theme="terminal"]) h1,html:not([data-theme="terminal"]) h2,
+html:not([data-theme="terminal"]) h3,html:not([data-theme="terminal"]) h4,
+html:not([data-theme="terminal"]) .logo{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.01em}
+html:not([data-theme="terminal"]) h1,html:not([data-theme="terminal"]) h2{font-weight:800}
+/* Títulos com gradiente ou palavra colorida ficam numa cor só */
+html:not([data-theme="terminal"]) h1 span,html:not([data-theme="terminal"]) h2 span{
+  background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit!important}
+
+/* ----- Botões ----- */
+html:not([data-theme="terminal"]) .btn-primary,
+html:not([data-theme="terminal"]) .nav-cta,
+html:not([data-theme="terminal"]) #nav .v2-cta{
+  background:#00ff41!important;color:#04130a!important;-webkit-text-fill-color:#04130a;
+  border-color:#00ff41!important;box-shadow:none!important}
+html:not([data-theme="terminal"]) .btn-primary:hover,
+html:not([data-theme="terminal"]) .nav-cta:hover,
+html:not([data-theme="terminal"]) #nav .v2-cta:hover{background:#5dff86!important;transform:none}
+html:not([data-theme="terminal"]) .btn-outline{color:var(--text)!important;border-color:currentColor!important;background:transparent!important}
+html:not([data-theme="terminal"]) .btn-outline:hover{background:var(--v2-painel)!important}
+
+/* Rótulos acima dos títulos: texto simples, sem caixa alta */
+html:not([data-theme="terminal"]) .badge{
+  background:none!important;border:0!important;padding:0!important;color:var(--v2-verde-txt)!important;
+  text-transform:none!important;letter-spacing:normal!important;font-weight:600}
+
+/* ----- Cabeçalho ----- */
+html:not([data-theme="terminal"]) #header{
+  background:color-mix(in srgb,var(--bg) 92%,transparent)!important;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)!important;box-shadow:none!important}
+#header .logo{font-weight:800;color:var(--text)}
+#header .logo i.fa-brain{display:none}
+#header .logo::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;box-sizing:border-box;
+  border:2.5px solid currentColor;background:radial-gradient(circle,var(--v2-verde-linha,#00ff41) 0 4px,transparent 4.5px)}
+
+/* Menu em grupos */
+#header #nav .v2-nav{display:flex;list-style:none;gap:2px;align-items:center;margin:0;padding:0}
+#header #nav .v2-nav>li{position:relative}
+#header #nav .v2-gbtn{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
+  font:500 .95rem/1 inherit;font-family:inherit;color:var(--text);padding:10px 12px;border-radius:8px;min-height:44px}
+#header #nav .v2-gbtn svg{width:11px;height:11px;transition:transform .18s cubic-bezier(.2,0,0,1)}
+#header #nav .v2-gbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+#header #nav .v2-gbtn:hover,#header #nav .v2-gbtn.v2-ativo{background:var(--v2-painel,rgba(0,0,0,.05))}
+#header #nav .v2-nav>li>a{display:flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:500;color:var(--text);padding:10px 12px;border-radius:8px}
+#header #nav .v2-nav>li>a.v2-cta{border-radius:999px;padding:10px 18px;margin-left:6px;font-weight:600}
+#header #nav .v2-sub{display:none;position:absolute;top:calc(100% + 8px);left:-8px;min-width:250px;list-style:none;margin:0;
+  padding:8px;flex-direction:column;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:14px;
+  box-shadow:0 18px 40px -18px rgb(14 19 48/.35);z-index:60}
+#header #nav .v2-sub.v2-aberto{display:flex;animation:v2abre .18s cubic-bezier(.2,0,0,1)}
+@keyframes v2abre{from{opacity:0;transform:translateY(-6px)}}
+#header #nav .v2-sub a{display:block;padding:10px 12px;border-radius:10px;color:var(--text);font-size:.95rem;white-space:nowrap;background:none}
+#header #nav .v2-sub a:hover,#header #nav .v2-sub a.active{background:var(--v2-painel,rgba(0,0,0,.05));color:var(--text)}
+#header #nav .v2-sub a.active{font-weight:600}
+#header #nav a:focus-visible,#header #nav button:focus-visible{outline:3px solid var(--v2-verde-txt,#00ff41);outline-offset:2px}
+
+@media (min-width:961px){
+  #header #nav{display:block!important;position:static!important;width:auto!important;background:none!important;
+    box-shadow:none!important;border:0!important;padding:0!important;max-height:none!important}
+  #header .mobile-toggle{display:none!important}
+}
+@media (max-width:960px){
+  #header #nav{display:none!important;position:absolute!important;top:100%!important;left:0;right:0;width:100%!important;
+    background:var(--bg)!important;border-bottom:1px solid var(--border);padding:8px 20px 20px!important;
+    max-height:calc(100vh - 72px);overflow:auto;box-shadow:0 16px 30px -20px rgb(14 19 48/.4)}
+  #header #nav.active{display:block!important}
+  #header .mobile-toggle{display:block!important}
+  #header #nav .v2-nav{flex-direction:column;align-items:stretch;gap:0}
+  #header #nav .v2-gbtn{width:100%;justify-content:flex-start;padding:14px 4px 6px;font-weight:700;cursor:default;pointer-events:none}
+  #header #nav .v2-gbtn svg{display:none}
+  #header #nav .v2-sub{display:flex;position:static;box-shadow:none;border:0;padding:0 0 6px 8px;min-width:0;animation:none}
+  #header #nav .v2-nav>li>a{padding:14px 4px}
+  #header #nav .v2-nav>li>a.v2-cta{justify-content:center;margin:12px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  #header #nav .v2-sub.v2-aberto{animation:none}
+  #header #nav .v2-gbtn svg{transition:none}
+}
+
+/* ----- Rodapé ----- */
+html:not([data-theme="terminal"]) footer{
+  background:var(--v2-faixa)!important;color:#b9c0e6!important;border-top:0!important}
+html:not([data-theme="terminal"]) footer a{color:#eef0fb!important}
+html:not([data-theme="terminal"]) footer a:hover{color:#00ff41!important}
+html:not([data-theme="terminal"]) footer .footer-logo{color:#fff!important}
+html:not([data-theme="terminal"]) footer .footer-logo i{color:#00ff41!important;background:none!important;-webkit-text-fill-color:#00ff41}
+html:not([data-theme="terminal"]) footer .footer-social a{color:#eef0fb!important}
+
+/* ----- Foco e links ----- */
+html:not([data-theme="terminal"]) :focus-visible{outline-color:var(--v2-verde-txt)}
+
+/* ----- Peças comuns das páginas internas ----- */
+html:not([data-theme="terminal"]) .kicker,
+html:not([data-theme="terminal"]) .hero .kicker{color:var(--v2-verde-txt)!important;text-transform:none!important;letter-spacing:normal!important;font-weight:700}
+html:not([data-theme="terminal"]) .selo,
+html:not([data-theme="terminal"]) .info-serie .rotulo{text-transform:none!important;letter-spacing:normal!important}
+html:not([data-theme="terminal"]) .acompanhe{background:var(--v2-faixa)!important;color:#eef0fb}
+html:not([data-theme="terminal"]) .aba-btn.ativa{background:var(--v2-faixa)!important;color:#fff!important;border-color:transparent}
+html:not([data-theme="terminal"]) .comp-nativo,
+html:not([data-theme="terminal"]) .captura-form button{background:#00ff41!important;color:#04130a!important;-webkit-text-fill-color:#04130a}
+html:not([data-theme="terminal"]) .captura-form button:hover{background:#5dff86!important}
+html:not([data-theme="terminal"]) .guia-card{background:var(--card,var(--bg-card))!important;border-left:4px solid var(--v2-verde-linha)!important}
+html:not([data-theme="terminal"]) .guia-card .data{color:var(--v2-verde-txt)!important}
+html:not([data-theme="terminal"]) .compartilhar-titulo,
+html:not([data-theme="terminal"]) .compartilhar{font-family:"Red Hat Text",system-ui,sans-serif}

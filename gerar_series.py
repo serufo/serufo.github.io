@@ -1004,6 +1004,7 @@ VIDEOS_MEDICOS_HUMANOS = [
     # Ordem da listagem (31/12/2026): v3 escolhida em destaque primeiro;
     # v1/v2 recusadas (avatar desenho no rodapé) ao final, só como registro.
     (3, "914UCWNDOug", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 3 (escolhida, a melhor)", "30/12/2026"),
+    (3, "iuVz0_K8ZI8", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 3 (escolhida, republicação 31/12)", "31/12/2026"),  # republicação autorizada 31/12/2026
     (4, "SqDe74KXjYY", "Quem cuida de verdade é gente — médicos mais humanos, versão 4 (jaleco)", "30/12/2026"),
     (5, "WtnUamygKE8", "Não é a IA que torna o médico mais humano — proteja o tempo devolvido — versão 5", "31/12/2026"),
     (1, "6R8kAIkgRf8", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 1 (recusada: avatar desenho no rodapé)", "30/12/2026"),

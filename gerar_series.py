@@ -113,7 +113,10 @@ SERIES = [
       (5, "Transcrição de exames: item a item contra o laudo", "serie-antes-de-assinar/episodio-05", "dez/2026"),
       (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
       (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026"),
-      (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026")]),
+      (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026"),
+      (9, "Radar de estudos 1 — Resumo de alta da IA: 92% aprovados — e o resto?", "serie-antes-de-assinar-radar/episodio-01", "dez/2026"),
+      (10, "Radar de estudos 2 — A IA corrige o médico — e defende o erro", "serie-antes-de-assinar-radar/episodio-02", "dez/2026"),
+      (11, "Radar de estudos 3 — Escriba de IA: 1 nota em 3 com falha verificada", "serie-antes-de-assinar-radar/episodio-03", "dez/2026")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -228,7 +231,9 @@ PROXIMOS = {
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
     "antes-de-assinar":
-        "Série completa: os <strong>8 episódios</strong> estão publicados aqui, com carrossel e texto. "
+        "Série completa: os <strong>8 episódios</strong> originais estão publicados aqui, com carrossel e texto, "
+        "mais o <strong>Radar de estudos 1–3</strong> (31/12/2026) — três estudos recentes sobre IA na clínica, "
+        "com fonte e ressalvas em cada episódio. "
         "As 8 regras também cabem num <a href=\"#guia\">guia de duas páginas</a>, para baixar e levar para a equipe.",
     "ia-de-confianca":
         "Esta série estreia nas <strong>redes sociais</strong> de <strong>16 a 25/01/2027</strong>, "

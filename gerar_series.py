@@ -999,6 +999,36 @@ def bloco_videos_avatar(cor):
   </section>"""
 
 
+# Vídeos "médicos mais humanos" (Avulsos ep. 3): as 5 versões no YouTube Shorts.
+VIDEOS_MEDICOS_HUMANOS = [
+    (1, "6R8kAIkgRf8", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 1", "30/12/2026"),
+    (2, "umpfM45J1Oc", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 2", "30/12/2026"),
+    (3, "914UCWNDOug", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 3", "30/12/2026"),
+    (4, "SqDe74KXjYY", "Quem cuida de verdade é gente — médicos mais humanos, versão 4 (jaleco)", "30/12/2026"),
+    (5, "WtnUamygKE8", "Não é a IA que torna o médico mais humano — proteja o tempo devolvido", "31/12/2026"),
+]
+
+def bloco_videos_medicos_humanos(cor):
+    cards = []
+    for n, vid, titulo, data in VIDEOS_MEDICOS_HUMANOS:
+        link = f"https://youtube.com/shorts/{vid}"
+        cards.append(f"""    <article class="episodio" style="--cor:{cor}">
+      <div class="num">MÉDICOS MAIS HUMANOS · VERSÃO {n} DE 5 · {data}</div>
+      <h3>{html.escape(titulo)}</h3>
+      <a href="{link}" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="Capa do vídeo versão {n}: {html.escape(titulo, quote=True)}" loading="lazy"
+             style="display:block;width:min(300px,80%);aspect-ratio:9/16;object-fit:cover;margin:14px auto;border-radius:16px">
+      </a>
+      <div class="fontes"><a href="{link}" target="_blank" rel="noopener">Assistir no YouTube Shorts</a></div>
+    </article>""")
+    return f"""
+  <section>
+    <h2>Médicos mais humanos — as 5 versões em vídeo</h2>
+    <p class="serie-desc">O episódio 3 em vídeo, em todas as versões geradas, publicadas no YouTube Shorts (@serufoia) com divulgação de conteúdo gerado por IA.</p>
+{chr(10).join(cards)}
+  </section>
+"""
+
 def pagina_serie(slug, serie, cor, desc, eps):
     blocos = []
     for idx, (num, titulo, pasta, data) in enumerate(eps):
@@ -1022,7 +1052,7 @@ def pagina_serie(slug, serie, cor, desc, eps):
     <h1>{html.escape(serie)}</h1>
     <p>{html.escape(desc)} Deslize cada carrossel para ver os slides.</p>
   </div>{nota}{GUIAS.get(slug, "")}
-{chr(10).join(blocos)}{bloco_videos_avatar(cor) if slug == 'avulsos' else ''}{proximos}
+{chr(10).join(blocos)}{bloco_videos_medicos_humanos(cor) if slug == 'avulsos' else ''}{bloco_videos_avatar(cor) if slug == 'avulsos' else ''}{proximos}
 {bloco_acompanhe(HORARIOS.get(slug, "8h"), slug in ENCERRADAS)}
   <a class="voltar" href="./">← Voltar para Séries</a>
 {barra_compartilhar(OG_SERIES.get(slug + ".html", (serie + " | Serufo",))[0], "https://serufo.github.io/series/" + slug + ".html")}

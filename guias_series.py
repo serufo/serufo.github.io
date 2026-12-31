@@ -67,3 +67,45 @@ def secao(href_pdf):
 
 
 GUIAS = {"antes-de-assinar": secao("../assets/guias/antes-de-assinar-8-regras.pdf")}
+
+
+# Especial de Ano-Novo da série Antes de assinar (carrossel de 6 slides, 31/12/2026).
+# As imagens ficam no repositório, em assets/especiais/antes-de-assinar-ano-novo/.
+def especial_ano_novo(pasta="../assets/especiais/antes-de-assinar-ano-novo"):
+    tit = "Resolução de 2027: nenhum dado de paciente no chat"
+    imgs = "\n".join(
+        f'        <img src="{pasta}/slide-{i:02d}.webp" alt="Slide {i} de 6 — {tit}" width="1080" height="1350"'
+        + (' loading="lazy"' if i > 1 else "") + ">"
+        for i in range(1, 7))
+    pontos = "\n".join(f'        <button class="ponto" aria-label="Ir para o slide {i}"></button>' for i in range(1, 7))
+    return f"""
+    <article class="episodio" style="--cor:#0d7a5f" id="ano-novo">
+      <div class="num">ESPECIAL DE ANO-NOVO</div>
+      <h3>{tit}</h3>
+      <div class="data">31/12/2026 · 6 slides · deslize para ver</div>
+      <div class="carrossel">
+        <div class="trilho">
+{imgs}
+        </div>
+        <button class="seta ant" aria-label="Slide anterior">‹</button>
+        <button class="seta prox" aria-label="Próximo slide">›</button>
+        <div class="indicadores">
+{pontos}
+          <span class="contador">1/6</span>
+        </div>
+      </div>
+      <details class="sobre-ep">
+        <summary>Sobre este especial</summary>
+        <div class="texto">
+        <p>Resolução de 2027 para quem usa IA na clínica: nenhum dado de paciente no chat.</p>
+        <p>Não é só o nome. Data de nascimento, bairro, profissão e até a foto do laudo podem dizer quem é a pessoa. O carrossel junta as 3 regras da série que resolvem isso antes de colar: nada que identifique o paciente entra no chat; tirar o nome não basta; e, na foto de laudo, tarja não basta.</p>
+        <p>Se a tarefa só funciona com o paciente identificado, use o sistema oficial do serviço. Na dúvida, não cole.</p>
+        <p>As 8 regras completas estão no <a href="#guia">guia gratuito de duas páginas</a>, e o resumo semanal chega no seu e-mail pelo <a href="#captura">formulário desta página</a>.</p>
+        <p>Antes de assinar: IA na clínica com checklist • Especial de Ano-Novo<br>Checklist educativo, não orientação para um caso específico. Base: material do curso Fiocruz de IA aplicada à saúde.<br>serufo@ufmg.br • serufo.github.io</p>
+        </div>
+      </details>
+    </article>
+"""
+
+
+GUIAS["antes-de-assinar"] += especial_ano_novo()

@@ -1001,19 +1001,22 @@ def bloco_videos_avatar(cor):
 
 # Vídeos "médicos mais humanos" (Avulsos ep. 3): as 5 versões no YouTube Shorts.
 VIDEOS_MEDICOS_HUMANOS = [
-    (1, "6R8kAIkgRf8", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 1", "30/12/2026"),
-    (2, "umpfM45J1Oc", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 2", "30/12/2026"),
-    (3, "914UCWNDOug", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 3", "30/12/2026"),
+    # Ordem da listagem (31/12/2026): v3 escolhida em destaque primeiro;
+    # v1/v2 recusadas (avatar desenho no rodapé) ao final, só como registro.
+    (3, "914UCWNDOug", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 3 (escolhida, a melhor)", "30/12/2026"),
     (4, "SqDe74KXjYY", "Quem cuida de verdade é gente — médicos mais humanos, versão 4 (jaleco)", "30/12/2026"),
-    (5, "WtnUamygKE8", "Não é a IA que torna o médico mais humano — proteja o tempo devolvido", "31/12/2026"),
+    (5, "WtnUamygKE8", "Não é a IA que torna o médico mais humano — proteja o tempo devolvido — versão 5", "31/12/2026"),
+    (1, "6R8kAIkgRf8", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 1 (recusada: avatar desenho no rodapé)", "30/12/2026"),
+    (2, "umpfM45J1Oc", "Máquina atende rápido. Mas quem cuida de verdade é gente — versão 2 (recusada: avatar desenho no rodapé)", "30/12/2026"),
 ]
 
 def bloco_videos_medicos_humanos(cor):
     cards = []
     for n, vid, titulo, data in VIDEOS_MEDICOS_HUMANOS:
+        rotulo = ' · ★ ESCOLHIDA' if n == 3 else ' · RECUSADA (RODAPÉ)' if n in (1, 2) else ''
         link = f"https://youtube.com/shorts/{vid}"
         cards.append(f"""    <article class="episodio" style="--cor:{cor}">
-      <div class="num">MÉDICOS MAIS HUMANOS · VERSÃO {n} DE 5 · {data}</div>
+      <div class="num">MÉDICOS MAIS HUMANOS · VERSÃO {n} DE 5{rotulo} · {data}</div>
       <h3>{html.escape(titulo)}</h3>
       <a href="{link}" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="Capa do vídeo versão {n}: {html.escape(titulo, quote=True)}" loading="lazy"
@@ -1024,7 +1027,7 @@ def bloco_videos_medicos_humanos(cor):
     return f"""
   <section>
     <h2>Médicos mais humanos — as 5 versões em vídeo</h2>
-    <p class="serie-desc">O episódio 3 em vídeo, em todas as versões geradas, publicadas no YouTube Shorts (@serufoia) com divulgação de conteúdo gerado por IA.</p>
+    <p class="serie-desc">O episódio 3 em vídeo: a versão 3 é a escolhida (a melhor, sem avatar desenho no rodapé) e vem primeiro; as versões 1 e 2, recusadas pelo avatar desenho no rodapé, ficam ao final só como registro. Todas publicadas no YouTube Shorts (@serufoia) com divulgação de conteúdo gerado por IA.</p>
 {chr(10).join(cards)}
   </section>
 """

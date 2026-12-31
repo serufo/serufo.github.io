@@ -190,14 +190,14 @@ SERIES = [
      [(1, "Algoritmos de Busca — BFS, DFS e A*", "serie-revisao-ia/carrossel-1", "dez/2026"),
       (2, "Representação do Conhecimento e Raciocínio Lógico", "serie-revisao-ia/carrossel-2", "dez/2026"),
       (3, "Aprendizado Supervisionado — regressão e classificação", "serie-revisao-ia/carrossel-3", "dez/2026"),
-      (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "serie-revisao-ia/carrossel-4", "dez/2026")]),
+      (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "serie-revisao-ia/carrossel-4", "dez/2026"),
+      (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "serie-revisao-ia/carrossel-5", "dez/2026")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "revisao-completa-em-ia": [
-        (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "31/12/2026"),
         (6, "CNNs — visão computacional e transfer learning", "01/01/2027"),
         (7, "RNNs e Transformers — sequências, atenção, BERT e GPT", "02/01/2027"),
         (8, "IA Generativa — GANs, VAEs, difusão e FID", "03/01/2027"),

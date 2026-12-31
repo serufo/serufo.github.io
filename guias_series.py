@@ -74,7 +74,7 @@ GUIAS = {"antes-de-assinar": secao("../assets/guias/antes-de-assinar-8-regras.pd
 def especial_ano_novo(pasta="../assets/especiais/antes-de-assinar-ano-novo"):
     tit = "Resolução de 2027: nenhum dado de paciente no chat"
     imgs = "\n".join(
-        f'        <img src="{pasta}/slide-{i:02d}.webp" alt="Slide {i} de 6 — {tit}" width="1080" height="1350"'
+        f'        <img src="{pasta}/slide-{i:02d}.webp" alt="Slide {i} de 6 — {tit}"'
         + (' loading="lazy"' if i > 1 else "") + ">"
         for i in range(1, 7))
     pontos = "\n".join(f'        <button class="ponto" aria-label="Ir para o slide {i}"></button>' for i in range(1, 7))

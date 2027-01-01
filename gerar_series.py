@@ -195,7 +195,8 @@ SERIES = [
       (2, "Representação do Conhecimento e Raciocínio Lógico", "serie-revisao-ia/carrossel-2", "dez/2026"),
       (3, "Aprendizado Supervisionado — regressão e classificação", "serie-revisao-ia/carrossel-3", "dez/2026"),
       (4, "Aprendizado Não Supervisionado — clusterização, PCA e anomalias", "serie-revisao-ia/carrossel-4", "dez/2026"),
-      (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "serie-revisao-ia/carrossel-5", "dez/2026")]),
+      (5, "Aprendizado por Reforço — agente, recompensa, DQN e PPO", "serie-revisao-ia/carrossel-5", "dez/2026"),
+       (6, "CNNs — visão computacional e transfer learning", "serie-revisao-ia/carrossel-6", "jan/2027")]),
     ("tfm-gradient-boosting", "TFM × Gradient Boosting", "#a8e63c",
      "Tabular Foundation Models (TabPFN, TabICL) já substituem o gradient boosting "
      "(XGBoost, CatBoost)? A série técnica compara os dois regimes: dados pequenos e "
@@ -227,7 +228,6 @@ PROXIMOS = {
         (8, "Guia de escolha: checklist final", "07/01/2027"),
     ],
     "revisao-completa-em-ia": [
-        (6, "CNNs — visão computacional e transfer learning", "01/01/2027"),
         (7, "RNNs e Transformers — sequências, atenção, BERT e GPT", "02/01/2027"),
         (8, "IA Generativa — GANs, VAEs, difusão e FID", "03/01/2027"),
         (9, "IA Explicável (XAI) — LIME, SHAP e Grad-CAM", "04/01/2027"),

@@ -449,6 +449,20 @@ ARTIGOS = [
 # Não suba o mp4 para o repo: o arquivo é o embed do YouTube.
 VIDEOS_DIARIOS = [
     {
+        "data": "01/01/2027",
+        "titulo": "IA na triagem: quem vê o sinal de alerta é gente",
+        "resumo": "Na triagem, a IA ordena a fila a partir do sintoma digitado, mas não vê palidez, respiração curta, postura ou uma queixa atípica de quem não descreve o risco com palavras óbvias. A ferramenta ordena; quem valida a prioridade e muda a ordem quando algo não fecha é o olhar clínico humano. Como sua clínica ou equipe equilibra tecnologia e olhar humano na triagem?",
+        "youtube": "eht5fL8_0nk",
+        "fonte": "Cui et al., BMC Emergency Medicine 2026: revisão sistemática e meta-análise com 11 estudos e 3.088 casos reais ou simulados de pronto-socorro; LLMs tiveram sensibilidade agrupada de 61% para identificar pacientes da categoria de maior gravidade, com especificidade de 97% — apoio adjuvante, não substituto da triagem.",
+    },
+    {
+        "data": "31/12/2026",
+        "titulo": "IA no contrato: nunca assine só pelo resumo",
+        "resumo": "Resumir contrato com IA ganha velocidade no fechamento do negócio, mas multa, reajuste automático, exclusividade ou prazo de rescisão escondido em anexo pode ficar suavizado — ou fora — do resumo. A agilidade é da ferramenta; quem protege o caixa e assume a assinatura é a leitura crítica humana. Você já usa IA para resumir contratos ou propostas? Como faz a conferência final?",
+        "youtube": "3nO88ta8KaE",
+        "fonte": "ContractEval (Liu et al., arXiv:2508.03080, ago/2025): benchmark com 19 LLMs identificando cláusulas de risco em contratos comerciais; modelos responderam \"não há cláusula relacionada\" mesmo havendo cláusula relevante. Resumo ajuda a decidir o que ler; não substitui ler o original.",
+    },
+    {
         "data": "30/12/2026",
         "titulo": "IA no RH: o erro silencioso na triagem de currículos",
         "resumo": "Triar currículos com IA ganha velocidade, mas critério mal calibrado elimina gente boa por palavra-chave, formato ou lacuna na trajetória — sem ninguém olhar o que foi descartado. A IA ordena; quem calibra o critério e audita os descartes é o RH. Na sua empresa, alguém revisa o que a IA descarta?",

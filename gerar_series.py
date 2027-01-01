@@ -134,7 +134,8 @@ SERIES = [
       (12, "Comprar IA não treina ninguém", "serie-ia-que-da-resultado/episodio-12", "dez/2026"),
       (13, "81% das PMEs já usam IA. O gargalo agora é gente", "serie-ia-que-da-resultado/episodio-pme-gargalo-gente", "dez/2026"),
       (14, "IA para tudo é canhão para matar passarinho", "serie-ia-que-da-resultado/episodio-14", "dez/2026"),
-      (15, "Piloto de IA em 30 dias: sem demo eterna", "serie-ia-que-da-resultado/episodio-15", "dez/2026")]),
+      (15, "Piloto de IA em 30 dias: sem demo eterna", "serie-ia-que-da-resultado/episodio-15", "dez/2026"),
+      (16, "O custo de não fazer nada também entra na conta", "serie-ia-que-da-resultado/episodio-16", "jan/2027")]),
     ("o-que-a-ia-aprende-com-os-dados", "O que a IA aprende com os dados", "#f97316",
      "Baseada na palestra de Serufo no XI Encontro PPG-IMT da UFMG, esta série mostra "
      "o que acontece quando a IA aprende com dados imperfeitos: viés, atalhos estatísticos "
@@ -212,7 +213,6 @@ SERIES = [
 # Quando um episódio publicar, mova-o para SERIES (com a pasta dos slides).
 PROXIMOS = {
     "ia-que-da-resultado": [
-        (16, "O custo de não fazer nada também entra na conta", "01/01/2027"),
         (17, "Dados da empresa: IA boa não conserta cadastro ruim", "02/01/2027"),
         (18, "Comprar ou construir IA? Comece pelo processo", "03/01/2027"),
         (19, "Métrica antes do modelo", "04/01/2027"),

@@ -10,7 +10,7 @@ COR = "#0f9488"
 ETAPAS = [("Linha de base", "mesmo profissional, mesmo tipo de consulta"),
           ("Implantação controlada", "sorteio, ondas ou série temporal"),
           ("Três medidas", "")]
-MEDIDAS = [("Tempo líquido", "com IA, revisão e correção, menos o habitual", "#2563eb"),
+MEDIDAS = [("Tempo líquido", "IA com revisão, menos o habitual", "#2563eb"),
            ("Qualidade e segurança", "auditoria cega, erros graves por 100 notas", "#059669"),
            ("Carga de trabalho", "NASA-TLX, revisão, fora do horário", "#d97706")]
 PAINEL = [("Eficiência", "Minutos por nota e tempo líquido por consulta"),
@@ -39,7 +39,7 @@ def _svg():
         x = 14 + i * 250
         s.append(f'<rect x="{x}" y="{y}" width="232" height="70" rx="12" fill="var(--bg-card,#fff)" stroke="{c}" stroke-width="2"/>')
         s.append(f'<text x="{x + 116}" y="{y + 30}" text-anchor="middle" fill="{c}" font-weight="700">{e(p)}</text>')
-        s.append(f'<text x="{x + 116}" y="{y + 50}" text-anchor="middle" fill="currentColor" opacity=".75" font-size="11">{e(d)}</text>')
+        s.append(f'<text x="{x + 116}" y="{y + 50}" text-anchor="middle" fill="currentColor" opacity=".75" font-size="10.5">{e(d)}</text>')
         s.append(f'<path d="M{x + 116} {y + 70}L380 {y + 116}" stroke="#94a3b8" stroke-width="1.25" marker-end="url(#mseta)"/>')
     y += 118
     s.append(f'<path d="M380 {y}L540 {y + 45}L380 {y + 90}L220 {y + 45}Z" fill="var(--bg-card,#fff)" stroke="#94a3b8" stroke-width="1.5"/>')

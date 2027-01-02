@@ -101,7 +101,9 @@ SERIES = [
       (13, "AI Workforce Manager", "serie-novos-cargos-ia/episodio-13", "dez/2026"),
       (14, "Agent Operations e AI Agent Specialist", "serie-novos-cargos-ia/episodio-14", "dez/2026"),
       (15, "Permissões, indicadores e custo dos agentes", "serie-novos-cargos-ia/episodio-15", "dez/2026"),
-      (16, "Incidentes de IA: os 36%", "serie-novos-cargos-ia/episodio-16", "dez/2026")]),
+      (16, "Incidentes de IA: os 36%", "serie-novos-cargos-ia/episodio-16", "dez/2026"),
+      (17, "Agentes não autorizados: o risco invisível", "serie-novos-cargos-ia/episodio-17", "jan/2027"),
+      (18, "Governança: quem vigia a IA", "serie-novos-cargos-ia/episodio-18", "jan/2027")]),
     ("antes-de-assinar", "Antes de assinar: IA na clínica com checklist", "#0d7a5f",
      "Para profissionais de saúde que usam IA na clínica: um checklist de validação por tipo "
      "de uso — o que nunca colar no chat, como conferir transcrição de exames, documento "
@@ -256,8 +258,6 @@ PROXIMOS = {
         (14, "Plano acionável: apresentação executiva", "05/01/2027"),
     ],
     "novos-cargos-da-ia": [
-        (17, "Agentes não autorizados: o risco invisível", "01/01/2027"),
-        (18, "Governança: quem vigia a IA", "02/01/2027"),
         (19, "Comitês de ética: quem decide?", "03/01/2027"),
         (20, "Cargo ou competência transversal?", "04/01/2027"),
     ],

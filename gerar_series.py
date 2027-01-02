@@ -27,7 +27,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30", "tfm-gradient-boosting": "11h"}
+HORARIOS = {"primeira-tarefa-de-ia-na-clinica": "17h", "ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30", "tfm-gradient-boosting": "11h"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -116,6 +116,21 @@ SERIES = [
       (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
       (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026"),
       (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026")]),
+    ("primeira-tarefa-de-ia-na-clinica", "Como escolher uma tarefa clínica de baixo risco para iniciar a implantação de IA?", "#0f9488",
+     "Por onde começar a usar IA na clínica com segurança: cinco critérios para escolher uma primeira tarefa de baixo risco, bons exemplos, o que deixar para depois, o que validar antes de implantar e um roteiro até o piloto. Com fontes conferidas. Um episódio por dia às 17h, carrossel e vídeo.",
+     [
+      (1, "IA na clínica é apoio, não substituta", "serie-primeira-tarefa-de-ia-na-clinica/episodio-01", "jan/2027"),
+      (2, "Onde a IA já ajuda, e o que a evidência ainda não mostra", "serie-primeira-tarefa-de-ia-na-clinica/episodio-02", "jan/2027"),
+      (3, "A primeira tarefa: delimitada, verificável e reversível", "serie-primeira-tarefa-de-ia-na-clinica/episodio-03", "jan/2027"),
+      (4, "Critério 1: baixo potencial de dano direto", "serie-primeira-tarefa-de-ia-na-clinica/episodio-04", "jan/2027"),
+      (5, "Critério 2: conferir rápido, direto na fonte", "serie-primeira-tarefa-de-ia-na-clinica/episodio-05", "jan/2027"),
+      (6, "Critério 3: sem autonomia operacional", "serie-primeira-tarefa-de-ia-na-clinica/episodio-06", "jan/2027"),
+      (7, "Critério 4: escopo e população por escrito", "serie-primeira-tarefa-de-ia-na-clinica/episodio-07", "fev/2027"),
+      (8, "Critério 5: benefício mensurável e fluxo que encaixa", "serie-primeira-tarefa-de-ia-na-clinica/episodio-08", "fev/2027"),
+      (9, "Bons primeiros exemplos, e o que fica para depois", "serie-primeira-tarefa-de-ia-na-clinica/episodio-09", "fev/2027"),
+      (10, "Antes de implantar: uso pretendido e validação local", "serie-primeira-tarefa-de-ia-na-clinica/episodio-10", "fev/2027"),
+      (11, "Integrar, monitorar e governar", "serie-primeira-tarefa-de-ia-na-clinica/episodio-11", "fev/2027"),
+      (12, "Um fluxo, validação silenciosa e critério para parar", "serie-primeira-tarefa-de-ia-na-clinica/episodio-12", "fev/2027")]),
     ("ia-que-da-resultado", "IA que dá resultado", "#84cc16",
      "Inovação e empreendedorismo para gestores e empresários, sem complicação e com método: "
      "como transformar IA em resultado de verdade, começando pela dor — não pela tecnologia. "
@@ -253,6 +268,8 @@ PROXIMOS = {
 
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
+    "primeira-tarefa-de-ia-na-clinica":
+        "Esta série estreia nas <strong>redes sociais</strong> de <strong>26/01 a 06/02/2027</strong>, um episódio por dia às 17h, carrossel e vídeo. Os 12 episódios já estão aqui para ler, com o <a href=\"#roteiro\">roteiro em um fluxo</a> e as <a href=\"#fontes\">fontes</a>.",
     "antes-de-assinar":
         "Série completa: os <strong>8 episódios</strong> estão publicados aqui, com carrossel e texto. "
         "As 8 regras também cabem num <a href=\"#guia\">guia de duas páginas</a>, para baixar e levar para a equipe.",
@@ -286,6 +303,7 @@ TEMA_DA_SERIE = {
     "ia-com-responsabilidade": "saude-dados",
     "o-que-a-ia-aprende-com-os-dados": "saude-dados",
     "antes-de-assinar": "saude-dados",
+    "primeira-tarefa-de-ia-na-clinica": "saude-dados",
     "ia-que-da-resultado": "empresarial",
     "ia-responsavel-pesquisa-clinica": "saude-dados",
     "avulsos": "saude-dados",
@@ -651,6 +669,8 @@ def data_uri(path, width, quality=66):
 
 def slides_da_pasta(pasta):
     d = os.path.join(INSTA, pasta)
+    if not os.path.isdir(d):  # slides guardados no próprio repositório (slides-series/)
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slides-series", pasta)
     return [os.path.join(d, f"slide-{i:02d}.jpg") for i in range(1, 8)]
 
 HEAD_LINKS = '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0%25\' stop-color=\'%233b82f6\'/%3E%3Cstop offset=\'100%25\' stop-color=\'%238b5cf6\'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'url(%23g)\'/%3E%3Ctext x=\'50%25\' y=\'54%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Space Grotesk,Inter,sans-serif\' font-size=\'32\' font-weight=\'700\' fill=\'white\'%3ES%3C/text%3E%3C/svg%3E">\n<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">\n<script>if(localStorage.getItem(\'theme\')===\'dark\')document.documentElement.setAttribute(\'data-theme\',\'dark\');</script>\n'
@@ -713,6 +733,8 @@ OG_SERIES = {
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
     "xai-2026.html": ("XAI 2026: IA que se explica — estreia 03/01 às 14h | Serufo",
          "IA explicável em 2026: neuro-simbólica, SHAP, auditoria de agentes, governança e AI Act. Estreia 03/01, um episódio por dia às 14h."),
+    "primeira-tarefa-de-ia-na-clinica.html": ("Primeira tarefa da IA na clínica: estreia 26/01 às 17h | Serufo",
+         "Como escolher uma tarefa clínica de baixo risco para começar a usar IA: critérios, exemplos, o que evitar e um roteiro até o piloto."),
     "ia-de-confianca.html": ("IA de confiança — estreia 16/01 às 17h | Serufo",
          "Propósito, dados de qualidade, proveniência, LGPD e quem responde: o que torna a IA confiável. 10 episódios já no site; nas redes a partir de 16/01 às 17h."),
     "alem-do-prompt.html": ("Além do prompt — estreia 08/01 às 11h | Serufo",

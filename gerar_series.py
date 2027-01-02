@@ -27,7 +27,7 @@ def _tema(html):
 
 INSTA = os.path.expanduser("~/workspace/instagram")
 OUT = os.path.expanduser("~/workspace/site-serufo/series")
-HORARIOS = {"primeira-tarefa-de-ia-na-clinica": "17h", "ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30", "tfm-gradient-boosting": "11h"}
+HORARIOS = {"medir-ia-na-documentacao": "17h", "primeira-tarefa-de-ia-na-clinica": "17h", "ia-agentica-na-empresa": "17h", "ia-de-confianca": "17h", "engenharia-em-profundidade": "11h", "novos-cargos-da-ia": "14h", "antes-de-assinar": "17h", "ia-que-da-resultado": "12h30", "tfm-gradient-boosting": "11h"}
 
 # (slug, nome, cor de destaque, descrição, [(nº, título, pasta dos slides, data)])
 SERIES = [
@@ -118,6 +118,19 @@ SERIES = [
       (6, "Documento clínico: o que faltou importa mais", "serie-antes-de-assinar/episodio-06", "dez/2026"),
       (7, "Material educativo: dose e sinal de alerta conferidos na fonte", "serie-antes-de-assinar/episodio-07", "dez/2026"),
       (8, "Apoio à decisão: afaste a hipótese grave", "serie-antes-de-assinar/episodio-08", "dez/2026")]),
+    ("medir-ia-na-documentacao", "Como medir se a IA realmente reduz o tempo de documentação sem aumentar erros ou carga de trabalho?", "#0f9488",
+     "Como saber se a IA realmente economiza tempo na documentação clínica sem aumentar erros ou cansaço: o desenho do estudo, a conta do tempo líquido, a auditoria da nota, a carga de trabalho, os critérios para parar e um painel mínimo. Com fontes conferidas. Um episódio por dia às 17h, carrossel e vídeo.",
+     [
+      (1, "A IA economizou tempo? Depende do que você mede", "serie-medir-ia-na-documentacao/episodio-01", "fev/2027"),
+      (2, "Comparar do jeito certo: o desenho do estudo", "serie-medir-ia-na-documentacao/episodio-02", "fev/2027"),
+      (3, "Tempo líquido, não tempo no prontuário", "serie-medir-ia-na-documentacao/episodio-03", "fev/2027"),
+      (4, "Seis medidas objetivas de tempo", "serie-medir-ia-na-documentacao/episodio-04", "fev/2027"),
+      (5, "O que os estudos mostram sobre o tempo", "serie-medir-ia-na-documentacao/episodio-05", "fev/2027"),
+      (6, "Auditar a qualidade e a segurança da nota", "serie-medir-ia-na-documentacao/episodio-06", "fev/2027"),
+      (7, "Eficiência sem segurança não basta", "serie-medir-ia-na-documentacao/episodio-07", "fev/2027"),
+      (8, "A carga de trabalho que sobra", "serie-medir-ia-na-documentacao/episodio-08", "fev/2027"),
+      (9, "Critérios de sucesso e de suspensão, antes de começar", "serie-medir-ia-na-documentacao/episodio-09", "fev/2027"),
+      (10, "O painel mínimo e o próximo passo", "serie-medir-ia-na-documentacao/episodio-10", "fev/2027")]),
     ("primeira-tarefa-de-ia-na-clinica", "Como escolher uma tarefa clínica de baixo risco para iniciar a implantação de IA?", "#0f9488",
      "Por onde começar a usar IA na clínica com segurança: cinco critérios para escolher uma primeira tarefa de baixo risco, bons exemplos, o que deixar para depois, o que validar antes de implantar e um roteiro até o piloto. Com fontes conferidas. Um episódio por dia às 17h, carrossel e vídeo.",
      [
@@ -268,6 +281,8 @@ PROXIMOS = {
 
 # Nota exibida no topo da página de uma série já publicada
 NOTAS = {
+    "medir-ia-na-documentacao":
+        "Esta série estreia nas <strong>redes sociais</strong> de <strong>07 a 16/02/2027</strong>, um episódio por dia às 17h, carrossel e vídeo. Os 10 episódios já estão aqui para ler, com o <a href=\"#roteiro\">roteiro em um fluxo</a>, o painel mínimo e as <a href=\"#fontes\">fontes</a>.",
     "primeira-tarefa-de-ia-na-clinica":
         "Esta série estreia nas <strong>redes sociais</strong> de <strong>26/01 a 06/02/2027</strong>, um episódio por dia às 17h, carrossel e vídeo. Os 12 episódios já estão aqui para ler, com o <a href=\"#roteiro\">roteiro em um fluxo</a> e as <a href=\"#fontes\">fontes</a>.",
     "antes-de-assinar":
@@ -303,6 +318,7 @@ TEMA_DA_SERIE = {
     "ia-com-responsabilidade": "saude-dados",
     "o-que-a-ia-aprende-com-os-dados": "saude-dados",
     "antes-de-assinar": "saude-dados",
+    "medir-ia-na-documentacao": "saude-dados",
     "primeira-tarefa-de-ia-na-clinica": "saude-dados",
     "ia-que-da-resultado": "empresarial",
     "ia-responsavel-pesquisa-clinica": "saude-dados",
@@ -733,6 +749,8 @@ OG_SERIES = {
          "Chief AI Officer, engenheiros de prompt, contexto e evals, gestores de agentes: os cargos que a IA está criando. Estreia 14/12 às 14h."),
     "xai-2026.html": ("XAI 2026: IA que se explica — estreia 03/01 às 14h | Serufo",
          "IA explicável em 2026: neuro-simbólica, SHAP, auditoria de agentes, governança e AI Act. Estreia 03/01, um episódio por dia às 14h."),
+    "medir-ia-na-documentacao.html": ("Medir a IA na documentação: estreia 07/02 às 17h | Serufo",
+         "Como medir se a IA reduz o tempo de documentação sem aumentar erros ou carga de trabalho: desenho do estudo, tempo líquido, auditoria e critérios de suspensão."),
     "primeira-tarefa-de-ia-na-clinica.html": ("Primeira tarefa da IA na clínica: estreia 26/01 às 17h | Serufo",
          "Como escolher uma tarefa clínica de baixo risco para começar a usar IA: critérios, exemplos, o que evitar e um roteiro até o piloto."),
     "ia-de-confianca.html": ("IA de confiança — estreia 16/01 às 17h | Serufo",

@@ -121,3 +121,15 @@ def _secao_primeira_tarefa():
     return m.secao()
 
 GUIAS["primeira-tarefa-de-ia-na-clinica"] = _secao_primeira_tarefa()
+
+
+# Série Medir a IA na documentação: roteiro em fluxo, painel e fontes (texto em serie-medir-ia-na-documentacao/)
+def _secao_medir_documentacao():
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "serie-medir-ia-na-documentacao", "secao_serie.py")
+    s = importlib.util.spec_from_file_location("secao_medir_documentacao", p)
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m.secao()
+
+GUIAS["medir-ia-na-documentacao"] = _secao_medir_documentacao()

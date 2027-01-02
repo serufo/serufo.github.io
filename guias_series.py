@@ -109,3 +109,15 @@ def especial_ano_novo(pasta="../assets/especiais/antes-de-assinar-ano-novo"):
 
 
 GUIAS["antes-de-assinar"] += especial_ano_novo()
+
+
+# Série Primeira tarefa da IA na clínica: roteiro em fluxo e fontes (texto em serie-primeira-tarefa-de-ia-na-clinica/)
+def _secao_primeira_tarefa():
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "serie-primeira-tarefa-de-ia-na-clinica", "secao_serie.py")
+    s = importlib.util.spec_from_file_location("secao_primeira_tarefa", p)
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m.secao()
+
+GUIAS["primeira-tarefa-de-ia-na-clinica"] = _secao_primeira_tarefa()

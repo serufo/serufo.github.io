@@ -207,7 +207,8 @@ SERIES = [
      "hardware e restrições monotônicas entram na conta, com checklist final de escolha. "
      "Um episódio por dia às 11h, carrossel e vídeo.",
      [(1, "TFMs já substituem o gradient boosting?", "serie-tfm-gradient-boosting/episodio-01", "dez/2026"),
-      (2, "O que é um Tabular Foundation Model", "serie-tfm-gradient-boosting/episodio-02", "jan/2027")]),
+      (2, "O que é um Tabular Foundation Model", "serie-tfm-gradient-boosting/episodio-02", "jan/2027"),
+      (3, "Como o GBM aprende", "serie-tfm-gradient-boosting/episodio-03", "jan/2027")]),
 ]
 
 # Próximos episódios de séries já em publicação: slug -> [(nº, título, data dd/mm/aaaa)]
@@ -221,7 +222,6 @@ PROXIMOS = {
         (21, "IA no atendimento: rápido, mas com saída para humano", "06/01/2027"),
     ],
     "tfm-gradient-boosting": [
-        (3, "Como o GBM aprende", "02/01/2027"),
         (4, "Dados pequenos: onde o TFM brilha", "03/01/2027"),
         (5, "Dados grandes e latência: onde o GBM reina", "04/01/2027"),
         (6, "Tuning × baseline imediato", "05/01/2027"),
